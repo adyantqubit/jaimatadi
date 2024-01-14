@@ -1,0 +1,58 @@
+import logo from "./logo.svg";
+import "./App.css";
+import { Route, Routes } from "react-router-dom";
+import Header from "./components/Header/Header";
+import PrivacyPolicy from "./pages/PrivacyPolicy/PrivacyPolicy";
+import TermsAndConditions from "./pages/TermsAndConditions/TermsAndConditions";
+import AboutUs from "./pages/AboutUs/AboutUs";
+import AboutGod from "./pages/AboutGod/AboutGod";
+import Gallery from "./pages/Gallery/Gallery";
+
+function App() {
+  return (
+    /**
+     * Added by - Ashlekh on 10-01-2023
+     * Reason - To link/import all components
+     */
+    <div>
+      <Header />
+      <Routes>
+        {/* Added by - Ashish Dewangan on 11-01-2024
+        Reason - To have routes for privacy policy page */}
+        <Route path="/privacy_policy" element={<PrivacyPolicy />} />
+        {/* End of addition by - Ashish Dewangan on 11-01-2024
+        Reason - To have routes for privacy policy page */}
+
+        {/* Added by - Ashish Dewangan on 11-01-2024
+        Reason - To have routes for terms and conditions page */}
+        <Route path="/terms_and_conditions" element={<TermsAndConditions />} />
+        {/* End of addition by - Ashish Dewangan on 11-01-2024
+        Reason - To have routes for terms and conditions page */}
+
+        {/* Added by - Ashish Dewangan on 12-01-2024
+        Reason - To have routes for about us page */}
+        <Route path="/about_us" element={<AboutUs />} />
+        {/* End of addition by - Ashish Dewangan on 12-01-2024
+        Reason - To have routes for about us page */}
+
+        {/* Added by - Ashish Dewangan on 12-01-2024
+        Reason - To have routes for about gods page */}
+        <Route path="/about_god" element={<AboutGod />} />
+        {/* End of addition by - Ashish Dewangan on 12-01-2024
+        Reason - To have routes for about gods page */}
+
+        {/* Added by - Ashish Dewangan on 12-01-2024
+        Reason - To have routes for gallery page */}
+        <Route path="/gallery" element={<Gallery />} />
+        {/* End of addition by - Ashish Dewangan on 12-01-2024
+        Reason - To have routes for gallery page */}
+      </Routes>
+    </div>
+    /**
+     * End of code addition by - Ashlekh on 10-01-2023
+     * Reason - To link/import all components
+     */
+  );
+}
+
+export default App;

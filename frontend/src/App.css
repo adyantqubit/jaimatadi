@@ -1,0 +1,89 @@
+/*
+Added by - Ashish Dewangan on 12-01-2024
+Reason - To specify global css styling
+*/
+:root {
+  --page-margin-left: 30px;
+  --page-margin-right: 30px;
+  --page-margin-top: 12vh;
+  --page-margin-bottom: 30px;
+  --page-min-height: 90vh;
+
+  --page-title-font-size: 24px;
+  --page-title-font-color: black;
+  --page-title-font-weight: bold;
+  --page-title-text-align: center;
+
+  --page-subTitle-font-size: 20px;
+  --page-subTitle-font-color: black;
+  --page-subTitle-font-weight: bold;
+  --page-subTitle-text-align: left;
+
+  --page-content-font-size: 12px;
+  --page-content-font-color: black;
+  --page-content-font-weight: 400;
+  --page-content-text-align: left;
+  --page-content-margin-left: 70px;
+  --page-content-margin-right: 70px;
+
+  --page-content-not-found-margin-top: 1rem;
+  --page-content-not-found-margin-bottom: 0rem;
+  --page-content-not-found-text-align: center;
+  --page-content-not-found-font-size: 12px;
+  --page-content-not-fount-font-color: black;
+  --page-content-not-found-font-weight: 400;
+
+  --horizontal-line-thickness: 2px;
+  --horizontal-line-background-color: black ;
+}
+
+@media screen and (max-width: 720px) {
+  :root {
+    --page-content-margin-left: 0px;
+    --page-content-margin-right: 0px;
+  }
+}
+
+/*
+End of code addition by - Ashish Dewangan on 12-01-2024
+Reason - To specify global css styling
+*/
+
+.App {
+  text-align: center;
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-header {
+  background-color: #282c34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+
+.App-link {
+  color: #61dafb;
+}
+
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

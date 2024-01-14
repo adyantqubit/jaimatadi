@@ -1,0 +1,138 @@
+from django.contrib import admin
+from django.http.request import HttpRequest
+from .models import *
+from django.template.defaultfilters import truncatechars
+from django.utils.html import strip_tags,format_html
+from django.utils.safestring import mark_safe
+from django.conf import settings
+
+
+# Added by - Ashish Dewangan on 11-01-2024
+# Reason - To register and design admin page for WebsiteContents table
+def banner_text(self):
+    return truncatechars(mark_safe(strip_tags(value=self.banner_text)),50)
+def privacy_policy(self):
+    return truncatechars(mark_safe(strip_tags(value=self.privacy_policy)),50)
+def terms_and_conditions(self):
+    return truncatechars(mark_safe(strip_tags(value=self.terms_and_conditions)),50)
+
+@admin.register(WebsiteContents)
+class WebsiteContentAdmin(admin.ModelAdmin):
+    list_display=("action",banner_text,privacy_policy,terms_and_conditions,'header_logo',)
+    list_display_links=("action",)
+
+    def has_add_permission(self, request):
+        return not WebsiteContents.objects.exists()
+    
+    def __init__(self, model, admin_site): 
+        self.request = None
+        super().__init__(model, admin_site)
+    def get_queryset(self, request):
+        self.request = request      
+        return super().get_queryset(request)
+    def action(self,obj):
+        return format_html("<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='"+settings.HTTP_METHOD+self.request.get_host()+"/admin/mandir_app/websitecontents/"+str(obj.id)+"/change/'>View Details</a>")
+    action.allow_tags = True
+# End of code addition by - Ashish Dewangan on 11-01-2024
+# Reason - To register and design admin page for WebsiteContents table
+
+
+# Added by - Ashish Dewangan on 11-01-2024
+# Reason - To register and design admin page for social links table
+@admin.register(SocialLinks)
+class SocialLinksAdmin(admin.ModelAdmin):
+    list_display=("action","name","logo","link")
+    list_display_links=("action",)
+
+    def __init__(self, model, admin_site): 
+        self.request = None
+        super().__init__(model, admin_site)
+    def get_queryset(self, request):
+        self.request = request      
+        return super().get_queryset(request)
+    def action(self,obj):
+        return format_html("<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='"+settings.HTTP_METHOD+self.request.get_host()+"/admin/mandir_app/sociallinks/"+str(obj.id)+"/change/'>View Details</a>")
+    action.allow_tags = True
+# End of code addition by - Ashish Dewangan on 11-01-2024
+# Reason - To register and design admin page for social links table
+
+# Added by - Ashish Dewangan on 12-01-2024
+# Reason - To register and design admin page for details about gods table
+def description(self):
+    return truncatechars(mark_safe(strip_tags(value=self.description)),50)    
+@admin.register(DetailsOfGods)
+class DetailsOfGodsAdmin(admin.ModelAdmin):
+    list_display=("action","name","image",description)
+    list_display_links=("action",)
+
+    def __init__(self, model, admin_site): 
+        self.request = None
+        super().__init__(model, admin_site)
+    def get_queryset(self, request):
+        self.request = request      
+        return super().get_queryset(request)
+    def action(self,obj):
+        return format_html("<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='"+settings.HTTP_METHOD+self.request.get_host()+"/admin/mandir_app/detailsofgods/"+str(obj.id)+"/change/'>View Details</a>")
+    action.allow_tags = True
+# End of code addition by - Ashish Dewangan on 12-01-2024
+# Reason - To register and design admin page for details about gods table
+
+# Added by - Ashish Dewangan on 13-01-2024
+# Reason - To register and design admin page for gallery images table   
+@admin.register(GalleryImage)
+class GalleryImageAdmin(admin.ModelAdmin):
+    list_display=("action","image",)
+    list_display_links=("action",)
+
+    def __init__(self, model, admin_site): 
+        self.request = None
+        super().__init__(model, admin_site)
+    def get_queryset(self, request):
+        self.request = request      
+        return super().get_queryset(request)
+    def action(self,obj):
+        return format_html("<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='"+settings.HTTP_METHOD+self.request.get_host()+"/admin/mandir_app/galleryimage/"+str(obj.id)+"/change/'>View Details</a>")
+    action.allow_tags = True
+# End of code addition by - Ashish Dewangan on 13-01-2024
+# Reason - To register and design admin page for gallery images table
+    
+# Added by - Ashish Dewangan on 13-01-2024
+# Reason - To register and design admin page for gallery videos table   
+@admin.register(GalleryVideo)
+class GalleryVideoAdmin(admin.ModelAdmin):
+    list_display=("action","video",)
+    list_display_links=("action",)
+
+    def __init__(self, model, admin_site): 
+        self.request = None
+        super().__init__(model, admin_site)
+    def get_queryset(self, request):
+        self.request = request      
+        return super().get_queryset(request)
+    def action(self,obj):
+        return format_html("<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='"+settings.HTTP_METHOD+self.request.get_host()+"/admin/mandir_app/galleryvideo/"+str(obj.id)+"/change/'>View Details</a>")
+    action.allow_tags = True
+# End of code addition by - Ashish Dewangan on 13-01-2024
+# Reason - To register and design admin page for gallery videos table    
+    
+# Added by - Ashish Dewangan on 13-01-2024
+# Reason - To register and design admin page for live video table   
+@admin.register(LiveVideo)
+class LiveVideoAdmin(admin.ModelAdmin):
+    list_display=("action","video",)
+    list_display_links=("action",)
+
+    def __init__(self, model, admin_site): 
+        self.request = None
+        super().__init__(model, admin_site)
+    def get_queryset(self, request):
+        self.request = request      
+        return super().get_queryset(request)
+    def action(self,obj):
+        return format_html("<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='"+settings.HTTP_METHOD+self.request.get_host()+"/admin/mandir_app/livevideo/"+str(obj.id)+"/change/'>View Details</a>")
+    action.allow_tags = True
+
+    def has_add_permission(self, request: HttpRequest) -> bool:
+        return not LiveVideo.objects.exists()
+# End of code addition by - Ashish Dewangan on 13-01-2024
+# Reason - To register and design admin page for live video table    

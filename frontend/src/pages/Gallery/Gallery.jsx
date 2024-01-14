@@ -1,0 +1,64 @@
+/**
+ * Created by - Ashish Dewangan on 13-01-2024
+ * Reason - To have gallery page
+ */
+import { useEffect, useState } from "react";
+import { getAllDetailsApi } from "../../Api/services";
+import galleryStyle from "./Gallery.module.css";
+import ImagesContainer from "./ImagesContainer";
+import LiveVideoContainer from "./LiveVideoContainer";
+import Constants from "../../constants/Constants";
+import VideosContainer from "./VideosContainer";
+
+const Gallery = () => {
+  const [images, setImages] = useState([]);
+  const [videos, setVideos] = useState([]);
+  const [liveVideo, setLiveVideo] = useState(null);
+
+  useEffect(() => {
+    getGalleryData();
+  }, []);
+
+  const getGalleryData = async () => {
+    const response = await getAllDetailsApi();
+
+    if (
+      response?.gallery_images != null &&
+      response?.gallery_images?.length > 0
+    ) {
+      setImages(response?.gallery_images);
+    }
+    if (
+      response?.gallery_videos != null &&
+      response?.gallery_videos?.length > 0
+    ) {
+      setVideos(response?.gallery_videos);
+    }
+    if (response?.live_video != null) {
+      setLiveVideo(response?.live_video);
+    }
+  };
+  return (
+    <div className={`${galleryStyle.pageContainer}`}>
+      {" "}
+      <div className={`${galleryStyle.title}`}>
+        {Constants.galleryTitleText}
+      </div>
+      <div className={`${galleryStyle.content}`}>
+        {images.length > 0 || videos.length > 0 || liveVideo != null ? (
+          <div>
+            {images.length > 0 && <ImagesContainer images={images} />}
+            {liveVideo != null && <LiveVideoContainer liveVideo={liveVideo} />}
+            {videos.length > 0 && <VideosContainer videos={videos} />}
+          </div>
+        ) : (
+          <div className={`${galleryStyle.noContentFoundText}`}>
+            {Constants.dataNotFoundText}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default Gallery;

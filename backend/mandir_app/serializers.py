@@ -1,0 +1,65 @@
+from .models import *;
+from rest_framework import serializers
+
+# Added by - Ashish Dewangan on 11-01-2024
+# Reason - To serialize website content
+class WebsiteContentSerializer(serializers.ModelSerializer):
+    class Meta:
+        model=WebsiteContents
+        fields='__all__'    
+# End of code addition by - Ashish Dewangan on 11-01-2024
+# Reason - To serialize website content        
+
+# Added by - Ashish Dewangan on 11-01-2024
+# Reason - To serialize social links
+class SocialLinksSerializer(serializers.ModelSerializer):
+    class Meta:
+        model=SocialLinks
+        fields='__all__'  
+# End of code addition by - Ashish Dewangan on 11-01-2024
+# Reason - To serialize social links         
+
+# Added by - Ashish Dewangan on 11-01-2024
+# Reason - To serialize email subscription data
+class EmailSubscriptionSerializer(serializers.ModelSerializer):
+    class Meta:
+        model=EmailSubscription
+        fields='__all__'                   
+# End of code addition by - Ashish Dewangan on 11-01-2024
+# Reason - To serialize email subscription data        
+        
+# Added by - Ashish Dewangan on 12-01-2024
+# Reason - To serialize details of gods table's data
+class DetailsOfGodsSerializer(serializers.ModelSerializer):
+    class Meta:
+        model=DetailsOfGods
+        fields='__all__'                   
+# End of code addition by - Ashish Dewangan on 12-01-2024
+# Reason - To serialize details of gods table's data   
+
+# Added by - Ashish Dewangan on 13-01-2024
+# Reason - To serialize gellery images
+class GalleryImageSerializer(serializers.ModelSerializer):
+    class Meta:
+        model=GalleryImage
+        fields='__all__'                   
+# End of code addition by - Ashish Dewangan on 13-01-2024
+# Reason - To serialize gallery images
+
+# Added by - Ashish Dewangan on 13-01-2024
+# Reason - To serialize gellery videos
+class GalleryVideoSerializer(serializers.ModelSerializer):
+    class Meta:
+        model=GalleryVideo
+        fields='__all__'                   
+# End of code addition by - Ashish Dewangan on 13-01-2024
+# Reason - To serialize gallery videos                         
+        
+# Added by - Ashish Dewangan on 13-01-2024
+# Reason - To serialize live videos
+class LiveVideoSerializer(serializers.ModelSerializer):
+    class Meta:
+        model=LiveVideo
+        fields='__all__'                   
+# End of code addition by - Ashish Dewangan on 13-01-2024
+# Reason - To serialize live videos         

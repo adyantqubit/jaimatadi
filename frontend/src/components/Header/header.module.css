@@ -1,0 +1,15 @@
+/**
+  * Created by - Ashlekh on 10-01-2023
+  * Reason - To have styling for header section
+  */
+
+.container {
+  min-height: 10vh;
+  max-height: 10vh;
+  top: 0;
+  position: fixed;
+  display: flex;
+  width: 100%;
+  z-index: 999;
+  background-image: linear-gradient(to right, #a6d660, #a5d68a, #a6d5b8);
+}
