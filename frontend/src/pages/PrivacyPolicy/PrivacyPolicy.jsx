@@ -13,6 +13,7 @@ const PrivacyPolicy = () => {
   const [privacyPolicyDetails, setPrivacyPolicyDetails] = useState("");
 
   useEffect(() => {
+    window.scrollTo(0, 0);
     getPrivacyPolicyDetails();
   }, []);
 

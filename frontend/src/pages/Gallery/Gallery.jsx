@@ -16,6 +16,7 @@ const Gallery = () => {
   const [liveVideo, setLiveVideo] = useState(null);
 
   useEffect(() => {
+    window.scrollTo(0, 0);
     getGalleryData();
   }, []);
 

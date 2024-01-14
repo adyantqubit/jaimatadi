@@ -14,6 +14,7 @@ const AboutGod = (props) => {
   const [detailsOfGod, setDetailsOfGod] = useState({});
 
   useEffect(() => {
+    window.scrollTo(0, 0);
     setDetailId(props?.id);
   }, []);
 

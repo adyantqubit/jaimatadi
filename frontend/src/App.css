@@ -81,6 +81,31 @@ Reason - To specify global css styling
   color: #61dafb;
 }
 
+/* Added by - Ashlekh on 13-01-2024
+   Reason - For styling of hamburger in header  */
+@media screen and (max-width: 720px) {
+  .ant-drawer-header {
+    background-color: #f2f2f6 !important;
+    border-radius: 0 !important;
+  }
+  
+  .ant-drawer-title {
+    color: #fff;
+  }
+  
+  .ant-drawer-body {
+    background-color: #eeedf4;
+    color: #fff;
+    height: calc(100vh - 55px);
+    font-size: 3vh;
+    text-align: center;
+  }
+
+}
+/* End of code addition by - Ashlekh on 13-01-2024
+   Reason - For styling of hamburger in header */
+
+
 @keyframes App-logo-spin {
   from {
     transform: rotate(0deg);

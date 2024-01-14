@@ -8,11 +8,12 @@ import AboutUs from "./pages/AboutUs/AboutUs";
 import AboutGod from "./pages/AboutGod/AboutGod";
 import Gallery from "./pages/Gallery/Gallery";
 import Home from "./pages/Home/Home";
+import Footer from "./components/Footer/Footer";
 
 function App() {
   return (
     /**
-     * Added by - Ashlekh on 10-01-2023
+     * Added by - Ashlekh on 10-01-2024
      * Reason - To link/import all components
      */
     <div>
@@ -54,9 +55,10 @@ function App() {
         {/* End of addition by - Ashish Dewangan on 12-01-2024
         Reason - To have routes for gallery page */}
       </Routes>
+      <Footer/>
     </div>
     /**
-     * End of code addition by - Ashlekh on 10-01-2023
+     * End of code addition by - Ashlekh on 10-01-2024
      * Reason - To link/import all components
      */
   );

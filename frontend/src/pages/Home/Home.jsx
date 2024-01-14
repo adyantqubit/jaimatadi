@@ -10,7 +10,9 @@ import parse from "html-react-parser";
 import config from "../../Api/config";
 
 const Home = (props) => {
- 
+  useEffect(() => {
+    window.scrollTo(0, 0);
+}, []);
   return (
     <div className={`${homeStyle.pageFrame}`}>
       <div className={`${homeStyle.coloredBackground}`}>

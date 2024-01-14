@@ -13,6 +13,7 @@ const AboutUs = () => {
   const [aboutUsDetails, setAboutUsDetails] = useState("");
 
   useEffect(() => {
+    window.scrollTo(0, 0);
     getAboutUsDetails();
   }, []);
 

@@ -15,6 +15,7 @@ const TermsAndConditions = () => {
     useState("");
 
   useEffect(() => {
+    window.scrollTo(0, 0);
     getTermsAndConditionsDetails();
   }, []);
 
