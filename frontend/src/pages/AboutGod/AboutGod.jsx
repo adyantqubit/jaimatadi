@@ -32,7 +32,7 @@ const AboutGod = (props) => {
       if (detailList.length > 0) {
         setDetailsOfGod(
           detailList.filter((e) => {
-            return e.id == detailId;
+            return e.id == 2;
           })[0]
         );
       }

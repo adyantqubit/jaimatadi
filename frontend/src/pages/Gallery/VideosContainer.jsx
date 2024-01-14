@@ -4,6 +4,7 @@
  */
 
 import Carousel from "react-grid-carousel";
+
 import ReactPlayer from "react-player";
 
 import videosContainerStyle from "./VideosContainer.module.css";

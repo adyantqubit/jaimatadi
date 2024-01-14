@@ -7,6 +7,7 @@ import TermsAndConditions from "./pages/TermsAndConditions/TermsAndConditions";
 import AboutUs from "./pages/AboutUs/AboutUs";
 import AboutGod from "./pages/AboutGod/AboutGod";
 import Gallery from "./pages/Gallery/Gallery";
+import Home from "./pages/Home/Home";
 
 function App() {
   return (
@@ -17,6 +18,12 @@ function App() {
     <div>
       <Header />
       <Routes>
+        {/* Added by - Ashish Dewangan on 13-01-2024
+        Reason - To have routes for home page */}
+        <Route path="/" element={<Home />} />
+        {/* End of addition by - Ashish Dewangan on 13-01-2024
+        Reason - To have routes for home page */}
+
         {/* Added by - Ashish Dewangan on 11-01-2024
         Reason - To have routes for privacy policy page */}
         <Route path="/privacy_policy" element={<PrivacyPolicy />} />

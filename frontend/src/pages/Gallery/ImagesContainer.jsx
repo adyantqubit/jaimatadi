@@ -6,9 +6,16 @@ import { useEffect, useState } from "react";
 
 import imagesContainerStyle from "./ImagesContainer.module.css";
 import config from "../../Api/config";
+import { saveAs } from "file-saver";
+import { IoMdDownload } from "react-icons/io";
+import { MdDownloadForOffline } from "react-icons/md";
 
 const ImagesContainer = (props) => {
   const [images, SetImages] = useState([]);
+
+  const downloadImage = (url) => {
+    saveAs(url, "image.jpg");
+  };
 
   return (
     <div>
@@ -17,11 +24,24 @@ const ImagesContainer = (props) => {
       <div className={`${imagesContainerStyle.imagesContainer}`}>
         {props?.images.map((imageData, index) => {
           return (
-            <img
-              key={index}
-              src={config.baseURL + imageData?.image}
-              className={`${imagesContainerStyle.image}`}
-            />
+            <div>
+              <img
+                key={index}
+                src={config.baseURL + imageData?.image}
+                className={`${imagesContainerStyle.image}`}
+              />
+              {/* Added by - Ashish Dewangan on 14-01-2024
+              Reason - Added download icon */}
+              <IoMdDownload
+                className={`${imagesContainerStyle.downloadIcon}`}
+                onClick={(e) => {
+                  downloadImage(config.baseURL + imageData?.image);
+                }}
+              />
+              {/* <MdDownloadForOffline className={`${imagesContainerStyle.downloadIcon}`} style={{}} onClick={e=>{downloadImage(config.baseURL + imageData?.image)}}/> */}
+              {/* End of code addition by - Ashish Dewangan on 14-01-2024
+              Reason - Added download icon */}
+            </div>
           );
         })}
       </div>
