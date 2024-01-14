@@ -20,10 +20,10 @@ const ImagesContainer = (props) => {
   return (
     <div>
       <hr className={`${imagesContainerStyle.horizontalLine}`} />
-      <div className={`${imagesContainerStyle.subTitle}`}>{"फोटो"}</div>
+      <div className={`${imagesContainerStyle.subTitle} ${imagesContainerStyle.extraBottomMargin}`}>{"फोटो"}</div>
       <div className={`${imagesContainerStyle.imagesContainer}`}>
         {props?.images.map((imageData, index) => {
-          return (
+          return imageData?.image?.length > 0 ? (
             <div>
               <img
                 key={index}
@@ -42,7 +42,7 @@ const ImagesContainer = (props) => {
               {/* End of code addition by - Ashish Dewangan on 14-01-2024
               Reason - Added download icon */}
             </div>
-          );
+          ) : null;
         })}
       </div>
     </div>

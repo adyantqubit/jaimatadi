@@ -26,6 +26,8 @@
   height: 200px;
   border-radius: 3px;
   margin: 15px;
+  margin-bottom: 0px;
+  margin-top: 0px;
 }
 /*
 Added by - Ashish Dewangan on 14-01-2024
@@ -38,16 +40,38 @@ Reason - To design download icon
   height: 22px;
   display: block;
   position: relative;
-  top: -215px;
+  top: -200px;
   left: 280px;
 }
 /*
 End of code addition by - Ashish Dewangan on 14-01-2024
 Reason - To design download icon
 */
+.extraBottomMargin{
+  margin-bottom: 15px;
+}
 
 @media screen and (max-width: 720px) {
   .imagesContainer {
     justify-content: center;
   }
+
+  /**
+  Added by - Ashish Dewangan on 14-01-2024
+  Reason - Made image and download icon responsive
+  */
+
+  .image {
+    margin-bottom: 0px;
+    margin-top: 0px;
+    width:320px;
+  }
+  .downloadIcon {
+    top: -200px;
+    left: 310px;
+  }
+  /**
+  End of code addition by - Ashish Dewangan on 14-01-2024
+  Reason - Made image and download icon responsive
+  */
 }

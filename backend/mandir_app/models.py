@@ -48,7 +48,7 @@ class DetailsOfGods(models.Model):
 # Added by - Ashish Dewangan on 13-01-2024
 # Reason - To have model for storing gallery images  
 class GalleryImage(models.Model):
-    image=models.ImageField(upload_to='Images/GalleryImages/', max_length=200,blank=True,null=True)
+    image=models.ImageField(upload_to='Images/GalleryImages/', max_length=200)
 # End of code addition by - Ashish Dewangan on 13-01-2024
 # Reason - To have model for storing gallery images  
 
