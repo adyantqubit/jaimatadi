@@ -21,6 +21,15 @@
     width: 100svw;
     top: 0;
     /* background-color: gainsboro; */
+  /**
+    Added by - Ashish Dewangan on 14-01-2024
+    Reason - To make header appear in front of other elements
+    */
+  z-index: 9999;
+  /**
+    End of code addition by - Ashish Dewangan on 14-01-2024
+    Reason - To make header appear in front of other elements
+    */
 }
 
 .logoContainer {
