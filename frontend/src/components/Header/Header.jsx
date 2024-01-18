@@ -59,7 +59,7 @@ const Header = () => {
                     </div>
                 </div>
                 <div className={`${style.navigationContainer}`} id="navigationLink">
-                    <Link to="" className={`${style.navigation} `} >होम</Link>
+                    <Link to="/" className={`${style.navigation} `} >होम</Link>
                     <Link to="" className={`${style.navigation} `} >ज्योत</Link>
                     <Link to="" className={`${style.navigation} `} >आरती</Link>
                     <Link to="/gallery" className={`${style.navigation} `} >गैलरी</Link>
@@ -82,7 +82,7 @@ const Header = () => {
             >
 
                 <ul style={{ listStyle: "none", padding: 0, margin: 0, }} className={`${style.drawerMenu}}`}>
-                    <li className={style.li}><Link to="" className={style.link}>होम</Link></li>
+                    <li className={style.li}><Link to="/" className={style.link}>होम</Link></li>
                     <li className={style.li}><Link to="" className={style.link}>ज्योत</Link></li>
                     <li className={style.li}>
                         <Link to="" className={style.link}>

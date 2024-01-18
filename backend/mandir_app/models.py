@@ -16,6 +16,18 @@ class WebsiteContents(models.Model):
     about_us = RichTextField(null=True,blank=True)
     # End of code addition by - Ashish Dewangan on 12-01-2024
     # Reason - Column to store about us details
+
+    # Added by - Ashlekh on 14-01-2024
+    # Reason - To add background Image
+    background_image = models.ImageField(upload_to='Background_Image/', blank=True, null=True)
+    # End of code addition by - Ashlekh on 14-01-2024
+    # Reason - To add background Image
+    # Added by - Ashlekh on 17-01-2024
+    # Reason - To add home content and description
+    home_content = RichTextField(null=True,blank=True)
+    description = RichTextField(null=True,blank=True)
+    # End of code addition by - Ashlekh on 17-01-2024
+    # Reason - To add home content and description
 # End of code addition by - Ashlekh on 11-01-2024
 # Reason - To have model for website contents
     
@@ -65,3 +77,26 @@ class LiveVideo(models.Model):
     video=models.CharField(max_length=500)
 # End of code addition by - Ashish Dewangan on 13-01-2024
 # Reason - To have model for storing live video
+    
+# Added by - Ashlekh on 14-01-2024
+# Reason - To have model for cover images
+class CoverPhotos(models.Model):
+    photo = models.ImageField(upload_to='Images/CoverPhotos/',blank=True,null=True)
+# End of code addition by - Ashlekh on 14-01-2024
+# Reason - To have model for cover images
+    
+# Added by - Ashlekh on 17-01-2024
+# Reason - To have model for Home page photos
+class HomePagePhotos(models.Model):
+    photo = models.ImageField(upload_to='Images/HomePagePhotos/',blank=True,null=True)
+# End of code addition by - Ashlekh on 17-01-2024
+# Reason - To have model for Home page photos
+
+# Added by - Ashlekh on  17-01-2024
+# Reason - To have model for mandir members
+class MandirMembers(models.Model):
+    name=models.CharField(max_length=50, blank=True, null=True)
+    image=models.ImageField(upload_to='Images/MandirMembers/',blank=True,null=True)
+    description=RichTextField(blank=True,null=True)
+# End of code addition by - Ashlekh on 17-01-2024
+# Reason - To have model for mandir members

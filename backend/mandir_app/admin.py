@@ -136,3 +136,61 @@ class LiveVideoAdmin(admin.ModelAdmin):
         return not LiveVideo.objects.exists()
 # End of code addition by - Ashish Dewangan on 13-01-2024
 # Reason - To register and design admin page for live video table    
+
+# Added by - Ashlekh on  14-01-2024
+# Reason - To register and design admin page for cover photos
+@admin.register(CoverPhotos)
+class CoverPhotosAdmin(admin.ModelAdmin):
+    list_display = ("action", "photo")
+    list_display_links = ("action", )
+
+    def __init__(self, model, admin_site):
+        self.request = None
+        super().__init__(model, admin_site)
+
+    def get_queryset(self, request):
+        self.request = request
+        return super().get_queryset(request)
+
+    def action(self, obj):
+        return format_html("<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='" + settings.HTTP_METHOD + self.request.get_host() + "/admin/mandir_app/coverphotos/" + str(obj.id) + "/change/'>View Details</a>")
+    action.allow_tags = True
+# End of code addition by - Ashlekh on 14-01-2024
+# Reason - To register and design admin page for cover photos
+    
+# Added by - Ashlekh on 17-01-20244
+@admin.register(HomePagePhotos)
+class HomePagePhotosAdmin(admin.ModelAdmin):
+    list_display = ("action", "photo")
+    list_display_links = ("action",)
+
+    def __init__(self, model, admin_site):
+        self.request = None
+        super().__init__(model, admin_site)
+
+    def get_queryset(self, request):
+        self.request = request
+        return super().get_queryset(request)
+
+    def action(self, obj):
+        return format_html("<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='" + settings.HTTP_METHOD + self.request.get_host() + "/admin/mandir_app/homepagephotos/" + str(obj.id) + "/change/'>View Details</a>")
+    action.allow_tags = True
+
+
+@admin.register(MandirMembers)
+class MandirMembersAdmin(admin.ModelAdmin):
+    list_display = ("action", "name", "image", "description")
+    list_display_links = ("action",)
+
+    def __init__(self, model, admin_site):
+        self.request = None
+        super().__init__(model, admin_site)
+
+    def get_queryset(self, request):
+        self.request = request
+        return super().get_queryset(request)
+
+    def action(self, obj):
+        return format_html("<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='" + settings.HTTP_METHOD + self.request.get_host() + "/admin/mandir_app/mandirmembers/" + str(obj.id) + "/change/'>View Details</a>")
+    action.allow_tags = True
+# End of code addition by - Ashlekh on 17-01-2024

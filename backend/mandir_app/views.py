@@ -44,6 +44,28 @@ class AllDetailsView(APIView):
         # End of code addition by - Ashish Dewangan on 13-01-2024
         # Reason - To send live video link to frontend
 
+        # Added by - Ashlekh on 14-01-2024
+        # Reason - To send cover photos 
+
+        coverPhotos = CoverPhotos.objects.all()
+        coverPhotosSerializer = CoverPhotosSerializer(coverPhotos, many=True)
+        # End of code addition by - Ashlekh on 14-01-2024
+        # Reason - To send cover photos
+
+        # Added by - Ashlekh on 17-01-2024
+        # Reason - To send Home page photos
+        homePagePhotos = HomePagePhotos.objects.all()
+        homePagePhotosSerializer = HomePagePhotosSerializer(homePagePhotos, many=True)
+        # End of code addition by - Ashlekh on 17-01-2024
+        # Reason - To send Home page photos
+
+        # Added by - Ashlekh on 17-01-2024
+        # Reason - To send mandir members in frontend
+        mandirMembers = MandirMembers.objects.all()
+        mandirMembersSerializer = MandirMembersSerializer(mandirMembers, many=True)
+        # End of code addition by - Ashlekh on 17-01-2024
+        # Reason - To send mandir members in frontend
+
         return Response({
             'website_contents': websiteConentsSerializer.data[0] if websiteConentsSerializer.data else None,
             'social_links': socialLinksSerializer.data,
@@ -70,6 +92,24 @@ class AllDetailsView(APIView):
             'live_video': liveVideoSerializer.data[0] if liveVideoSerializer.data else None,
             # Added by - Ashish Dewangan on 13-01-2024
             # Reason - To send live video link to frontend
+
+            # Added by - Ashlekh on 14-01-2024
+            # Reason - To send cover photos
+            'cover_photos': coverPhotosSerializer.data,
+            # End of code addition by - Ashlekh on 14-01-2024
+            # Reason - To send cover photos
+
+            # Added by - Ashlekh on 17-01-2024
+            # Reason - To send home page photos
+            'home_page_photos': homePagePhotosSerializer.data,
+            # End of code addition by - Ashlekh on 17-01-2024
+            # Reason - To send home page photos
+
+            # Added by - Ashlekh on 17-01-2024
+            # Reason - To send mandir members in frontend
+            'mandir_members': mandirMembersSerializer.data,
+            # End of code addition by - Ashlekh on 17-01-2024
+            # Reason - To send mandir members in frontend
 
             }, status=200)
 # End of code addition by - Ashish Dewangan on 11-01-2024

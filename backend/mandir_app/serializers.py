@@ -63,3 +63,30 @@ class LiveVideoSerializer(serializers.ModelSerializer):
         fields='__all__'                   
 # End of code addition by - Ashish Dewangan on 13-01-2024
 # Reason - To serialize live videos         
+        
+# Added by - Ashlekh on 14-01-2024
+# Reason - To serialize cover photos
+class CoverPhotosSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = CoverPhotos
+        fields = '__all__'        
+# End of code addition by - Ashlekh on 14-01-2024
+# Reason - To serialize cover photos
+
+# Added by - Ashlekh on 17-01-2024
+# Reason - To serialize Home Page photos
+class HomePagePhotosSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = HomePagePhotos
+        fields = '__all__'
+# End of code addition by - Ashlekh on 17-01-2024
+# Reason - To serialize Home Page photos
+
+# Added by - Ashlekh on 17-01-2024
+# Reason - To serialize Mandir members
+class MandirMembersSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = MandirMembers
+        fields = '__all__'
+# End of code addition by - Ashlekh on 17-01-2024
+# Reason - To serializer Mandir members

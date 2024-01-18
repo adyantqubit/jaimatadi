@@ -9,14 +9,124 @@ import homeStyle from "./Home.module.css";
 import parse from "html-react-parser";
 import config from "../../Api/config";
 
+import Carousel from 'react-bootstrap/Carousel';
+import "../../../node_modules/bootstrap/dist/css/bootstrap.css"
+import "react-responsive-carousel/lib/styles/carousel.min.css";
+import Constants from "../../constants/Constants";
+
 const Home = (props) => {
+
+  const [backgroundImage, setBackgroundImage] = useState("");
+  const [godDetails, setGodDetails] = useState([]);
+  const [marqueeText, setMarqueeText] = useState("");
+  const [coverPhotos, setCoverPhotos] = useState([]);
+  const [homePagePhotos, setHomePagePhotos] = useState([]);
+  const [homeContent, setHomeContent] = useState("");
+  const [mandirMemberDetails, setMandirMemberDetails] = useState([]);
+
+
   useEffect(() => {
     window.scrollTo(0, 0);
-}, []);
+    getDetails();
+  }, []);
+
+  //Added by - Ashlekh on 14-01-2024
+  //Reason - To get all details
+  const getDetails = async () => {
+    const response = await getAllDetailsApi();
+    console.log("responseee", response);
+
+    if (response?.website_contents != null) {
+      setBackgroundImage(response?.website_contents?.background_image);
+      setMarqueeText(response?.website_contents?.banner_text);
+      setGodDetails(response?.details_of_gods);
+      setCoverPhotos(response?.cover_photos);
+      setHomePagePhotos(response?.home_page_photos);
+      setHomeContent(response?.website_contents?.home_content);
+      setMandirMemberDetails(response?.mandir_members);
+      console.log("iiiiiiiiiii",mandirMemberDetails);
+      // console.log("jjjjjjjjjj", response?.website_contents?.home_content);
+      // console.log("kkkkkkkkkk", homeContent);
+    }
+  }
+  //End of code addition by - Ashlekh on 14-01-2024
+  //Reason - To get all details
+
   return (
     <div className={`${homeStyle.pageFrame}`}>
       <div className={`${homeStyle.coloredBackground}`}>
-        <div className={`${homeStyle.pageContainer}`}> </div>
+        <div className={`${homeStyle.pageContainer}`}>
+          {/* Added by - Ashlekh on 14-01-2024
+          Reason -  For different contents in home page*/}
+          <div className={`${homeStyle.marquee}`}>
+            <marquee className={`${homeStyle.marqueeText}`}
+            // behavior="scroll" direction="left" style={{ color: "black" }}
+            >
+              {marqueeText}
+            </marquee>
+          </div>
+          <div className={`${homeStyle.godsPhotoContainer}`}>
+            {godDetails?.map((god, index) => (
+              <div key={index} className={`${homeStyle.godsPhotoSubContainer}`}>
+                <img className={`${homeStyle.godImage}`} src={`${config.baseUrl}${god.image}`} alt="" />
+                <br />
+                <p className={`${homeStyle.godName}`}>{god.name}</p>
+              </div>
+            ))}
+            <hr />
+          </div>
+          <div className={`${homeStyle.imageContainer}`}>
+            <div className={`${homeStyle.sliderContainer}`}>
+
+              <Carousel autoPlay={true} transitionTime={1} infiniteLoop={true}>
+                {coverPhotos.map(e =>
+                  <Carousel.Item key={e.id}>
+                    <div className={`${homeStyle.imageDiv}`}>
+                      <img className={`${homeStyle.image}`} src={config.baseUrl + e.photo} alt="" />
+                    </div>
+                  </Carousel.Item>
+                )}
+
+              </Carousel>
+            </div>
+          </div>
+
+          {/* Added by - Ashlekh on 17-01-2024
+          Reason - To add home page photos & contents */}
+          <div className={`${homeStyle.photoAndContentContainer}`}>
+            <div className={`${homeStyle.sliderContent}`}>
+              <Carousel autoPlay={true} transitionTime={1} infiniteLoop={true}>
+                {homePagePhotos.map(photo => (
+                  <Carousel.Item key={photo.id}>
+                    <img src={config.baseUrl + photo.photo} alt="" />
+                  </Carousel.Item>
+                ))}
+              </Carousel>
+            </div>
+            <div className={`${homeStyle.contentContainer}`}>
+              {parse(
+                homeContent != null && homeContent.length > 0
+                  ? homeContent
+                  : ""
+              )}
+              {(homeContent == null || homeContent.length == 0) && (
+                <div className={`${homeStyle.noContentFoundText}`}>
+                  {Constants.dataNotFoundText}
+                </div>
+              )}
+            </div>
+          </div>
+          {/* End of code addition by - Ashlekh on 17-01-2024
+          Reason - To add home page photos & contents */}
+
+          {/* Added by - Ashlekh on 17-01-2024
+          Reason - For mandir members */}
+          <div className={`${homeStyle.mandirMembersContainer}`}>
+            
+          </div>
+          {/* End of code addition by - Ashlekh on 14-01-2024
+        Reason - For different contents in home page */}
+        </div>
       </div>
     </div>
   );

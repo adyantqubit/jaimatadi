@@ -23,7 +23,7 @@ const Footer = () => {
     }, []);
     const getFooterLogo = async () => {
         const response = await getAllDetailsApi();
-        console.log("response", response);
+        // console.log("response", response);
         if (response?.social_links != null) {
             const socialPlatforms = response.social_links;
 
@@ -34,7 +34,7 @@ const Footer = () => {
             setWhatsappLogo(whatsapp);
             setInstagramLogo(instagram);
             setFacebookLogo(facebook);
-            console.log("aaaaaaaaaa", whatsappLogo, instagramLogo, facebookLogo);
+            // console.log("aaaaaaaaaa", whatsappLogo, instagramLogo, facebookLogo);
         }
     }
     return (

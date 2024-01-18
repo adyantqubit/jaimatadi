@@ -50,6 +50,122 @@
   text-align: var(--page-content-not-found-text-align);
 }
 
+/* Added by - Ashlekh on 14-01-2024 */
+.marqueeText{
+  behavior: scroll;
+  direction: left;
+  color: blueviolet;
+  /* margin-top: 5px;
+  font-size: 100%; */
+}
+
+.godsPhotoContainer{
+    /* height: 30vh;
+    padding: 2% 4% 2%; */
+    padding: 1% 4% 1%;
+    /* background-color: #fafafa; */
+    overflow: hidden;
+    white-space: nowrap;
+    display: flex;
+    /* border: 1px solid black; */
+    justify-content: space-between;
+    /* width: 100%; */
+}
+
+.godsPhotoSubContainer{
+    /* height: auto; */
+    /* max-height: 100%; */
+    
+    /* min-width: 8.5%; */
+    margin-right: .75%;
+    box-sizing: border-box;
+    cursor: pointer;
+    /* margin-bottom: 10px; */
+    display: flex;
+    flex-direction: column;
+    /* background-color: rgb(235, 18, 18); */
+/* 
+    display: inline-block;
+    vertical-align: top; */
+}
+.godImage{
+    width: 120px;
+    height: 150px ;
+    background-size: cover;
+}
+
+/* .godsPhotoSubContainer img {
+  height: 10vh;
+} */
+
+.godName {
+  text-align: center; 
+}
+
+
+.imageContainer{
+  /* width: 100%; */
+  height: 100%;
+  margin: 1% 0;
+  border-radius: 5px;
+  overflow: hidden;
+  display: flex;
+}
+
+.sliderContainer{
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.imageDiv{
+  /* margin: auto; */
+  height: 52vh;
+  display: flex;
+}
+
+/* .image{
+  width: auto;
+  height: 100%;
+} */
+
+.e-carousel .e-carousel-indicators .e-indicator-bars .e-indicator-bar {
+  padding: 8px;
+}
+
+.photoAndContentContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.sliderContent {
+  margin-top: 2%;
+  border-radius: 20px;
+  overflow: hidden;
+  width: 50%; 
+}
+
+.contentContainer {
+  width: 50%; 
+  padding-top: 2%;
+  padding-left: 2%;
+  word-break: break-all;
+}
+
+.noContentFoundText{
+
+}
+
+.mandirMembersContainer {
+  justify-content: center;
+}
+/* Add any additional styling as needed */
+
+
+/* End of code addition by - Ashlekh on 14-01-2024 */
+
 @media screen and (max-width: 720px) {
 
 }
