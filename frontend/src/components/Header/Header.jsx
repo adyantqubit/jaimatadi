@@ -64,7 +64,7 @@ const Header = () => {
                     <Link to="" className={`${style.navigation} `} >आरती</Link>
                     <Link to="/gallery" className={`${style.navigation} `} >गैलरी</Link>
                     <Link to="/about_us" className={`${style.navigation} `} >एबाउट अस</Link>
-                    <Link to="" className={`${style.navigation} `} >कॉन्टैक्ट अस</Link>
+                    <Link to="/contact_us" className={`${style.navigation} `} >कॉन्टैक्ट अस</Link>
                     <Link to="" className={`${style.navigation} `} >वॉलंटियर</Link>
                     <Link to="" className={`${style.navigation} `} >प्रिंट रिसिप्ट</Link>
                 </div>
@@ -91,7 +91,7 @@ const Header = () => {
                     </li>
                     <li className={style.li}><Link to="/gallery" className={style.link}>गैलरी</Link></li>
                     <li className={style.li}><Link to="/about_us" className={style.link}>एबाउट अस</Link></li>
-                    <li className={style.li}><Link to="" className={style.link}>कॉन्टैक्ट अस</Link></li>
+                    <li className={style.li}><Link to="/contact_us" className={style.link}>कॉन्टैक्ट अस</Link></li>
                     <li className={style.li}>
                         <Link to="" className={style.link}>
                         वॉलंटियर
