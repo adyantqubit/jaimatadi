@@ -48,7 +48,7 @@ const Header = () => {
                     <div >
                         {logo?.length > 0 ?
                             <Link to="" >
-                                <img src={config.baseUrl + logo} alt=""  className={`${style.logo}`}  />
+                                <img src={config.baseURL + logo} alt="" className={`${style.logo}`} />
                                 {/* {console.log("aaaaaaaaaaaaaaa", (config.baseUrl) + logo)}
                                 {console.log("bbbbbbbbbbbbbbb", (config.apiBaseURL))} */}
                             </Link>
@@ -63,8 +63,8 @@ const Header = () => {
                     <Link to="" className={`${style.navigation} `} >ज्योत</Link>
                     <Link to="" className={`${style.navigation} `} >आरती</Link>
                     <Link to="/gallery" className={`${style.navigation} `} >गैलरी</Link>
-                    <Link to="/about_us" className={`${style.navigation} `} >एबाउट अस</Link>
-                    <Link to="/contact_us" className={`${style.navigation} `} >कॉन्टैक्ट अस</Link>
+                    <Link to="/about_us" className={`${style.navigation} `} >हमारे बारे में</Link>
+                    <Link to="/contact_us" className={`${style.navigation} `} >संपर्क करें</Link>
                     <Link to="" className={`${style.navigation} `} >वॉलंटियर</Link>
                     <Link to="" className={`${style.navigation} `} >प्रिंट रिसिप्ट</Link>
                 </div>
@@ -78,7 +78,7 @@ const Header = () => {
                 onClose={closeDrawer}
                 direction="right"
                 className={`${style.hamburgerDrawer}`}
-                // style={{ background: "linear-gradient(to right, #FFDE59, #FF914D)", }}
+            // style={{ background: "linear-gradient(to right, #FFDE59, #FF914D)", }}
             >
 
                 <ul style={{ listStyle: "none", padding: 0, margin: 0, }} className={`${style.drawerMenu}}`}>
@@ -86,20 +86,20 @@ const Header = () => {
                     <li className={style.li}><Link to="" className={style.link}>ज्योत</Link></li>
                     <li className={style.li}>
                         <Link to="" className={style.link}>
-                        आरती
+                            आरती
                         </Link>
                     </li>
                     <li className={style.li}><Link to="/gallery" className={style.link}>गैलरी</Link></li>
-                    <li className={style.li}><Link to="/about_us" className={style.link}>एबाउट अस</Link></li>
-                    <li className={style.li}><Link to="/contact_us" className={style.link}>कॉन्टैक्ट अस</Link></li>
+                    <li className={style.li}><Link to="/about_us" className={style.link}>हमारे बारे में</Link></li>
+                    <li className={style.li}><Link to="/contact_us" className={style.link}>संपर्क करें</Link></li>
                     <li className={style.li}>
                         <Link to="" className={style.link}>
-                        वॉलंटियर
+                            वॉलंटियर
                         </Link>
                     </li>
                     <li className={style.li}>
                         <Link to="" className={style.link}>
-                        प्रिंट रिसिप्ट
+                            प्रिंट रिसिप्ट
                         </Link>
                     </li>
                 </ul>

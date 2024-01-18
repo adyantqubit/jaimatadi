@@ -8,14 +8,20 @@ import { getAllDetailsApi } from "../../Api/services";
 import aboutGodStyle from "./AboutGod.module.css";
 import parse from "html-react-parser";
 import config from "../../Api/config";
+import { useLocation } from "react-router-dom";
 
 const AboutGod = (props) => {
   const [detailId, setDetailId] = useState("");
   const [detailsOfGod, setDetailsOfGod] = useState({});
+  var state=useLocation();
+
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    setDetailId(props?.id);
+    // setDetailId(props?.id);
+    setDetailId(state.state);
+
+
   }, []);
 
   useEffect(() => {
@@ -33,7 +39,8 @@ const AboutGod = (props) => {
       if (detailList.length > 0) {
         setDetailsOfGod(
           detailList.filter((e) => {
-            return e.id == 2;
+            // return e.id == 2;
+            return e.id == detailId;
           })[0]
         );
       }

@@ -1,0 +1,46 @@
+
+
+
+
+
+
+
+.godsPhotoContainer{
+    /* height: 30vh;
+    padding: 2% 4% 2%; */
+    padding: 1% 4% 1%;
+    /* background-color: #fafafa; */
+    overflow: hidden;
+    white-space: nowrap;
+    display: flex;
+    /* border: 1px solid black; */
+    justify-content: space-between;
+    /* width: 100%; */
+}
+
+.godsPhotoSubContainer{
+    /* height: auto; */
+    /* max-height: 100%; */
+    
+    /* min-width: 8.5%; */
+    margin-right: .75%;
+    box-sizing: border-box;
+    cursor: pointer;
+    /* margin-bottom: 10px; */
+    display: flex;
+    flex-direction: column;
+    /* background-color: rgb(235, 18, 18); */
+/* 
+    display: inline-block;
+    vertical-align: top; */
+}
+
+.godImage{
+    width: 120px;
+    height: 150px ;
+    background-size: cover;
+}
+
+.textName {
+    text-align: center; 
+  }

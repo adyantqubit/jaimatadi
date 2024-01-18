@@ -49,45 +49,45 @@ const Footer = () => {
 
                 <div className={`${style.footerSection2} ${style.element}`}>
                     {/* <div className={`${style.subFooterSection2}`}> */}
-                        <Link to="/privacy_policy" className={`${style.footerLink}`}>Privacy Policy | </Link>
-                        <Link to="/terms_and_conditions" className={`${style.footerLink}`}>Terms & Conditions</Link>
+                    <Link to="/privacy_policy" className={`${style.footerLink}`}>Privacy Policy | </Link>
+                    <Link to="/terms_and_conditions" className={`${style.footerLink}`}>Terms & Conditions</Link>
                     {/* </div> */}
                 </div>
 
                 <div className={`${style.footerSection3} ${style.element2}`}>
                     {/* <div className={`${style.socialLinks}`}> */}
-                            {whatsappLogo && whatsappLogo.length > 0 ?
-                                <Link to="https://adyant.co.in/" >
-                                    <img src={config.baseUrl + whatsappLogo} alt="" className={`${style.logo}`} />
-                                </Link>
-                                :
-                                "Whatsapp"
-                            }
+                    {whatsappLogo && whatsappLogo.length > 0 ?
+                        <Link to="https://adyant.co.in/" >
+                            <img src={config.baseUrl + whatsappLogo} alt="" className={`${style.logo}`} />
+                        </Link>
+                        :
+                        ""
+                    }
 
-                            {facebookLogo && facebookLogo.length > 0 ?
-                                <Link to="https://adyant.co.in/" >
-                                    <img src={config.baseUrl + facebookLogo} alt="" className={`${style.logo}`} />
-                                </Link>
-                                :
-                                "Facebook"
-                            }
+                    {facebookLogo && facebookLogo.length > 0 ?
+                        <Link to="https://adyant.co.in/" >
+                            <img src={config.baseUrl + facebookLogo} alt="" className={`${style.logo}`} />
+                        </Link>
+                        :
+                        ""
+                    }
 
-                            {instagramLogo && instagramLogo.length > 0 ?
-                                <Link to="https://adyant.co.in/" >
-                                    <img src={config.baseUrl + instagramLogo} alt="" className={`${style.logo}`} />
-                                </Link>
-                                :
-                                "Instagram"
-                            }
+                    {instagramLogo && instagramLogo.length > 0 ?
+                        <Link to="https://adyant.co.in/" >
+                            <img src={config.baseUrl + instagramLogo} alt="" className={`${style.logo}`} />
+                        </Link>
+                        :
+                        ""
+                    }
                     {/* </div> */}
                 </div>
             </div>
-            
+
             <div className={`${style.footerSection4}`}>
                 <div className={`${style.subscribe}`}>
                     <img src="https://aptemples.ap.gov.in/static/media/mail.b4285510.svg" alt="" className={`${style.emailLogo}`} />
                     {/* <img src="" alt="" /> */}
-                    <input className={`${style.emailInput}`} type="email" maxLength="30" placeholder="Enter your email"  value={email} onChange={(e) => setEmail(e.target.value)} />
+                    <input className={`${style.emailInput}`} type="email" maxLength="30" placeholder="Enter your email" value={email} onChange={(e) => setEmail(e.target.value)} />
                     <img src="https://aptemples.ap.gov.in/static/media/MDI%20-%20send.101dbbdc.svg" alt="" className={`${style.emailLogo}`} />
                     {/* <img src="" alt="" /> */}
                 </div>
