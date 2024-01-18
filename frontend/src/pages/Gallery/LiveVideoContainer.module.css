@@ -6,6 +6,7 @@
   height: var(--horizontal-line-thickness);
   background-color: var(--horizontal-line-background-color);
   border: none;
+  margin-bottom: var(--horizontal-line-bottom-margin);
 }
 
 .subTitle {

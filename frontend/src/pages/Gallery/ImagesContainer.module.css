@@ -7,6 +7,7 @@
   height: var(--horizontal-line-thickness);
   background-color: var(--horizontal-line-background-color);
   border: none;
+  margin-bottom: var(--horizontal-line-bottom-margin);
 }
 .subTitle {
   font-size: var(--page-subTitle-font-size);
@@ -47,7 +48,7 @@ Reason - To design download icon
 End of code addition by - Ashish Dewangan on 14-01-2024
 Reason - To design download icon
 */
-.extraBottomMargin{
+.extraBottomMargin {
   margin-bottom: 15px;
 }
 
@@ -64,7 +65,7 @@ Reason - To design download icon
   .image {
     margin-bottom: 0px;
     margin-top: 0px;
-    width:320px;
+    width: 320px;
   }
   .downloadIcon {
     top: -200px;

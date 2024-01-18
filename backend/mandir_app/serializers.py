@@ -90,3 +90,22 @@ class MandirMembersSerializer(serializers.ModelSerializer):
         fields = '__all__'
 # End of code addition by - Ashlekh on 17-01-2024
 # Reason - To serializer Mandir members
+
+# Added by - Ashish Dewangan on 15-01-2024
+# Reason - To serialize contact us details
+class ContactUsDetailsSerializer(serializers.ModelSerializer):
+    class Meta:
+        model=ContactUsDetails
+        fields='__all__'                   
+# End of code addition by - Ashish Dewangan on 15-01-2024
+# Reason - To serialize contact us details    
+
+# Added by - Ashish Dewangan on 15-01-2024
+# Reason - To serialize contact us request
+class ContactUsRequestSerializer(serializers.ModelSerializer):
+    class Meta:
+        model=ContactUsRequest
+        fields='__all__'                   
+# End of code addition by - Ashish Dewangan on 15-01-2024
+# Reason - To serialize contact us request         
+             

@@ -1,0 +1,6 @@
+# Added by - Ashish Dewangan on 18-01-2024
+# Reason - To store constants
+constants={
+    'TRY_AGAIN_TEXT' : "कृपया पुन: प्रयास करें",
+    'CONTACTUS_REQUEST_SAVED_SUCCESSFULLY_TEXT' : "सफलतापूर्वक जमा हो गया हैं",
+}

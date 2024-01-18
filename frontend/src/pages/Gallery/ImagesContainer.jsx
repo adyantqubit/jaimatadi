@@ -20,7 +20,11 @@ const ImagesContainer = (props) => {
   return (
     <div>
       <hr className={`${imagesContainerStyle.horizontalLine}`} />
-      <div className={`${imagesContainerStyle.subTitle} ${imagesContainerStyle.extraBottomMargin}`}>{"फोटो"}</div>
+      <div
+        className={`${imagesContainerStyle.subTitle} ${imagesContainerStyle.extraBottomMargin}`}
+      >
+        {"फोटो"}
+      </div>
       <div className={`${imagesContainerStyle.imagesContainer}`}>
         {props?.images.map((imageData, index) => {
           return imageData?.image?.length > 0 ? (

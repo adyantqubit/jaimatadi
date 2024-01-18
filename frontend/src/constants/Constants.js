@@ -8,5 +8,6 @@ const Constants = {
   termsAndConditionsTitleText: "नियम और शर्तें",
   aboutUsTitleText: "हमारे बारे में",
   galleryTitleText: "गैलरी",
+  contactUsTitleText: "संपर्क करें",
 };
 export default Constants;

@@ -9,6 +9,7 @@ import AboutGod from "./pages/AboutGod/AboutGod";
 import Gallery from "./pages/Gallery/Gallery";
 import Home from "./pages/Home/Home";
 import Footer from "./components/Footer/Footer";
+import ContactUs from "./pages/ContactUs/ContactUs";
 
 function App() {
   return (
@@ -54,8 +55,14 @@ function App() {
         <Route path="/gallery" element={<Gallery />} />
         {/* End of addition by - Ashish Dewangan on 12-01-2024
         Reason - To have routes for gallery page */}
+
+        {/* Added by - Ashish Dewangan on 18-01-2024
+        Reason - To have routes for contact us page */}
+        <Route path="/contact_us" element={<ContactUs />} />
+        {/* End of addition by - Ashish Dewangan on 18-01-2024
+        Reason - To have routes for contact us page */}
       </Routes>
-      <Footer/>
+      <Footer />
     </div>
     /**
      * End of code addition by - Ashlekh on 10-01-2024

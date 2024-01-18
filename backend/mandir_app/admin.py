@@ -194,3 +194,58 @@ class MandirMembersAdmin(admin.ModelAdmin):
         return format_html("<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='" + settings.HTTP_METHOD + self.request.get_host() + "/admin/mandir_app/mandirmembers/" + str(obj.id) + "/change/'>View Details</a>")
     action.allow_tags = True
 # End of code addition by - Ashlekh on 17-01-2024
+
+# Added by - Ashish Dewangan on 15-01-2024
+# Reason - To register and design admin page for contact us details table
+def email(self):
+    return truncatechars(mark_safe(strip_tags(value=self.email)),30)
+def address(self):
+    return truncatechars(mark_safe(strip_tags(value=self.address)),30)      
+@admin.register(ContactUsDetails)
+class ContactUsDetailsAdmin(admin.ModelAdmin):
+    list_display=("action","contact_number1",email,address)
+    list_display_links=("action",)
+
+    def __init__(self, model, admin_site): 
+        self.request = None
+        super().__init__(model, admin_site)
+    def get_queryset(self, request):
+        self.request = request      
+        return super().get_queryset(request)
+    def action(self,obj):
+        return format_html("<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='"+settings.HTTP_METHOD+self.request.get_host()+"/admin/mandir_app/contactusdetails/"+str(obj.id)+"/change/'>View Details</a>")
+    action.allow_tags = True
+
+    def has_add_permission(self, request: HttpRequest) -> bool:
+        return not ContactUsDetails.objects.exists()
+# End of code addition by - Ashish Dewangan on 15-01-2024
+# Reason - To register and design admin page for contact us details table
+
+# Added by - Ashish Dewangan on 15-01-2024
+# Reason - To register and design admin page for contact us request table
+def name(self):
+    return truncatechars(mark_safe(strip_tags(value=self.name)),30)
+def query(self):
+    return truncatechars(mark_safe(strip_tags(value=self.query)),30)      
+@admin.register(ContactUsRequest)
+class ContactUsRequestAdmin(admin.ModelAdmin):
+    list_display=("action",name,"contact_number",query)
+    list_display_links=("action",)
+
+    def __init__(self, model, admin_site): 
+        self.request = None
+        super().__init__(model, admin_site)
+    def get_queryset(self, request):
+        self.request = request      
+        return super().get_queryset(request)
+    def action(self,obj):
+        return format_html("<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='"+settings.HTTP_METHOD+self.request.get_host()+"/admin/mandir_app/contactusrequest/"+str(obj.id)+"/change/'>View Details</a>")
+    action.allow_tags = True
+
+    def has_add_permission(self, request: HttpRequest) -> bool:
+        return False
+    def has_change_permission(self, request: HttpRequest, obj: None = ...) -> bool:
+        return False
+ 
+# End of code addition by - Ashish Dewangan on 15-01-2024
+# Reason - To register and design admin page for contact us request table

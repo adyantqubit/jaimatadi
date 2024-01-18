@@ -3,6 +3,7 @@ from rest_framework.views import APIView
 from .models import *
 from .serializers import *
 from rest_framework.response import Response
+from backend.constants import constants
 # Create your views here.
 
 # Added by - Ashish Dewangan on 11-01-2024
@@ -65,6 +66,13 @@ class AllDetailsView(APIView):
         mandirMembersSerializer = MandirMembersSerializer(mandirMembers, many=True)
         # End of code addition by - Ashlekh on 17-01-2024
         # Reason - To send mandir members in frontend
+        
+        # Added by - Ashish Dewangan on 15-01-2024
+        # Reason - To send contact us details to frontend
+        contactUsDetails = ContactUsDetails.objects.all()
+        contactUsDetailsSerializer = ContactUsDetailsSerializer(contactUsDetails,many=True)
+        # End of code addition by - Ashish Dewangan on 15-01-2024
+        # Reason - To send contact us details to frontend
 
         return Response({
             'website_contents': websiteConentsSerializer.data[0] if websiteConentsSerializer.data else None,
@@ -110,7 +118,30 @@ class AllDetailsView(APIView):
             'mandir_members': mandirMembersSerializer.data,
             # End of code addition by - Ashlekh on 17-01-2024
             # Reason - To send mandir members in frontend
+            
+            # Added by - Ashish Dewangan on 15-01-2024
+            # Reason - To send contact us details to frontend
+            'contact_us_details': contactUsDetailsSerializer.data[0] if contactUsDetailsSerializer.data else None,
+            # Added by - Ashish Dewangan on 13-01-2024
+            # Reason - To send contact us details frontend
 
             }, status=200)
 # End of code addition by - Ashish Dewangan on 11-01-2024
-# Reason - API to get details of all pages on frontend    
+# Reason - API to get details of all pages on frontend
+
+
+# Added by - Ashish Dewangan on 18-01-2024
+# Reason - API to apply crud operation on ContactUsRequest
+class ContactUsRequestView(APIView):
+
+    def post(self,request):
+        contactUsRequestSerializer = ContactUsRequestSerializer(data=request.data)
+        try:
+            if contactUsRequestSerializer.is_valid(raise_exception=True):
+                contactUsRequestSerializer.save()
+                return Response({
+                    'message':constants.get('CONTACTUS_REQUEST_SAVED_SUCCESSFULLY_TEXT') },status=200)
+        except Exception as e:
+            return Response({'error',constants.get('TRY_AGAIN_TEXT')})
+# End of code addition by - Ashish Dewangan on 18-01-2024
+# Reason - API to apply crud operation on ContactUsRequest            

@@ -21,6 +21,26 @@ Reason - To specify global css styling
   --page-subTitle-font-weight: bold;
   --page-subTitle-text-align: left;
 
+  /*
+  Added by - Ashish Dewangan on 18-01-2024
+  Reason - To have global styling for content title and subtitle
+  */
+  --page-content-title-font-size: 18px;
+  --page-content-title-font-color: black;
+  --page-content-title-font-weight: bold;
+  --page-content-title-text-align: left;
+
+  --page-content-subTitle-font-size: 16px;
+  --page-content-subTitle-font-color: black;
+  --page-content-subTitle-font-weight: bold;
+  --page-content-subTitle-text-align: left;
+
+  --bottom-margin-between-contents: 15px;
+  /*
+  End of code addition by - Ashish Dewangan on 18-01-2024
+  Reason - To have global styling for content title and subtitle
+  */
+
   --page-content-font-size: 12px;
   --page-content-font-color: black;
   --page-content-font-weight: 400;
@@ -37,6 +57,10 @@ Reason - To specify global css styling
 
   --horizontal-line-thickness: 2px;
   --horizontal-line-background-color: #e6e6e8;
+  --horizontal-line-bottom-margin: 5px;
+
+  --vertical-line-thickness: 2px;
+  --vertical-line-background-color: #e6e6e8;
 }
 
 @media screen and (max-width: 720px) {
@@ -52,7 +76,7 @@ Reason - To specify global css styling
     --page-content-margin-right: 0px;
 
     --horizontal-line-thickness: 2px;
-    --horizontal-line-background-color: rgb(69, 67, 67);
+    --horizontal-line-background-color: #e6e6e8;
     /*
     End of code addition by - Ashish Dewangan on 14-01-2024
     Reason - Added responsive view
@@ -102,11 +126,11 @@ Reason - To specify global css styling
     background-color: #f2f2f6 !important;
     border-radius: 0 !important;
   }
-  
+
   .ant-drawer-title {
     color: #fff;
   }
-  
+
   .ant-drawer-body {
     background-color: #eeedf4;
     color: #fff;
@@ -114,11 +138,9 @@ Reason - To specify global css styling
     font-size: 3vh;
     text-align: center;
   }
-
 }
 /* End of code addition by - Ashlekh on 13-01-2024
    Reason - For styling of hamburger in header */
-
 
 @keyframes App-logo-spin {
   from {
