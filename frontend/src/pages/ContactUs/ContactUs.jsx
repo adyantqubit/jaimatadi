@@ -8,14 +8,27 @@ import { getAllDetailsApi, postContactUsRequestApi } from "../../Api/services";
 import contactUsStyle from "./ContactUs.module.css";
 import parse from "html-react-parser";
 import Constants from "../../constants/Constants";
-import VerticalLine from "../../components/Widgets/VerticalLine";
+import VerticalLine from "../../components/Widgets/Line/VerticalLine";
 import ContactUsDetails from "./ContactUsDetails";
 import ContactUsForm from "./ContactUsForm";
+import notificationObject from "../../components/Widgets/Notification/Notification";
 
 const ContactUs = () => {
+  const [contactUsDetails, setContactUsDetails] = useState({});
+
   useEffect(() => {
+    notificationObject.dismissAll();
     window.scrollTo(0, 0);
+    getContactUsDetails();
   }, []);
+
+  const getContactUsDetails = async () => {
+    const response = await getAllDetailsApi();
+
+    if (response?.contact_us_details != null) {
+      setContactUsDetails(response?.contact_us_details);
+    }
+  };
 
   return (
     <div className={`${contactUsStyle.pageContainer}`}>
@@ -23,10 +36,10 @@ const ContactUs = () => {
       <div className={`${contactUsStyle.title}`}>
         {Constants.contactUsTitleText}
       </div>
-      <div className={`${contactUsStyle.content} ${contactUsStyle.row}`}>
-        <ContactUsDetails />
+      <div className={`${contactUsStyle.content} ${contactUsStyle.section}`}>
+        <ContactUsDetails contactUsDetails={contactUsDetails} />
         <VerticalLine />
-        <ContactUsForm/>
+        <ContactUsForm contactUsDetails={contactUsDetails} />
       </div>
     </div>
   );

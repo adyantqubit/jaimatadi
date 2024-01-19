@@ -9,12 +9,14 @@ import { getAllDetailsApi } from "../../Api/services";
 import TermsAndConditionsStyle from "./TermsAndConditions.module.css";
 import parse from "html-react-parser";
 import Constants from "../../constants/Constants";
+import notificationObject from "../../components/Widgets/Notification/Notification";
 
 const TermsAndConditions = () => {
   const [termsAndConditionsDetails, setTermsAndConditionsDetails] =
     useState("");
 
   useEffect(() => {
+    notificationObject.dismissAll();
     window.scrollTo(0, 0);
     getTermsAndConditionsDetails();
   }, []);

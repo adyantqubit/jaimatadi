@@ -29,11 +29,10 @@
   margin-right: var(--page-content-margin-right);
 }
 
-.row {
+.section {
   display: flex;
   justify-content: space-between;
 }
-
 
 .noContentFoundText {
   margin-top: var(--page-content-not-found-margin-top);
@@ -42,4 +41,10 @@
   color: var(--page-content-not-fount-font-color);
   font-weight: var(--page-content-not-found-font-weight);
   text-align: var(--page-content-not-found-text-align);
+}
+
+@media screen and (max-width: 720px) {
+  .section {
+    flex-direction: column;
+  }
 }

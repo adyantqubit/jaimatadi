@@ -2,34 +2,169 @@
  * Created by - Ashish Dewangan on 18-01-2024
  * Reason - To have contact us form
  */
-import { useEffect, useState } from "react";
-import { getAllDetailsApi } from "../../Api/services";
-
 import contactUsFormStyle from "./ContactUsForm.module.css";
-import parse from "html-react-parser";
-import Constants from "../../constants/Constants";
+import { postContactUsRequestApi } from "../../Api/services";
+import notificationObject from "../../components/Widgets/Notification/Notification";
+import { useFormik } from "formik";
+import * as yup from "yup";
 
-const ContactUsForm = () => {
-  // const [aboutUsDetails, setAboutUsDetails] = useState("");
+const ContactUsForm = (props) => {
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-    // getAboutUsDetails();
-  }, []);
+  /**
+   * Added by - Ashish Dewangan on 19-01-2024
+   * Reason - To handle form's initial values, validations and submit events
+   */
+  const formik = useFormik({
+    initialValues: {
+      name: "",
+      contact_number: "",
+      query: "",
+    },
 
-  // const getAboutUsDetails = async () => {
-  //   const response = await getAllDetailsApi();
+    onSubmit: (values) => {
+      submitContactUsRequest(values);
+    },
+    validationSchema: yup.object({
+      name: yup.string().required("कृपया नाम दर्ज करें"),
+      contact_number: yup
+        .number()
+        .integer()
+        .typeError("कृपया 10 अंको का मोबाइल नंबर दर्ज करें")
+        .required("कृपया मोबाइल नंबर दर्ज करें")
+        .min(1000000000, "कृपया 10 अंको का मोबाइल नंबर दर्ज करें")
+        .max(9999999999, "कृपया 10 अंको का मोबाइल नंबर दर्ज करें"),
+      query: yup.string().required("कृपया सवाल लिखें"),
+    }),
+  });
+  /**
+   * End of code addition by - Ashish Dewangan on 19-01-2024
+   * Reason - To handle form's initial values, validations and submit events
+   */
 
-  //   if (response?.website_contents != null) {
-  //     setAboutUsDetails(response?.website_contents?.about_us);
-  //   }
-  // };
+  /**
+   * Added by - Ashish Dewangan on 19-01-2024
+   * Reason - Added method to submit contact query to backend
+   */
+  async function submitContactUsRequest(values) {
+    const requestData = {
+      name: values.name,
+      contact_number: values.contact_number,
+      query: values.query,
+    };
+
+    const response = await postContactUsRequestApi(requestData);
+
+    if (response.message) {
+      formik.resetForm();
+      document.getElementById("form").reset();
+      notificationObject.success(response.message);
+    } else if (response.error) {
+      notificationObject.error(response.error);
+    }
+  }
+  /**
+   * End of code addition by - Ashish Dewangan on 19-01-2024
+   * Reason - Added method to submit contact query to backend
+   */
+
   return (
     <div className={`${contactUsFormStyle.formContainer}`}>
+      <form
+        className={contactUsFormStyle.form}
+        id="form"
+        onSubmit={formik.handleSubmit}
+      >
+        <div className={contactUsFormStyle.inputHolder}>
+          <label className={contactUsFormStyle.label}>
+            <span style={{ color: "red" }}>*</span>
+            {" नाम :"}
+          </label>
+          <div className={contactUsFormStyle.inputWithError}>
+            <input
+              type="text"
+              name="name"
+              {...formik.getFieldProps("name")}
+              maxLength={50}
+              className={contactUsFormStyle.inputBox}
+            />
+            {formik.touched.name && formik.errors.name ? (
+              <span style={{ color: "red" }}>{formik.errors.name}</span>
+            ) : null}
+          </div>
+        </div>
 
+        <div className={contactUsFormStyle.inputHolder}>
+          <label className={contactUsFormStyle.label}>
+            <span style={{ color: "red" }}>*</span>
+            {" नम्बर :"}
+          </label>
+          <div className={contactUsFormStyle.inputWithError}>
+            <input
+              name="contact_number"
+              id="contact_number"
+              pattern="[1-9]{1}[0-9]{9}"
+              {...formik.getFieldProps("contact_number")}
+              className={contactUsFormStyle.inputBox}
+            />
+            {formik.touched.contact_number && formik.errors.contact_number ? (
+              <span style={{ color: "red" }}>
+                {formik.errors.contact_number}
+              </span>
+            ) : null}
+          </div>
+        </div>
 
+        <div className={contactUsFormStyle.inputHolder}>
+          <label className={contactUsFormStyle.label}>
+            <span style={{ color: "red" }}>*</span>
+            {" सवाल पूछे :"}
+          </label>
+          <div className={contactUsFormStyle.inputWithError}>
+            <textarea
+              type="text"
+              name="query"
+              {...formik.getFieldProps("query")}
+              className={`${contactUsFormStyle.inputBox} ${contactUsFormStyle.textArea}`}
+            />
+            {formik.touched.query && formik.errors.query ? (
+              <span style={{ color: "red" }}>{formik.errors.query}</span>
+            ) : null}
+          </div>
+        </div>
 
+        <div className={contactUsFormStyle.buttonContainer}>
+          <button className={contactUsFormStyle.button} type="submit">
+            {"जमा करे"}
+          </button>
+        </div>
+      </form>
+      <div className={contactUsFormStyle.mapContainer}>
+        {" "}
+        {props?.contactUsDetails?.google_map_link?.length > 0 && (
+          <iframe
+            title="Map"
+            src={props?.contactUsDetails?.google_map_link}
+            width="100%"
+            height="100%"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            style={{ border: "0", outline: "none" }}
+          ></iframe>
 
+          //           <object data={props?.contactUsDetails?.google_map_link}
+          // width="100%"
+          // height="100%"
+          // >
+          //     Alternative Content
+          // </object>
+
+          //  <object data={props?.contactUsDetails?.google_map_link} width="100%" height="100%">
+          //     <embed src={props?.contactUsDetails?.google_map_link} width="100%" height="100%"/>
+          //     Error: Embedded data could not be displayed.
+          // </object>
+        )}
+      </div>
     </div>
   );
 };

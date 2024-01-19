@@ -8,13 +8,16 @@ Reason - To have styling of contact us details
   flex-direction: column;
 }
 .contentTitle {
-  font-size: var(--page-content-title-font-size);
-  color: var(--page-content-title-font-color);
-  font-weight: var(--page-content-title-font-weight);
-  text-align: var(--page-content-title-text-align);
+  font-size: var(--page-content-title-font-size) !important;
+  color: var(--page-content-title-font-color) !important;
+  font-weight: var(--page-content-title-font-weight) !important;
+  text-align: var(--page-content-title-text-align) !important;
 }
 .paragraph {
   margin-bottom: var(--bottom-margin-between-contents);
+  font-size: var(--page-content-font-size);
+  color: var(--page-content-font-color);
+  font-weight: var(--page-content-font-weight);
 }
 .noContentFoundText {
   margin-bottom: 15px;
@@ -22,4 +25,10 @@ Reason - To have styling of contact us details
   color: var(--page-content-font-color);
   font-weight: var(--page-content-font-weight);
   text-align: left;
+}
+
+@media screen and (max-width: 720px) {
+  .contactUsDetailsContainer {
+    width: 100%;
+  }
 }

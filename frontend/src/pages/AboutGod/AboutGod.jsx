@@ -9,6 +9,7 @@ import aboutGodStyle from "./AboutGod.module.css";
 import parse from "html-react-parser";
 import config from "../../Api/config";
 import { useLocation } from "react-router-dom";
+import notificationObject from "../../components/Widgets/Notification/Notification";
 
 const AboutGod = (props) => {
   const [detailId, setDetailId] = useState("");
@@ -17,6 +18,7 @@ const AboutGod = (props) => {
 
 
   useEffect(() => {
+    notificationObject.dismissAll();
     window.scrollTo(0, 0);
     // setDetailId(props?.id);
     setDetailId(state.state);

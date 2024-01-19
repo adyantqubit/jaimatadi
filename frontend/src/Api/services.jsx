@@ -22,11 +22,15 @@ export const getAllDetailsApi = async () => {
  * Reason - To post contact us request to backend
  */
 export const postContactUsRequestApi = async (contactUsRequestData) => {
-  const response = await API.get(`/post_contact_us_request/`,contactUsRequestData, {
-    headers: {
-      "Content-Type": "multipart/form-data",
-    },
-  }).catch((err) => console.log(err));
+  const response = await API.post(
+    `/post_contact_us_request/`,
+    contactUsRequestData,
+    {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    }
+  ).catch((err) => console.log(err));
   return response ? response.data : {};
 };
 /**

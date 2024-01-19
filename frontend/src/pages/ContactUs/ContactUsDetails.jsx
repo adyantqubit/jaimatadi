@@ -2,73 +2,66 @@
  * Created by - Ashish Dewangan on 18-01-2024
  * Reason - To have contact us details component
  */
-import { useEffect, useState } from "react";
-import { getAllDetailsApi } from "../../Api/services";
 
 import contactUsDetailsStyle from "./ContactUsDetails.module.css";
 import Constants from "../../constants/Constants";
 import { MdEmail } from "react-icons/md";
 import { BsFillTelephoneFill } from "react-icons/bs";
 
-const ContactUsDetails = () => {
-  const [contactUsDetails, setContactUsDetails] = useState({});
-
-  useEffect(() => {
-    getContactUsDetails();
-  }, []);
-
-  const getContactUsDetails = async () => {
-    const response = await getAllDetailsApi();
-
-    if (response?.contact_us_details != null) {
-      setContactUsDetails(response?.contact_us_details);
-    }
-  };
+const ContactUsDetails = (props) => {
   return (
     <div className={`${contactUsDetailsStyle.contactUsDetailsContainer}`}>
-      <div
-        className={`${contactUsDetailsStyle.contentTitle} ${contactUsDetailsStyle.paragraph}`}
+      {/* <div
+        className={`${contactUsDetailsStyle.paragraph} ${contactUsDetailsStyle.contentTitle} `}
       >
         {"हमसे संपर्क करे"}
-      </div>
+      </div> */}
 
-      {contactUsDetails?.address != null ||
-      contactUsDetails?.contact_number1 != null ||
-      contactUsDetails?.contact_number1 != null ||
-      contactUsDetails?.email != null ? (
+      {props?.contactUsDetails?.address != null ||
+      props?.contactUsDetails?.contact_number1 != null ||
+      props?.contactUsDetails?.contact_number1 != null ||
+      props?.contactUsDetails?.email != null ? (
         <div>
           <div className={`${contactUsDetailsStyle.paragraph}`}>
             {"आप निम्न पते पर भी हमसे संपर्क कर सकते हैं : "}
           </div>
-          {contactUsDetails?.address != null &&
-            contactUsDetails?.address?.length > 0 && (
+          {props?.contactUsDetails?.address != null &&
+            props?.contactUsDetails?.address?.length > 0 && (
               <div className={`${contactUsDetailsStyle.paragraph}`}>
                 {"पता : "}
-                {contactUsDetails?.address}
+                {props?.contactUsDetails?.address}
               </div>
             )}
-          {contactUsDetails?.contact_number1 != null &&
-            contactUsDetails?.contact_number1?.length > 0 && (
+          {props?.contactUsDetails?.contact_number1 != null &&
+            props?.contactUsDetails?.contact_number1?.length > 0 && (
               <div className={`${contactUsDetailsStyle.paragraph}`}>
                 <BsFillTelephoneFill />
                 {" दूरभाष क्रमांक 1 : "}
-                {contactUsDetails?.contact_number1}
+                {"+91 "}
+                {props?.contactUsDetails?.contact_number1}
               </div>
             )}
-          {contactUsDetails?.contact_number2 != null &&
-            contactUsDetails?.contact_number2?.length > 0 && (
-              <div className={`${contactUsDetailsStyle.paragraph}`}>
-                <BsFillTelephoneFill />
+          {props?.contactUsDetails?.contact_number2 != null &&
+            props?.contactUsDetails?.contact_number2?.length > 0 && (
+              <div
+                className={`${contactUsDetailsStyle.paragraph}`}
+                style={{ display: "flex", alignItems: "center" }}
+              >
+                <BsFillTelephoneFill style={{ marginRight: "5px" }} />
                 {" दूरभाष क्रमांक 2 : "}
-                {contactUsDetails?.contact_number2}
+                {"+91 "}
+                {props?.contactUsDetails?.contact_number2}
               </div>
             )}
-          {contactUsDetails?.email != null &&
-            contactUsDetails?.email?.length > 0 && (
-              <div className={`${contactUsDetailsStyle.paragraph}`}>
-                <MdEmail />
+          {props?.contactUsDetails?.email != null &&
+            props?.contactUsDetails?.email?.length > 0 && (
+              <div
+                className={`${contactUsDetailsStyle.paragraph}`}
+                style={{ display: "flex", alignItems: "center" }}
+              >
+                <MdEmail style={{ marginRight: "5px" }} />
                 {" ई-मेल एड्रेस : "}
-                {contactUsDetails?.email}
+                {props?.contactUsDetails?.email}
               </div>
             )}
         </div>

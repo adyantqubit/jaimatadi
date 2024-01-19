@@ -9,6 +9,7 @@ import ImagesContainer from "./ImagesContainer";
 import LiveVideoContainer from "./LiveVideoContainer";
 import Constants from "../../constants/Constants";
 import VideosContainer from "./VideosContainer";
+import notificationObject from "../../components/Widgets/Notification/Notification";
 
 const Gallery = () => {
   const [images, setImages] = useState([]);
@@ -16,6 +17,7 @@ const Gallery = () => {
   const [liveVideo, setLiveVideo] = useState(null);
 
   useEffect(() => {
+    notificationObject.dismissAll();
     window.scrollTo(0, 0);
     getGalleryData();
   }, []);

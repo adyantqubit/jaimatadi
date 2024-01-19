@@ -104,8 +104,8 @@ class MandirMembers(models.Model):
 # Added by - Ashish Dewangan on 15-01-2024
 # Reason - To have model for storing contact us details  
 class ContactUsDetails(models.Model):
-    contact_number1= models.CharField(max_length=12)
-    contact_number2= models.CharField(max_length=12,null=True,blank=True)
+    contact_number1= models.CharField(max_length=10)
+    contact_number2= models.CharField(max_length=10,null=True,blank=True)
     email= models.CharField(max_length=320,null=True,blank=True)
     address = models.TextField(null=True,blank=True)
     google_map_link = models.CharField(max_length=500,null=True,blank=True)
@@ -116,7 +116,7 @@ class ContactUsDetails(models.Model):
 # Reason - To have model for storing contact us request  
 class ContactUsRequest(models.Model):
     name= models.CharField(max_length=50)
-    contact_number= models.CharField(max_length=12,null=True,blank=True)
+    contact_number= models.CharField(max_length=10,null=True,blank=True)
     query = models.TextField(null=True,blank=True)
 # End of code addition by - Ashish Dewangan on 15-01-2024
 # Reason - To have model for storing contact us request 

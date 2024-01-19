@@ -142,6 +142,6 @@ class ContactUsRequestView(APIView):
                 return Response({
                     'message':constants.get('CONTACTUS_REQUEST_SAVED_SUCCESSFULLY_TEXT') },status=200)
         except Exception as e:
-            return Response({'error',constants.get('TRY_AGAIN_TEXT')})
+            return Response({'error':constants.get('TRY_AGAIN_TEXT')},status=200)
 # End of code addition by - Ashish Dewangan on 18-01-2024
 # Reason - API to apply crud operation on ContactUsRequest            

@@ -8,11 +8,13 @@ import { getAllDetailsApi } from "../../Api/services";
 import aboutUsStyle from "./AboutUs.module.css";
 import parse from "html-react-parser";
 import Constants from "../../constants/Constants";
+import notificationObject from "../../components/Widgets/Notification/Notification";
 
 const AboutUs = () => {
   const [aboutUsDetails, setAboutUsDetails] = useState("");
 
   useEffect(() => {
+    notificationObject.dismissAll();
     window.scrollTo(0, 0);
     getAboutUsDetails();
   }, []);

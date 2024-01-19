@@ -141,6 +141,8 @@ CORS_ALLOWED_ORIGINS=[
 REST_FRAMEWORK = {
     'DEFAULT_PARSER_CLASSES': [
         'rest_framework.parsers.JSONParser',
+        'rest_framework.parsers.FormParser',
+        'rest_framework.parsers.MultiPartParser',
     ]
 }
 # End of code addition by - Ashlekh on 10-01-2023

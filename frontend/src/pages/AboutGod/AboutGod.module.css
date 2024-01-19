@@ -80,6 +80,11 @@
     width: 100%;
     display: flex;
     justify-content: center;
+    margin-bottom: 15px;
+  }
+  .image{
+    width: 95%;
+    height: 400px;
   }
 
   .descriptionSection {

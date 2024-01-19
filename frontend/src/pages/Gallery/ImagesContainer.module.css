@@ -41,7 +41,7 @@ Reason - To design download icon
   height: 22px;
   display: block;
   position: relative;
-  top: -200px;
+  top: -195px;
   left: 280px;
 }
 /*
@@ -68,7 +68,7 @@ Reason - To design download icon
     width: 320px;
   }
   .downloadIcon {
-    top: -200px;
+    top: -195px;
     left: 310px;
   }
   /**
