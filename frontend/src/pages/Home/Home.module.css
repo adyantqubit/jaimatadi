@@ -16,9 +16,10 @@
   margin-right: var(--page-margin-right);
   padding-top: var(--page-margin-top);
   padding-bottom: var(--page-margin-bottom);
-
+  margin-top: var(--page-margin-top);
+  margin-bottom: var(--page-margin-bottom);
   min-height: var(--page-min-height);
-
+  
   /* display: flex;
   flex-direction: column;
   justify-content: center; */
