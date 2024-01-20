@@ -1,14 +1,8 @@
-
-
-
-
-
-
-
-.godsPhotoContainer{
+.godsPhotoContainer {
     /* height: 30vh;
     padding: 2% 4% 2%; */
-    padding: 1% 4% 1%;
+    /* padding: 1% 4% 1%; */
+    padding-top: 2%;
     /* background-color: #fafafa; */
     overflow: hidden;
     white-space: nowrap;
@@ -18,29 +12,35 @@
     /* width: 100%; */
 }
 
-.godsPhotoSubContainer{
+.godsPhotoSubContainer {
     /* height: auto; */
     /* max-height: 100%; */
-    
+
     /* min-width: 8.5%; */
-    margin-right: .75%;
+    /* margin-right: .75%; */
     box-sizing: border-box;
     cursor: pointer;
     /* margin-bottom: 10px; */
     display: flex;
     flex-direction: column;
     /* background-color: rgb(235, 18, 18); */
-/* 
+    /* 
     display: inline-block;
     vertical-align: top; */
 }
 
-.godImage{
-    width: 120px;
-    height: 150px ;
+.godImage {
+    width: 115px;
+    height: 115px;
     background-size: cover;
+    border: 1px solid black;
+    border-radius: 20px;
 }
 
 .textName {
-    text-align: center; 
-  }
+    text-align: center;
+    /* border: 1px solid black; */
+}
+
+
+.godImage:hover {}

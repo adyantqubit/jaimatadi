@@ -97,7 +97,8 @@ class HomePagePhotos(models.Model):
 class MandirMembers(models.Model):
     name=models.CharField(max_length=50, blank=True, null=True)
     image=models.ImageField(upload_to='Images/MandirMembers/',blank=True,null=True)
-    description=RichTextField(blank=True,null=True)
+    # description=RichTextField(blank=True,null=True)
+    description=models.CharField(max_length=50,blank=True,null=True)
 # End of code addition by - Ashlekh on 17-01-2024
 # Reason - To have model for mandir members
 

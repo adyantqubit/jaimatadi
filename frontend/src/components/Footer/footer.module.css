@@ -16,6 +16,7 @@
     /* border: 2px solid black; */
     /* align-items: start; */
     /* width: 100%; */
+	align-items: center;
     display: flex;
     justify-content: space-around;
     /* background: linear-gradient(to right, #FFDE59, #FF914D); */

@@ -17,36 +17,37 @@ import "react-responsive-carousel/lib/styles/carousel.min.css";
 import Constants from "../../constants/Constants";
 
 
-const CoverImage = (props) =>{
+const CoverImage = (props) => {
+  // console.log("props@coverphotos", props);
+  const [coverPhotos, setCoverPhotos] = useState([]);
+  // useEffect(() =>{
+  //     getDetails();
+  // }, []);
 
-    const [coverPhotos, setCoverPhotos] = useState([]);
-    useEffect(() =>{
-        getDetails();
-    }, []);
+  // const getDetails = async() => {
+  //     const response = await getAllDetailsApi();
+  //     if (response != null) {
+  //         setCoverPhotos(response?.cover_photos);
+  //     }
+  // }
 
-    const getDetails = async() => {
-        const response = await getAllDetailsApi();
-        if (response != null) {
-            setCoverPhotos(response?.cover_photos);
-        }
-    }
+  return (
+    <div className={`${coverImageStyle.coverImageContainer}`}>
+      <div className={`${coverImageStyle.sliderContainer}`}>
 
-    return(
-        <div className={`${coverImageStyle.coverImageContainer}`}>
-            <div className={`${coverImageStyle.sliderContainer}`}>
+        <Carousel autoPlay={true} transitionTime={1} infiniteLoop={true}>
+          {/* {coverPhotos.map(e => */}
+          {props?.coverPhotos.map(e =>
+            <Carousel.Item key={e.id}>
+              <div className={`${coverImageStyle.imageDiv}`}>
+                <img className={`${coverImageStyle.image}`} src={config.baseURL + e.photo} alt="" />
+              </div>
+            </Carousel.Item>
+          )}
 
-              <Carousel autoPlay={true} transitionTime={1} infiniteLoop={true}>
-                {coverPhotos.map(e =>
-                  <Carousel.Item key={e.id}>
-                    <div className={`${coverImageStyle.imageDiv}`}>
-                      <img className={`${coverImageStyle.image}`} src={config.baseURL + e.photo} alt="" />
-                    </div>
-                  </Carousel.Item>
-                )}
-
-              </Carousel>
-            </div>
-          </div>
-    );
+        </Carousel>
+      </div>
+    </div>
+  );
 };
 export default CoverImage;

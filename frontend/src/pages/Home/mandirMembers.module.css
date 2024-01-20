@@ -1,0 +1,39 @@
+.mandirMembersContainer {
+  justify-content: center;
+  margin-top: 75px;
+  display: flex;
+  border-radius: 8px !important;
+  /* border: 1px solid black; */
+  /* box-sizing: border-box; */
+  justify-content: space-around;
+  align-items: center;
+  height: 46.5vh;
+}
+
+.mandirMembersSubContainer {
+  /* border: 1px solid red; */
+  height: 100%;
+  width: 40.5vh;
+  border-radius: 5%;
+  /* background: rgba(251, 139, 36, .149); */
+  background-color: #f6ccaa;
+}
+
+.memberImage {
+  /* margin-left: 55px; */
+  /* margin-top: 10%; */
+  /* margin-left: 17%; */
+  width: 200px;
+  height: 200px;
+  border-radius: 50% 50%;
+}
+
+.memberName {
+  /* margin-top: 20px; */
+  text-align: center;
+  word-wrap: break-word;
+}
+
+.memberDesignation {
+  text-align: center;
+}

@@ -17,16 +17,19 @@ import GodsPhotoContainer from "./GodsPhotoContainer";
 import CoverImage from "./CoverImage";
 import HomePagePhotos from "./HomePagePhotosContents";
 import HomePagePhotosContents from "./HomePagePhotosContents";
+import MandirMembers from "./MandirMembers";
+import HomePageDescription from "./HomePageDescription";
 
 const Home = (props) => {
 
   const [backgroundImage, setBackgroundImage] = useState("");
   const [godDetails, setGodDetails] = useState([]);
   const [marqueeText, setMarqueeText] = useState("");
-  // const [coverPhotos, setCoverPhotos] = useState([]);
-  // const [homePagePhotos, setHomePagePhotos] = useState([]);
-  // const [homeContent, setHomeContent] = useState("");
+  const [coverPhotos, setCoverPhotos] = useState([]);
+  const [homePagePhotos, setHomePagePhotos] = useState([]);
+  const [homeContent, setHomeContent] = useState("");
   const [mandirMemberDetails, setMandirMemberDetails] = useState([]);
+  const [homePageDescription, setHomePageDescription] = useState("");
 
 
   useEffect(() => {
@@ -43,14 +46,12 @@ const Home = (props) => {
     if (response?.website_contents != null) {
       setBackgroundImage(response?.website_contents?.background_image);
       setMarqueeText(response?.website_contents?.banner_text);
-      // setGodDetails(response?.details_of_gods);
-      // setCoverPhotos(response?.cover_photos);
-      // setHomePagePhotos(response?.home_page_photos);
-      // setHomeContent(response?.website_contents?.home_content);
+      setGodDetails(response?.details_of_gods);
+      setCoverPhotos(response?.cover_photos);
+      setHomePagePhotos(response?.home_page_photos);
+      setHomeContent(response?.website_contents?.home_content);
       setMandirMemberDetails(response?.mandir_members);
-      console.log("iiiiiiiiiii",mandirMemberDetails);
-      // console.log("jjjjjjjjjj", response?.website_contents?.home_content);
-      // console.log("kkkkkkkkkk", homeContent);
+      setHomePageDescription(response?.website_contents?.description);
     }
   }
   //End of code addition by - Ashlekh on 14-01-2024
@@ -81,7 +82,7 @@ const Home = (props) => {
             ))}
             <hr />
           </div> */}
-          <GodsPhotoContainer />
+          <GodsPhotoContainer godDetails={godDetails} />
           {/* End of comment by - Ashlekh on 18-01-2024
           Reason - To import GodsPhotoContainer */}
 
@@ -102,7 +103,7 @@ const Home = (props) => {
               </Carousel>
             </div>
           </div> */}
-          <CoverImage/>
+          <CoverImage coverPhotos={coverPhotos} />
           {/* End of comment by - Ashlekh on 18-01-2024
           Reason - To import CoverImage */}
 
@@ -131,15 +132,19 @@ const Home = (props) => {
               )}
             </div>
           </div> */}
-          <HomePagePhotosContents />
+          <HomePagePhotosContents homePagePhotos={homePagePhotos} homeContent={homeContent} />
           {/* End of code addition by - Ashlekh on 17-01-2024
           Reason - To add home page photos & contents */}
 
           {/* Added by - Ashlekh on 17-01-2024
           Reason - For mandir members */}
-          <div className={`${homeStyle.mandirMembersContainer}`}>
-            
-          </div>
+          {/* <div className={`${homeStyle.mandirMembersContainer}`}>
+            <div>
+
+            </div>
+          </div> */}
+          <MandirMembers mandirMemberDetails={mandirMemberDetails} />
+          <HomePageDescription homePageDescription={homePageDescription} />
           {/* End of code addition by - Ashlekh on 14-01-2024
         Reason - For different contents in home page */}
         </div>

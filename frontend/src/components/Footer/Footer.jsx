@@ -41,7 +41,8 @@ const Footer = () => {
         <div className={`${style.footerContainer}`}>
             <div className={`${style.footerSection1} ${style.element}`}>
                 <div className={`${style.footerSection1Text}`}>
-                <Link to="" className={`${style.footerLink}`}>© 2024 All Rights Reserved. </Link>
+                {/* <Link to="" className={`${style.footerLink}`}>© 2024 All Rights Reserved. </Link> */}
+                <div className={`${style.footerLink}`}>© 2024 All Rights Reserved. </div>
                 </div>
             </div>
 
@@ -58,7 +59,7 @@ const Footer = () => {
                     {/* <div className={`${style.socialLinks}`}> */}
                     {whatsappLogo && whatsappLogo.length > 0 ?
                         <Link to="https://adyant.co.in/" >
-                            <img src={config.baseUrl + whatsappLogo} alt="" className={`${style.logo}`} />
+                            <img src={config.baseURL + whatsappLogo} alt="" className={`${style.logo}`} />
                         </Link>
                         :
                         ""
@@ -66,7 +67,7 @@ const Footer = () => {
 
                     {facebookLogo && facebookLogo.length > 0 ?
                         <Link to="https://adyant.co.in/" >
-                            <img src={config.baseUrl + facebookLogo} alt="" className={`${style.logo}`} />
+                            <img src={config.baseURL + facebookLogo} alt="" className={`${style.logo}`} />
                         </Link>
                         :
                         ""
@@ -74,7 +75,7 @@ const Footer = () => {
 
                     {instagramLogo && instagramLogo.length > 0 ?
                         <Link to="https://adyant.co.in/" >
-                            <img src={config.baseUrl + instagramLogo} alt="" className={`${style.logo}`} />
+                            <img src={config.baseURL + instagramLogo} alt="" className={`${style.logo}`} />
                         </Link>
                         :
                         ""
