@@ -37,3 +37,105 @@ export const postContactUsRequestApi = async (contactUsRequestData) => {
  * End of code addition by - Ashish Dewangan on 18-01-2024
  * Reason - To post contact us request to backend
  */
+
+/**
+ * Added by - Ashish Dewangan on 20-01-2024
+ * Reason - To get contact us details from backend
+ */
+export const getContactUsDetailsApi = async () => {
+  const response = await API.get(`/get_contact_us_details/`, {
+    headers: {
+      "Content-Type": "application/json",
+    },
+  }).catch((err) => console.log(err));
+  return response ? response.data : {};
+};
+/**
+ * End of code addition by - Ashish Dewangan on 20-01-2024
+ * Reason - To get contact us details from backend
+ */
+
+/**
+ * Added by - Ashish Dewangan on 20-01-2024
+ * Reason - To get gallery contents from backend
+ */
+export const getGalleryContentsApi = async () => {
+  const response = await API.get(`/get_gallery_contents/`, {
+    headers: {
+      "Content-Type": "application/json",
+    },
+  }).catch((err) => console.log(err));
+  return response ? response.data : {};
+};
+/**
+ * End of code addition by - Ashish Dewangan on 20-01-2024
+ * Reason - To get gallery contents from backend
+ */
+
+/**
+ * Added by - Ashish Dewangan on 20-01-2024
+ * Reason - To get about us details from backend
+ */
+export const getAboutUsDetailsApi = async () => {
+  const response = await API.get(`/get_about_us_details/`, {
+    headers: {
+      "Content-Type": "application/json",
+    },
+  }).catch((err) => console.log(err));
+  return response ? response.data : {};
+};
+/**
+ * End of code addition by - Ashish Dewangan on 20-01-2024
+ * Reason - To get about us details from backend
+ */
+
+/**
+ * Added by - Ashish Dewangan on 20-01-2024
+ * Reason - To get privacy policy details from backend
+ */
+export const getPrivacyPolicyDetailsApi = async () => {
+  const response = await API.get(`/get_privacy_policy_details/`, {
+    headers: {
+      "Content-Type": "application/json",
+    },
+  }).catch((err) => console.log(err));
+  return response ? response.data : {};
+};
+/**
+ * End of code addition by - Ashish Dewangan on 20-01-2024
+ * Reason - To get privacy policy details from backend
+ */
+
+/**
+ * Added by - Ashish Dewangan on 20-01-2024
+ * Reason - To get terms and conditions details from backend
+ */
+export const getTermsAndConditionsDetailsApi = async () => {
+  const response = await API.get(`/get_terms_and_conditions_details/`, {
+    headers: {
+      "Content-Type": "application/json",
+    },
+  }).catch((err) => console.log(err));
+  return response ? response.data : {};
+};
+/**
+ * End of code addition by - Ashish Dewangan on 20-01-2024
+ * Reason - To get terms and conditions details from backend
+ */
+
+/**
+ * Added by - Ashish Dewangan on 20-01-2024
+ * Reason - To get details of god from backend
+ */
+export const getDetailsOfGodApi = async (detailId) => {
+  const response = await API.get(`/get_details_of_god/${detailId}`, {
+    headers: {
+      "Content-Type": "application/json",
+    },
+  }).catch((err) => console.log(err));
+  return response ? response.data : {};
+};
+/**
+ * End of code addition by - Ashish Dewangan on 20-01-2024
+ * Reason - To get details of god from backend
+ */

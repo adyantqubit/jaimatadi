@@ -3,7 +3,7 @@
  * Reason - To have about us page
  */
 import { useEffect, useState } from "react";
-import { getAllDetailsApi } from "../../Api/services";
+import { getAboutUsDetailsApi, getAllDetailsApi } from "../../Api/services";
 
 import aboutUsStyle from "./AboutUs.module.css";
 import parse from "html-react-parser";
@@ -20,10 +20,18 @@ const AboutUs = () => {
   }, []);
 
   const getAboutUsDetails = async () => {
-    const response = await getAllDetailsApi();
-
-    if (response?.website_contents != null) {
-      setAboutUsDetails(response?.website_contents?.about_us);
+    /**
+     * Modified by - Ashish Dewangan on 20-01-2024
+     * Reason - Called relevant api for this page rather than calling api that gets details of other pages also
+     */
+    // const response = await getAllDetailsApi();
+    const response = await getAboutUsDetailsApi();
+    /**
+     * End of modification by - Ashish Dewangan on 20-01-2024
+     * Reason - Called relevant api for this page rather than calling api that gets details of other pages also
+     */
+    if (response?.about_us) {
+      setAboutUsDetails(response?.about_us);
     }
   };
   return (
@@ -34,11 +42,11 @@ const AboutUs = () => {
       </div>
       <div className={`${aboutUsStyle.content}`}>
         {parse(
-          aboutUsDetails != null && aboutUsDetails.length > 0
+          aboutUsDetails != null && aboutUsDetails.trim().length > 0
             ? aboutUsDetails
             : ""
         )}
-        {(aboutUsDetails == null || aboutUsDetails.length == 0) && (
+        {(aboutUsDetails == null || aboutUsDetails.trim().length == 0) && (
           <div className={`${aboutUsStyle.noContentFoundText}`}>
             {Constants.noContentFoundText}
           </div>

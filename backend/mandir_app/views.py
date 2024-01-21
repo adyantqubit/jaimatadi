@@ -26,22 +26,22 @@ class AllDetailsView(APIView):
 
         # Added by - Ashish Dewangan on 13-01-2024
         # Reason - To send gallery images to frontend
-        galleryImages = GalleryImage.objects.all()
-        galleryImageSerializer = GalleryImageSerializer(galleryImages,many=True)
+        # galleryImages = GalleryImage.objects.all()
+        # galleryImageSerializer = GalleryImageSerializer(galleryImages,many=True)
         # End of code addition by - Ashish Dewangan on 13-01-2024
         # Reason - To send gallery images to frontend
 
         # Added by - Ashish Dewangan on 13-01-2024
         # Reason - To send gallery videos to frontend
-        galleryVideos = GalleryVideo.objects.all().order_by("id")
-        galleryvideoSerializer = GalleryVideoSerializer(galleryVideos,many=True)
+        # galleryVideos = GalleryVideo.objects.all().order_by("id")
+        # galleryvideoSerializer = GalleryVideoSerializer(galleryVideos,many=True)
         # End of code addition by - Ashish Dewangan on 13-01-2024
         # Reason - To send gallery videos to frontend
 
         # Added by - Ashish Dewangan on 13-01-2024
         # Reason - To send live video link to frontend
-        liveVideo = LiveVideo.objects.all()
-        liveVideoSerializer = LiveVideoSerializer(liveVideo,many=True)
+        # liveVideo = LiveVideo.objects.all()
+        # liveVideoSerializer = LiveVideoSerializer(liveVideo,many=True)
         # End of code addition by - Ashish Dewangan on 13-01-2024
         # Reason - To send live video link to frontend
 
@@ -69,8 +69,8 @@ class AllDetailsView(APIView):
         
         # Added by - Ashish Dewangan on 15-01-2024
         # Reason - To send contact us details to frontend
-        contactUsDetails = ContactUsDetails.objects.all()
-        contactUsDetailsSerializer = ContactUsDetailsSerializer(contactUsDetails,many=True)
+        # contactUsDetails = ContactUsDetails.objects.all()
+        # contactUsDetailsSerializer = ContactUsDetailsSerializer(contactUsDetails,many=True)
         # End of code addition by - Ashish Dewangan on 15-01-2024
         # Reason - To send contact us details to frontend
 
@@ -85,19 +85,19 @@ class AllDetailsView(APIView):
 
             # Added by - Ashish Dewangan on 13-01-2024
             # Reason - To send gallery images to frontend
-            'gallery_images' : galleryImageSerializer.data,
+            # 'gallery_images' : galleryImageSerializer.data,
             # End of code addition by - Ashish Dewangan on 13-01-2024
             # Reason - To send gallery images to frontend
 
             # Added by - Ashish Dewangan on 13-01-2024
             # Reason - To send gallery images to frontend
-            'gallery_videos' : galleryvideoSerializer.data,
+            # 'gallery_videos' : galleryvideoSerializer.data,
             # End of code addition by - Ashish Dewangan on 13-01-2024
             # Reason - To send gallery images to frontend
 
             # Added by - Ashish Dewangan on 13-01-2024
             # Reason - To send live video link to frontend
-            'live_video': liveVideoSerializer.data[0] if liveVideoSerializer.data else None,
+            # 'live_video': liveVideoSerializer.data[0] if liveVideoSerializer.data else None,
             # Added by - Ashish Dewangan on 13-01-2024
             # Reason - To send live video link to frontend
 
@@ -121,7 +121,7 @@ class AllDetailsView(APIView):
             
             # Added by - Ashish Dewangan on 15-01-2024
             # Reason - To send contact us details to frontend
-            'contact_us_details': contactUsDetailsSerializer.data[0] if contactUsDetailsSerializer.data else None,
+            # 'contact_us_details': contactUsDetailsSerializer.data[0] if contactUsDetailsSerializer.data else None,
             # Added by - Ashish Dewangan on 13-01-2024
             # Reason - To send contact us details frontend
 
@@ -143,5 +143,99 @@ class ContactUsRequestView(APIView):
                     'message':constants.get('CONTACTUS_REQUEST_SAVED_SUCCESSFULLY_TEXT') },status=200)
         except Exception as e:
             return Response({'error':constants.get('TRY_AGAIN_TEXT')},status=200)
+
 # End of code addition by - Ashish Dewangan on 18-01-2024
-# Reason - API to apply crud operation on ContactUsRequest            
+# Reason - API to apply crud operation on ContactUsRequest          
+
+
+# Added by - Ashish Dewangan on 20-01-2024
+# Reason - Added API class for ContactUsDetails
+class ContactUsDetailsView(APIView):
+
+    def get(self,request):
+        contactUsDetails = ContactUsDetails.objects.all()
+        contactUsDetailsSerializer = ContactUsDetailsSerializer(contactUsDetails,many=True)
+        return Response({
+            'contact_us_details': contactUsDetailsSerializer.data[0] if contactUsDetailsSerializer.data else None
+            },status=200)
+
+# End of code addition by - Ashish Dewangan on 20-01-2024
+# Reason - Added API class for ContactUsDetails       
+    
+
+# Added by - Ashish Dewangan on 20-01-2024
+# Reason - Added API class for Gallery
+class GalleryView(APIView):
+    def get(self,request):
+          
+        galleryImages = GalleryImage.objects.all()
+        galleryImageSerializer = GalleryImageSerializer(galleryImages,many=True)
+        galleryVideos = GalleryVideo.objects.all().order_by("id")
+        galleryvideoSerializer = GalleryVideoSerializer(galleryVideos,many=True)
+        liveVideo = LiveVideo.objects.all()
+        liveVideoSerializer = LiveVideoSerializer(liveVideo,many=True)
+
+        return Response({
+            'gallery_images' : galleryImageSerializer.data,
+            'gallery_videos' : galleryvideoSerializer.data,
+            'live_video': liveVideoSerializer.data[0] if liveVideoSerializer.data else None,
+        },status=200)
+# End of code addition by - Ashish Dewangan on 20-01-2024
+# Reason - Added API class for Gallery    
+    
+
+# Added by - Ashish Dewangan on 20-01-2024
+# Reason - Added API class for about us
+class AboutUsDetailsView(APIView):
+        
+    def get(self,request):
+        websiteContent = WebsiteContents.objects.all()
+        websiteContentSerializer = WebsiteContentSerializer(websiteContent,many=True)
+        return Response({
+            'about_us': websiteContentSerializer.data[0]["about_us"] if websiteContentSerializer.data else None,
+            },status=200)
+
+# End of code addition by - Ashish Dewangan on 20-01-2024
+# Reason - Added API class for about us    
+    
+# Added by - Ashish Dewangan on 20-01-2024
+# Reason - Added API class for privacy policy
+class PrivacyPolicyView(APIView):
+        
+    def get(self,request):
+        websiteContent = WebsiteContents.objects.all()
+        websiteContentSerializer = WebsiteContentSerializer(websiteContent,many=True)
+        return Response({
+            'privacy_policy': websiteContentSerializer.data[0]["privacy_policy"] if websiteContentSerializer.data else None,
+            },status=200)
+
+# End of code addition by - Ashish Dewangan on 20-01-2024
+# Reason - Added API class for privacy policy    
+
+# Added by - Ashish Dewangan on 20-01-2024
+# Reason - Added API class for terms and conditions
+class TermsAndConditionsView(APIView):
+        
+    def get(self,request):
+        websiteContent = WebsiteContents.objects.all()
+        websiteContentSerializer = WebsiteContentSerializer(websiteContent,many=True)
+        return Response({
+            'terms_and_conditions': websiteContentSerializer.data[0]["terms_and_conditions"] if websiteContentSerializer.data else None,
+            },status=200)
+
+# End of code addition by - Ashish Dewangan on 20-01-2024
+# Reason - Added API class for terms and conditions     
+    
+# Added by - Ashish Dewangan on 20-01-2024
+# Reason - Added API class for about god
+class DetailsOfGodView(APIView):
+        
+    def get(self,request,detailId):
+        detailsOfGod = DetailsOfGods.objects.get(id=detailId)
+        detailsOfGodSerializer = DetailsOfGodsSerializer(detailsOfGod)
+        return Response({
+            'details_of_god' : detailsOfGodSerializer.data,
+            },status=200)
+
+# End of code addition by - Ashish Dewangan on 20-01-2024
+# Reason - Added API class for about god     

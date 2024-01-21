@@ -3,7 +3,11 @@
  * Reason - To have contact us page
  */
 import { useEffect, useState } from "react";
-import { getAllDetailsApi, postContactUsRequestApi } from "../../Api/services";
+import {
+  getAllDetailsApi,
+  getContactUsDetailsApi,
+  postContactUsRequestApi,
+} from "../../Api/services";
 
 import contactUsStyle from "./ContactUs.module.css";
 import parse from "html-react-parser";
@@ -23,7 +27,16 @@ const ContactUs = () => {
   }, []);
 
   const getContactUsDetails = async () => {
-    const response = await getAllDetailsApi();
+    /**
+     * Modified by - Ashish Dewangan on 20-01-2024
+     * Reason - Called relevant api for this page rather than calling api that gets details of other pages also
+     */
+    // const response = await getAllDetailsApi();
+    const response = await getContactUsDetailsApi();
+    /**
+     * End of code modification by - Ashish Dewangan on 20-01-2024
+     * Reason - Called relevant api for this page rather than calling api that gets details of other pages also
+     */
 
     if (response?.contact_us_details != null) {
       setContactUsDetails(response?.contact_us_details);

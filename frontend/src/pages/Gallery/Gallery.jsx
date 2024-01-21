@@ -3,7 +3,7 @@
  * Reason - To have gallery page
  */
 import { useEffect, useState } from "react";
-import { getAllDetailsApi } from "../../Api/services";
+import { getAllDetailsApi, getGalleryContentsApi } from "../../Api/services";
 import galleryStyle from "./Gallery.module.css";
 import ImagesContainer from "./ImagesContainer";
 import LiveVideoContainer from "./LiveVideoContainer";
@@ -23,7 +23,16 @@ const Gallery = () => {
   }, []);
 
   const getGalleryData = async () => {
-    const response = await getAllDetailsApi();
+    /**
+     * Modified by - Ashish Dewangan on 20-01-2024
+     * Reason - Called relevant api for this page rather than calling api that gets details of other pages also
+     */
+    // const response = await getAllDetailsApi();
+    const response = await getGalleryContentsApi();
+    /**
+     * End of modification by - Ashish Dewangan on 20-01-2024
+     * Reason - Called relevant api for this page rather than calling api that gets details of other pages also
+     */
 
     if (
       response?.gallery_images != null &&

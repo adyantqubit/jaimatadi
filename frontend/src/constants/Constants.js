@@ -4,6 +4,7 @@
  */
 const Constants = {
   dataNotFoundText: "जानकारी उपलब्ध नहीं हैं",
+  noContentFoundText: "जानकारी उपलब्ध नहीं हैं",
   privacyPolicyTitleText: "प्राइवेसी पॉलिसी",
   termsAndConditionsTitleText: "नियम और शर्तें",
   aboutUsTitleText: "हमारे बारे में",

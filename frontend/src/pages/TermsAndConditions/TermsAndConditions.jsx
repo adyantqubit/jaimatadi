@@ -4,7 +4,10 @@
  */
 
 import { useEffect, useState } from "react";
-import { getAllDetailsApi } from "../../Api/services";
+import {
+  getAllDetailsApi,
+  getTermsAndConditionsDetailsApi,
+} from "../../Api/services";
 
 import TermsAndConditionsStyle from "./TermsAndConditions.module.css";
 import parse from "html-react-parser";
@@ -22,12 +25,19 @@ const TermsAndConditions = () => {
   }, []);
 
   const getTermsAndConditionsDetails = async () => {
-    const response = await getAllDetailsApi();
+    /**
+     * Modified by - Ashish Dewangan on 20-01-2024
+     * Reason - Called relevant api for this page rather than calling api that gets details of other pages also
+     */
+    // const response = await getAllDetailsApi();
+    const response = await getTermsAndConditionsDetailsApi();
+    /**
+     * End of modification by - Ashish Dewangan on 20-01-2024
+     * Reason - Called relevant api for this page rather than calling api that gets details of other pages also
+     */
 
-    if (response?.website_contents != null) {
-      setTermsAndConditionsDetails(
-        response?.website_contents?.terms_and_conditions
-      );
+    if (response?.terms_and_conditions != null) {
+      setTermsAndConditionsDetails(response?.terms_and_conditions);
     }
   };
   return (
@@ -39,12 +49,12 @@ const TermsAndConditions = () => {
       <div className={`${TermsAndConditionsStyle.content}`}>
         {parse(
           termsAndConditionsDetails != null &&
-            termsAndConditionsDetails.length > 0
+            termsAndConditionsDetails.trim().length > 0
             ? termsAndConditionsDetails
             : ""
         )}
         {(termsAndConditionsDetails == null ||
-          termsAndConditionsDetails.length == 0) && (
+          termsAndConditionsDetails.trim().length == 0) && (
           <div className={`${TermsAndConditionsStyle.noContentFoundText}`}>
             {Constants.dataNotFoundText}
           </div>

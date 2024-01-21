@@ -18,7 +18,8 @@
   margin-right: var(--page-margin-right);
   padding-top: var(--page-margin-top);
   padding-bottom: var(--page-margin-bottom);
-
+  margin-top: var(--page-margin-top);
+  margin-bottom: var(--page-margin-bottom);
   min-height: var(--page-min-height);
 
   /* display: flex;
@@ -91,7 +92,6 @@
     display: inline-block;
     vertical-align: top; */
 }
-
 .godImage {
   width: 120px;
   height: 150px;
@@ -166,7 +166,6 @@
   display: flex;
   border-radius: 8px !important;
 }
-
 /* Add any additional styling as needed */
 
 /* End of code addition by - Ashlekh on 14-01-2024 */
