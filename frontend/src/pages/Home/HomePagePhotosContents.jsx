@@ -9,8 +9,8 @@ import { getAllDetailsApi } from "../../Api/services";
 import homePagePhotosContentsStyle from "./homePagePhotosContents.module.css";
 import parse from "html-react-parser";
 import config from "../../Api/config";
-import Carousel from 'react-bootstrap/Carousel';
-import "../../../node_modules/bootstrap/dist/css/bootstrap.css"
+import Carousel from "react-bootstrap/Carousel";
+import "../../../node_modules/bootstrap/dist/css/bootstrap.css";
 import "react-responsive-carousel/lib/styles/carousel.min.css";
 import Constants from "../../constants/Constants";
 
@@ -36,7 +36,7 @@ const HomePagePhotosContents = (props) => {
       <div className={`${homePagePhotosContentsStyle.sliderContent}`}>
         <Carousel autoPlay={true} transitionTime={1} infiniteLoop={true}>
           {/* {homePagePhotos.map(photo => ( */}
-          {props?.homePagePhotos.map(photo => (
+          {props?.homePagePhotos.map((photo) => (
             <Carousel.Item key={photo.id}>
               <img src={config.baseURL + photo.photo} alt="" />
             </Carousel.Item>

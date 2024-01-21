@@ -20,7 +20,6 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-
 }
 
 .memberImage {
@@ -31,7 +30,6 @@
   height: 200px;
   border-radius: 50% 50%;
   align-self: center;
-
 }
 
 .memberName {

@@ -15,7 +15,6 @@ import Constants from "../../constants/Constants";
 import { Link } from "react-router-dom";
 import Carousel from "react-grid-carousel";
 
-
 const GodsPhotoContainer = (props) => {
 
   
@@ -35,19 +34,31 @@ const GodsPhotoContainer = (props) => {
 
   return (
     <div className={`${godsPhotoContainerStyle.godsPhotoContainer}`}>
-      <Carousel cols={6} rows={1} gap={20}
-        // showDots={true} 
+      <Carousel
+        cols={6}
+        rows={1}
+        gap={20}
+        // showDots={true}
         autoplay={true}
       >
         {/* {godDetails?.map((god, index) => ( */}
         {props?.godDetails.map((god, index) => (
           <Carousel.Item key={index}>
-            <div key={index} className={`${godsPhotoContainerStyle.godsPhotoSubContainer}`}>
+            <div
+              key={index}
+              className={`${godsPhotoContainerStyle.godsPhotoSubContainer}`}
+            >
               <Link to={`/about_god`} state={god.id}>
-                <img className={`${godsPhotoContainerStyle.godImage}`} src={`${config.baseURL}${god.image}`} alt="" />
+                <img
+                  className={`${godsPhotoContainerStyle.godImage}`}
+                  src={`${config.baseURL}${god.image}`}
+                  alt=""
+                />
               </Link>
               <br />
-              <p className={`${godsPhotoContainerStyle.textName}`}>{god.name}</p>
+              <p className={`${godsPhotoContainerStyle.textName}`}>
+                {god.name}
+              </p>
             </div>
           </Carousel.Item>
         ))}

@@ -4,38 +4,38 @@
   */
 
 * {
-    margin: 0%;
-    padding: 0%;
-    box-sizing: border-box;
+  margin: 0%;
+  padding: 0%;
+  box-sizing: border-box;
 }
 
 .mainHeaderContainer {
-    /* height: 50px; */
-    /* border: 2px solid black; */
-    height: 10vh;
-    background: linear-gradient(to right, #FFDE59, #FF914D);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: fixed;
-    width: 100svw;
-    top: 0;
-    /* background-color: gainsboro; */
-    /**
+  /* height: 50px; */
+  /* border: 2px solid black; */
+  height: 10vh;
+  background: linear-gradient(to right, #ffde59, #ff914d);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  width: 100svw;
+  top: 0;
+  /* background-color: gainsboro; */
+  /**
     Added by - Ashish Dewangan on 14-01-2024
     Reason - To make header appear in front of other elements
     */
-    z-index: 9999;
-    /**
+  z-index: 9999;
+  /**
     End of code addition by - Ashish Dewangan on 14-01-2024
     Reason - To make header appear in front of other elements
     */
 }
 
 .logoContainer {
-    /* width: 20svw; */
-    /* padding-left: 20px; */
-    height: 10vh;
+  /* width: 20svw; */
+  /* padding-left: 20px; */
+  height: 10vh;
 }
 
 /* .logoContainer2{
@@ -44,156 +44,152 @@
 } */
 
 .navigationContainer {
-    display: flex;
-    width: 80%;
-    justify-content: space-between;
-    /* margin-left: auto;
+  display: flex;
+  width: 80%;
+  justify-content: space-between;
+  /* margin-left: auto;
     margin-right: auto; */
-
 }
 
 .navigation {
-    display: flex;
-    gap: 20px;
-    /* gap: auto; */
-    font-weight: bold;
-    color: white;
-    font-size: 26px;
-    text-decoration: none;
+  display: flex;
+  gap: 20px;
+  /* gap: auto; */
+  font-weight: bold;
+  color: white;
+  font-size: 26px;
+  text-decoration: none;
 }
 
 .logoContainer {
-    /* width: 5vw; */
-    align-self: flex-start;
+  /* width: 5vw; */
+  align-self: flex-start;
 }
 
 .logo {
-    /* width: 10hvh; */
-    /* height: 10sv; */
-    /* filter: blur(1px); */
-    height: 10vh;
+  /* width: 10hvh; */
+  /* height: 10sv; */
+  /* filter: blur(1px); */
+  height: 10vh;
 }
 
 .button {
-    display: none;
+  display: none;
 }
 
 .drawerContainer {
-    height: 100%;
-    width: 100%;
-    background-color: var(--color-white);
+  height: 100%;
+  width: 100%;
+  background-color: var(--color-white);
 }
 
 .drwHeader {
-    height: 10vh;
-    width: 100%;
-    align-items: flex-start;
-    color: var(--color-prime);
+  height: 10vh;
+  width: 100%;
+  align-items: flex-start;
+  color: var(--color-prime);
 }
 
-
 .drawerMenu {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
 .navigation:hover {
-    color: aquamarine;
+  color: aquamarine;
 }
 
 @media screen and (max-width: 960px) {
-    .mainHeaderContainer {
-        display: flex;
-        height: 9vh;
-    }
+  .mainHeaderContainer {
+    display: flex;
+    height: 9vh;
+  }
 
-    .navigationContainer {
-        display: none;
-    }
+  .navigationContainer {
+    display: none;
+  }
 
-    .logo {
-        /* width: 9svh; */
-        height: 9vh;
-    }
+  .logo {
+    /* width: 9svh; */
+    height: 9vh;
+  }
 
-    .button {
-        display: block;
-        /* margin-right: 30px; */
-        height: 30px;
-        width: 30px;
-        /* background-color: white; */
-    }
+  .button {
+    display: block;
+    /* margin-right: 30px; */
+    height: 30px;
+    width: 30px;
+    /* background-color: white; */
+  }
 
-    .iconContainer {
-        height: 32px;
-        width: 50px;
-    }
+  .iconContainer {
+    height: 32px;
+    width: 50px;
+  }
 
-    .show {
-        display: flex;
-    }
+  .show {
+    display: flex;
+  }
 
-    .hide {
-        display: none;
-    }
+  .hide {
+    display: none;
+  }
 
-    .hamburgerDrawer {
-        width: 50%;
-    }
+  .hamburgerDrawer {
+    width: 50%;
+  }
 }
 
 @media screen and (max-width: 720px) {
+  .mainHeaderContainer {
+    display: flex;
+    height: 9vh;
+  }
 
-    .mainHeaderContainer {
-        display: flex;
-        height: 9vh;
-    }
+  .navigationContainer {
+    display: none;
+  }
 
-    .navigationContainer {
-        display: none;
-    }
+  .button {
+    display: block;
+    /* margin-right: 30px; */
+    height: 30px;
+    width: 30px;
+    /* background-color: white; */
+  }
 
-    .button {
-        display: block;
-        /* margin-right: 30px; */
-        height: 30px;
-        width: 30px;
-        /* background-color: white; */
-    }
+  .iconContainer {
+    height: 32px;
+    width: 50px;
+  }
 
-    .iconContainer {
-        height: 32px;
-        width: 50px;
-    }
+  .show {
+    display: flex;
+  }
 
-    .show {
-        display: flex;
-    }
+  .hide {
+    display: none;
+  }
 
-    .hide {
-        display: none;
-    }
+  .logo {
+    height: 9vh;
+  }
 
-    .logo {
+  .li {
+    margin-bottom: 5vh;
+  }
 
-        height: 9vh;
-    }
-
-    .li {
-        margin-bottom: 5vh;
-    }
-
-    /* .hamburgerDrawer{
+  /* .hamburgerDrawer{
         width: 50%;
     } */
 
-    .ant-drawer-body {
-        width: 100%;
-        background-color: red !important;
-    }
+  .ant-drawer-body {
+    width: 100%;
+    background-color: red !important;
+  }
 
-    .ant-drawer-wrapper-body {
-        background-color: yellow !important;
-    }
+  .ant-drawer-wrapper-body {
+    background-color: yellow !important;
+  }
 }

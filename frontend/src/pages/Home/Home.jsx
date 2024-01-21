@@ -9,8 +9,8 @@ import homeStyle from "./Home.module.css";
 import parse from "html-react-parser";
 import config from "../../Api/config";
 
-import Carousel from 'react-bootstrap/Carousel';
-import "../../../node_modules/bootstrap/dist/css/bootstrap.css"
+import Carousel from "react-bootstrap/Carousel";
+import "../../../node_modules/bootstrap/dist/css/bootstrap.css";
 import "react-responsive-carousel/lib/styles/carousel.min.css";
 import Constants from "../../constants/Constants";
 import GodsPhotoContainer from "./GodsPhotoContainer";
@@ -21,7 +21,6 @@ import MandirMembers from "./MandirMembers";
 import HomePageDescription from "./HomePageDescription";
 
 const Home = (props) => {
-
   const [backgroundImage, setBackgroundImage] = useState("");
   const [godDetails, setGodDetails] = useState([]);
   const [marqueeText, setMarqueeText] = useState("");
@@ -30,7 +29,6 @@ const Home = (props) => {
   const [homeContent, setHomeContent] = useState("");
   const [mandirMemberDetails, setMandirMemberDetails] = useState([]);
   const [homePageDescription, setHomePageDescription] = useState("");
-
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -64,8 +62,9 @@ const Home = (props) => {
           {/* Added by - Ashlekh on 14-01-2024
           Reason -  For different contents in home page*/}
           <div className={`${homeStyle.marqueeContainer}`}>
-            <marquee className={`${homeStyle.marqueeText}`}
-            // behavior="scroll" direction="left" style={{ color: "black" }}
+            <marquee
+              className={`${homeStyle.marqueeText}`}
+              // behavior="scroll" direction="left" style={{ color: "black" }}
             >
               {marqueeText}
             </marquee>
@@ -132,7 +131,10 @@ const Home = (props) => {
               )}
             </div>
           </div> */}
-          <HomePagePhotosContents homePagePhotos={homePagePhotos} homeContent={homeContent} />
+          <HomePagePhotosContents
+            homePagePhotos={homePagePhotos}
+            homeContent={homeContent}
+          />
           {/* End of code addition by - Ashlekh on 17-01-2024
           Reason - To add home page photos & contents */}
 

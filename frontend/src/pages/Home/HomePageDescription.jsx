@@ -11,24 +11,24 @@ import parse from "html-react-parser";
 import Constants from "../../constants/Constants";
 
 const HomePageDescription = (props) => {
-    // console.log("props@homePageDescription", props);
-    useEffect(() => {
-
-    }, []);
-    return (
-        <div className={`${homePageDescriptionStyle.content}`}>
-            {parse(
-                props.homePageDescription != null && props.homePageDescription.length > 0
-                    ? props.homePageDescription
-                    : ""
-            )}
-            {(props.homePageDescription == null || props.homePageDescription.length == 0) && (
-                <div className={`${homePageDescriptionStyle.noContentFoundText}`}>
-                    {Constants.noContentFoundText}
-                </div>
-            )}
+  // console.log("props@homePageDescription", props);
+  useEffect(() => {}, []);
+  return (
+    <div className={`${homePageDescriptionStyle.content}`}>
+      {parse(
+        props.homePageDescription != null &&
+          props.homePageDescription.length > 0
+          ? props.homePageDescription
+          : ""
+      )}
+      {(props.homePageDescription == null ||
+        props.homePageDescription.length == 0) && (
+        <div className={`${homePageDescriptionStyle.noContentFoundText}`}>
+          {Constants.noContentFoundText}
         </div>
-    );
+      )}
+    </div>
+  );
 };
 
 export default HomePageDescription;

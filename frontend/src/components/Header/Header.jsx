@@ -4,110 +4,146 @@
  */
 
 import React, { useEffect, useState } from "react";
-import style from './header.module.css';
+import style from "./header.module.css";
 import config from "../../Api/config";
-import { GiHamburgerMenu } from 'react-icons/gi';
-import { GrClose } from 'react-icons/gr'
-import { getAllDetailsApi } from '../../Api/services';
+import { GiHamburgerMenu } from "react-icons/gi";
+import { GrClose } from "react-icons/gr";
+import { getAllDetailsApi } from "../../Api/services";
 import { Link } from "react-router-dom";
 import "./Header.css";
-import { Drawer } from 'antd';
+import { Drawer } from "antd";
 // import 'antd/dist/antd.css';
 
-
 const Header = () => {
+  const [logo, setLogo] = useState("");
+  const [isOpen, setIsOpen] = React.useState(false);
+  const [visible, setVisible] = useState(false);
+  const closeDrawer = () => {
+    setIsOpen((prevState) => !prevState);
+  };
 
-    const [logo, setLogo] = useState("");
-    const [isOpen, setIsOpen] = React.useState(false)
-    const closeDrawer = () => {
-        setIsOpen((prevState) => !prevState)
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    getHeaderLogo();
+  }, []);
+
+  const getHeaderLogo = async () => {
+    const response = await getAllDetailsApi();
+    if (response?.website_contents != null) {
+      setLogo(response?.website_contents?.header_logo);
     }
+  };
 
-    useEffect(() => {
-        window.scrollTo(0, 0);
-        getHeaderLogo();
-    }, []);
+  function drawerMenu() {
+    setIsOpen(true);
+  }
 
-    const getHeaderLogo = async () => {
-        const response = await getAllDetailsApi();
-        if (response?.website_contents != null) {
-            setLogo(response?.website_contents?.header_logo)
-        }
-
-    }
-
-    function drawerMenu() {
-        setIsOpen(true)
-    }
-
-    return (
-        <div>
-
-            <div className={`${style.mainHeaderContainer} `}>
-                <div className={`${style.logoContainer} `}>
-                    <div >
-                        {logo?.length > 0 ?
-                            <Link to="" >
-                                <img src={config.baseURL + logo} alt="" className={`${style.logo}`} />
-                                {/* {console.log("aaaaaaaaaaaaaaa", (config.baseUrl) + logo)}
+  return (
+    <div>
+      <div className={`${style.mainHeaderContainer} `}>
+        <div className={`${style.logoContainer} `}>
+          <div>
+            {logo?.length > 0 ? (
+              <Link to="">
+                <img
+                  src={config.baseURL + logo}
+                  alt=""
+                  className={`${style.logo}`}
+                />
+                {/* {console.log("aaaaaaaaaaaaaaa", (config.baseUrl) + logo)}
                                 {console.log("bbbbbbbbbbbbbbb", (config.apiBaseURL))} */}
-                            </Link>
-                            :
-                            "Khallari Mata Mandir"
-                        }
-
-                    </div>
-                </div>
-                <div className={`${style.navigationContainer}`} id="navigationLink">
-                    <Link to="/" className={`${style.navigation} `} >होम</Link>
-                    <Link to="" className={`${style.navigation} `} >ज्योत</Link>
-                    <Link to="" className={`${style.navigation} `} >आरती</Link>
-                    <Link to="/gallery" className={`${style.navigation} `} >गैलरी</Link>
-                    <Link to="/about_us" className={`${style.navigation} `} >हमारे बारे में</Link>
-                    <Link to="/contact_us" className={`${style.navigation} `} >संपर्क करें</Link>
-                    <Link to="" className={`${style.navigation} `} >वॉलंटियर</Link>
-                    <Link to="" className={`${style.navigation} `} >प्रिंट रिसिप्ट</Link>
-                </div>
-
-                <div className={`${style.iconContainer} `}>
-                    <GiHamburgerMenu onClick={drawerMenu} className={`${style.button}`} />
-                </div>
-            </div>
-            <Drawer
-                open={isOpen}
-                onClose={closeDrawer}
-                direction="right"
-                className={`${style.hamburgerDrawer}`}
-            // style={{ background: "linear-gradient(to right, #FFDE59, #FF914D)", }}
-            >
-
-                <ul style={{ listStyle: "none", padding: 0, margin: 0, }} className={`${style.drawerMenu}}`}>
-                    <li className={style.li}><Link to="/" className={style.link}>होम</Link></li>
-                    <li className={style.li}><Link to="" className={style.link}>ज्योत</Link></li>
-                    <li className={style.li}>
-                        <Link to="" className={style.link}>
-                            आरती
-                        </Link>
-                    </li>
-                    <li className={style.li}><Link to="/gallery" className={style.link}>गैलरी</Link></li>
-                    <li className={style.li}><Link to="/about_us" className={style.link}>हमारे बारे में</Link></li>
-                    <li className={style.li}><Link to="/contact_us" className={style.link}>संपर्क करें</Link></li>
-                    <li className={style.li}>
-                        <Link to="" className={style.link}>
-                            वॉलंटियर
-                        </Link>
-                    </li>
-                    <li className={style.li}>
-                        <Link to="" className={style.link}>
-                            प्रिंट रिसिप्ट
-                        </Link>
-                    </li>
-                </ul>
-
-            </Drawer>
+              </Link>
+            ) : (
+              "Khallari Mata Mandir"
+            )}
+          </div>
+        </div>
+        <div className={`${style.navigationContainer}`} id="navigationLink">
+          <Link to="/" className={`${style.navigation} `}>
+            होम
+          </Link>
+          <Link to="" className={`${style.navigation} `}>
+            ज्योत
+          </Link>
+          <Link to="" className={`${style.navigation} `}>
+            आरती
+          </Link>
+          <Link to="/gallery" className={`${style.navigation} `}>
+            गैलरी
+          </Link>
+          <Link to="/about_us" className={`${style.navigation} `}>
+            हमारे बारे में
+          </Link>
+          <Link to="/contact_us" className={`${style.navigation} `}>
+            संपर्क करें
+          </Link>
+          <Link to="" className={`${style.navigation} `}>
+            वॉलंटियर
+          </Link>
+          <Link to="" className={`${style.navigation} `}>
+            प्रिंट रिसिप्ट
+          </Link>
         </div>
 
-    );
+        <div className={`${style.iconContainer} `}>
+          <GiHamburgerMenu onClick={drawerMenu} className={`${style.button}`} />
+        </div>
+      </div>
+      <Drawer
+        open={isOpen}
+        onClose={closeDrawer}
+        direction="right"
+        className={`${style.hamburgerDrawer}`}
+        // style={{ background: "linear-gradient(to right, #FFDE59, #FF914D)", }}
+      >
+        <ul
+          style={{ listStyle: "none", padding: 0, margin: 0 }}
+          className={`${style.drawerMenu}}`}
+        >
+          <li className={style.li}>
+            <Link to="/" className={style.link}>
+              होम
+            </Link>
+          </li>
+          <li className={style.li}>
+            <Link to="" className={style.link}>
+              ज्योत
+            </Link>
+          </li>
+          <li className={style.li}>
+            <Link to="" className={style.link}>
+              आरती
+            </Link>
+          </li>
+          <li className={style.li}>
+            <Link to="/gallery" className={style.link}>
+              गैलरी
+            </Link>
+          </li>
+          <li className={style.li}>
+            <Link to="/about_us" className={style.link}>
+              हमारे बारे में
+            </Link>
+          </li>
+          <li className={style.li}>
+            <Link to="/contact_us" className={style.link}>
+              संपर्क करें
+            </Link>
+          </li>
+          <li className={style.li}>
+            <Link to="" className={style.link}>
+              वॉलंटियर
+            </Link>
+          </li>
+          <li className={style.li}>
+            <Link to="" className={style.link}>
+              प्रिंट रिसिप्ट
+            </Link>
+          </li>
+        </ul>
+      </Drawer>
+    </div>
+  );
 };
 
 export default Header;
