@@ -21,12 +21,12 @@
     width: 100svw;
     top: 0;
     /* background-color: gainsboro; */
-  /**
+    /**
     Added by - Ashish Dewangan on 14-01-2024
     Reason - To make header appear in front of other elements
     */
-  z-index: 9999;
-  /**
+    z-index: 9999;
+    /**
     End of code addition by - Ashish Dewangan on 14-01-2024
     Reason - To make header appear in front of other elements
     */
@@ -49,7 +49,7 @@
     justify-content: space-between;
     /* margin-left: auto;
     margin-right: auto; */
-    
+
 }
 
 .navigation {
@@ -74,45 +74,45 @@
     height: 10vh;
 }
 
-.button{
+.button {
     display: none;
 }
 
-.drawerContainer{
+.drawerContainer {
     height: 100%;
     width: 100%;
     background-color: var(--color-white);
-  }
+}
 
-  .drwHeader{
+.drwHeader {
     height: 10vh;
     width: 100%;
     align-items: flex-start;
     color: var(--color-prime);
-  }
+}
 
-  
-  .drawerMenu {
+
+.drawerMenu {
     list-style: none;
     padding: 0;
     margin: 0;
-  }
+}
 
-.navigation:hover{
+.navigation:hover {
     color: aquamarine;
 }
 
 @media screen and (max-width: 960px) {
-    .mainHeaderContainer{
+    .mainHeaderContainer {
         display: flex;
         height: 9vh;
     }
 
-    .navigationContainer{
-      display: none;
+    .navigationContainer {
+        display: none;
     }
 
-    .logo{
+    .logo {
         /* width: 9svh; */
         height: 9vh;
     }
@@ -138,20 +138,20 @@
         display: none;
     }
 
-    .hamburgerDrawer{
+    .hamburgerDrawer {
         width: 50%;
     }
 }
-  
+
 @media screen and (max-width: 720px) {
 
-    .mainHeaderContainer{
+    .mainHeaderContainer {
         display: flex;
         height: 9vh;
     }
 
-    .navigationContainer{
-      display: none;
+    .navigationContainer {
+        display: none;
     }
 
     .button {
@@ -174,23 +174,26 @@
     .hide {
         display: none;
     }
-    .logo{
-     
+
+    .logo {
+
         height: 9vh;
     }
 
-    .li{
+    .li {
         margin-bottom: 5vh;
     }
+
     /* .hamburgerDrawer{
         width: 50%;
     } */
 
     .ant-drawer-body {
-        width: 100% ; 
+        width: 100%;
         background-color: red !important;
-      }
-      .ant-drawer-wrapper-body{
+    }
+
+    .ant-drawer-wrapper-body {
         background-color: yellow !important;
-      }
+    }
 }

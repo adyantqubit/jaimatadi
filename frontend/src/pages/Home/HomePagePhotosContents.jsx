@@ -58,7 +58,7 @@ const HomePagePhotosContents = (props) => {
       <div className={`${homePagePhotosContentsStyle.contentContainer}`}>
         {parse(
           props?.homeContent != null && props?.homeContent.length > 0
-            ? homeContent
+            ? props.homeContent
             : ""
         )}
         {(props?.homeContent == null || props?.homeContent.length == 0) && (

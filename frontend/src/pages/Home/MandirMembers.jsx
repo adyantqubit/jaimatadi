@@ -24,7 +24,7 @@ const MandirMembers = (props) => {
     }, []);
     return (
         <div className={`${mandirMembersStyle.mandirMembersContainer}`}>
-            <Carousel cols={4} rows={1}>
+            <Carousel cols={4} rows={1} gap={50} >
                 {props?.mandirMemberDetails.map((mandirMember, index) => (
                     // <div key={index} className={`${mandirMembersStyle.mandirMembersSubContainer}`}>
                     //     <img className={`${mandirMembersStyle.memberImage}`}
@@ -32,7 +32,7 @@ const MandirMembers = (props) => {
                     //     <p className={`${mandirMembersStyle.memberName}`}>{mandirMember.name}</p>
                     //     <p className={`${mandirMembersStyle.memberDesignation}`}>{mandirMember.description}</p>
                     // </div>
-                    <Carousel.Item key={index}>
+                    <Carousel.Item key={index} >
                         <div className={`${mandirMembersStyle.mandirMembersSubContainer}`}>
                             <img
                                 className={`${mandirMembersStyle.memberImage}`}

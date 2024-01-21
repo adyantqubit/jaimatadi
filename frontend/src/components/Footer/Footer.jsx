@@ -37,12 +37,13 @@ const Footer = () => {
             // console.log("aaaaaaaaaa", whatsappLogo, instagramLogo, facebookLogo);
         }
     }
+
     return (
         <div className={`${style.footerContainer}`}>
             <div className={`${style.footerSection1} ${style.element}`}>
                 <div className={`${style.footerSection1Text}`}>
-                {/* <Link to="" className={`${style.footerLink}`}>© 2024 All Rights Reserved. </Link> */}
-                <div className={`${style.footerLink}`}>© 2024 All Rights Reserved. </div>
+                    {/* <Link to="" className={`${style.footerLink}`}>© 2024 All Rights Reserved. </Link> */}
+                    <div className={`${style.footerLink}`}>© 2024 All Rights Reserved. </div>
                 </div>
             </div>
 
@@ -86,10 +87,11 @@ const Footer = () => {
 
             <div className={`${style.footerSection4}`}>
                 <div className={`${style.subscribe}`}>
-                    <img src="https://aptemples.ap.gov.in/static/media/mail.b4285510.svg" alt="" className={`${style.emailLogo}`} />
+                    <img src="" alt="" className={`${style.emailLogo}`} />
                     {/* <img src="" alt="" /> */}
                     <input className={`${style.emailInput}`} type="email" maxLength="30" placeholder="Enter your email" value={email} onChange={(e) => setEmail(e.target.value)} />
-                    <img src="https://aptemples.ap.gov.in/static/media/MDI%20-%20send.101dbbdc.svg" alt="" className={`${style.emailLogo}`} />
+                    {/* <AiOutlineSend size={24}/> */}
+                    <img src="" alt="" className={`${style.emailLogo}`} />
                     {/* <img src="" alt="" /> */}
                 </div>
             </div>

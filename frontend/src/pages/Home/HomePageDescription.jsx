@@ -11,7 +11,7 @@ import parse from "html-react-parser";
 import Constants from "../../constants/Constants";
 
 const HomePageDescription = (props) => {
-    console.log("props@homePageDescription", props);
+    // console.log("props@homePageDescription", props);
     useEffect(() => {
 
     }, []);
