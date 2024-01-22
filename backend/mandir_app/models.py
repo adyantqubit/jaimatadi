@@ -10,7 +10,12 @@ class WebsiteContents(models.Model):
     header_logo = models.ImageField(upload_to='Images/',blank=True,null=True)
     privacy_policy = RichTextField()
     terms_and_conditions = RichTextField()
-    banner_text = models.CharField(max_length=25,blank=True,null=True)
+    # Added by - Ashlekh on 21-01-2024
+    # Reason - To change banner text to textfield so that admin can add unlimited text
+    # banner_text = models.CharField(max_length=250,blank=True,null=True)
+    banner_text = models.TextField(blank=True,null=True)
+    # End of code addition by - Ashlekh on 21-01-2024
+    # Reason - To change banner text to textfield so that admin can add unlimited text
     # Added by - Ashish Dewangan on 12-01-2024
     # Reason - Column to store about us details
     about_us = RichTextField(null=True,blank=True)

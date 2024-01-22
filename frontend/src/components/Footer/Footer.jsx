@@ -17,6 +17,7 @@ const Footer = () => {
   const [instagramLogo, setInstagramLogo] = useState("");
   const [facebookLogo, setFacebookLogo] = useState("");
   const [email, setEmail] = useState("");
+  const [socialMediaDetails, setSocialMediaDetails] = useState([]);
 
   useEffect(() => {
     getFooterLogo();
@@ -25,21 +26,27 @@ const Footer = () => {
     const response = await getAllDetailsApi();
     // console.log("response", response);
     if (response?.social_links != null) {
-      var socialPlatforms = response.social_links;
+      //Commented by - Ashlekh on 21-12-2024
+      //Reason - To change footer section
+      // var socialPlatforms = response.social_links;
 
-      const whatsapp = socialPlatforms.find(
-        (platform) => platform.name === "Whatsapp"
-      )?.logo;
-      const instagram = socialPlatforms.find(
-        (platform) => platform.name === "Instagram"
-      )?.logo;
-      const facebook = socialPlatforms.find(
-        (platform) => platform.name === "Facebook"
-      )?.logo;
+      // const whatsapp = socialPlatforms.find(
+      //   (platform) => platform.name === "Whatsapp"
+      // )?.logo;
+      // const instagram = socialPlatforms.find(
+      //   (platform) => platform.name === "Instagram"
+      // )?.logo;
+      // const facebook = socialPlatforms.find(
+      //   (platform) => platform.name === "Facebook"
+      // )?.logo;
 
-      setWhatsappLogo(whatsapp);
-      setInstagramLogo(instagram);
-      setFacebookLogo(facebook);
+      // setWhatsappLogo(whatsapp);
+      // setInstagramLogo(instagram);
+      // setFacebookLogo(facebook);
+      setSocialMediaDetails(response.social_links);
+      //End of comment by - Ashlekh on 21-01-2024
+      //Reason - To change footer section
+
       // console.log("aaaaaaaaaa", whatsappLogo, instagramLogo, facebookLogo);
     }
     // console.log(socialPlatforms,'linkkkkkk')
@@ -70,7 +77,9 @@ const Footer = () => {
 
         <div className={`${style.footerSection3} ${style.element2}`}>
           {/* <div className={`${style.socialLinks}`}> */}
-          {whatsappLogo && whatsappLogo.length > 0 ? (
+          {/* Code commented by - Ashlekh on 21-01-2024
+          Reason - To fix social links */}
+          {/* {whatsappLogo && whatsappLogo.length > 0 ? (
             <Link to="https://adyant.co.in/">
               <img
                 src={config.baseURL + whatsappLogo}
@@ -104,7 +113,18 @@ const Footer = () => {
             </Link>
           ) : (
             ""
-          )}
+          )} */}
+          {socialMediaDetails?.map((socialMedia, index) => (
+            <Link key={index} to={socialMedia.link}>
+              <img
+                src={config.baseURL + socialMedia.logo}
+                alt={socialMedia.name}
+                className={`${style.logo}`}
+              />
+            </Link>
+          ))}
+          {/* End of comment by - Ashlekh on 21-01-2024
+          Reason - To fix social links */}
           {/* </div> */}
         </div>
       </div>
