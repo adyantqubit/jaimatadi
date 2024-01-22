@@ -15,6 +15,7 @@ const Gallery = () => {
   const [images, setImages] = useState([]);
   const [videos, setVideos] = useState([]);
   const [liveVideo, setLiveVideo] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     notificationObject.dismissAll();
@@ -49,6 +50,15 @@ const Gallery = () => {
     if (response?.live_video != null) {
       setLiveVideo(response?.live_video);
     }
+    /**
+     * Added by - Ashish Dewangan on 22-01-2024
+     * Reason - To hide loader after api gives the response
+     */
+    setIsLoading(false);
+    /**
+     * End of code addition by - Ashish Dewangan on 22-01-2024
+     * Reason - To hide loader after api gives the response
+     */
   };
   return (
     <div className={`${galleryStyle.pageContainer}`}>
@@ -56,19 +66,53 @@ const Gallery = () => {
       <div className={`${galleryStyle.title}`}>
         {Constants.galleryTitleText}
       </div>
-      <div className={`${galleryStyle.content}`}>
-        {images.length > 0 || videos.length > 0 || liveVideo != null ? (
-          <div>
-            {images.length > 0 && <ImagesContainer images={images} />}
-            {liveVideo != null && <LiveVideoContainer liveVideo={liveVideo} />}
-            {videos.length > 0 && <VideosContainer videos={videos} />}
-          </div>
-        ) : (
-          <div className={`${galleryStyle.noContentFoundText}`}>
-            {Constants.dataNotFoundText}
-          </div>
-        )}
-      </div>
+      {/* Modified by - Ashish Dewangan on 22-01-2024
+      Reason - To show loading image while data is being fetched from api */}
+      {/* <div className={`${galleryStyle.content}`}>
+          {images.length > 0 || videos.length > 0 || liveVideo != null ? (
+            <div>
+              {images.length > 0 && <ImagesContainer images={images} />}
+              {liveVideo != null && (
+                <LiveVideoContainer liveVideo={liveVideo} />
+              )}
+              {videos.length > 0 && <VideosContainer videos={videos} />}
+            </div>
+          ) : (
+            <div className={`${galleryStyle.noContentFoundText}`}>
+              {Constants.dataNotFoundText}
+            </div>
+          )}
+        </div> */}
+      {isLoading ? (
+        <div
+          className={`${galleryStyle.content}`}
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+          }}
+        >
+          <img src="diya.gif" />
+        </div>
+      ) : (
+        <div className={`${galleryStyle.content}`}>
+          {images.length > 0 || videos.length > 0 || liveVideo != null ? (
+            <div>
+              {images.length > 0 && <ImagesContainer images={images} />}
+              {liveVideo != null && (
+                <LiveVideoContainer liveVideo={liveVideo} />
+              )}
+              {videos.length > 0 && <VideosContainer videos={videos} />}
+            </div>
+          ) : (
+            <div className={`${galleryStyle.noContentFoundText}`}>
+              {Constants.dataNotFoundText}
+            </div>
+          )}
+        </div>
+      )}
+      {/* End of modification by - Ashish Dewangan on 22-01-2024
+      Reason - To show loading image while data is being fetched from api */}
     </div>
   );
 };

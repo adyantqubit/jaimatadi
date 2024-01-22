@@ -14,13 +14,23 @@ class AllDetailsView(APIView):
 
         websiteContent = WebsiteContents.objects.all()
         websiteConentsSerializer = WebsiteContentSerializer(websiteContent,many=True)
-        socialLinks = SocialLinks.objects.all()
+        # Added by - Ashish Dewangan on 22-01-2024
+        # Reason - Added order by id before submiting the data to backend
+        # socialLinks = SocialLinks.objects.all()
+        socialLinks = SocialLinks.objects.all().order_by("id")
+        # End of code addition by - Ashish Dewangan on 22-01-2024
+        # Reason - Added order by id before submiting the data to backend
         socialLinksSerializer = SocialLinksSerializer(socialLinks,many=True)
 
         # Added by - Ashish Dewangan on 12-01-2024
         # Reason - To send details of gods data to frontend
-        detailsOfGods = DetailsOfGods.objects.all()
+        # Added by - Ashish Dewangan on 22-01-2024
+        # Reason - Added order by id before submiting the data to backend
+        # detailsOfGods = DetailsOfGods.objects.all()
+        detailsOfGods = DetailsOfGods.objects.all().order_by("id")
         detailsOfGodsSerializer = DetailsOfGodsSerializer(detailsOfGods,many=True)
+        # End of code addition by - Ashish Dewangan on 22-01-2024
+        # Reason - Added order by id before submiting the data to backend
         # End of code addition by - Ashish Dewangan on 12-01-2024
         # Reason - To send details of gods data to frontend
 
@@ -48,22 +58,37 @@ class AllDetailsView(APIView):
         # Added by - Ashlekh on 14-01-2024
         # Reason - To send cover photos 
 
-        coverPhotos = CoverPhotos.objects.all()
+        # Added by - Ashish Dewangan on 22-01-2024
+        # Reason - Added order by id before submiting the data to backend
+        # coverPhotos = CoverPhotos.objects.all()
+        coverPhotos = CoverPhotos.objects.all().order_by("id")
         coverPhotosSerializer = CoverPhotosSerializer(coverPhotos, many=True)
+        # End of code addition by - Ashish Dewangan on 22-01-2024
+        # Reason - Added order by id before submiting the data to backend
         # End of code addition by - Ashlekh on 14-01-2024
         # Reason - To send cover photos
 
         # Added by - Ashlekh on 17-01-2024
         # Reason - To send Home page photos
-        homePagePhotos = HomePagePhotos.objects.all()
+        # Added by - Ashish Dewangan on 22-01-2024
+        # Reason - Added order by id before submiting the data to backend
+        # homePagePhotos = HomePagePhotos.objects.all()
+        homePagePhotos = HomePagePhotos.objects.all().order_by("id")
         homePagePhotosSerializer = HomePagePhotosSerializer(homePagePhotos, many=True)
+        # End of code addition by - Ashish Dewangan on 22-01-2024
+        # Reason - Added order by id before submiting the data to backend
         # End of code addition by - Ashlekh on 17-01-2024
         # Reason - To send Home page photos
 
         # Added by - Ashlekh on 17-01-2024
         # Reason - To send mandir members in frontend
-        mandirMembers = MandirMembers.objects.all()
+        # Added by - Ashish Dewangan on 22-01-2024
+        # Reason - Added order by id before submiting the data to backend
+        # mandirMembers = MandirMembers.objects.all()
+        mandirMembers = MandirMembers.objects.all().order_by("id")
         mandirMembersSerializer = MandirMembersSerializer(mandirMembers, many=True)
+        # End of code addition by - Ashish Dewangan on 22-01-2024
+        # Reason - Added order by id before submiting the data to backend
         # End of code addition by - Ashlekh on 17-01-2024
         # Reason - To send mandir members in frontend
         
@@ -153,7 +178,8 @@ class ContactUsRequestView(APIView):
 class ContactUsDetailsView(APIView):
 
     def get(self,request):
-        contactUsDetails = ContactUsDetails.objects.all()
+        # contactUsDetails = ContactUsDetails.objects.all()
+        contactUsDetails = ContactUsDetails.objects.all().order_by("-id")
         contactUsDetailsSerializer = ContactUsDetailsSerializer(contactUsDetails,many=True)
         return Response({
             'contact_us_details': contactUsDetailsSerializer.data[0] if contactUsDetailsSerializer.data else None
@@ -167,12 +193,29 @@ class ContactUsDetailsView(APIView):
 # Reason - Added API class for Gallery
 class GalleryView(APIView):
     def get(self,request):
-          
-        galleryImages = GalleryImage.objects.all()
+
+        # Added by - Ashish Dewangan on 22-01-2024
+        # Reason - Added order by id before submiting the data to backend
+        # galleryImages = GalleryImage.objects.all()  
+        galleryImages = GalleryImage.objects.all().order_by("-id")
+        # End of code addition by - Ashish Dewangan on 22-01-2024
+        # Reason - Added order by id before submiting the data to backend
         galleryImageSerializer = GalleryImageSerializer(galleryImages,many=True)
+        
+        # Added by - Ashish Dewangan on 22-01-2024
+        # Reason - Added order by id before submiting the data to backend
+        # galleryVideos = GalleryVideo.objects.all()
         galleryVideos = GalleryVideo.objects.all().order_by("id")
+        # End of code addition by - Ashish Dewangan on 22-01-2024
+        # Reason - Added order by id before submiting the data to backend
         galleryvideoSerializer = GalleryVideoSerializer(galleryVideos,many=True)
-        liveVideo = LiveVideo.objects.all()
+
+        # Added by - Ashish Dewangan on 22-01-2024
+        # Reason - Added order by id before submiting the data to backend
+        # liveVideo = LiveVideo.objects.all()
+        liveVideo = LiveVideo.objects.all().order_by("-id")
+        # End of code addition by - Ashish Dewangan on 22-01-2024
+        # Reason - Added order by id before submiting the data to backend
         liveVideoSerializer = LiveVideoSerializer(liveVideo,many=True)
 
         return Response({
@@ -189,7 +232,12 @@ class GalleryView(APIView):
 class AboutUsDetailsView(APIView):
         
     def get(self,request):
-        websiteContent = WebsiteContents.objects.all()
+        # Added by - Ashish Dewangan on 22-01-2024
+        # Reason - Added order by id before submiting the data to backend
+        # websiteContent = WebsiteContents.objects.all()
+        websiteContent = WebsiteContents.objects.all().order_by("-id")
+        # End of code addition by - Ashish Dewangan on 22-01-2024
+        # Reason - Added order by id before submiting the data to backend
         websiteContentSerializer = WebsiteContentSerializer(websiteContent,many=True)
         return Response({
             'about_us': websiteContentSerializer.data[0]["about_us"] if websiteContentSerializer.data else None,
@@ -203,7 +251,12 @@ class AboutUsDetailsView(APIView):
 class PrivacyPolicyView(APIView):
         
     def get(self,request):
-        websiteContent = WebsiteContents.objects.all()
+        # Added by - Ashish Dewangan on 22-01-2024
+        # Reason - Added order by id before submiting the data to backend
+        # websiteContent = WebsiteContents.objects.all()
+        websiteContent = WebsiteContents.objects.all().order_by("-id")
+        # End of code addition by - Ashish Dewangan on 22-01-2024
+        # Reason - Added order by id before submiting the data to backend
         websiteContentSerializer = WebsiteContentSerializer(websiteContent,many=True)
         return Response({
             'privacy_policy': websiteContentSerializer.data[0]["privacy_policy"] if websiteContentSerializer.data else None,
@@ -217,7 +270,12 @@ class PrivacyPolicyView(APIView):
 class TermsAndConditionsView(APIView):
         
     def get(self,request):
-        websiteContent = WebsiteContents.objects.all()
+        # Added by - Ashish Dewangan on 22-01-2024
+        # Reason - Added order by id before submiting the data to backend
+        # websiteContent = WebsiteContents.objects.all()
+        websiteContent = WebsiteContents.objects.all().order_by("-id")
+        # End of code addition by - Ashish Dewangan on 22-01-2024
+        # Reason - Added order by id before submiting the data to backend
         websiteContentSerializer = WebsiteContentSerializer(websiteContent,many=True)
         return Response({
             'terms_and_conditions': websiteContentSerializer.data[0]["terms_and_conditions"] if websiteContentSerializer.data else None,

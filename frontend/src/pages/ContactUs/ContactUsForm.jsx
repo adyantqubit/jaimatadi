@@ -9,7 +9,6 @@ import { useFormik } from "formik";
 import * as yup from "yup";
 
 const ContactUsForm = (props) => {
-
   /**
    * Added by - Ashish Dewangan on 19-01-2024
    * Reason - To handle form's initial values, validations and submit events
@@ -28,6 +27,17 @@ const ContactUsForm = (props) => {
       name: yup.string().required("कृपया नाम दर्ज करें"),
       contact_number: yup
         .number()
+        .transform((value, originalValue) =>
+          /**
+           * Added by - Ashish Dewangan on 22-01-2024
+           * Reason - To validate if space is added in input
+           */
+          /\s/.test(originalValue) ? NaN : value
+        )
+        /**
+         * End of code addition by - Ashish Dewangan on 22-01-2024
+         * Reason - To validate if space is added in input
+         */
         .integer()
         .typeError("कृपया 10 अंको का मोबाइल नंबर दर्ज करें")
         .required("कृपया मोबाइल नंबर दर्ज करें")
@@ -73,6 +83,15 @@ const ContactUsForm = (props) => {
         className={contactUsFormStyle.form}
         id="form"
         onSubmit={formik.handleSubmit}
+        /**
+         * Added by - Ashish Dewangan on 22-01-2024
+         * Reason - To remove html validation
+         */
+        noValidate={true}
+        /**
+         * End of code addition by - Ashish Dewangan on 22-01-2024
+         * Reason - To remove html validation
+         */
       >
         <div className={contactUsFormStyle.inputHolder}>
           <label className={contactUsFormStyle.label}>
@@ -96,7 +115,12 @@ const ContactUsForm = (props) => {
         <div className={contactUsFormStyle.inputHolder}>
           <label className={contactUsFormStyle.label}>
             <span style={{ color: "red" }}>*</span>
-            {" नम्बर :"}
+            {/* Modified by - Ashish Dewangan on 22-01-2024
+            Reason - To change spelling of नम्बर */}
+            {/* {" नम्बर :"} */}
+            {" नंबर :"}
+            {/* End of modification by - Ashish Dewangan on 22-01-2024
+            Reason - To change spelling of नम्बर */}
           </label>
           <div className={contactUsFormStyle.inputWithError}>
             <input

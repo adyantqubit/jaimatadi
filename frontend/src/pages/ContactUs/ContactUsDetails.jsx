@@ -27,7 +27,18 @@ const ContactUsDetails = (props) => {
           </div>
           {props?.contactUsDetails?.address != null &&
             props?.contactUsDetails?.address?.length > 0 && (
-              <div className={`${contactUsDetailsStyle.paragraph}`}>
+              /**
+               * Modified by - Ashish Dewangan on 22-01-2024
+               * Reason - To justify text
+               */
+              // <div className={`${contactUsDetailsStyle.paragraph}`} >
+              <div
+                className={`${contactUsDetailsStyle.paragraph}`}
+                style={{ textAlign: "justify", hyphens: "auto" }}
+              >
+                {/* Modified by - Ashish Dewangan on 22-01-2024
+                Reason - To justify text */}
+
                 {"पता : "}
                 {props?.contactUsDetails?.address}
               </div>
@@ -37,7 +48,7 @@ const ContactUsDetails = (props) => {
               <div className={`${contactUsDetailsStyle.paragraph}`}>
                 <BsFillTelephoneFill />
                 {" दूरभाष क्रमांक 1 : "}
-                {"+91 "}
+                {"+91-"}
                 {props?.contactUsDetails?.contact_number1}
               </div>
             )}
@@ -49,7 +60,7 @@ const ContactUsDetails = (props) => {
               >
                 <BsFillTelephoneFill style={{ marginRight: "5px" }} />
                 {" दूरभाष क्रमांक 2 : "}
-                {"+91 "}
+                {"+91-"}
                 {props?.contactUsDetails?.contact_number2}
               </div>
             )}
@@ -66,7 +77,19 @@ const ContactUsDetails = (props) => {
             )}
         </div>
       ) : (
-        <div className={`${contactUsDetailsStyle.noContentFoundText}`}>
+        /**
+         * Modified by - Ashish Dewangan on 22-01-2024
+         * Reason - To hide this component on responsive
+         */
+        // <div
+        //   className={`${contactUsDetailsStyle.noContentFoundText}
+        // >
+        <div
+          className={`${contactUsDetailsStyle.noContentFoundText} ${contactUsDetailsStyle.hideOnResponsive}`}
+        >
+          {/* End of code modification by - Ashish Dewangan on 22-01-2024
+          Reason - To hide this component on responsive */}
+
           {Constants.dataNotFoundText}
         </div>
       )}

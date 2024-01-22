@@ -31,4 +31,15 @@ Reason - To have styling of contact us details
   .contactUsDetailsContainer {
     width: 100%;
   }
+  /*
+  Added by - Ashish Dewangan on 22-01-2024
+  Reason - To hide section on responsive
+  */
+  .hideOnResponsive {
+    display: none;
+  }
+  /*
+  End of code addition by - Ashish Dewangan on 22-01-2024
+  Reason - To hide section on responsive
+  */
 }

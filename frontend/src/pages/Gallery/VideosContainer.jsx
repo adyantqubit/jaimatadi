@@ -42,7 +42,7 @@ const VideosContainer = (props) => {
         {/* Modified by - Ashish Dewangan on 21-01-2024
         Reason - react-grid-Carousel library was taking too much time to load the images */}
         {/* <Carousel cols={4} rows={1} gap={0} showDots={true} autoplay={true}> */}
-        <Carousel responsive={responsive} showDots={true}>
+        <Carousel responsive={responsive}>
           {props?.videos.map((videoData, index) => {
             return (
               // <Carousel.Item key={index}>
@@ -52,7 +52,7 @@ const VideosContainer = (props) => {
                 url={videoData?.video}
                 controls={true}
                 width={290}
-                height={200}
+                height={175}
                 style={{ margin: "15px auto" }}
               />
               // </Carousel.Item>

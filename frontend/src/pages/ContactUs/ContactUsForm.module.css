@@ -18,7 +18,7 @@
   font-weight: var(--form-label-font-weight);
   width: 20%;
 }
-.inputWithError{
+.inputWithError {
   width: 60%;
   display: flex;
   flex-direction: column;
@@ -56,7 +56,7 @@
   .formContainer {
     width: 100%;
   }
-  .inputWithError{
+  .inputWithError {
     width: 70%;
   }
   .label {
@@ -70,7 +70,7 @@
     padding: 0;
     justify-content: center;
   }
-  .mapContainer{
+  .mapContainer {
     height: 200px;
   }
 }

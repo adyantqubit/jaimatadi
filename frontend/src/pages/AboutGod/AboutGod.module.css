@@ -61,9 +61,18 @@
   width: 20%;
 }
 .image {
-  /* width: 100%; */
-  width: 264px;
-  height: 340px;
+  /*
+  Modified by - Ashish Dewangan on 22-01-2024
+  Reason - To adjust size of image
+  */
+  /* width: 264px;
+  height: 340px; */
+  /*
+  End of code modification by - Ashish Dewangan on 22-01-2024
+  Reason - To adjust size of image
+  */
+  width: 280px;
+  height: 360px;
   border-radius: 20px;
   background-size: cover;
 }
@@ -82,9 +91,19 @@
     justify-content: center;
     margin-bottom: 15px;
   }
-  .image{
-    width: 95%;
-    height: 400px;
+  .image {
+    /*
+    Modified by - Ashish Dewangan on 22-01-2024
+    Reason - To adjust size of image on responsive
+    */
+    /* width: 95%;
+    height: 400px; */
+    width: 87%;
+    height: 360px;
+    /*
+    End of modification by - Ashish Dewangan on 22-01-2024
+    Reason - To adjust size of image on responsive
+    */
   }
 
   .descriptionSection {

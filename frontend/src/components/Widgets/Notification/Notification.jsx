@@ -11,6 +11,12 @@ const notificationObject = new Notyf({
     x: "right",
     y: "top",
   },
+  types: [
+    {
+      type: "success",
+      // background: '#68de7c',
+    },
+  ],
 });
 
 export default notificationObject;
