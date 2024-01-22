@@ -81,7 +81,13 @@ class LiveVideo(models.Model):
 # Added by - Ashlekh on 14-01-2024
 # Reason - To have model for cover images
 class CoverPhotos(models.Model):
-    photo = models.ImageField(upload_to='Images/CoverPhotos/',blank=True,null=True)
+    # Modification and addition by Om Shrivastava on 22-01-24
+    # Reason : Set the image blank photo
+    # photo = models.ImageField(upload_to='Images/CoverPhotos/',blank=True,null=True)
+    photo = models.ImageField(upload_to='Images/CoverPhotos/',null=True)
+    # End of Modification and addition by Om Shrivastava on 22-01-24
+    # Reason : Set the image blank photo
+
 # End of code addition by - Ashlekh on 14-01-2024
 # Reason - To have model for cover images
     

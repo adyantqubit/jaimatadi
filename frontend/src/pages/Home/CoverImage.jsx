@@ -7,35 +7,54 @@ import { useEffect, useState } from "react";
 import { getAllDetailsApi } from "../../Api/services";
 
 import coverImageStyle from "./coverImage.module.css";
-import parse from "html-react-parser";
 import config from "../../Api/config";
-
-import Carousel from "react-bootstrap/Carousel";
-import "../../../node_modules/bootstrap/dist/css/bootstrap.css";
-import "react-responsive-carousel/lib/styles/carousel.min.css";
-
-import Constants from "../../constants/Constants";
+import Carousel from "react-multi-carousel";
+import "react-multi-carousel/lib/styles.css";
 
 const CoverImage = (props) => {
   // console.log("props@coverphotos", props);
   const [coverPhotos, setCoverPhotos] = useState([]);
-  // useEffect(() =>{
-  //     getDetails();
-  // }, []);
-
   // const getDetails = async() => {
   //     const response = await getAllDetailsApi();
   //     if (response != null) {
   //         setCoverPhotos(response?.cover_photos);
   //     }
   // }
+  // Addition by Om Shrivastava on 22-01-24
+  // Reason :Need to fix the resposiveness
+  const responsive = {
+    superLargeDesktop: {
+      breakpoint: { max: 4000, min: 3000 },
+      items: 1,
+      slidesToSlide: 1,
+    },
+    desktop: {
+      breakpoint: { max: 3000, min: 1024 },
+      items: 1,
+      slidesToSlide: 1,
+    },
+    tablet: {
+      breakpoint: { max: 1024, min: 721 },
+      items: 1,
+      slidesToSlide: 1,
+    },
+    mobile: {
+      breakpoint: { max: 720, min: 0 },
+      items: 1,
+      slidesToSlide: 1,
+    },
+    // End of Addition by Om Shrivastava on 22-01-24
+  // Reason :Need to fix the resposiveness
+  };
 
   return (
     <div className={`${coverImageStyle.coverImageContainer}`}>
-      <div className={`${coverImageStyle.sliderContainer}`}>
-        <Carousel autoPlay={true} transitionTime={1} infiniteLoop={true}>
+      <div className={`${coverImageStyle.sliderContainer}`} >
+        {/* Modification and addition by Om Shrivastava on 22-01-24
+        Reason : Need to change the library*/}
+        {/* <Carousel autoPlay={true} transitionTime={1} infiniteLoop={true}>
           {/* {coverPhotos.map(e => */}
-          {props?.coverPhotos.map((e) => (
+          {/* {props?.coverPhotos.map((e) => (
             <Carousel.Item key={e.id}>
               <div className={`${coverImageStyle.imageDiv}`}>
                 <img
@@ -47,6 +66,24 @@ const CoverImage = (props) => {
             </Carousel.Item>
           ))}
         </Carousel>
+         */} 
+          <Carousel responsive={responsive} showDots={true}>
+          {props?.coverPhotos.map((e, index) => {
+            return (
+              // <Carousel.Item key={index}>
+              <div>
+                <img
+                  className={`${coverImageStyle.image}`}
+                  src={config.baseURL + e.photo}
+                  alt=""
+                />
+             </div>
+              // </Carousel.Item>
+            );
+          })}
+        </Carousel>
+         {/* End of modification and addition by Om Shrivastava on 22-01-24
+        Reason : Need to change the library*/}
       </div>
     </div>
   );

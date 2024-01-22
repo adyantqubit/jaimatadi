@@ -22,3 +22,8 @@
   height: 52vh;
   display: flex;
 }
+
+.image{
+  height: 40vh;
+  width: 100%;
+}
