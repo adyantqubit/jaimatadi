@@ -10,12 +10,14 @@ class WebsiteContents(models.Model):
     header_logo = models.ImageField(upload_to='Images/',blank=True,null=True)
     privacy_policy = RichTextField()
     terms_and_conditions = RichTextField()
-    # Added by - Ashlekh on 21-01-2024
-    # Reason - To change banner text to textfield so that admin can add unlimited text
-    # banner_text = models.CharField(max_length=250,blank=True,null=True)
-    banner_text = models.TextField(blank=True,null=True)
-    # End of code addition by - Ashlekh on 21-01-2024
-    # Reason - To change banner text to textfield so that admin can add unlimited text
+
+    # Modification and addition by Om Shrivastava on 22-01-24
+    # Reason : Need to remove max length
+    # banner_text = models.CharField(max_length=25,blank=True,null=True)
+    banner_text = models.TextField(null=True,blank=True)
+    # End of modification and addition by Om Shrivastava on 22-01-24
+    # Reason : Need to remove max length
+
     # Added by - Ashish Dewangan on 12-01-2024
     # Reason - Column to store about us details
     about_us = RichTextField(null=True,blank=True)
@@ -29,7 +31,9 @@ class WebsiteContents(models.Model):
     # Reason - To add background Image
     # Added by - Ashlekh on 17-01-2024
     # Reason - To add home content and description
+
     home_content = RichTextField(null=True,blank=True)
+
     description = RichTextField(null=True,blank=True)
     # End of code addition by - Ashlekh on 17-01-2024
     # Reason - To add home content and description
@@ -39,9 +43,21 @@ class WebsiteContents(models.Model):
 # Added by - Ashlekh on 11-01-2024
 # Reason - To have model for social links
 class SocialLinks(models.Model):
-    logo=models.ImageField(upload_to='Images/SocialLinks', max_length=200,blank=True,null=True)
+    # Modification and addition by Om Shrivastava on 22-01-24
+    # Reason : Set the mandatory field
+    # logo=models.ImageField(upload_to='Images/SocialLinks', max_length=200,blank=True,null=True)
+    logo=models.ImageField(upload_to='Images/SocialLinks', max_length=200,null=True)
+    # End of modification and addition by Om Shrivastava on 22-01-24
+    # Reason : Set the mandatory field
     name=models.CharField(max_length=50, blank=True, null=True)
-    link= models.CharField(max_length=255,blank=True,null=True)
+    # Modification and addition by Om Shrivastava on 22-01-24
+    # Reason : Set the mandatory field
+    # link= models.CharField(max_length=255,blank=True,null=True)
+    link= models.CharField(max_length=255,null=True)
+    # End of modification and addition by Om Shrivastava on 22-01-24
+    # Reason : Set the mandatory field
+
+
 # End of code addition by - Ashlekh on 11-01-2024
 # Reason - To have model for Social Links
     
@@ -99,7 +115,12 @@ class CoverPhotos(models.Model):
 # Added by - Ashlekh on 17-01-2024
 # Reason - To have model for Home page photos
 class HomePagePhotos(models.Model):
-    photo = models.ImageField(upload_to='Images/HomePagePhotos/',blank=True,null=True)
+    # Modification and addition by Om Shrivastava on 22-01-24
+    # Reason : Set the image blank photo
+    # photo = models.ImageField(upload_to='Images/HomePagePhotos/',blank=True,null=True)
+    photo = models.ImageField(upload_to='Images/HomePagePhotos/',null=True)
+    # End of modification and addition by Om Shrivastava on 22-01-24
+    # Reason : Set the image blank photo
 # End of code addition by - Ashlekh on 17-01-2024
 # Reason - To have model for Home page photos
 

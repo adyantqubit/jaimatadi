@@ -50,6 +50,12 @@ class SocialLinksAdmin(admin.ModelAdmin):
     def get_queryset(self, request):
         self.request = request      
         return super().get_queryset(request)
+    # Addition by Om Shrivastava on 22-01-24
+    # Reason : Restrict the link when its greater than 5
+    def has_add_permission(self, request):
+        return not SocialLinks.objects.count()>=5
+    # End of Addition by Om Shrivastava on 22-01-24
+    # Reason : Restrict the link when its greater than 5
     def action(self,obj):
         return format_html("<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='"+settings.HTTP_METHOD+self.request.get_host()+"/admin/mandir_app/sociallinks/"+str(obj.id)+"/change/'>View Details</a>")
     action.allow_tags = True
