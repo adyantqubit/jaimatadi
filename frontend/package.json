@@ -17,6 +17,7 @@
     "react": "^18.2.0",
     "react-bootstrap": "^2.9.2",
     "react-dom": "^18.2.0",
+    "react-fast-marquee": "^1.6.3",
     "react-grid-carousel": "^1.0.1",
     "react-html-parser": "^2.0.2",
     "react-icon": "^1.0.0",
