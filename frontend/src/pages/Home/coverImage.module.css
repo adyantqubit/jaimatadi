@@ -22,8 +22,18 @@
   height: 52vh;
   display: flex;
 }
-
-.image{
-  height: 40vh;
+/* Addition by Om Shrivastava on 22-01-24
+Reason : Set the padding top property  */
+.image {
+  height: 50vh;
   width: 100%;
 }
+
+@media screen and (max-width: 720px) {
+  .image {
+    height: 25vh;
+    width: 100%;
+  }
+}
+/* End of Addition by Om Shrivastava on 22-01-24
+Reason : Set the padding top property */

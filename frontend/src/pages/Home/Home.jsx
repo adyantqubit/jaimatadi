@@ -6,19 +6,14 @@ import { useEffect, useState } from "react";
 import { getAllDetailsApi } from "../../Api/services";
 
 import homeStyle from "./Home.module.css";
-import parse from "html-react-parser";
-import config from "../../Api/config";
-
-import Carousel from "react-bootstrap/Carousel";
 import "../../../node_modules/bootstrap/dist/css/bootstrap.css";
 import "react-responsive-carousel/lib/styles/carousel.min.css";
-import Constants from "../../constants/Constants";
 import GodsPhotoContainer from "./GodsPhotoContainer";
 import CoverImage from "./CoverImage";
-import HomePagePhotos from "./HomePagePhotosContents";
 import HomePagePhotosContents from "./HomePagePhotosContents";
 import MandirMembers from "./MandirMembers";
 import HomePageDescription from "./HomePageDescription";
+import Marquee from "react-fast-marquee";
 
 const Home = (props) => {
   const [backgroundImage, setBackgroundImage] = useState("");
@@ -41,17 +36,17 @@ const Home = (props) => {
     const response = await getAllDetailsApi();
     console.log("responseee", response);
 
-    if (response?.website_contents != null) {
-      setBackgroundImage(response?.website_contents?.background_image);
-      setMarqueeText(response?.website_contents?.banner_text);
-      setGodDetails(response?.details_of_gods);
-      setCoverPhotos(response?.cover_photos);
-      setHomePagePhotos(response?.home_page_photos);
-      setHomeContent(response?.website_contents?.home_content);
-      setMandirMemberDetails(response?.mandir_members);
-      setHomePageDescription(response?.website_contents?.description);
-    }
-  }
+    // if (response?.website_contents != null) {
+    setBackgroundImage(response?.website_contents?.background_image);
+    setMarqueeText(response?.website_contents?.banner_text);
+    setGodDetails(response?.details_of_gods);
+    setCoverPhotos(response?.cover_photos);
+    setHomePagePhotos(response?.home_page_photos);
+    setHomeContent(response?.website_contents?.home_content);
+    setMandirMemberDetails(response?.mandir_members);
+    setHomePageDescription(response?.website_contents?.description);
+  };
+  // }
   //End of code addition by - Ashlekh on 14-01-2024
   //Reason - To get all details
 
@@ -61,13 +56,22 @@ const Home = (props) => {
         <div className={`${homeStyle.pageContainer}`}>
           {/* Added by - Ashlekh on 14-01-2024
           Reason -  For different contents in home page*/}
-          <div className={`${homeStyle.marqueeContainer}`}>
-            <marquee
+          <div
+            className={`${homeStyle.marqueeContainer}`}
+          >
+            {/* Modification and addition by Om Shrivastava on 22-01-24
+            Reason : Need to fix some bugs marquee tag */}
+            {/* <marquee
               className={`${homeStyle.marqueeText}`}
               // behavior="scroll" direction="left" style={{ color: "black" }}
             >
               {marqueeText}
-            </marquee>
+            </marquee> */}
+            <Marquee>
+             {marqueeText}
+            </Marquee>
+            {/* End of modification and addition by Om Shrivastava on 22-01-24
+            Reason : Need to fix some bugs marquee tag */}
           </div>
           {/* Code commented and added by - Ashlekh on 18-01-2024
           Reason - To import GodsPhotoContainer */}
@@ -102,7 +106,7 @@ const Home = (props) => {
               </Carousel>
             </div>
           </div> */}
-          <CoverImage coverPhotos={coverPhotos} />
+          {coverPhotos && <CoverImage coverPhotos={coverPhotos} />}
           {/* End of comment by - Ashlekh on 18-01-2024
           Reason - To import CoverImage */}
 
