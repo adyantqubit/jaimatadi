@@ -56,9 +56,16 @@ const Footer = () => {
     <div className={`${style.footerContainer}`}>
       <div className={`${style.footerSection1} ${style.element}`}>
         <div className={`${style.footerSection1Text}`}>
-          {/* <Link to="" className={`${style.footerLink}`}>� 2024 All Rights Reserved. </Link> */}
-          <div className={`${style.footerLink}`}>
-            � 2024 All Rights Reserved.{" "}
+          {/* <Link to="" className={`${style.footerLink}`}>� 2024 All Rights Reserved. </Link> */}
+          <div
+            className={`${style.footerLink}`}
+            // Addition by om Shrivastav on 22-01-24
+            // Reason : set the font size
+            style={{ fontSize: "11px" }}
+            // Addition by om Shrivastav on 22-01-24
+            // Reason : set the font size
+          >
+            © 2024 All Rights Reserved.{" "}
           </div>
         </div>
       </div>
@@ -67,10 +74,17 @@ const Footer = () => {
         <div className={`${style.footerSection2} ${style.element}`}>
           {/* <div className={`${style.subFooterSection2}`}> */}
           <Link to="/privacy_policy" className={`${style.footerLink}`}>
-            Privacy Policy |{" "}
+            {/* Privacy Policy |{" "} */}
+            प्राइवेसी पॉलिसी
           </Link>
+          {/* Addition by Om Shrivastava on 22-01-24 
+          Reason : Create new div  */}
+          <div>|</div>
+          {/* End of addition by Om Shrivastava on 22-01-24 
+          Reason : Create new div   */}
           <Link to="/terms_and_conditions" className={`${style.footerLink}`}>
-            Terms & Conditions
+            {/* Terms & Conditions */}
+            नियम और शर्तें
           </Link>
           {/* </div> */}
         </div>
@@ -130,9 +144,10 @@ const Footer = () => {
       </div>
 
       <div className={`${style.footerSection4}`}>
-        <div className={`${style.subscribe}`}>
-          <img src="" alt="" className={`${style.emailLogo}`} />
-          {/* <img src="" alt="" /> */}
+        {/* <div className={`${style.subscribe}`}> */}
+        {/* Modification and addition by Om Shrivastava on 22-01-24
+          Reason : Need to design the email button and apply the post functionality */}
+        {/* <img src="" alt="" className={`${style.emailLogo}`} />
           <input
             className={`${style.emailInput}`}
             type="email"
@@ -141,17 +156,69 @@ const Footer = () => {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
-          {/* <AiOutlineSend size={24}/> */}
-          <img src="" alt="" className={`${style.emailLogo}`} />
-          {/* <img src="" alt="" /> */}
+          <img src="" alt="" className={`${style.emailLogo}`} /> */}
+        <div className={`${style.wrapper}`}>
+          <input
+            className={`${style.inputBtn}`}
+            type="text"
+            placeholder="
+                अपना ईमेल दर्ज करें"
+            required
+          />
+          {/* When we apply formik then we need to apply height 40%,
+         but when error not show then button height will be 80px */}
+          {/* <p style={{ color: "red" }}>
+          {formik.errors.query}
+          </p> */}
+          <button className={`${style.submitBtn}`} type="submit">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="25"
+              color="white"
+              viewBox="0 0 24 24"
+              stroke-width="2"
+              stroke="currentColor"
+              fill="none"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+              <path d="M5 12l14 0"></path>
+              <path d="M13 18l6 -6"></path>
+              <path d="M13 6l6 6"></path>
+            </svg>
+          </button>
         </div>
+
+        {/* End of modification and addition by Om Shrivastava on 22-01-24
+          Reason : Need to design the email button and apply the post functionality */}
+        {/* </div> */}
       </div>
 
       <div className={`${style.footerSection5} ${style.element}`}>
-        <div className={`${style.responsiveCopyRight}`}>
-          � 2024 All Rights Reserved.
+        <div
+          // Addition by om Shrivastav on 22-01-24
+          // Reason : set the font size
+          style={{ fontSize: "11px" }}
+          // Addition by om Shrivastav on 22-01-24
+          // Reason : set the font size
+          className={`${style.responsiveCopyRight}`}
+        >
+          © 2024 All Rights Reserved.
         </div>
-        <div className={`${style.footerSection5Text}`}>Powered By Adyant</div>
+        <a
+          // Addition by om Shrivastav on 22-01-24
+          // Reason : set the font size
+          style={{ fontSize: "11px",color:'black', textDecoration:'none'}}
+          href="https://adyant.co.in/"
+          target="blank"
+          // Addition by om Shrivastav on 22-01-24
+          // Reason : set the font size
+          className={`${style.footerSection5Text}`}
+        >
+          Powered By Adyant
+        </a>
       </div>
     </div>
   );

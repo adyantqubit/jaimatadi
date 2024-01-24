@@ -17,6 +17,8 @@
   /* align-items: start; */
   /* width: 100%; */
   height: 8vh;
+  height: 7vh;
+
   align-items: center;
   display: flex;
   justify-content: space-around;
@@ -35,7 +37,9 @@
   display: flex;
   gap: 6px;
   flex-direction: column;
-  font-size: 11px;
+  /* font-size: 11px; */
+  font-size: 13px;
+
   font-weight: bold;
   text-align: center;
   text-decoration: none;
@@ -110,7 +114,7 @@
   align-self: center;
 }
 
-.emailInput {
+.email.inputBtn {
   height: 100%;
   outline: none;
   border: none;
@@ -131,6 +135,8 @@
 .footerLink {
   text-decoration: none;
   color: inherit;
+
+  font-size: 12px;
 }
 
 .logo {
@@ -144,8 +150,11 @@
   flex-direction: row;
   width: 30%;
   justify-content: space-between;
+  justify-content: space-around;
   /* gap: 40px; */
 }
+
+
 
 .responsiveCopyRight {
   display: none;
@@ -159,23 +168,89 @@
     margin: 0 10px;
 } */
 
+.submitBtn {
+  border: none;
+  cursor: pointer;
+}
+
+.submitBtn:hover {
+  opacity: 0.8;
+}
+
+.inputBtn {
+  color: white;
+  color: black;
+
+  font-size: 17px;
+  font-weight: 500;
+ 
+}
+
+.inputBtn:focus {
+  outline: 2px solid white;
+}
+
+.inputBtn::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+  color: rgba(50, 50, 50, 0.411);
+  font-size: 12px;
+
+  
+}
+
+/* .submitBtn on top of the .inputBtn */
+.wrapper {
+  width: 400px;
+  max-width: 100%;
+  position: relative;
+}
+
+.wrapper .inputBtn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid white;
+  border-radius: 50px;
+  /* padding: 1rem 2rem; */
+  padding: 2px 2px 2px 2px;
+  background-color: white;
+margin-top: 2%;
+  width: 100%;
+}
+
+.wrapper .submitBtn {
+  background: black;
+  border-radius: 50px;
+  aspect-ratio: 1;
+  height: 80%;
+  /* height: 60%; */
+  
+  position: absolute;
+  top: 10%;
+  right: 3px;
+  margin-top: 1%;
+}
+
 @media screen and (max-width: 720px) {
   .footerContainer {
     flex-direction: column;
     align-items: center;
     /* margin-top: 1px; */
     height: 22vh;
+    height: 17vh;
+
   }
 
   .combined {
     order: 0;
     width: 80%;
+    display: flex;
+    flex-direction: column;
     justify-content: space-between;
-  }
+    width: 100%  }
 
   .footerSection4 {
     order: 1;
     width: 80%;
+    padding-top: 2%;
   }
 
   .footerSection1Text {
@@ -189,8 +264,22 @@
   .footerSection5 {
     order: 3;
     /* width: 48%; */
-    align-self: flex-end;
+    /* Modification and addition by Om Shrivastava on 22-01-24
+    Reason : Need to add end property */
+    /* align-self: flex-end; */
+    /* align-self: end; */
+    /* End of Modification and addition by Om Shrivastava on 22-01-24
+    Reason : Need to add end property */  
+
     /* width: 88%; */
+    /* Addition by Om Shrivastava on 22-01-24
+    Reason : Set the responsiveness property for the footer section */
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    /* Addition by Om Shrivastava on 22-01-24
+    Reason : Set the responsiveness property for the footer section */
+
   }
 
   .responsiveCopyRight {
@@ -201,4 +290,14 @@
     font-weight: bold;
     text-align: center;
   }
+  .footerSection2{
+    padding-left:10%;
+    padding-top: 2%;
+  }
+  .footerSection3{
+    padding-left: 10%;
+  }
+.element{
+  margin-top: 0%;
+}
 }
