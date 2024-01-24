@@ -94,6 +94,7 @@
   list-style: none;
   padding: 0;
   margin: 0;
+  text-decoration: none;
 }
 
 .navigation:hover {
@@ -139,12 +140,16 @@
   .hamburgerDrawer {
     width: 50%;
   }
+  .link {
+    text-decoration: none;
+  }
 }
 
 @media screen and (max-width: 720px) {
   .mainHeaderContainer {
     display: flex;
-    height: 9vh;
+    /* height: 9vh; */
+    height: 6vh;
   }
 
   .navigationContainer {
@@ -173,23 +178,30 @@
   }
 
   .logo {
-    height: 9vh;
+    /* height: 9vh; */
+    /* margin-left: 20px; */
+    height: 6vh;
   }
 
   .li {
     margin-bottom: 5vh;
   }
 
-  /* .hamburgerDrawer{
-        width: 50%;
-    } */
+  .hamburgerDrawer {
+    width: 50%;
+  }
 
   .ant-drawer-body {
     width: 100%;
-    background-color: red !important;
+    /* background-color: red !important; */
   }
 
   .ant-drawer-wrapper-body {
     background-color: yellow !important;
+  }
+
+  .drawerMenu {
+    list-style: none;
+    text-decoration: none;
   }
 }

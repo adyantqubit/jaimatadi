@@ -1,6 +1,6 @@
 .mandirMembersContainer {
   /* justify-content: center; */
-  margin-top: 75px;
+  /* margin-top: 10%; */
   display: flex;
   border-radius: 8px !important;
   /* border: 1px solid black; */
@@ -8,37 +8,49 @@
   /* justify-content: space-around; */
   align-items: center;
   /* height: 46.5vh; */
+  margin-bottom: 10%;
 }
 
 .mandirMembersSubContainer {
-  /* border: 1px solid red; */
-  height: 400px;
-  /* width: 380px; */
+  height: 296px;
+  width: 266px;
+  /* width: 310px; */
   border-radius: 5%;
-  /* background: rgba(251, 139, 36, .149); */
   background-color: #f6ccaa;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  /* border: 1px solid red; */
+  /* margin-bottom: 20px; */
 }
 
 .memberImage {
   /* margin-left: 55px; */
   /* margin-top: 20px; */
   /* margin-left: 17%; */
-  width: 200px;
-  height: 200px;
+  width: 170px;
+  height: 170px;
   border-radius: 50% 50%;
   align-self: center;
 }
-
+/* .memberImage:hover{
+  border: 2px solid red;
+  outline: 2px solid black;
+} */
 .memberName {
   /* margin-top: 20px; */
   font-weight: bold;
   text-align: center;
-  word-wrap: break-word;
+  /* word-wrap: break-word; */
+  word-break: break-all;
 }
 
 .memberDesignation {
   text-align: center;
+  word-break: break-all;
+  font-weight: bold;
+}
+
+.memberImage:hover {
+  /* outline: 10px solid red; */
 }

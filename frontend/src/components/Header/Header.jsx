@@ -54,7 +54,7 @@ const Header = () => {
                                 {console.log("bbbbbbbbbbbbbbb", (config.apiBaseURL))} */}
               </Link>
             ) : (
-              "Khallari Mata Mandir"
+              ""
             )}
           </div>
         </div>
@@ -65,14 +65,18 @@ const Header = () => {
           <Link to="" className={`${style.navigation} `}>
             ज्योत
           </Link>
-          <Link to="" className={`${style.navigation} `}>
+          {/* Commented by - Ashlekh on 24-01-2024
+          Reason - To remove aarti section */}
+          {/* <Link to="" className={`${style.navigation} `}>
             आरती
-          </Link>
+          </Link> */}
+          {/* End of comment by - Ashlekh on 24-01-2024
+          Reason - To remove aarti section */}
           <Link to="/gallery" className={`${style.navigation} `}>
             गैलरी
           </Link>
           <Link to="/about_us" className={`${style.navigation} `}>
-            हमारे बारे में
+            परिचय
           </Link>
           <Link to="/contact_us" className={`${style.navigation} `}>
             संपर्क करें
@@ -81,63 +85,75 @@ const Header = () => {
             वॉलंटियर
           </Link>
           <Link to="" className={`${style.navigation} `}>
-            प्रिंट रिसिप्ट
+            रिसिप्ट
           </Link>
         </div>
 
         <div className={`${style.iconContainer} `}>
-          <GiHamburgerMenu onClick={drawerMenu} className={`${style.button}`} />
+          {/* <GiHamburgerMenu onClick={drawerMenu} className={`${style.button}`} /> */}
+          <GiHamburgerMenu
+            onClick={closeDrawer}
+            className={`${style.button}`}
+          />
         </div>
       </div>
       <Drawer
         open={isOpen}
         onClose={closeDrawer}
-        direction="right"
+        placement="right"
         className={`${style.hamburgerDrawer}`}
         // style={{ background: "linear-gradient(to right, #FFDE59, #FF914D)", }}
       >
         <ul
-          style={{ listStyle: "none", padding: 0, margin: 0 }}
+          style={{
+            listStyle: "none",
+            padding: 0,
+            margin: 0,
+          }}
           className={`${style.drawerMenu}}`}
         >
           <li className={style.li}>
-            <Link to="/" className={style.link}>
+            <Link onClick={closeDrawer} to="/" className={style.link}>
               होम
             </Link>
           </li>
           <li className={style.li}>
-            <Link to="" className={style.link}>
+            <Link onClick={closeDrawer} to="" className={style.link}>
               ज्योत
             </Link>
           </li>
-          <li className={style.li}>
-            <Link to="" className={style.link}>
+          {/* Commented by - Ashlekh on 24-01-2024
+          Reason - to remove aarti section */}
+          {/* <li className={style.li}>
+            <Link onClick={closeDrawer} to="" className={style.link}>
               आरती
             </Link>
-          </li>
+          </li> */}
+          {/* End of comment by - Ashlekh on 24-01-2024
+          Reason - to remove aarti section */}
           <li className={style.li}>
-            <Link to="/gallery" className={style.link}>
+            <Link onClick={closeDrawer} to="/gallery" className={style.link}>
               गैलरी
             </Link>
           </li>
           <li className={style.li}>
-            <Link to="/about_us" className={style.link}>
-              हमारे बारे में
+            <Link onClick={closeDrawer} to="/about_us" className={style.link}>
+              परिचय
             </Link>
           </li>
           <li className={style.li}>
-            <Link to="/contact_us" className={style.link}>
-              संपर्क करें
+            <Link onClick={closeDrawer} to="/contact_us" className={style.link}>
+              संपर्क करें संपर्क करें संपर्क करें
             </Link>
           </li>
           <li className={style.li}>
-            <Link to="" className={style.link}>
+            <Link onClick={closeDrawer} to="" className={style.link}>
               वॉलंटियर
             </Link>
           </li>
           <li className={style.li}>
-            <Link to="" className={style.link}>
-              प्रिंट रिसिप्ट
+            <Link onClick={closeDrawer} to="" className={style.link}>
+              रिसिप्ट
             </Link>
           </li>
         </ul>

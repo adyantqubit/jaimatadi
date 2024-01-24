@@ -139,10 +139,17 @@ Reason - To specify global css styling
   .ant-drawer-header {
     background-color: #f2f2f6 !important;
     border-radius: 0 !important;
+    width: 50vw;
+
+  }
+  .ant-drawer-content-wrapper{
+    width: 70vw !important;
   }
 
   .ant-drawer-title {
     color: #fff;
+    width: 50vw;
+
   }
 
   .ant-drawer-body {
@@ -151,7 +158,11 @@ Reason - To specify global css styling
     height: calc(100vh - 55px);
     font-size: 3vh;
     text-align: center;
+    /* width: calc(100vw -55px); */
+    width: 70vw;
+  
   }
+  
 }
 /* End of code addition by - Ashlekh on 13-01-2024
    Reason - For styling of hamburger in header */

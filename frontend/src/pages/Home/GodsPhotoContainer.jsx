@@ -13,9 +13,33 @@ import config from "../../Api/config";
 
 import Constants from "../../constants/Constants";
 import { Link } from "react-router-dom";
-import Carousel from "react-grid-carousel";
+// import Carousel from "react-grid-carousel";
+import Carousel from "react-multi-carousel";
+import "react-multi-carousel/lib/styles.css";
 
 const GodsPhotoContainer = (props) => {
+  const responsive = {
+    // superLargeDesktop: {
+    //   breakpoint: { max: 4000, min: 3000 },
+    //   items: 10,
+    //   slidesToSlide: 10,
+    // },
+    desktop: {
+      breakpoint: { max: 3000, min: 1024 },
+      items: 11,
+      slidesToSlide: 11,
+    },
+    tablet: {
+      breakpoint: { max: 1024, min: 721 },
+      items: 6,
+      slidesToSlide: 6,
+    },
+    mobile: {
+      breakpoint: { max: 720, min: 0 },
+      items: 4,
+      slidesToSlide: 4,
+    },
+  };
 
   
   const [godDetails, setGodDetails] = useState([]);
@@ -33,34 +57,35 @@ const GodsPhotoContainer = (props) => {
   // }
 
   return (
-    <div className={`${godsPhotoContainerStyle.godsPhotoContainer}`}>
-      <Carousel
-        cols={6}
+    // <div className={`${godsPhotoContainerStyle.godsPhotoContainer}`}>
+    <div>
+      {/* <Carousel
+        cols={5}
         rows={1}
-        gap={20}
+        gap={40}
         // showDots={true}
         autoplay={true}
-      >
+      > */}
+
+      <Carousel responsive={responsive}>
         {/* {godDetails?.map((god, index) => ( */}
         {props?.godDetails.map((god, index) => (
-          <Carousel.Item key={index}>
-            <div
-              key={index}
-              className={`${godsPhotoContainerStyle.godsPhotoSubContainer}`}
-            >
-              <Link to={`/about_god`} state={god.id}>
-                <img
-                  className={`${godsPhotoContainerStyle.godImage}`}
-                  src={`${config.baseURL}${god.image}`}
-                  alt=""
-                />
-              </Link>
-              <br />
-              <p className={`${godsPhotoContainerStyle.textName}`}>
-                {god.name}
-              </p>
-            </div>
-          </Carousel.Item>
+          // <Carousel.Item key={index}>
+          <div
+            key={index}
+            className={`${godsPhotoContainerStyle.godsPhotoSubContainer}`}
+          >
+            <Link to={`/about_god`} state={god.id}>
+              <img
+                className={`${godsPhotoContainerStyle.godImage}`}
+                src={`${config.baseURL}${god.image}`}
+                alt=""
+              />
+            </Link>
+            <br />
+            <p className={`${godsPhotoContainerStyle.textName}`}>{god.name}</p>
+          </div>
+          // </Carousel.Item>
         ))}
       </Carousel>
       <hr />
