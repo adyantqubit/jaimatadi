@@ -62,7 +62,7 @@
   behavior: scroll;
   direction: left;
   color: rgb(0, 0, 0);
-  margin-top: 20px;
+  /* margin-top: 20px; */
   /* margin-top: 5px;
   font-size: 100%; */
 }

@@ -12,8 +12,8 @@
 }
 
 .mandirMembersSubContainer {
-  height: 296px;
-  width: 266px;
+  height: 335px;
+  width: 335px;
   /* width: 310px; */
   border-radius: 5%;
   background-color: #f6ccaa;
@@ -49,6 +49,12 @@
   text-align: center;
   word-break: break-all;
   font-weight: bold;
+}
+
+.memberNameAndDesignation {
+  text-align: center;
+  font-weight: bold;
+  /* border: 1px solid blue; */
 }
 
 .memberImage:hover {

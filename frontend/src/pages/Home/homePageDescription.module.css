@@ -8,8 +8,8 @@
   font-weight: var(--page-content-font-weight);
   text-align: var(--page-content-text-align);
 
-  margin-left: var(--page-content-margin-left);
-  margin-right: var(--page-content-margin-right);
+  /* margin-left: var(--page-content-margin-left);
+  margin-right: var(--page-content-margin-right); */
 }
 
 .noContentFoundText {

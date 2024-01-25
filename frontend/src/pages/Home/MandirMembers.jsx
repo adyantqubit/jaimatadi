@@ -29,8 +29,8 @@ const MandirMembers = (props) => {
     // },
     desktop: {
       breakpoint: { max: 3000, min: 1024 },
-      items: 5,
-      slidesToSlide: 5,
+      items: 4,
+      slidesToSlide: 4,
     },
     tablet: {
       breakpoint: { max: 1024, min: 465 },
@@ -64,10 +64,16 @@ const MandirMembers = (props) => {
                 src={`${config.baseURL}${mandirMember.image}`}
                 alt=""
               />
-              <p className={`${mandirMembersStyle.memberName}`}>
+              {/* <p className={`${mandirMembersStyle.memberName}`}>
                 {mandirMember.name}
               </p>
               <p className={`${mandirMembersStyle.memberDesignation}`}>
+                {mandirMember.description}
+              </p> */}
+              <p className={`${mandirMembersStyle.memberNameAndDesignation}`}>
+                {mandirMember.name}
+              </p>
+              <p className={`${mandirMembersStyle.memberNameAndDesignation}`}>
                 {mandirMember.description}
               </p>
             </div>

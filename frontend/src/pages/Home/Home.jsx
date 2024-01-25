@@ -34,7 +34,7 @@ const Home = (props) => {
   //Reason - To get all details
   const getDetails = async () => {
     const response = await getAllDetailsApi();
-    console.log("responseee", response);
+    // console.log("responseee", response);
 
     // if (response?.website_contents != null) {
     setBackgroundImage(response?.website_contents?.background_image);

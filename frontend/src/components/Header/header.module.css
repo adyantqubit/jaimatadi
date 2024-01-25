@@ -12,7 +12,8 @@
 .mainHeaderContainer {
   /* height: 50px; */
   /* border: 2px solid black; */
-  height: 10vh;
+  /* height: 10vh; */
+  height: 7vh;
   background: linear-gradient(to right, #ffde59, #ff914d);
   display: flex;
   justify-content: space-between;
@@ -57,7 +58,8 @@
   /* gap: auto; */
   font-weight: bold;
   color: white;
-  font-size: 26px;
+  /*font-size: 26px */
+  font-size: 22px;
   text-decoration: none;
 }
 
@@ -70,7 +72,8 @@
   /* width: 10hvh; */
   /* height: 10sv; */
   /* filter: blur(1px); */
-  height: 10vh;
+  /* height: 10vh; */
+  height: 7vh;
 }
 
 .button {
