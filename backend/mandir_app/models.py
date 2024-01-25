@@ -32,7 +32,12 @@ class WebsiteContents(models.Model):
     # Added by - Ashlekh on 17-01-2024
     # Reason - To add home content and description
 
-    home_content = RichTextField(null=True,blank=True)
+    # Modification and addition by Om Shrivastava on 24-01-24
+    # Reason : Need to add the max length for the home content
+    home_content = RichTextField(null=True,blank=True,max_length=1800)
+    # home_content = models.CharField(null=True,blank=True,max_length=)
+    # End of modification and addition by Om Shrivastava on 24-01-24
+    # Reason : Need to add the max length for the home content
 
     description = RichTextField(null=True,blank=True)
     # End of code addition by - Ashlekh on 17-01-2024

@@ -9,9 +9,8 @@ import { getAllDetailsApi } from "../../Api/services";
 import homePagePhotosContentsStyle from "./homePagePhotosContents.module.css";
 import parse from "html-react-parser";
 import config from "../../Api/config";
-import Carousel from "react-bootstrap/Carousel";
-import "../../../node_modules/bootstrap/dist/css/bootstrap.css";
-import "react-responsive-carousel/lib/styles/carousel.min.css";
+import Carousel from "react-multi-carousel";
+import "react-multi-carousel/lib/styles.css";
 import Constants from "../../constants/Constants";
 
 const HomePagePhotosContents = (props) => {
@@ -31,16 +30,58 @@ const HomePagePhotosContents = (props) => {
   //       setHomeContent(response?.website_contents?.home_content);
   //   }
   // }
+
+  // Addition by Om Shrivastava on 24-01-24
+  // Reason :Need to fix the resposiveness
+  const responsive = {
+    superLargeDesktop: {
+      breakpoint: { max: 4000, min: 3000 },
+      items: 1,
+      slidesToSlide: 1,
+    },
+    desktop: {
+      breakpoint: { max: 3000, min: 1024 },
+      items: 1,
+      slidesToSlide: 1,
+    },
+    tablet: {
+      breakpoint: { max: 1024, min: 721 },
+      items: 1,
+      slidesToSlide: 1,
+    },
+    mobile: {
+      breakpoint: { max: 720, min: 0 },
+      items: 1,
+      slidesToSlide: 1,
+    },
+    // End of Addition by Om Shrivastava on 24-01-24
+  // Reason :Need to fix the resposiveness
+  };
+
   return (
     <div className={`${homePagePhotosContentsStyle.photoAndContentContainer}`}>
       <div className={`${homePagePhotosContentsStyle.sliderContent}`}>
-        <Carousel autoPlay={true} transitionTime={1} infiniteLoop={true}>
-          {/* {homePagePhotos.map(photo => ( */}
+        {/* <Carousel autoPlay={true} transitionTime={1} infiniteLoop={true}>
           {props?.homePagePhotos.map((photo) => (
             <Carousel.Item key={photo.id}>
               <img src={config.baseURL + photo.photo} alt="" />
             </Carousel.Item>
           ))}
+        </Carousel> */}
+        <Carousel responsive={responsive} showDots={true}>
+          {props?.homePagePhotos.map((e, index) => {
+            return (
+              // <Carousel.Item key={index}>
+              <div>
+                <img
+                  className={`${homePagePhotosContentsStyle.image}`}
+                  src={config.baseURL + e.photo}
+                  alt=""
+                />
+             </div>
+              // </Carousel.Item>
+            );
+          })}
         </Carousel>
       </div>
       {/* <div className={`${homePagePhotosContentsStyle.contentContainer}`}>
@@ -55,7 +96,8 @@ const HomePagePhotosContents = (props) => {
                 </div>
               )}
             </div> */}
-      <div className={`${homePagePhotosContentsStyle.contentContainer}`}>
+
+<div className={`${homePagePhotosContentsStyle.contentContainer}`}>
         {parse(
           props?.homeContent != null && props?.homeContent.length > 0
             ? props.homeContent
@@ -67,6 +109,7 @@ const HomePagePhotosContents = (props) => {
           </div>
         )}
       </div>
+        
     </div>
   );
 };

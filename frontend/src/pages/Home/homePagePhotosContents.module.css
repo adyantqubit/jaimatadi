@@ -8,7 +8,6 @@
   justify-content: space-between;
   align-items: flex-start;
   width: 100%;
-  margin-bottom: 2%;
 }
 
 .sliderContent {
@@ -32,4 +31,54 @@
   color: var(--page-content-not-fount-font-color);
   font-weight: var(--page-content-not-found-font-weight);
   text-align: var(--page-content-not-found-text-align);
+  height: 50vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
+
+/* Addition by Om Shrivastava on 24-01-24
+Reason : Set the padding top property  */
+.image {
+  height: 50vh;
+  width: 100%;
+}
+.dataNotPresent{
+  height: 55vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 50%;
+  font-size: 14px;
+}
+
+@media screen and (max-width: 720px) {
+  .image {
+    height: 25vh;
+    width: 100%;
+  }
+  .photoAndContentContainer{
+    flex-direction: column;
+  }
+  .sliderContent{
+    width: 100%;
+  }
+  .contentContainer{
+    width: 100%;
+  }
+  .dataNotPresent{
+    height: 2vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    font-size: 14px;
+    padding-top: 15%;
+  }
+  .noContentFoundText{
+    height: 2vh;
+  }
+}
+/* End of Addition by Om Shrivastava on 24-01-24
+Reason : Set the padding top property */

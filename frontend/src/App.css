@@ -7,7 +7,12 @@ Reason - To specify global css styling
 :root {
   --page-margin-left: 30px;
   --page-margin-right: 30px;
-  --page-margin-top: 10vh;
+  /* Modification and addition by Om Shrivastava on 25-01-24
+  Reason : Set the margin top functionality */
+  /* --page-margin-top: 10vh; */
+  --page-margin-top: 7vh;
+/* End of Modification and addition by Om Shrivastava on 25-01-24
+  Reason : Set the margin top functionality  */
   --page-margin-bottom: 0;
   --page-padding-top: 2vh;
   --page-padding-bottom: 2vh;
