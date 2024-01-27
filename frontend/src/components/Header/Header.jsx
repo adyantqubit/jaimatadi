@@ -59,34 +59,46 @@ const Header = () => {
           </div>
         </div>
         <div className={`${style.navigationContainer}`} id="navigationLink">
-          <Link to="/" className={`${style.navigation} `}>
-            होम
-          </Link>
-          <Link to="" className={`${style.navigation} `}>
-            ज्योत
-          </Link>
-          {/* Commented by - Ashlekh on 24-01-2024
+          {/* Code added by - Ashlekh on 24-01-2024
+          Reason - To have home jyot gallery about contact in one div */}
+          <div className={`${style.navigationSubContainer1}`}>
+            <Link to="/" className={`${style.navigation} `}>
+              होम
+            </Link>
+            <Link to="" className={`${style.navigation} `}>
+              ज्योत
+            </Link>
+            {/* Commented by - Ashlekh on 24-01-2024
           Reason - To remove aarti section */}
-          {/* <Link to="" className={`${style.navigation} `}>
+            {/* <Link to="" className={`${style.navigation} `}>
             आरती
           </Link> */}
-          {/* End of comment by - Ashlekh on 24-01-2024
+            {/* End of comment by - Ashlekh on 24-01-2024
           Reason - To remove aarti section */}
-          <Link to="/gallery" className={`${style.navigation} `}>
-            गैलरी
-          </Link>
-          <Link to="/about_us" className={`${style.navigation} `}>
-            परिचय
-          </Link>
-          <Link to="/contact_us" className={`${style.navigation} `}>
-            संपर्क करें
-          </Link>
-          <Link to="" className={`${style.navigation} `}>
-            वॉलंटियर
-          </Link>
-          <Link to="" className={`${style.navigation} `}>
-            रिसिप्ट
-          </Link>
+            <Link to="/gallery" className={`${style.navigation} `}>
+              गैलरी
+            </Link>
+            <Link to="/about_us" className={`${style.navigation} `}>
+              परिचय
+            </Link>
+            <Link to="/contact_us" className={`${style.navigation} `}>
+              संपर्क करें
+            </Link>
+          </div>
+          {/* End of code addition by - Ashlekh on 24-01-2024
+          Reason - To have home jyot gallery about contact in one div */}
+          {/* Added by - Ashlekh on 24-01-2024
+          Reason - To have volunteer receipt in one div */}
+          <div className={`${style.navigationSubContainer2}`}>
+            <Link to="/" className={`${style.navigation} `}>
+              वॉलंटियर
+            </Link>
+            <Link to="/" className={`${style.navigation} `}>
+              रिसिप्ट
+            </Link>
+          </div>
+          {/* End of code addition by - Ashlekh on 24-01-2024
+          Reason - To have volunteer receipt in one div */}
         </div>
 
         <div className={`${style.iconContainer} `}>
@@ -143,7 +155,7 @@ const Header = () => {
           </li>
           <li className={style.li}>
             <Link onClick={closeDrawer} to="/contact_us" className={style.link}>
-              संपर्क करें संपर्क करें संपर्क करें
+              संपर्क करें
             </Link>
           </li>
           <li className={style.li}>

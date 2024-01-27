@@ -46,7 +46,7 @@ const MandirMembers = (props) => {
   useEffect(() => {}, []);
   return (
     // <div className={`${mandirMembersStyle.mandirMembersContainer}`}>
-    <div>
+    <div className={`${mandirMembersStyle.container}`}>
       <Carousel responsive={responsive}>
         {/* <Carousel cols={4} rows={1} gap={50}> */}
         {props?.mandirMemberDetails.map((mandirMember, index) => (
