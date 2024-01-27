@@ -61,7 +61,7 @@ const Footer = () => {
             className={`${style.footerLink}`}
             // Addition by om Shrivastav on 22-01-24
             // Reason : set the font size
-            style={{ fontSize: "11px" }}
+            // style={{ fontSize: "11px" }}
             // Addition by om Shrivastav on 22-01-24
             // Reason : set the font size
           >
@@ -210,7 +210,7 @@ const Footer = () => {
         <a
           // Addition by om Shrivastav on 22-01-24
           // Reason : set the font size
-          style={{ fontSize: "11px",color:'black', textDecoration:'none'}}
+          style={{color:'black', textDecoration:'none'}}
           href="https://adyant.co.in/"
           target="blank"
           // Addition by om Shrivastav on 22-01-24

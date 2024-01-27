@@ -65,7 +65,7 @@ const Header = () => {
             <Link to="/" className={`${style.navigation} `}>
               होम
             </Link>
-            <Link to="" className={`${style.navigation} `}>
+            <Link to="/jyot" className={`${style.navigation} `}>
               ज्योत
             </Link>
             {/* Commented by - Ashlekh on 24-01-2024
@@ -130,9 +130,16 @@ const Header = () => {
             </Link>
           </li>
           <li className={style.li}>
-            <Link onClick={closeDrawer} to="" className={style.link}>
+            {/* Modification and addition by Om Shrivastava on 25-01-24
+          Reason : Set the navigation path */}
+            {/* <Link onClick={closeDrawer} to="" className={style.link}>
+              ज्योत
+            </Link> */}
+            <Link onClick={closeDrawer} to="/jyot" className={style.link}>
               ज्योत
             </Link>
+            {/* End of modification and addition by Om Shrivastava on 25-01-24
+          Reason : Set the navigation path */}
           </li>
           {/* Commented by - Ashlekh on 24-01-2024
           Reason - to remove aarti section */}

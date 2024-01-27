@@ -10,6 +10,7 @@ import Gallery from "./pages/Gallery/Gallery";
 import Home from "./pages/Home/Home";
 import Footer from "./components/Footer/Footer";
 import ContactUs from "./pages/ContactUs/ContactUs";
+import Jyot from "./pages/Jyot/Jyot";
 
 function App() {
   return (
@@ -61,6 +62,12 @@ function App() {
         <Route path="/contact_us" element={<ContactUs />} />
         {/* End of addition by - Ashish Dewangan on 18-01-2024
         Reason - To have routes for contact us page */}
+
+         {/* Added by - Om Shrivastava on 25-01-24
+        Reason - To have routes for jyot page */}
+        <Route path="/jyot" element={<Jyot />} />
+        {/* End of addition by - Om Shrivastava on 25-01-24
+        Reason - To have routes for jyot page */}
       </Routes>
       <Footer />
     </div>

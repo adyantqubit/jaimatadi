@@ -10,5 +10,22 @@ const Constants = {
   aboutUsTitleText: "हमारे बारे में",
   galleryTitleText: "गैलरी",
   contactUsTitleText: "संपर्क करें",
+  // Addition by Om Shrivastava on 25-01-24
+  // Reason : Add heading for jyot
+  jyotTitleText: "ज्योत",
+  parvText:" पर्व ",
+  accountText:" खाता संख्या ",
+  nameText: "नाम",
+  contactText:"नंबर",
+  addressText:"पता",
+  dobText:"जन्मतिथि",
+  genderText:"लिंग",
+  dateText:"तिथि",
+  rupeeText:"रुपया"
+
+
+  // End of Addition by Om Shrivastava on 25-01-24
+  // Reason : Add heading for jyot
+
 };
 export default Constants;

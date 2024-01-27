@@ -127,7 +127,7 @@
 }
 
 .footerSection5Text {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: bold;
   text-align: center;
 }
@@ -137,6 +137,7 @@
   color: inherit;
 
   font-size: 12px;
+  font-size: 14px;
 }
 
 .logo {
@@ -299,5 +300,11 @@ margin-top: 2%;
   }
 .element{
   margin-top: 0%;
+}
+.footerLink {
+  font-size: 12px;
+}
+.footerSection5Text {
+  font-size: 12px;
 }
 }

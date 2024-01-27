@@ -4,23 +4,23 @@ from .models import *
 from .serializers import *
 from rest_framework.response import Response
 from backend.constants import constants
+
 # Create your views here.
+
 
 # Added by - Ashish Dewangan on 11-01-2024
 # Reason - API to get details of all pages on frontend
 class AllDetailsView(APIView):
-
-    def get(self,request):
-
+    def get(self, request):
         websiteContent = WebsiteContents.objects.all()
-        websiteConentsSerializer = WebsiteContentSerializer(websiteContent,many=True)
+        websiteConentsSerializer = WebsiteContentSerializer(websiteContent, many=True)
         # Added by - Ashish Dewangan on 22-01-2024
         # Reason - Added order by id before submiting the data to backend
         # socialLinks = SocialLinks.objects.all()
         socialLinks = SocialLinks.objects.all().order_by("id")
         # End of code addition by - Ashish Dewangan on 22-01-2024
         # Reason - Added order by id before submiting the data to backend
-        socialLinksSerializer = SocialLinksSerializer(socialLinks,many=True)
+        socialLinksSerializer = SocialLinksSerializer(socialLinks, many=True)
 
         # Added by - Ashish Dewangan on 12-01-2024
         # Reason - To send details of gods data to frontend
@@ -28,7 +28,7 @@ class AllDetailsView(APIView):
         # Reason - Added order by id before submiting the data to backend
         # detailsOfGods = DetailsOfGods.objects.all()
         detailsOfGods = DetailsOfGods.objects.all().order_by("id")
-        detailsOfGodsSerializer = DetailsOfGodsSerializer(detailsOfGods,many=True)
+        detailsOfGodsSerializer = DetailsOfGodsSerializer(detailsOfGods, many=True)
         # End of code addition by - Ashish Dewangan on 22-01-2024
         # Reason - Added order by id before submiting the data to backend
         # End of code addition by - Ashish Dewangan on 12-01-2024
@@ -56,7 +56,7 @@ class AllDetailsView(APIView):
         # Reason - To send live video link to frontend
 
         # Added by - Ashlekh on 14-01-2024
-        # Reason - To send cover photos 
+        # Reason - To send cover photos
 
         # Added by - Ashish Dewangan on 22-01-2024
         # Reason - Added order by id before submiting the data to backend
@@ -91,7 +91,7 @@ class AllDetailsView(APIView):
         # Reason - Added order by id before submiting the data to backend
         # End of code addition by - Ashlekh on 17-01-2024
         # Reason - To send mandir members in frontend
-        
+
         # Added by - Ashish Dewangan on 15-01-2024
         # Reason - To send contact us details to frontend
         # contactUsDetails = ContactUsDetails.objects.all()
@@ -99,58 +99,57 @@ class AllDetailsView(APIView):
         # End of code addition by - Ashish Dewangan on 15-01-2024
         # Reason - To send contact us details to frontend
 
-        return Response({
-            'website_contents': websiteConentsSerializer.data[0] if websiteConentsSerializer.data else None,
-            'social_links': socialLinksSerializer.data,
-            # Added by - Ashish Dewangan on 12-01-2024
-            # Reason - To send details of gods data to frontend
-            'details_of_gods' : detailsOfGodsSerializer.data,
-            # End of code addition by - Ashish Dewangan on 12-01-2024
-            # Reason - To send details of gods data to frontend
+        return Response(
+            {
+                "website_contents": websiteConentsSerializer.data[0]
+                if websiteConentsSerializer.data
+                else None,
+                "social_links": socialLinksSerializer.data,
+                # Added by - Ashish Dewangan on 12-01-2024
+                # Reason - To send details of gods data to frontend
+                "details_of_gods": detailsOfGodsSerializer.data,
+                # End of code addition by - Ashish Dewangan on 12-01-2024
+                # Reason - To send details of gods data to frontend
+                # Added by - Ashish Dewangan on 13-01-2024
+                # Reason - To send gallery images to frontend
+                # 'gallery_images' : galleryImageSerializer.data,
+                # End of code addition by - Ashish Dewangan on 13-01-2024
+                # Reason - To send gallery images to frontend
+                # Added by - Ashish Dewangan on 13-01-2024
+                # Reason - To send gallery images to frontend
+                # 'gallery_videos' : galleryvideoSerializer.data,
+                # End of code addition by - Ashish Dewangan on 13-01-2024
+                # Reason - To send gallery images to frontend
+                # Added by - Ashish Dewangan on 13-01-2024
+                # Reason - To send live video link to frontend
+                # 'live_video': liveVideoSerializer.data[0] if liveVideoSerializer.data else None,
+                # Added by - Ashish Dewangan on 13-01-2024
+                # Reason - To send live video link to frontend
+                # Added by - Ashlekh on 14-01-2024
+                # Reason - To send cover photos
+                "cover_photos": coverPhotosSerializer.data,
+                # End of code addition by - Ashlekh on 14-01-2024
+                # Reason - To send cover photos
+                # Added by - Ashlekh on 17-01-2024
+                # Reason - To send home page photos
+                "home_page_photos": homePagePhotosSerializer.data,
+                # End of code addition by - Ashlekh on 17-01-2024
+                # Reason - To send home page photos
+                # Added by - Ashlekh on 17-01-2024
+                # Reason - To send mandir members in frontend
+                "mandir_members": mandirMembersSerializer.data,
+                # End of code addition by - Ashlekh on 17-01-2024
+                # Reason - To send mandir members in frontend
+                # Added by - Ashish Dewangan on 15-01-2024
+                # Reason - To send contact us details to frontend
+                # 'contact_us_details': contactUsDetailsSerializer.data[0] if contactUsDetailsSerializer.data else None,
+                # Added by - Ashish Dewangan on 13-01-2024
+                # Reason - To send contact us details frontend
+            },
+            status=200,
+        )
 
-            # Added by - Ashish Dewangan on 13-01-2024
-            # Reason - To send gallery images to frontend
-            # 'gallery_images' : galleryImageSerializer.data,
-            # End of code addition by - Ashish Dewangan on 13-01-2024
-            # Reason - To send gallery images to frontend
 
-            # Added by - Ashish Dewangan on 13-01-2024
-            # Reason - To send gallery images to frontend
-            # 'gallery_videos' : galleryvideoSerializer.data,
-            # End of code addition by - Ashish Dewangan on 13-01-2024
-            # Reason - To send gallery images to frontend
-
-            # Added by - Ashish Dewangan on 13-01-2024
-            # Reason - To send live video link to frontend
-            # 'live_video': liveVideoSerializer.data[0] if liveVideoSerializer.data else None,
-            # Added by - Ashish Dewangan on 13-01-2024
-            # Reason - To send live video link to frontend
-
-            # Added by - Ashlekh on 14-01-2024
-            # Reason - To send cover photos
-            'cover_photos': coverPhotosSerializer.data,
-            # End of code addition by - Ashlekh on 14-01-2024
-            # Reason - To send cover photos
-
-            # Added by - Ashlekh on 17-01-2024
-            # Reason - To send home page photos
-            'home_page_photos': homePagePhotosSerializer.data,
-            # End of code addition by - Ashlekh on 17-01-2024
-            # Reason - To send home page photos
-
-            # Added by - Ashlekh on 17-01-2024
-            # Reason - To send mandir members in frontend
-            'mandir_members': mandirMembersSerializer.data,
-            # End of code addition by - Ashlekh on 17-01-2024
-            # Reason - To send mandir members in frontend
-            
-            # Added by - Ashish Dewangan on 15-01-2024
-            # Reason - To send contact us details to frontend
-            # 'contact_us_details': contactUsDetailsSerializer.data[0] if contactUsDetailsSerializer.data else None,
-            # Added by - Ashish Dewangan on 13-01-2024
-            # Reason - To send contact us details frontend
-
-            }, status=200)
 # End of code addition by - Ashish Dewangan on 11-01-2024
 # Reason - API to get details of all pages on frontend
 
@@ -158,57 +157,68 @@ class AllDetailsView(APIView):
 # Added by - Ashish Dewangan on 18-01-2024
 # Reason - API to apply crud operation on ContactUsRequest
 class ContactUsRequestView(APIView):
-
-    def post(self,request):
+    def post(self, request):
         contactUsRequestSerializer = ContactUsRequestSerializer(data=request.data)
         try:
             if contactUsRequestSerializer.is_valid(raise_exception=True):
                 contactUsRequestSerializer.save()
-                return Response({
-                    'message':constants.get('CONTACTUS_REQUEST_SAVED_SUCCESSFULLY_TEXT') },status=200)
+                return Response(
+                    {
+                        "message": constants.get(
+                            "CONTACTUS_REQUEST_SAVED_SUCCESSFULLY_TEXT"
+                        )
+                    },
+                    status=200,
+                )
         except Exception as e:
             return Response({'error':constants.get('TRY_AGAIN_TEXT')},status=200)
 
 # End of code addition by - Ashish Dewangan on 18-01-2024
-# Reason - API to apply crud operation on ContactUsRequest          
+# Reason - API to apply crud operation on ContactUsRequest
 
 
 # Added by - Ashish Dewangan on 20-01-2024
 # Reason - Added API class for ContactUsDetails
 class ContactUsDetailsView(APIView):
-
-    def get(self,request):
+    def get(self, request):
         # contactUsDetails = ContactUsDetails.objects.all()
         contactUsDetails = ContactUsDetails.objects.all().order_by("-id")
-        contactUsDetailsSerializer = ContactUsDetailsSerializer(contactUsDetails,many=True)
-        return Response({
-            'contact_us_details': contactUsDetailsSerializer.data[0] if contactUsDetailsSerializer.data else None
-            },status=200)
+        contactUsDetailsSerializer = ContactUsDetailsSerializer(
+            contactUsDetails, many=True
+        )
+        return Response(
+            {
+                "contact_us_details": contactUsDetailsSerializer.data[0]
+                if contactUsDetailsSerializer.data
+                else None
+            },
+            status=200,
+        )
+
 
 # End of code addition by - Ashish Dewangan on 20-01-2024
-# Reason - Added API class for ContactUsDetails       
-    
+# Reason - Added API class for ContactUsDetails
+
 
 # Added by - Ashish Dewangan on 20-01-2024
 # Reason - Added API class for Gallery
 class GalleryView(APIView):
-    def get(self,request):
-
+    def get(self, request):
         # Added by - Ashish Dewangan on 22-01-2024
         # Reason - Added order by id before submiting the data to backend
-        # galleryImages = GalleryImage.objects.all()  
+        # galleryImages = GalleryImage.objects.all()
         galleryImages = GalleryImage.objects.all().order_by("-id")
         # End of code addition by - Ashish Dewangan on 22-01-2024
         # Reason - Added order by id before submiting the data to backend
-        galleryImageSerializer = GalleryImageSerializer(galleryImages,many=True)
-        
+        galleryImageSerializer = GalleryImageSerializer(galleryImages, many=True)
+
         # Added by - Ashish Dewangan on 22-01-2024
         # Reason - Added order by id before submiting the data to backend
         # galleryVideos = GalleryVideo.objects.all()
         galleryVideos = GalleryVideo.objects.all().order_by("id")
         # End of code addition by - Ashish Dewangan on 22-01-2024
         # Reason - Added order by id before submiting the data to backend
-        galleryvideoSerializer = GalleryVideoSerializer(galleryVideos,many=True)
+        galleryvideoSerializer = GalleryVideoSerializer(galleryVideos, many=True)
 
         # Added by - Ashish Dewangan on 22-01-2024
         # Reason - Added order by id before submiting the data to backend
@@ -216,84 +226,114 @@ class GalleryView(APIView):
         liveVideo = LiveVideo.objects.all().order_by("-id")
         # End of code addition by - Ashish Dewangan on 22-01-2024
         # Reason - Added order by id before submiting the data to backend
-        liveVideoSerializer = LiveVideoSerializer(liveVideo,many=True)
+        liveVideoSerializer = LiveVideoSerializer(liveVideo, many=True)
 
-        return Response({
-            'gallery_images' : galleryImageSerializer.data,
-            'gallery_videos' : galleryvideoSerializer.data,
-            'live_video': liveVideoSerializer.data[0] if liveVideoSerializer.data else None,
-        },status=200)
+        return Response(
+            {
+                "gallery_images": galleryImageSerializer.data,
+                "gallery_videos": galleryvideoSerializer.data,
+                "live_video": liveVideoSerializer.data[0]
+                if liveVideoSerializer.data
+                else None,
+            },
+            status=200,
+        )
+
+
 # End of code addition by - Ashish Dewangan on 20-01-2024
-# Reason - Added API class for Gallery    
-    
+# Reason - Added API class for Gallery
+
 
 # Added by - Ashish Dewangan on 20-01-2024
 # Reason - Added API class for about us
 class AboutUsDetailsView(APIView):
-        
-    def get(self,request):
+    def get(self, request):
         # Added by - Ashish Dewangan on 22-01-2024
         # Reason - Added order by id before submiting the data to backend
         # websiteContent = WebsiteContents.objects.all()
         websiteContent = WebsiteContents.objects.all().order_by("-id")
         # End of code addition by - Ashish Dewangan on 22-01-2024
         # Reason - Added order by id before submiting the data to backend
-        websiteContentSerializer = WebsiteContentSerializer(websiteContent,many=True)
-        return Response({
-            'about_us': websiteContentSerializer.data[0]["about_us"] if websiteContentSerializer.data else None,
-            },status=200)
+        websiteContentSerializer = WebsiteContentSerializer(websiteContent, many=True)
+        return Response(
+            {
+                "about_us": websiteContentSerializer.data[0]["about_us"]
+                if websiteContentSerializer.data
+                else None,
+            },
+            status=200,
+        )
+
 
 # End of code addition by - Ashish Dewangan on 20-01-2024
-# Reason - Added API class for about us    
-    
+# Reason - Added API class for about us
+
+
 # Added by - Ashish Dewangan on 20-01-2024
 # Reason - Added API class for privacy policy
 class PrivacyPolicyView(APIView):
-        
-    def get(self,request):
+    def get(self, request):
         # Added by - Ashish Dewangan on 22-01-2024
         # Reason - Added order by id before submiting the data to backend
         # websiteContent = WebsiteContents.objects.all()
         websiteContent = WebsiteContents.objects.all().order_by("-id")
         # End of code addition by - Ashish Dewangan on 22-01-2024
         # Reason - Added order by id before submiting the data to backend
-        websiteContentSerializer = WebsiteContentSerializer(websiteContent,many=True)
-        return Response({
-            'privacy_policy': websiteContentSerializer.data[0]["privacy_policy"] if websiteContentSerializer.data else None,
-            },status=200)
+        websiteContentSerializer = WebsiteContentSerializer(websiteContent, many=True)
+        return Response(
+            {
+                "privacy_policy": websiteContentSerializer.data[0]["privacy_policy"]
+                if websiteContentSerializer.data
+                else None,
+            },
+            status=200,
+        )
+
 
 # End of code addition by - Ashish Dewangan on 20-01-2024
-# Reason - Added API class for privacy policy    
+# Reason - Added API class for privacy policy
+
 
 # Added by - Ashish Dewangan on 20-01-2024
 # Reason - Added API class for terms and conditions
 class TermsAndConditionsView(APIView):
-        
-    def get(self,request):
+    def get(self, request):
         # Added by - Ashish Dewangan on 22-01-2024
         # Reason - Added order by id before submiting the data to backend
         # websiteContent = WebsiteContents.objects.all()
         websiteContent = WebsiteContents.objects.all().order_by("-id")
         # End of code addition by - Ashish Dewangan on 22-01-2024
         # Reason - Added order by id before submiting the data to backend
-        websiteContentSerializer = WebsiteContentSerializer(websiteContent,many=True)
-        return Response({
-            'terms_and_conditions': websiteContentSerializer.data[0]["terms_and_conditions"] if websiteContentSerializer.data else None,
-            },status=200)
+        websiteContentSerializer = WebsiteContentSerializer(websiteContent, many=True)
+        return Response(
+            {
+                "terms_and_conditions": websiteContentSerializer.data[0][
+                    "terms_and_conditions"
+                ]
+                if websiteContentSerializer.data
+                else None,
+            },
+            status=200,
+        )
+
 
 # End of code addition by - Ashish Dewangan on 20-01-2024
-# Reason - Added API class for terms and conditions     
-    
+# Reason - Added API class for terms and conditions
+
+
 # Added by - Ashish Dewangan on 20-01-2024
 # Reason - Added API class for about god
 class DetailsOfGodView(APIView):
-        
-    def get(self,request,detailId):
+    def get(self, request, detailId):
         detailsOfGod = DetailsOfGods.objects.get(id=detailId)
         detailsOfGodSerializer = DetailsOfGodsSerializer(detailsOfGod)
-        return Response({
-            'details_of_god' : detailsOfGodSerializer.data,
-            },status=200)
+        return Response(
+            {
+                "details_of_god": detailsOfGodSerializer.data,
+            },
+            status=200,
+        )
+
 
 # End of code addition by - Ashish Dewangan on 20-01-2024
-# Reason - Added API class for about god     
+# Reason - Added API class for about god

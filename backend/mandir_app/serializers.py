@@ -1,111 +1,146 @@
-from .models import *;
+from .models import *
 from rest_framework import serializers
+
 
 # Added by - Ashish Dewangan on 11-01-2024
 # Reason - To serialize website content
 class WebsiteContentSerializer(serializers.ModelSerializer):
     class Meta:
-        model=WebsiteContents
-        fields='__all__'    
+        model = WebsiteContents
+        fields = "__all__"
+
+
 # End of code addition by - Ashish Dewangan on 11-01-2024
-# Reason - To serialize website content        
+# Reason - To serialize website content
+
 
 # Added by - Ashish Dewangan on 11-01-2024
 # Reason - To serialize social links
 class SocialLinksSerializer(serializers.ModelSerializer):
     class Meta:
-        model=SocialLinks
-        fields='__all__'  
+        model = SocialLinks
+        fields = "__all__"
+
+
 # End of code addition by - Ashish Dewangan on 11-01-2024
-# Reason - To serialize social links         
+# Reason - To serialize social links
+
 
 # Added by - Ashish Dewangan on 11-01-2024
 # Reason - To serialize email subscription data
 class EmailSubscriptionSerializer(serializers.ModelSerializer):
     class Meta:
-        model=EmailSubscription
-        fields='__all__'                   
+        model = EmailSubscription
+        fields = "__all__"
+
+
 # End of code addition by - Ashish Dewangan on 11-01-2024
-# Reason - To serialize email subscription data        
-        
+# Reason - To serialize email subscription data
+
+
 # Added by - Ashish Dewangan on 12-01-2024
 # Reason - To serialize details of gods table's data
 class DetailsOfGodsSerializer(serializers.ModelSerializer):
     class Meta:
-        model=DetailsOfGods
-        fields='__all__'                   
+        model = DetailsOfGods
+        fields = "__all__"
+
+
 # End of code addition by - Ashish Dewangan on 12-01-2024
-# Reason - To serialize details of gods table's data   
+# Reason - To serialize details of gods table's data
+
 
 # Added by - Ashish Dewangan on 13-01-2024
 # Reason - To serialize gellery images
 class GalleryImageSerializer(serializers.ModelSerializer):
     class Meta:
-        model=GalleryImage
-        fields='__all__'                   
+        model = GalleryImage
+        fields = "__all__"
+
+
 # End of code addition by - Ashish Dewangan on 13-01-2024
 # Reason - To serialize gallery images
+
 
 # Added by - Ashish Dewangan on 13-01-2024
 # Reason - To serialize gellery videos
 class GalleryVideoSerializer(serializers.ModelSerializer):
     class Meta:
-        model=GalleryVideo
-        fields='__all__'                   
+        model = GalleryVideo
+        fields = "__all__"
+
+
 # End of code addition by - Ashish Dewangan on 13-01-2024
-# Reason - To serialize gallery videos                         
-        
+# Reason - To serialize gallery videos
+
+
 # Added by - Ashish Dewangan on 13-01-2024
 # Reason - To serialize live videos
 class LiveVideoSerializer(serializers.ModelSerializer):
     class Meta:
-        model=LiveVideo
-        fields='__all__'                   
+        model = LiveVideo
+        fields = "__all__"
+
+
 # End of code addition by - Ashish Dewangan on 13-01-2024
-# Reason - To serialize live videos         
-        
+# Reason - To serialize live videos
+
+
 # Added by - Ashlekh on 14-01-2024
 # Reason - To serialize cover photos
 class CoverPhotosSerializer(serializers.ModelSerializer):
     class Meta:
         model = CoverPhotos
-        fields = '__all__'        
+        fields = "__all__"
+
+
 # End of code addition by - Ashlekh on 14-01-2024
 # Reason - To serialize cover photos
+
 
 # Added by - Ashlekh on 17-01-2024
 # Reason - To serialize Home Page photos
 class HomePagePhotosSerializer(serializers.ModelSerializer):
     class Meta:
         model = HomePagePhotos
-        fields = '__all__'
+        fields = "__all__"
+
+
 # End of code addition by - Ashlekh on 17-01-2024
 # Reason - To serialize Home Page photos
+
 
 # Added by - Ashlekh on 17-01-2024
 # Reason - To serialize Mandir members
 class MandirMembersSerializer(serializers.ModelSerializer):
     class Meta:
         model = MandirMembers
-        fields = '__all__'
+        fields = "__all__"
+
+
 # End of code addition by - Ashlekh on 17-01-2024
 # Reason - To serializer Mandir members
+
 
 # Added by - Ashish Dewangan on 15-01-2024
 # Reason - To serialize contact us details
 class ContactUsDetailsSerializer(serializers.ModelSerializer):
     class Meta:
-        model=ContactUsDetails
-        fields='__all__'                   
+        model = ContactUsDetails
+        fields = "__all__"
+
+
 # End of code addition by - Ashish Dewangan on 15-01-2024
-# Reason - To serialize contact us details    
+# Reason - To serialize contact us details
+
 
 # Added by - Ashish Dewangan on 15-01-2024
 # Reason - To serialize contact us request
 class ContactUsRequestSerializer(serializers.ModelSerializer):
     class Meta:
-        model=ContactUsRequest
-        fields='__all__'                   
+        model = ContactUsRequest
+        fields = "__all__"
+
+
 # End of code addition by - Ashish Dewangan on 15-01-2024
-# Reason - To serialize contact us request         
-             
+# Reason - To serialize contact us request

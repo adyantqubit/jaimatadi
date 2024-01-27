@@ -1,46 +1,39 @@
-
-from django.urls import path,include
+from django.urls import path, include
 from .views import *
 
 # Added by - Ashish Dewangan on 11-01-2024
 # Reason - To specify url for api
 urlpatterns = [
-    path('get_all_details/',AllDetailsView.as_view()),
-    path('post_contact_us_request/',ContactUsRequestView.as_view()),
-
+    path("get_all_details/", AllDetailsView.as_view()),
+    path("post_contact_us_request/", ContactUsRequestView.as_view()),
     # Added by - Ashish Dewangan on 20-01-2024
     # Reason - Added url for getting contact details
-    path('get_contact_us_details/',ContactUsDetailsView.as_view()),
+    path("get_contact_us_details/", ContactUsDetailsView.as_view()),
     # End of code addition by - Ashish Dewangan on 20-01-2024
     # Reason - Added url for getting contact details
-
     # Added by - Ashish Dewangan on 20-01-2024
     # Reason - Added url for getting gallery contents
-    path('get_gallery_contents/',GalleryView.as_view()),
+    path("get_gallery_contents/", GalleryView.as_view()),
     # End of code addition by - Ashish Dewangan on 20-01-2024
     # Reason - Added url for getting gallery contents
-
     # Added by - Ashish Dewangan on 20-01-2024
     # Reason - Added url for getting about us details
-    path('get_about_us_details/',AboutUsDetailsView.as_view()),
+    path("get_about_us_details/", AboutUsDetailsView.as_view()),
     # End of code addition by - Ashish Dewangan on 20-01-2024
     # Reason - Added url for getting about us details
-
     # Added by - Ashish Dewangan on 20-01-2024
     # Reason - Added url for getting privacy policy details
-    path('get_privacy_policy_details/',PrivacyPolicyView.as_view()),
+    path("get_privacy_policy_details/", PrivacyPolicyView.as_view()),
     # End of code addition by - Ashish Dewangan on 20-01-2024
     # Reason - Added url for getting privacy policy details
-
     # Added by - Ashish Dewangan on 20-01-2024
     # Reason - Added url for getting terms and conditions details
-    path('get_terms_and_conditions_details/',TermsAndConditionsView.as_view()),
+    path("get_terms_and_conditions_details/", TermsAndConditionsView.as_view()),
     # End of code addition by - Ashish Dewangan on 20-01-2024
     # Reason - Added url for getting terms and conditions details
-
     # Added by - Ashish Dewangan on 20-01-2024
     # Reason - Added url for getting details of god
-    path('get_details_of_god/<detailId>',DetailsOfGodView.as_view()),
+    path("get_details_of_god/<detailId>", DetailsOfGodView.as_view()),
     # End of code addition by - Ashish Dewangan on 20-01-2024
     # Reason - Added url for getting details of god
 ]
