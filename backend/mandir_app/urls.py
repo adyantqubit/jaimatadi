@@ -36,6 +36,16 @@ urlpatterns = [
     path("get_details_of_god/<detailId>", DetailsOfGodView.as_view()),
     # End of code addition by - Ashish Dewangan on 20-01-2024
     # Reason - Added url for getting details of god
+    # Added by - Ashish Dewangan on 27-01-2024
+    # Reason - Added url to get jyot details
+    path("get_jyot_details/", JyotView.as_view()),
+    # End of code addition by - Ashish Dewangan on 27-01-2024
+    # Reason - Added url to get jyot details
+    # Added by - Ashish Dewangan on 27-01-2024
+    # Reason - Added url to post jyot request
+    path("post_jyot_request/", JyotView.as_view()),
+    # End of code addition by - Ashish Dewangan on 27-01-2024
+    # Reason - Added url to post jyot request
 ]
 # End of code addition by - Ashish Dewangan on 11-01-2024
 # Reason - To specify url for api

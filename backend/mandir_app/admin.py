@@ -418,3 +418,214 @@ class ContactUsRequestAdmin(admin.ModelAdmin):
 
 # End of code addition by - Ashish Dewangan on 15-01-2024
 # Reason - To register and design admin page for contact us request table
+
+
+# Added by - Ashish Dewangan on 24-01-2024
+# Reason - To register and design admin page for parv table
+def name(self):
+    return truncatechars(mark_safe(strip_tags(value=self.name)), 30)
+
+
+@admin.register(Parv)
+class ParvAdmin(admin.ModelAdmin):
+    list_display = ("action", name, "amount", "is_selected")
+    list_display_links = ("action",)
+
+    def __init__(self, model, admin_site):
+        self.request = None
+        super().__init__(model, admin_site)
+
+    def get_queryset(self, request):
+        self.request = request
+        return super().get_queryset(request)
+
+    def action(self, obj):
+        return format_html(
+            "<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='"
+            + settings.HTTP_METHOD
+            + self.request.get_host()
+            + "/admin/mandir_app/parv/"
+            + str(obj.id)
+            + "/change/'>View Details</a>"
+        )
+
+    action.allow_tags = True
+
+
+# End of code addition by - Ashish Dewangan on 24-01-2024
+# Reason - To register and design admin page for parv
+
+
+# Added by - Ashish Dewangan on 24-01-2024
+# Reason - To register and design admin page for jyot type
+def name(self):
+    return truncatechars(mark_safe(strip_tags(value=self.name)), 30)
+
+
+@admin.register(JyotType)
+class JyotTypeAdmin(admin.ModelAdmin):
+    list_display = ("action", name, "amount")
+    list_display_links = ("action",)
+
+    def __init__(self, model, admin_site):
+        self.request = None
+        super().__init__(model, admin_site)
+
+    def get_queryset(self, request):
+        self.request = request
+        return super().get_queryset(request)
+
+    def action(self, obj):
+        return format_html(
+            "<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='"
+            + settings.HTTP_METHOD
+            + self.request.get_host()
+            + "/admin/mandir_app/jyottype/"
+            + str(obj.id)
+            + "/change/'>View Details</a>"
+        )
+
+    action.allow_tags = True
+
+
+# End of code addition by - Ashish Dewangan on 24-01-2024
+# Reason - To register and design admin page - jyot type
+
+
+# Added by - Ashish Dewangan on 24-01-2024
+# Reason - To register and design admin page for jyot request
+def name(self):
+    return truncatechars(mark_safe(strip_tags(value=self.name)), 20)
+
+
+def parv(self):
+    return truncatechars(mark_safe(strip_tags(value=self.parv)), 20)
+
+
+def jyot_type(self):
+    return truncatechars(mark_safe(strip_tags(value=self.jyot_type)), 20)
+
+
+@admin.register(JyotRequest)
+class JyotRequestAdmin(admin.ModelAdmin):
+    list_display = (
+        "action",
+        "receipt_number",
+        "jyot_number",
+        name,
+        parv,
+        jyot_type,
+        "contact_number",
+        "amount",
+        "payment_status",
+        "date",
+    )
+    list_display_links = ("action",)
+    readonly_fields = (
+        "receipt_number",
+        "jyot_number",
+    )
+
+    def __init__(self, model, admin_site):
+        self.request = None
+        super().__init__(model, admin_site)
+
+    def get_queryset(self, request):
+        self.request = request
+        return super().get_queryset(request)
+
+    def action(self, obj):
+        return format_html(
+            "<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='"
+            + settings.HTTP_METHOD
+            + self.request.get_host()
+            + "/admin/mandir_app/jyotrequest/"
+            + str(obj.id)
+            + "/change/'>View Details</a>"
+        )
+
+    action.allow_tags = True
+
+    # def has_add_permission(self, request: HttpRequest) -> bool:
+    #     return False
+
+    def has_delete_permission(self, request: HttpRequest, obj: None = ...) -> bool:
+        return False
+
+
+# End of code addition by - Ashish Dewangan on 24-01-2024
+# Reason - To register and design admin page - jyot request
+
+
+# Added by - Ashish Dewangan on 25-01-2024
+# Reason - To register and design admin page for payment details
+def name(self):
+    return truncatechars(mark_safe(strip_tags(value=self.name)), 30)
+
+
+@admin.register(PaymentDetails)
+class PaymentDetailsAdmin(admin.ModelAdmin):
+    list_display = ("action", name, "contact_number", "scanner_image")
+    list_display_links = ("action",)
+
+    def __init__(self, model, admin_site):
+        self.request = None
+        super().__init__(model, admin_site)
+
+    def get_queryset(self, request):
+        self.request = request
+        return super().get_queryset(request)
+
+    def action(self, obj):
+        return format_html(
+            "<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='"
+            + settings.HTTP_METHOD
+            + self.request.get_host()
+            + "/admin/mandir_app/paymentdetails/"
+            + str(obj.id)
+            + "/change/'>View Details</a>"
+        )
+
+    action.allow_tags = True
+
+
+# End of code addition by - Ashish Dewangan on 25-01-2024
+# Reason - To register and design admin page for payment details
+
+
+# Added by - Ashish Dewangan on 25-01-2024
+# Reason - To register and design admin page for site configurations
+
+
+@admin.register(SiteConfiguration)
+class SiteConfigurationAdmin(admin.ModelAdmin):
+    list_display = ("action", "jyot_number")
+    list_display_links = ("action",)
+    readonly_fields = ("jyot_number",)
+
+    def has_add_permission(self, request):
+        return not SiteConfiguration.objects.exists()
+
+    def __init__(self, model, admin_site):
+        self.request = None
+        super().__init__(model, admin_site)
+
+    def get_queryset(self, request):
+        self.request = request
+        return super().get_queryset(request)
+
+    def action(self, obj):
+        return format_html(
+            "<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='"
+            + settings.HTTP_METHOD
+            + self.request.get_host()
+            + "/admin/mandir_app/siteconfiguration/"
+            + str(obj.id)
+            + "/change/'>View Details</a>"
+        )
+
+    action.allow_tags = True
+
+
+# End of code addition by - Ashish Dewangan on 25-01-2024
+# Reason - To register and design admin page for site configurations

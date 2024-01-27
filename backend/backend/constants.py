@@ -3,4 +3,5 @@
 constants = {
     "TRY_AGAIN_TEXT": "कृपया पुन: प्रयास करें",
     "CONTACTUS_REQUEST_SAVED_SUCCESSFULLY_TEXT": "सफलतापूर्वक जमा हो गया हैं",
+    "JYOT_REQUEST_SUBMITED_SUCCESSFULLY_TEXT":"सफलतापूर्वक जमा हो गया हैं",
 }

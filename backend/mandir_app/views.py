@@ -4,6 +4,7 @@ from .models import *
 from .serializers import *
 from rest_framework.response import Response
 from backend.constants import constants
+from datetime import datetime
 
 # Create your views here.
 
@@ -171,7 +172,8 @@ class ContactUsRequestView(APIView):
                     status=200,
                 )
         except Exception as e:
-            return Response({'error':constants.get('TRY_AGAIN_TEXT')},status=200)
+            return Response({"error": constants.get("TRY_AGAIN_TEXT")}, status=200)
+
 
 # End of code addition by - Ashish Dewangan on 18-01-2024
 # Reason - API to apply crud operation on ContactUsRequest
@@ -337,3 +339,78 @@ class DetailsOfGodView(APIView):
 
 # End of code addition by - Ashish Dewangan on 20-01-2024
 # Reason - Added API class for about god
+
+
+# Added by - Ashish Dewangan on 25-01-2024
+# Reason - Added API class for jyot
+class JyotView(APIView):
+    def get(self, request):
+        try:
+            parv = Parv.objects.filter(is_selected=True).first()
+            parvSerializer = ParvSerializer(parv)
+
+            jyotType = JyotType.objects.all().order_by("id")
+            jyotTypeSerializer = JyotTypeSerializer(jyotType, many=True)
+
+            paymentDetails = PaymentDetails.objects.first()
+            paymentDetailsSerializer = PaymentDetailsSerializer(paymentDetails)
+
+            return Response(
+                {
+                    "parv": parvSerializer.data if parvSerializer.data else None,
+                    "jyot_type": jyotTypeSerializer.data,
+                    "payment_details": paymentDetailsSerializer.data,
+                },
+                status=200,
+            )
+        except Exception as ee:
+            return Response({"error": constants.get("TRY_AGAIN_TEXT")}, status=200)
+
+    def post(self, request):
+        try:
+            data = {}
+            data["parv"] = request.data["parv"]
+            data["jyot_type"] = request.data["jyot_type"]
+            data["name"] = request.data["name"]
+            data["dob"] = request.data["dob"]
+            data["gender"] = request.data["gender"]
+            data["address"] = request.data["address"]
+            data["contact_number"] = request.data["contact_number"]
+            data["date"] = request.data["date"]
+            data["amount"] = request.data["amount"]
+            data["payment_status"] = request.data["payment_status"]
+
+            lastJyotRequest = JyotRequest.objects.last()
+
+            if lastJyotRequest != None:
+                lastReceiptNumber = lastJyotRequest.receipt_number
+                number = int(lastReceiptNumber[0:-6])
+                number = number + 1
+            else:
+                number = 1
+
+            data["receipt_number"] = (
+                str(number)
+                + str("{:02d}".format(datetime.now().month))
+                + str(datetime.now().year)
+            )
+            jyotRequestSerializer = JyotRequestSerializer(data=data)
+            try:
+                if jyotRequestSerializer.is_valid(raise_exception=True):
+                    jyotRequestSerializer.save()
+                    return Response(
+                        {
+                            "message": constants.get(
+                                "JYOT_REQUEST_SUBMITED_SUCCESSFULLY_TEXT"
+                            )
+                        },
+                        status=200,
+                    )
+            except Exception as e:
+                return Response({"error": constants.get("TRY_AGAIN_TEXT")}, status=200)
+        except Exception as ee:
+            return Response({"error": constants.get("TRY_AGAIN_TEXT")}, status=200)
+
+
+# End of code addition by - Ashish Dewangan on 25-01-2024
+# Reason - Added API class for jyot

@@ -144,3 +144,51 @@ class ContactUsRequestSerializer(serializers.ModelSerializer):
 
 # End of code addition by - Ashish Dewangan on 15-01-2024
 # Reason - To serialize contact us request
+
+
+# Added by - Ashish Dewangan on 25-01-2024
+# Reason - To serialize Parv
+class ParvSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Parv
+        fields = "__all__"
+
+
+# End of code addition by - Ashish Dewangan on 25-01-2024
+# Reason - To serialize Parv
+
+
+# Added by - Ashish Dewangan on 25-01-2024
+# Reason - To serialize Jyot Type
+class JyotTypeSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = JyotType
+        fields = "__all__"
+
+
+# End of code addition by - Ashish Dewangan on 25-01-2024
+# Reason - To serialize Jyot type
+
+
+# Added by - Ashish Dewangan on 25-01-2024
+# Reason - To serialize Jyot request
+class JyotRequestSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = JyotRequest
+        fields = "__all__"
+
+
+# End of code addition by - Ashish Dewangan on 25-01-2024
+# Reason - To serialize Jyot request
+
+
+# Added by - Ashish Dewangan on 25-01-2024
+# Reason - To serialize payment details
+class PaymentDetailsSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = PaymentDetails
+        fields = "__all__"
+
+
+# End of code addition by - Ashish Dewangan on 25-01-2024
+# Reason - To serialize payment details

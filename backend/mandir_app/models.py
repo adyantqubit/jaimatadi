@@ -1,5 +1,8 @@
+from collections.abc import Iterable
+from typing import Any
 from django.db import models
 from ckeditor.fields import RichTextField
+from django.db.models import Q
 
 # Create your models here.
 
@@ -42,6 +45,17 @@ class WebsiteContents(models.Model):
     # Reason : Need to add the max length for the home content
 
     description = RichTextField(null=True, blank=True)
+
+    # Added by - Ashish Dewangan on 24-01-2024
+    # Reason - To allow jyot number assignment to jyot request table
+    # Commented by - Ashish Dewangan on 25-01-2024
+    # Reason - Moved this column to site configuration table
+    # jyot_number = models.IntegerField(default=1)
+    # End of comment by - Ashish Dewangan on 25-01-2024
+    # Reason - Moved this column to site configuration table
+    # End of code addition by - Ashish Dewangan on 24-01-2024
+    # Reason - To allow jyot number assignment to jyot request table
+
     # End of code addition by - Ashlekh on 17-01-2024
     # Reason - To add home content and description
 
@@ -194,3 +208,136 @@ class ContactUsRequest(models.Model):
 
 # End of code addition by - Ashish Dewangan on 15-01-2024
 # Reason - To have model for storing contact us request
+
+
+# Added by - Ashish Dewangan on 25-01-2024
+# Reason - To have model for storing configurations of site
+class SiteConfiguration(models.Model):
+    jyot_number = models.IntegerField(default=1)
+
+
+# End of code addition by - Ashish Dewangan on 25-01-2024
+# Reason - To have model for storing configurations of site
+
+
+# Added by - Ashish Dewangan on 24-01-2024
+# Reason - To have model for storing parv details
+class Parv(models.Model):
+    name = models.CharField(max_length=50)
+    amount = models.DecimalField(max_digits=10, decimal_places=2)
+    is_selected = models.BooleanField(default=False)
+
+    def __str__(self) -> str:
+        return self.name
+
+    # Added by - Ashish Dewangan on 25-01-2024
+    # Reason - To send old value to save method
+    def __init__(self, *args, **kwargs):
+        super(Parv, self).__init__(*args, **kwargs)
+        self.old_is_selected = self.is_selected
+
+    # End of code addition by - Ashish Dewangan on 25-01-2024
+    # Reason - To send old value to save method
+
+    # Added by - Ashish Dewangan on 25-01-2024
+    # Reason - To make only one parv selectable and when a new parv is selected then reset jyot number counter
+    def save(self, *args, **kwargs):
+        if self.is_selected == True and self.old_is_selected == False:
+            Parv.objects.filter(is_selected=True and ~Q(id=self.id)).update(
+                is_selected=False
+            )
+
+            siteConfiguration = SiteConfiguration.objects.first()
+            if siteConfiguration:
+                siteConfiguration.jyot_number = 1
+                siteConfiguration.save()
+            else:
+                siteConfiguration = SiteConfiguration.objects.create(
+                    jyot_number=1,
+                )
+
+        super(Parv, self).save(*args, **kwargs)
+
+    # End of code addition by - Ashish Dewangan on 25-01-2024
+    # Reason - To make only one parv selectable and when a new parv is selected then reset jyot number counter
+
+
+# End of code addition by - Ashish Dewangan on 24-01-2024
+# Reason - To have model for storing parv details
+
+
+# Added by - Ashish Dewangan on 24-01-2024
+# Reason - To have model for storing jyot type
+class JyotType(models.Model):
+    name = models.CharField(max_length=50)
+    amount = models.DecimalField(max_digits=10, decimal_places=2)
+
+    def __str__(self) -> str:
+        return self.name
+
+
+# End of code addition by - Ashish Dewangan on 24-01-2024
+# Reason - To have model for storing jyot type
+
+# Added by - Ashish Dewangan on 24-01-2024
+# Reason - To have model for storing jyot request
+GENDER_CHOICES = (
+    ("Male", "Male"),
+    ("Female", "Female"),
+    ("Others", "Others"),
+)
+PAYMENT_STATUS = (
+    ("Pending", "Pending"),
+    ("Completed", "Completed"),
+    ("Failed", "Failed"),
+)
+
+
+class JyotRequest(models.Model):
+    jyot_number = models.IntegerField(null=True, blank=True, default=None)
+    receipt_number = models.CharField(max_length=50, null=True, blank=True)
+    parv = models.ForeignKey(to=Parv, null=True, on_delete=models.SET_NULL)
+    jyot_type = models.ForeignKey(to=JyotType, null=True, on_delete=models.SET_NULL)
+    name = models.CharField(max_length=50)
+    dob = models.DateTimeField()
+    gender = models.CharField(choices=GENDER_CHOICES, max_length=10)
+    address = models.TextField()
+    contact_number = models.CharField(max_length=10)
+    date = models.DateTimeField()
+    amount = models.DecimalField(max_digits=12, decimal_places=2)
+    payment_status = models.CharField(
+        max_length=10, choices=PAYMENT_STATUS, default="Pending"
+    )
+
+    def save(self, *args, **kwargs):
+        if self.payment_status == "Completed" and self.jyot_number == None:
+            siteConfiguration = SiteConfiguration.objects.first()
+            if siteConfiguration:
+                self.jyot_number = siteConfiguration.jyot_number
+                siteConfiguration.jyot_number = siteConfiguration.jyot_number + 1
+                siteConfiguration.save()
+            else:
+                self.jyot_number = 1
+                siteConfiguration = SiteConfiguration.objects.create(
+                    jyot_number=2,
+                )
+
+        super(JyotRequest, self).save(*args, **kwargs)
+
+
+# End of code addition by - Ashish Dewangan on 24-01-2024
+# Reason - To have model for storing jyot request
+
+
+# Added by - Ashish Dewangan on 25-01-2024
+# Reason - To have model for storing payment details
+class PaymentDetails(models.Model):
+    scanner_image = models.ImageField(upload_to="Images/Scanner/")
+    contact_number = models.CharField(max_length=10)
+    name = models.CharField(max_length=50, blank=True, null=True)
+    account_number = models.CharField(max_length=18, blank=True, null=True)
+    bank_name = models.CharField(max_length=50, blank=True, null=True)
+
+
+# End of code addition by - Ashish Dewangan on 25-01-2024
+# Reason - To have model for storing payment details
