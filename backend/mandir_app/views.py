@@ -384,15 +384,15 @@ class JyotView(APIView):
 
             if lastJyotRequest != None:
                 lastReceiptNumber = lastJyotRequest.receipt_number
-                number = int(lastReceiptNumber[0:-6])
+                number = int(lastReceiptNumber[6:])
                 number = number + 1
             else:
                 number = 1
 
             data["receipt_number"] = (
-                str(number)
-                + str("{:02d}".format(datetime.now().month))
+                str("{:02d}".format(datetime.now().month))
                 + str(datetime.now().year)
+                + str(number)
             )
             jyotRequestSerializer = JyotRequestSerializer(data=data)
             try:
@@ -414,3 +414,29 @@ class JyotView(APIView):
 
 # End of code addition by - Ashish Dewangan on 25-01-2024
 # Reason - Added API class for jyot
+
+
+# Added by - Ashish Dewangan on 27-01-2024
+# Reason - Added API class for jyot receipt
+class JyotReceiptView(APIView):
+    def get(self, request, jyotRequestId):
+        try:
+            jyotRequest = JyotRequest.objects.get(id=jyotRequestId)
+            jyotRequestSerializer = JyotRequestSerializer(jyotRequest)
+            return Response(
+                {
+                    "jyot_receipt": jyotRequestSerializer.data,
+                },
+                status=200,
+            )
+        except Exception as e:
+            return Response(
+                {
+                    "error": constants.get("JYOT_RECEIPT_NOT_FOUND"),
+                },
+                status=404,
+            )
+
+
+# End of addition by - Ashish Dewangan on 27-01-2024
+# Reason - Added API class for jyot receipt

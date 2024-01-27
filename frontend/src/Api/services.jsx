@@ -139,3 +139,20 @@ export const getDetailsOfGodApi = async (detailId) => {
  * End of code addition by - Ashish Dewangan on 20-01-2024
  * Reason - To get details of god from backend
  */
+
+/**
+ * Added by - Ashish Dewangan on 27-01-2024
+ * Reason - To get jyot receipt of a jyot request id
+ */
+export const getJyotReceiptApi = async (jyotRequestId) => {
+  const response = await API.get(`/get_jyot_receipt/${jyotRequestId}`, {
+    headers: {
+      "Content-Type": "application/json",
+    },
+  }).catch((err) => console.log(err));
+  return response ? response.data : {};
+};
+/**
+ * End of code addition by - Ashish Dewangan on 27-01-2024
+ * Reason - To get jyot receipt of a jyot request id
+ */

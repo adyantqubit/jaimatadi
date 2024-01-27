@@ -3,6 +3,7 @@ from typing import Any
 from django.db import models
 from ckeditor.fields import RichTextField
 from django.db.models import Q
+from datetime import datetime
 
 # Create your models here.
 
@@ -321,6 +322,26 @@ class JyotRequest(models.Model):
                 siteConfiguration = SiteConfiguration.objects.create(
                     jyot_number=2,
                 )
+
+        # Added by - Ashish Dewangan on 27-01-2024
+        # Reason - To generate recipt number if it is not generated
+        if self.receipt_number == None:
+            lastJyotRequest = JyotRequest.objects.last()
+
+            number = 1
+
+            if lastJyotRequest != None:
+                lastReceiptNumber = lastJyotRequest.receipt_number
+                number = int(lastReceiptNumber[6:])
+                number = number + 1
+
+            self.receipt_number = (
+                str("{:02d}".format(datetime.now().month))
+                + str(datetime.now().year)
+                + str(number)
+            )
+        # End of code addition by - Ashish Dewangan on 27-01-2024
+        # Reason - To generate recipt number if it is not generated
 
         super(JyotRequest, self).save(*args, **kwargs)
 

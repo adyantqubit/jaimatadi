@@ -11,6 +11,7 @@ import Home from "./pages/Home/Home";
 import Footer from "./components/Footer/Footer";
 import ContactUs from "./pages/ContactUs/ContactUs";
 import Jyot from "./pages/Jyot/Jyot";
+import JyotReceipt from "./pages/Receipt/JyotReceipt";
 
 function App() {
   return (
@@ -63,11 +64,17 @@ function App() {
         {/* End of addition by - Ashish Dewangan on 18-01-2024
         Reason - To have routes for contact us page */}
 
-         {/* Added by - Om Shrivastava on 25-01-24
+        {/* Added by - Om Shrivastava on 25-01-24
         Reason - To have routes for jyot page */}
         <Route path="/jyot" element={<Jyot />} />
         {/* End of addition by - Om Shrivastava on 25-01-24
         Reason - To have routes for jyot page */}
+
+        {/* Added by - Ashish Dewangan on 27-01-24
+        Reason - To have route for jyot receipt page */}
+        <Route path="/jyot_receipt" element={<JyotReceipt />} />
+        {/* End of addition by - Ashish Dewangan on 27-01-24
+        Reason - To have route for jyot receipt page */}
       </Routes>
       <Footer />
     </div>
