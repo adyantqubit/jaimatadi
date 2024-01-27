@@ -42,7 +42,6 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  /* width: 100%; */
 }
 
 .label {
@@ -54,7 +53,9 @@
 .value {
   font-size: var(--form-label-font-size);
   color: var(--form-label-font-color);
-  width: 60%;
+  width: 70%;
+  /* border-bottom: 1px solid rgb(88, 81, 81); */
+  margin-bottom: 10px;
 }
 
 .noContentFoundText {

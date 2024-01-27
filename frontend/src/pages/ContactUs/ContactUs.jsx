@@ -44,15 +44,21 @@ const ContactUs = () => {
   };
 
   return (
-    <div className={`${contactUsStyle.pageContainer}`}>
-      {" "}
-      <div className={`${contactUsStyle.title}`}>
-        {Constants.contactUsTitleText}
-      </div>
-      <div className={`${contactUsStyle.content} ${contactUsStyle.section}`}>
-        <ContactUsDetails contactUsDetails={contactUsDetails} />
-        <VerticalLine />
-        <ContactUsForm contactUsDetails={contactUsDetails} />
+    <div className={`${contactUsStyle.pageFrame}`}>
+      <div className={`${contactUsStyle.coloredBackground}`}>
+        <div className={`${contactUsStyle.pageContainer}`}>
+          {" "}
+          <div className={`${contactUsStyle.title}`}>
+            {Constants.contactUsTitleText}
+          </div>
+          <div
+            className={`${contactUsStyle.content} ${contactUsStyle.section}`}
+          >
+            <ContactUsDetails contactUsDetails={contactUsDetails} />
+            <VerticalLine />
+            <ContactUsForm contactUsDetails={contactUsDetails} />
+          </div>
+        </div>
       </div>
     </div>
   );

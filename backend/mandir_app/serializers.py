@@ -192,3 +192,33 @@ class PaymentDetailsSerializer(serializers.ModelSerializer):
 
 # End of code addition by - Ashish Dewangan on 25-01-2024
 # Reason - To serialize payment details
+
+
+# Added by - Ashish Dewangan on 27-01-2024
+# Reason - To serialize Jyot receipt
+class JyotReceiptSerializer(serializers.ModelSerializer):
+    parv_value = serializers.CharField(source="parv")
+    jyot_type_value = serializers.CharField(source="jyot_type")
+
+    class Meta:
+        model = JyotRequest
+        fields = [
+            "jyot_number",
+            "receipt_number",
+            "parv",
+            "parv_value",
+            "jyot_type",
+            "jyot_type_value",
+            "name",
+            "dob",
+            "gender",
+            "address",
+            "contact_number",
+            "date",
+            "amount",
+            "payment_status",
+        ]
+
+
+# End of code addition by - Ashish Dewangan on 27-01-2024
+# Reason - To serialize Jyot receipt

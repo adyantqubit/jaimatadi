@@ -3,6 +3,17 @@
  * Reason - To have styling of contact us page
  */
 
+.pageFrame {
+  background-image: url("../../../public/cantact_us_page.jpg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.coloredBackground {
+  background-color: rgba(256, 256, 256, 0.2);
+}
+
 .pageContainer {
   margin-left: var(--page-margin-left);
   margin-right: var(--page-margin-right);

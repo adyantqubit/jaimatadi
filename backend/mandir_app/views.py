@@ -422,10 +422,10 @@ class JyotReceiptView(APIView):
     def get(self, request, jyotRequestId):
         try:
             jyotRequest = JyotRequest.objects.get(id=jyotRequestId)
-            jyotRequestSerializer = JyotRequestSerializer(jyotRequest)
+            jyotReceiptSerializer = JyotReceiptSerializer(jyotRequest)
             return Response(
                 {
-                    "jyot_receipt": jyotRequestSerializer.data,
+                    "jyot_receipt": jyotReceiptSerializer.data,
                 },
                 status=200,
             )

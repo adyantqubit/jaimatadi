@@ -17,7 +17,8 @@ API.interceptors.request.use(
     return config;
   },
   (error) => {
-    Promise.reject(error);
+    // Promise.reject(error);
+    return error;
   }
 );
 
@@ -26,7 +27,8 @@ API.interceptors.response.use(
     return response;
   },
   (error) => {
-    Promise.reject(error);
+    // Promise.reject(error);
+    return error;
   }
 );
 
