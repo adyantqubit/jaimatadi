@@ -32,16 +32,17 @@
 }
 .buttonContainer {
   display: flex;
-  padding-left: 20%;
+  /* padding-left: 20%; */
 }
 .button {
-  margin-left: 15px;
+  /* margin-left: 15px; */
   padding: 5px 10px;
   background-color: brown;
   color: white;
   border: none;
   border-radius: 10px;
   font-size: 14px;
+  width: 30%;
 }
 .button:hover {
   background-color: rgb(185, 75, 75);

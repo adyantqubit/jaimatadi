@@ -3,7 +3,7 @@
  * Reason - To have jyot page
  */
 import { useEffect, useState } from "react";
-import { getContactUsDetailsApi } from "../../Api/services";
+import { getContactUsDetailsApi, getJyotDetailsApi } from "../../Api/services";
 
 import jyotStyle from "./Jyot.module.css";
 import Constants from "../../constants/Constants";
@@ -16,30 +16,36 @@ import ScannerContainer from "./ScannerContainer";
 const Jyot = () => {
   const [contactUsDetails, setContactUsDetails] = useState({});
 
-  const [currentDateTime, setCurrentDateTime] = useState(new Date());
+  const [paymentDetails, setPaymentDetails] = useState("");
 
   useEffect(() => {
-    // Update the currentDateTime state every second
-    const intervalId = setInterval(() => {
-      setCurrentDateTime(new Date());
-    }, 1000);
+    getJyotDetailsData();
+  }, []);
 
-    // Clean up the interval when the component unmounts
-    return () => clearInterval(intervalId);
-  }, []); // Empty dependency array means this effect runs once after the initial render
+  const getJyotDetailsData = async () => {
+    /**
+     * Addition by - Om Shrivastava on 27-01-24
+     * Reason - Called Jyot details API
+     */
+    const response = await getJyotDetailsApi();
+    /**
+     * End of Addition by - Om Shrivastava on 27-01-24
+     * Reason - Called Jyot details API
+     */
 
-  // Define your custom date and time format
-  const options = {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hour12: false, // 24-hour clock format
+    // if (response?.terms_and_conditions != null) {
+      setPaymentDetails(response?.payment_details);
+    // }
+
   };
 
-  const formattedDateTime = currentDateTime.toLocaleString(undefined, options);
+  const date = new Date();
+
+let day = date.getDate();
+let month = date.getMonth() + 1;
+let year = date.getFullYear();
+
+let currentDate = `${day}-${month}-${year}`;
 
   useEffect(() => {
     notificationObject.dismissAll();
@@ -59,9 +65,9 @@ const Jyot = () => {
     <div className={`${jyotStyle.pageContainer}`}>
       {" "}
       <div className={`${jyotStyle.title}`}>
-        <div className={`${jyotStyle.heading}`}> {Constants.jyotTitleText}</div>
+        <div className={`${jyotStyle.heading}`}> {Constants.JYOT_TITLE_TEXT}</div>
         <div className={`${jyotStyle.currentTimeData}`}>
-          {formattedDateTime}
+          {currentDate}
         </div>
       </div>
       <div className={`${jyotStyle.content} ${jyotStyle.section}`}>
@@ -69,7 +75,7 @@ const Jyot = () => {
         <VerticalLine />
         <JyotForm />
         <VerticalLine />
-        <ScannerContainer contactUsDetails={contactUsDetails} />
+        <ScannerContainer bankDetails={paymentDetails} />
       </div>
     </div>
   );

@@ -70,4 +70,7 @@ Reason - To have styling of scanner container
   End of code addition by - Ashish Dewangan on 22-01-2024
   Reason - To hide section on responsive
   */
+  .qrImage{
+width: 50vw;
+  }
 }

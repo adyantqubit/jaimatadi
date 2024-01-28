@@ -57,4 +57,11 @@
   .section {
     flex-direction: column;
   }
+  /* Addition by Om Shrivastava on 27-01-24
+  Reason : Need to remove this div section */
+  .currentTimeData{
+    display: none;
+  }
+  /* End of addition by Om Shrivastava on 27-01-24
+  Reason : Need to remove this div section */
 }

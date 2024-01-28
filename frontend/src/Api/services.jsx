@@ -156,3 +156,20 @@ export const getJyotReceiptApi = async (jyotRequestId) => {
  * End of code addition by - Ashish Dewangan on 27-01-2024
  * Reason - To get jyot receipt of a jyot request id
  */
+
+/**
+ * Added by - Om Shrivastava on 28-01-2024
+ * Reason - To get contact us details from backend
+ */
+export const getJyotDetailsApi = async () => {
+  const response = await API.get(`/get_jyot_details/`, {
+    headers: {
+      "Content-Type": "application/json",
+    },
+  }).catch((err) => console.log(err));
+  return response ? response.data : {};
+};
+/**
+ * End of code addition by - Om Shrivastava on 28-01-2024
+ * Reason - To get contact us details from backend
+ */

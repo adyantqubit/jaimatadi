@@ -23,19 +23,40 @@ const Constants = {
 
   // Addition by Om Shrivastava on 25-01-24
   // Reason : Add heading for jyot
-  jyotTitleText: "ज्योत",
-  parvText: " पर्व ",
-  accountText: " खाता संख्या ",
-  nameText: "नाम",
-  contactText: "नंबर",
-  addressText: "पता",
-  dobText: "जन्मतिथि",
-  genderText: "लिंग",
-  dateText: "तिथि",
-  rupeeText: "रुपया",
-  jyotNumberText: "ज्योत संख्या",
+  // Modification and addition by Om Shrivastava on 27-01-24
+  // Reason : Need to capitalize this const
+  // jyotTitleText: "ज्योत",
+  // parvText:" पर्व ",
+  // accountText:" खाता संख्या ",
+  // nameText: "नाम",
+  // contactText:"नंबर",
+  // addressText:"पता",
+  // dobText:"जन्मतिथि",
+  // genderText:"लिंग",
+  // dateText:"तिथि",
+  // rupeeText:"रुपया"
+  JYOT_TITLE_TEXT: "ज्योत",
+  PARV_TEXT:" पर्व ",
+  ACCOUNT_TEXT:" खाता संख्या ",
+  NAME_TEXT: "नाम",
+  CONTACT_TEXT:"नंबर",
+  ADDRESS_TEXT:"पता",
+  DOBTEXT:"जन्मतिथि",
+  GENDER_TEXT:"लिंग",
+  DATE_TEXT:"तिथि",
+  RUPEE_TEXT:"राशि",
+
+  MALE_TEXT : "पुरुष",
+  FEMALE_TEXT : "महिला",
+  OTHER_TEXT : "अन्य",
+  SUBMIT_TEXT : "दर्ज करें",
+  
+
+  // End of Modification and addition by Om Shrivastava on 27-01-24
+  // Reason : Need to capitalize this const
 
   // End of Addition by Om Shrivastava on 25-01-24
   // Reason : Add heading for jyot
+
 };
 export default Constants;

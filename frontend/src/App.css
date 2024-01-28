@@ -11,12 +11,12 @@ Reason - To specify global css styling
   Reason : Set the margin top functionality */
   /* --page-margin-top: 10vh; */
   --page-margin-top: 7vh;
-  /* End of Modification and addition by Om Shrivastava on 25-01-24
+/* End of Modification and addition by Om Shrivastava on 25-01-24
   Reason : Set the margin top functionality  */
   --page-margin-bottom: 0;
-  --page-padding-top: 2vh;
+  --page-padding-top: 0.5vh;
   --page-padding-bottom: 2vh;
-  --page-min-height: 86vh;
+  --page-min-height: 82vh;
 
   --page-title-font-size: 24px;
   --page-title-font-color: black;
@@ -66,7 +66,13 @@ Reason - To specify global css styling
   Added by - Ashish Dewangan on 18-01-2024
   Reason - To add style for form labels
   */
-  --form-label-font-size: 14px;
+  /* Modidfication and addition by Om Shrivastava on 27-01-24
+  Reason : Need to decrese the font size  */
+  /* --form-label-font-size: 14px; */
+  --form-label-font-size: 13px;
+  /* End of Modidfication and addition by Om Shrivastava on 27-01-24
+  Reason : Need to decrese the font size  */
+
   --form-label-font-color: black;
   --form-label-font-weight: bold;
   /**
@@ -80,6 +86,13 @@ Reason - To specify global css styling
 
   --vertical-line-thickness: 2px;
   --vertical-line-background-color: #e6e6e8;
+}
+
+.Collapsible__trigger{
+  background-color: #ffc107;
+  padding: 1%;
+  font-size: 15px;
+  font-weight: bold;
 }
 
 @media screen and (max-width: 720px) {
@@ -145,14 +158,16 @@ Reason - To specify global css styling
     background-color: #f2f2f6 !important;
     border-radius: 0 !important;
     width: 50vw;
+
   }
-  .ant-drawer-content-wrapper {
+  .ant-drawer-content-wrapper{
     width: 70vw !important;
   }
 
   .ant-drawer-title {
     color: #fff;
     width: 50vw;
+
   }
 
   .ant-drawer-body {
@@ -163,7 +178,9 @@ Reason - To specify global css styling
     text-align: center;
     /* width: calc(100vw -55px); */
     width: 70vw;
+  
   }
+  
 }
 /* End of code addition by - Ashlekh on 13-01-2024
    Reason - For styling of hamburger in header */

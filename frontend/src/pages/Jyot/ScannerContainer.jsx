@@ -7,25 +7,27 @@ import scannerContainerStyle from "./ScannerContainer.module.css";
 import Constants from "../../constants/Constants";
 import { MdEmail } from "react-icons/md";
 import { BsFillTelephoneFill } from "react-icons/bs";
+import config from "../../Api/config";
 
 const ScannerContainer = (props) => {
+  console.log(props.bankDetails)
   return (
     <div className={`${scannerContainerStyle.contactUsDetailsContainer}`}>
       <div className={`${scannerContainerStyle.qrDataConatainer}`}>
         <div>
           <img
             className={`${scannerContainerStyle.qrImage}`}
-            src="https://qrcg-free-editor.qr-code-generator.com/main/assets/images/websiteQRCode_noFrame.png"
+            src={config.baseURL + props.bankDetails.scanner_image}
             alt=""
           />
         </div>
 
         <div className={`${scannerContainerStyle.dataContainer}`}>
           <div className={`${scannerContainerStyle.row1}`}>
-            {Constants.nameText}
+          {Constants.NAME_TEXT}
           </div>
           <div className={`${scannerContainerStyle.row2}`}> - </div>
-          <div className={`${scannerContainerStyle.row3}`}> {"ईशान "} </div>
+          <div className={`${scannerContainerStyle.row3}`}> {props.bankDetails.name}</div>
         </div>
 
         <div className={`${scannerContainerStyle.dataContainer}`}>
@@ -33,12 +35,15 @@ const ScannerContainer = (props) => {
             {Constants.contactUsTitleText}
           </div>
           <div className={`${scannerContainerStyle.row2}`}> - </div>
-          <div className={`${scannerContainerStyle.row3}`}> 91234567832 </div>
+          <div className={`${scannerContainerStyle.row3}`}> 
+          {props.bankDetails.contact_number}
+          
+           </div>
         </div>
 
         <div className={`${scannerContainerStyle.dataContainer}`}>
           <div className={`${scannerContainerStyle.row1}`}>
-            {Constants.accountText}
+            {Constants.ACCOUNT_TEXT}
           </div>
           <div className={`${scannerContainerStyle.row2}`}> - </div>
           <div className={`${scannerContainerStyle.row3}`}>

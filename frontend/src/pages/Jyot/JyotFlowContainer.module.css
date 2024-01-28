@@ -11,6 +11,18 @@ Reason - To have styling of jyot flow component
   width: 23vw;
   height: auto;
 }
+
+/* Addition by Om Shrivastava on 27-01-24
+Reason : When the lappi view then this div is not show */
+.parentCollapse{
+    display: none;
+    padding-top: 3%;
+}
+.imageContainer{
+    display: block;
+}
+/* End of addition by Om Shrivastava on 27-01-24
+Reason : When the lappi view then this div is not show */
 .contentTitle {
   font-size: var(--page-content-title-font-size) !important;
   color: var(--page-content-title-font-color) !important;
@@ -39,4 +51,23 @@ Reason - To have styling of jyot flow component
   .hideOnResponsive {
     display: none;
   }
+  /* Addition by Om Shrivastava on 27-01-24
+Reason : When the lappi view then this div is not show */
+.parentCollapse{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 0%;
+    
+}
+
+.imageContainer{
+    display: none;
+}
+.image{
+    width: 65vw;
+}
+
+/* End of addition by Om Shrivastava on 27-01-24
+Reason : When the lappi view then this div is not show */
 }
