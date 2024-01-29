@@ -5,25 +5,33 @@ Reason - To specify global css styling
 @import url("externalLibrariesStyles.css");
 
 :root {
-  --page-margin-left: 30px;
-  --page-margin-right: 30px;
+  --page-margin-left: 2cm;
+  --page-margin-right: 2cm;
   /* Modification and addition by Om Shrivastava on 25-01-24
   Reason : Set the margin top functionality */
   /* --page-margin-top: 10vh; */
   --page-margin-top: 7vh;
-/* End of Modification and addition by Om Shrivastava on 25-01-24
+  /* End of Modification and addition by Om Shrivastava on 25-01-24
   Reason : Set the margin top functionality  */
   --page-margin-bottom: 0;
-  --page-padding-top: 0.5vh;
+  --page-padding-top: 0.4vh;
   --page-padding-bottom: 2vh;
-  --page-min-height: 82vh;
+  --page-min-height: 86vh;
 
-  --page-title-font-size: 24px;
+  --page-title-font-size: 22.5px;
   --page-title-font-color: black;
   --page-title-font-weight: bold;
   --page-title-text-align: center;
-
-  --page-subTitle-font-size: 20px;
+  /**
+  Added by - Ashish Dewangan on 29-01-2024
+  Reason - To have bottom margin on title
+  **/
+  --page-title-margin-bottom: 10px;
+  /**
+  End of code addition by - Ashish Dewangan on 29-01-2024
+  Reason - To have bottom margin on title
+  **/
+  --page-subTitle-font-size: 18px;
   --page-subTitle-font-color: black;
   --page-subTitle-font-weight: bold;
   --page-subTitle-text-align: left;
@@ -88,7 +96,7 @@ Reason - To specify global css styling
   --vertical-line-background-color: #e6e6e8;
 }
 
-.Collapsible__trigger{
+.Collapsible__trigger {
   background-color: #ffc107;
   padding: 1%;
   font-size: 15px;
@@ -158,16 +166,14 @@ Reason - To specify global css styling
     background-color: #f2f2f6 !important;
     border-radius: 0 !important;
     width: 50vw;
-
   }
-  .ant-drawer-content-wrapper{
+  .ant-drawer-content-wrapper {
     width: 70vw !important;
   }
 
   .ant-drawer-title {
     color: #fff;
     width: 50vw;
-
   }
 
   .ant-drawer-body {
@@ -179,9 +185,7 @@ Reason - To specify global css styling
     text-align: left;
     /* width: calc(100vw -55px); */
     width: 70vw;
-  
   }
-  
 }
 /* End of code addition by - Ashlekh on 13-01-2024
    Reason - For styling of hamburger in header */

@@ -12,6 +12,17 @@
   /* width: 100%; */
 }
 
+/**
+Added by - Ashish Dewangan on 29-01-2024
+Reason - To give bottom margin globally
+**/
+.container {
+  margin-bottom: var(--bottom-margin-between-contents);
+}
+/**
+End of code addition by - Ashish Dewangan on 29-01-2024
+Reason - To give bottom margin globally
+**/
 .godsPhotoSubContainer {
   /* height: auto; */
   /* max-height: 100%; */

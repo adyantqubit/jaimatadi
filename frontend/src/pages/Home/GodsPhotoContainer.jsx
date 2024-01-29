@@ -41,7 +41,6 @@ const GodsPhotoContainer = (props) => {
     },
   };
 
-  
   const [godDetails, setGodDetails] = useState([]);
 
   // useEffect(() => {
@@ -58,7 +57,15 @@ const GodsPhotoContainer = (props) => {
 
   return (
     // <div className={`${godsPhotoContainerStyle.godsPhotoContainer}`}>
-    <div>
+    /**
+     * Modified by - Ashish Dewangan on 29-01-2024
+     * Reason - To give the div a container class for styling
+     */
+    // <div>
+    <div className={`${godsPhotoContainerStyle.container}`}>
+      {/* Modified by - Ashish Dewangan on 29-01-2024
+     Reason - To give the div a container class for styling */}
+
       {/* <Carousel
         cols={5}
         rows={1}

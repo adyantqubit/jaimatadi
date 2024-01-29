@@ -26,6 +26,15 @@
   color: var(--page-title-font-color);
   font-weight: var(--page-title-font-weight);
   text-align: var(--page-title-text-align);
+  /**
+  Added by - Ashish Dewangan on 29-01-2024
+  Reason - To have bottom margin for title
+  **/
+  margin-bottom: var(--page-title-margin-bottom);
+  /**
+  End of code addition by - Ashish Dewangan on 29-01-2024
+  Reason - To have bottom margin for title
+  **/
 }
 
 .content {

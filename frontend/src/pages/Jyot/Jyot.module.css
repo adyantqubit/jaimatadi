@@ -21,6 +21,15 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  /**
+  Added by - Ashish Dewangan on 29-01-2024
+  Reason - To have bottom margin for title
+  **/
+  margin-bottom: var(--page-title-margin-bottom);
+  /**
+  End of code addition by - Ashish Dewangan on 29-01-2024
+  Reason - To have bottom margin for title
+  **/
 }
 .heading {
   margin: auto;
@@ -59,7 +68,7 @@
   }
   /* Addition by Om Shrivastava on 27-01-24
   Reason : Need to remove this div section */
-  .currentTimeData{
+  .currentTimeData {
     display: none;
   }
   /* End of addition by Om Shrivastava on 27-01-24

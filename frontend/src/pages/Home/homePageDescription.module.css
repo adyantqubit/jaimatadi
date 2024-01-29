@@ -10,6 +10,15 @@
 
   /* margin-left: var(--page-content-margin-left);
   margin-right: var(--page-content-margin-right); */
+  /**
+  Added by - Ashish Dewangan on 29-01-2024
+  Reason - To provide bottom margin globally
+  **/
+  margin-bottom: var(--bottom-margin-between-contents);
+  /**
+  End of code addition by - Ashish Dewangan on 29-01-2024
+  Reason - To provide bottom margin globally
+  **/
 }
 
 .noContentFoundText {
