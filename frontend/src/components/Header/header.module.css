@@ -14,7 +14,8 @@
   /* border: 2px solid black; */
   /* height: 10vh; */
   height: 7vh;
-  background: linear-gradient(to right, #ffde59, #ff914d);
+  /* background: linear-gradient(to right, #ffde59, #ff914d); */
+  background: linear-gradient(to right, #f0e78c, #febe10);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -59,7 +60,7 @@
   font-weight: bold;
   color: white;
   /*font-size: 26px */
-  font-size: 22px;
+  font-size: 20px;
   text-decoration: none;
 }
 
@@ -108,22 +109,37 @@
 .navigationSubContainer1 {
   display: flex;
   flex-direction: row;
-  width: 40%;
+  width: 33%;
   justify-content: space-between;
+  /* padding-right: 5%; */
+  padding-left: 3.9%;
 }
 .navigationSubContainer2 {
   display: flex;
   flex-direction: row;
-  width: 15%;
+  width: 20%;
+  gap: 30px;
   justify-content: space-around;
 }
 /* End of code addition by - Ashlekh on 25-01-2024
    Reason -  To fix spacing between modules*/
 
+.subContainer1 {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: 100%;
+}
+
+/* .subContainer2{
+  display: flex;
+  flex-direction: row;
+} */
+
 @media screen and (max-width: 960px) {
   .mainHeaderContainer {
     display: flex;
-    height: 9vh;
+    height: 6vh;
   }
 
   .navigationContainer {
@@ -132,7 +148,7 @@
 
   .logo {
     /* width: 9svh; */
-    height: 9vh;
+    height: 6vh;
   }
 
   .button {
@@ -161,6 +177,12 @@
   }
   .link {
     text-decoration: none;
+  }
+  .navigationSubContainer1 {
+    display: none;
+  }
+  .navigationSubContainer2 {
+    display: none;
   }
 }
 
@@ -199,12 +221,12 @@
   .logo {
     /* height: 9vh; */
     /* margin-left: 20px; */
-    padding-left: 20px;
+    padding-left: 10px;
     height: 6vh;
   }
 
   .li {
-    margin-bottom: 5vh;
+    margin-bottom: 4.7vh;
   }
 
   .hamburgerDrawer {

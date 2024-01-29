@@ -57,7 +57,10 @@ const MandirMembers = (props) => {
           //     <p className={`${mandirMembersStyle.memberDesignation}`}>{mandirMember.description}</p>
           // </div>
           // <Carousel.Item key={index}>
-          <div className={`${mandirMembersStyle.mandirMembersContainer}`}>
+          <div
+            className={`${mandirMembersStyle.mandirMembersContainer}`}
+            // style={{backgroundColor:`rgb(${index},${index},${index})`}}
+          >
             <div className={`${mandirMembersStyle.mandirMembersSubContainer}`}>
               <img
                 className={`${mandirMembersStyle.memberImage}`}

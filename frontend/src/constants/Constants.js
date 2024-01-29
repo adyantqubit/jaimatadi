@@ -59,6 +59,14 @@ const Constants = {
 
   // End of Addition by Om Shrivastava on 25-01-24
   // Reason : Add heading for jyot
-
+  // Added by - Ashlekh on 25-01-2024
+  // Reason - Volunteer & receipt values
+  volunteerTitleText: "वॉलंटियर",
+  volunteerSubTitleText: "शीघ्र आने वाला है",
+  volunteerContact: "संपर्क करें",
+  receiptSubTitleText: "कृपया रसीद प्राप्त करने के लिए मोबाइल नंबर दर्ज करें",
+  receiptMobileNumber: "मोबाइल नंबर :",
+  // End of code addition by - Ashlekh on 25-01-2024
+  // Reason - Volunteer & Receipt values
 };
 export default Constants;

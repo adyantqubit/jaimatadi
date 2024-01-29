@@ -43,9 +43,13 @@
 }
 
 .textName {
+  margin-top: 7px;
   text-align: center;
   font-weight: bold;
   word-break: break-all;
+  font-size: 14px;
+  margin-bottom: 0px !important;
+  width: 80%;
   /* border: 1px solid black; */
 }
 

@@ -41,26 +41,24 @@ const Header = () => {
   return (
     <div>
       <div className={`${style.mainHeaderContainer} `}>
-        <div className={`${style.logoContainer} `}>
-          <div>
-            {logo?.length > 0 ? (
-              <Link to="">
-                <img
-                  src={config.baseURL + logo}
-                  alt=""
-                  className={`${style.logo}`}
-                />
-                {/* {console.log("aaaaaaaaaaaaaaa", (config.baseUrl) + logo)}
-                                {console.log("bbbbbbbbbbbbbbb", (config.apiBaseURL))} */}
-              </Link>
-            ) : (
-              ""
-            )}
+        {/* Added by - Ashlekh on 27-01-2024
+        Reason - To keep logo in and home jyot gallery about contact in one div */}
+        <div className={`${style.subContainer1}`}>
+          <div className={`${style.logoContainer} `}>
+            <div>
+              {logo?.length > 0 ? (
+                <Link to="">
+                  <img
+                    src={config.baseURL + logo}
+                    alt=""
+                    className={`${style.logo}`}
+                  />
+                </Link>
+              ) : (
+                ""
+              )}
+            </div>
           </div>
-        </div>
-        <div className={`${style.navigationContainer}`} id="navigationLink">
-          {/* Code added by - Ashlekh on 24-01-2024
-          Reason - To have home jyot gallery about contact in one div */}
           <div className={`${style.navigationSubContainer1}`}>
             <Link to="/" className={`${style.navigation} `}>
               होम
@@ -68,13 +66,6 @@ const Header = () => {
             <Link to="/jyot" className={`${style.navigation} `}>
               ज्योत
             </Link>
-            {/* Commented by - Ashlekh on 24-01-2024
-          Reason - To remove aarti section */}
-            {/* <Link to="" className={`${style.navigation} `}>
-            आरती
-          </Link> */}
-            {/* End of comment by - Ashlekh on 24-01-2024
-          Reason - To remove aarti section */}
             <Link to="/gallery" className={`${style.navigation} `}>
               गैलरी
             </Link>
@@ -85,22 +76,70 @@ const Header = () => {
               संपर्क करें
             </Link>
           </div>
-          {/* End of code addition by - Ashlekh on 24-01-2024
-          Reason - To have home jyot gallery about contact in one div */}
-          {/* Added by - Ashlekh on 24-01-2024
-          Reason - To have volunteer receipt in one div */}
+        </div>
+        {/* End of code addition by - Ashlekh on 27-01-2024
+        Reason - To keep logo in and home jyot gallery about contact in one div */}
+
+        {/* Added by - Ashlekh on 27-01-2024
+        Reason - To keep volunteer receipt in one div */}
+        <div className={`${style.subContainer2}`} id="navigationLink">
           <div className={`${style.navigationSubContainer2}`}>
-            <Link to="/" className={`${style.navigation} `}>
+            <Link to="/volunteer" className={`${style.navigation} `}>
               वॉलंटियर
             </Link>
-            <Link to="/" className={`${style.navigation} `}>
+            <Link to="/receipt" className={`${style.navigation} `}>
               रिसिप्ट
             </Link>
           </div>
-          {/* End of code addition by - Ashlekh on 24-01-2024
-          Reason - To have volunteer receipt in one div */}
         </div>
-
+        {/* End of code addition by - Ashlekh on 27-01-2024
+        Reason - To keep volunteer receipt in one div */}
+        {/* Code commented by - Ashlekh on 27-01-2024
+        Reason - To fix header design */}
+        {/* <div className={`${style.navigationContainer}`} id="navigationLink"> */}
+        {/* Code added by - Ashlekh on 24-01-2024
+          Reason - To have home jyot gallery about contact in one div */}
+        {/* <div className={`${style.navigationSubContainer1}`}>
+            <Link to="/" className={`${style.navigation} `}>
+              होम
+            </Link>
+            <Link to="" className={`${style.navigation} `}>
+              ज्योत
+            </Link> */}
+        {/* Commented by - Ashlekh on 24-01-2024
+          Reason - To remove aarti section */}
+        {/* <Link to="" className={`${style.navigation} `}>
+            आरती
+          </Link> */}
+        {/* End of comment by - Ashlekh on 24-01-2024
+          Reason - To remove aarti section */}
+        {/* <Link to="/gallery" className={`${style.navigation} `}>
+              गैलरी
+            </Link>
+            <Link to="/about_us" className={`${style.navigation} `}>
+              परिचय
+            </Link>
+            <Link to="/contact_us" className={`${style.navigation} `}>
+              संपर्क करें
+            </Link>
+          </div> */}
+        {/* End of code addition by - Ashlekh on 24-01-2024
+          Reason - To have home jyot gallery about contact in one div */}
+        {/* Added by - Ashlekh on 24-01-2024
+          Reason - To have volunteer receipt in one div */}
+        {/* <div className={`${style.navigationSubContainer2}`}>
+            <Link to="/volunteer" className={`${style.navigation} `}>
+              वॉलंटियर
+            </Link>
+            <Link to="/receipt" className={`${style.navigation} `}>
+              रिसिप्ट
+            </Link>
+          </div> */}
+        {/* End of code addition by - Ashlekh on 24-01-2024
+          Reason - To have volunteer receipt in one div */}
+        {/* </div> */}
+        {/* End of comment by - Ashlekh on 27-01-2024
+        Reason - To fix header design */}
         <div className={`${style.iconContainer} `}>
           {/* <GiHamburgerMenu onClick={drawerMenu} className={`${style.button}`} /> */}
           <GiHamburgerMenu
@@ -127,19 +166,12 @@ const Header = () => {
           <li className={style.li}>
             <Link onClick={closeDrawer} to="/" className={style.link}>
               होम
-            </Link>
+            </Link> <hr style={{color: "black"}}/>
           </li>
           <li className={style.li}>
-            {/* Modification and addition by Om Shrivastava on 25-01-24
-          Reason : Set the navigation path */}
-            {/* <Link onClick={closeDrawer} to="" className={style.link}>
-              ज्योत
-            </Link> */}
             <Link onClick={closeDrawer} to="/jyot" className={style.link}>
               ज्योत
-            </Link>
-            {/* End of modification and addition by Om Shrivastava on 25-01-24
-          Reason : Set the navigation path */}
+            </Link> <hr style={{color: "black"}}/>
           </li>
           {/* Commented by - Ashlekh on 24-01-2024
           Reason - to remove aarti section */}
@@ -153,27 +185,27 @@ const Header = () => {
           <li className={style.li}>
             <Link onClick={closeDrawer} to="/gallery" className={style.link}>
               गैलरी
-            </Link>
+            </Link> <hr style={{color: "black"}}/>
           </li>
           <li className={style.li}>
             <Link onClick={closeDrawer} to="/about_us" className={style.link}>
               परिचय
-            </Link>
+            </Link> <hr style={{color: "black"}}/>
           </li>
           <li className={style.li}>
             <Link onClick={closeDrawer} to="/contact_us" className={style.link}>
               संपर्क करें
-            </Link>
+            </Link> <hr style={{color: "black"}}/>
           </li>
           <li className={style.li}>
-            <Link onClick={closeDrawer} to="" className={style.link}>
+            <Link onClick={closeDrawer} to="/volunteer" className={style.link}>
               वॉलंटियर
-            </Link>
+            </Link> <hr style={{color: "black"}}/>
           </li>
           <li className={style.li}>
-            <Link onClick={closeDrawer} to="" className={style.link}>
+            <Link onClick={closeDrawer} to="/receipt" className={style.link}>
               रिसिप्ट
-            </Link>
+            </Link> <hr style={{color: "black"}}/>
           </li>
         </ul>
       </Drawer>

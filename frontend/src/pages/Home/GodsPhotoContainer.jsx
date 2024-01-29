@@ -36,8 +36,8 @@ const GodsPhotoContainer = (props) => {
     },
     mobile: {
       breakpoint: { max: 720, min: 0 },
-      items: 4,
-      slidesToSlide: 4,
+      items: 3,
+      slidesToSlide: 3,
     },
   };
 
@@ -82,7 +82,7 @@ const GodsPhotoContainer = (props) => {
                 alt=""
               />
             </Link>
-            <br />
+            {/* <br /> */}
             <p className={`${godsPhotoContainerStyle.textName}`}>{god.name}</p>
           </div>
           // </Carousel.Item>

@@ -1,4 +1,4 @@
-.container{
+.container {
   /* margin-bottom: 30px; */
   margin-bottom: 3%;
 }
@@ -14,7 +14,6 @@
   /* height: 46.5vh; */
   /* margin-bottom: 10%; */
 }
-
 
 .mandirMembersSubContainer {
   height: 335px;
@@ -37,6 +36,7 @@
   height: 170px;
   border-radius: 50% 50%;
   align-self: center;
+  /* border: 1px solid red; */
 }
 /* .memberImage:hover{
   border: 2px solid red;
@@ -52,6 +52,7 @@
 
 .memberDesignation {
   text-align: center;
+  /* word-wrap: break-word; */
   word-break: break-all;
   font-weight: bold;
 }

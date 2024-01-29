@@ -1,0 +1,101 @@
+/**
+ * Created by - Ashlekh on 26-01-2024
+ * Reason - For styling in receipt section
+ */
+.pageContainer {
+  margin-left: var(--page-margin-left);
+  margin-right: var(--page-margin-right);
+  margin-top: var(--page-margin-top);
+  margin-bottom: var(--page-margin-bottom);
+  padding-top: var(--page-padding-top);
+  padding-bottom: var(--page-padding-bottom);
+  min-height: var(--page-min-height);
+}
+
+.title {
+  font-size: var(--page-title-font-size);
+  color: var(--page-title-font-color);
+  font-weight: var(--page-title-font-weight);
+  text-align: var(--page-title-text-align);
+  padding-bottom: 10px;
+}
+
+.subTitleText {
+  text-align: center;
+  /* font-weight: bold; */
+  font-size: 18px;
+  padding-bottom: 10px;
+}
+/* .inputMobileNumber {
+  text-align: center;
+  font-weight: bold;
+} */
+
+.inputHolder {
+  display: flex;
+  /* align-items: flex-start; */
+  /* flex-wrap: wrap; */
+  /* width: 50%; */
+  /* margin: 15px; */
+  justify-content: center;
+  /* align-items: center; */
+  /* border: 1px solid red; */
+}
+.label {
+  font-size: var(--form-label-font-size);
+  color: var(--form-label-font-color);
+  font-weight: var(--form-label-font-weight);
+  width: 6%;
+}
+.inputWithError {
+  /* width: 60%; */
+  width: 20%;
+  display: flex;
+  flex-direction: column;
+}
+.inputBox {
+  padding: 5px 10px;
+  outline: none;
+}
+
+.buttonContainer {
+  padding-top: 10px;
+  display: flex;
+  justify-content: center;
+}
+.button {
+  padding: 5px 10px;
+  background-color: brown;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.button:hover {
+  background-color: rgb(185, 75, 75);
+}
+
+@media screen and (max-width: 720px) {
+  .inputHolder {
+    width: 80%;
+    justify-content: space-evenly;
+    /* align-items: center;  */
+    gap: 10px;
+  }
+
+  .label {
+    width: auto;
+  }
+
+  .inputWithError {
+    width: 60%;
+  }
+
+  .buttonContainer {
+    /* width: 100%;  */
+  }
+
+  .button {
+    /* width: 100%;  */
+  }
+}

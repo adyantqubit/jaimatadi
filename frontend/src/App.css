@@ -175,7 +175,8 @@ Reason - To specify global css styling
     color: #fff;
     height: calc(100vh - 55px);
     font-size: 3vh;
-    text-align: center;
+    /* text-align: center; */
+    text-align: left;
     /* width: calc(100vw -55px); */
     width: 70vw;
   

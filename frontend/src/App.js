@@ -12,6 +12,9 @@ import Footer from "./components/Footer/Footer";
 import ContactUs from "./pages/ContactUs/ContactUs";
 import Jyot from "./pages/Jyot/Jyot";
 import JyotReceipt from "./pages/Receipt/JyotReceipt";
+import Volunteer from "./pages/Volunteer/Volunteer";
+import Receipt from "./pages/JyotReceiptHistory/JyotReceiptHistory";
+import JyotReceiptHistory from "./pages/JyotReceiptHistory/JyotReceiptHistory";
 
 function App() {
   return (
@@ -75,6 +78,18 @@ function App() {
         <Route path="/jyot_receipt" element={<JyotReceipt />} />
         {/* End of addition by - Ashish Dewangan on 27-01-24
         Reason - To have route for jyot receipt page */}
+
+        {/* Added by - Ashlekh on 25-01-2024
+        Reason - To have route for volunteer page */}
+        <Route path="/volunteer" element={<Volunteer />} />
+        {/* End of code addition by - Ashlekh on 25-01-2024
+        Reason - To have route for volunteer page */}
+
+        {/* Added by - Ashlekh on 26-01-2024
+        Reason - To have route for receipt page */}
+        <Route path="/receipt" element={<JyotReceiptHistory />} />
+        {/* End of code addition by - Ashlekh on 26-01-2024
+        Reason - To have route for receipt page */}
       </Routes>
       <Footer />
     </div>
