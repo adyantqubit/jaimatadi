@@ -316,9 +316,19 @@ class JyotRequest(models.Model):
     dob = models.CharField(null=True,blank=True,verbose_name="Age",max_length=10,)
     # End of Modification and addition by Om Shrivastava on 28-01-24
     # Reason : Change this field date to char 
+    # Modification and addition by Om Shrivastava on 28-01-24
+    # Reason : Change this field date to char 
+    # gender = models.CharField(choices=GENDER_CHOICES, max_length=10)
+    gender = models.CharField(max_length=10,null=True,blank=True,)
+    # Modification and addition by Om Shrivastava on 28-01-24
+    # Reason : Change this field date to char 
+    # Modification and addition by Om Shrivastava on 29-01-24
+    # Reason : Need to remove mandatory this field
+    # address = models.TextField()
+    address = models.TextField(null=True,blank=True)
+    # End of Modification and addition by Om Shrivastava on 29-01-24
+    # Reason : Need to remove mandatory this field
 
-    gender = models.CharField(choices=GENDER_CHOICES, max_length=10)
-    address = models.TextField()
     contact_number = models.CharField(max_length=10)
     # Commented by Om Shrivastava on 29-01-24
     # Reason : No need to show this field
