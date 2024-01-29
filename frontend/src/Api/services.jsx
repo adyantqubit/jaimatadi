@@ -173,3 +173,24 @@ export const getJyotDetailsApi = async () => {
  * End of code addition by - Om Shrivastava on 28-01-2024
  * Reason - To get contact us details from backend
  */
+
+/**
+ * Added by - Om Shrivastava on 28-01-2024
+ * Reason - To post contact us request to backend
+ */
+export const postJyotRequestApi = async (contactUsRequestData) => {
+  const response = await API.post(
+    `/post_jyot_request/`,
+    contactUsRequestData,
+    {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    }
+  ).catch((err) => console.log(err));
+  return response ? response.data : {};
+};
+/**
+ * End of code addition by - Om Shrivastava on 28-01-2024
+ * Reason - To post contact us request to backend
+ */

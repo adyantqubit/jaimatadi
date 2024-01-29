@@ -50,6 +50,8 @@ const Constants = {
   FEMALE_TEXT : "महिला",
   OTHER_TEXT : "अन्य",
   SUBMIT_TEXT : "दर्ज करें",
+  JYOTTYPE_TEXT : 'ज्योत प्रकार',
+  AGE_TEXT : 'आयु'
   
 
   // End of Modification and addition by Om Shrivastava on 27-01-24

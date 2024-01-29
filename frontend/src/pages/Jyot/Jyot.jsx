@@ -18,6 +18,9 @@ const Jyot = () => {
 
   const [paymentDetails, setPaymentDetails] = useState("");
 
+  const [jyotTypeDetails, setJyotTypeDetails] = useState([]);
+  const [parvDetails, setParvDetails] = useState("");
+
   useEffect(() => {
     getJyotDetailsData();
   }, []);
@@ -35,9 +38,17 @@ const Jyot = () => {
 
     // if (response?.terms_and_conditions != null) {
       setPaymentDetails(response?.payment_details);
+      // Addition by Om Shrivastava on 28-01-24
+      // Reason : Need to set the parv and jyot details
+      setJyotTypeDetails(response?.jyot_type);
+      setParvDetails(response?.parv);
+      // End of Addition by Om Shrivastava on 28-01-24
+      // Reason : Need to set the parv and jyot details
+
     // }
 
   };
+  console.log(jyotTypeDetails, parvDetails)
 
   const date = new Date();
 
@@ -73,7 +84,14 @@ let currentDate = `${day}-${month}-${year}`;
       <div className={`${jyotStyle.content} ${jyotStyle.section}`}>
         <JyotFlowContainer contactUsDetails={contactUsDetails} />
         <VerticalLine />
-        <JyotForm />
+        <JyotForm 
+        // Addition by Om Shrivastava on 28-01-24
+        // Reason : Need to send the parv and jyot type details
+        parvData = {parvDetails} 
+        jyotData = {jyotTypeDetails}
+        // End of addition by Om Shrivastava on 28-01-24
+        // Reason : Need to send the parv and jyot type details
+        />
         <VerticalLine />
         <ScannerContainer bankDetails={paymentDetails} />
       </div>

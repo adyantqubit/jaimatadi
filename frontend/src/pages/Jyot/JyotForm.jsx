@@ -11,8 +11,29 @@ import Constants from "../../constants/Constants";
 import { useEffect, useState } from "react";
 
 const JyotForm = (props) => {
+  console.log(props.parvData, props.jyotData)
 
-  
+  // console.log(props.jyotData[0]?.id)
+
+  // console.log(props.jyotData)
+  const [selectedJyotTypeOption, setSelectedJyotTypeOption] = useState(
+    props.jyotData[0]?.id
+  ); // Initial selected option
+  // console.log(selectedJyotTypeOption,'use')
+
+  const handleJyotOptionChange = (event) => {
+    setSelectedJyotTypeOption(event.target.value);
+  };
+  // console.log(handleJyotOptionChange,'onchange use')
+
+  var selectedJyotOptionData = props.jyotData.find(
+    (option) => parseInt(option.id) === parseInt(selectedJyotTypeOption)
+  );
+
+  useEffect(() => {
+    setSelectedJyotTypeOption(props.jyotData[0]?.id);
+  }, [props.jyotData[0]?.id]);
+
   const formik = useFormik({
     initialValues: {
       name: "",
@@ -40,7 +61,6 @@ const JyotForm = (props) => {
     }),
   });
   // console.log(props);
-
 
   async function submitContactUsRequest(values) {
     const requestData = {
@@ -74,55 +94,40 @@ const JyotForm = (props) => {
             {Constants.PARV_TEXT}
           </label>
           <div className={jyotFormStyle.inputWithError}>
-            <select className={jyotFormStyle.inputBox} name="" id="">
-              <option selected value="">
-                पर्व 1
-              </option>
-            </select>
+            <input
+              type="text"
+              name="name"
+              {...formik.getFieldProps("name")}
+              maxLength={50}
+              className={jyotFormStyle.inputBox}
+              value={props.parvData.name}
+            />
             {formik.touched.name && formik.errors.name ? (
               <span style={{ color: "red" }}>{formik.errors.name}</span>
             ) : null}
           </div>
         </div>
 
-        <div
-          className={jyotFormStyle.inputHolder}
-          // style={{ border: "1px solid red" }}
-        >
-          <div
-            className={jyotFormStyle.label}
-            style={{ width:'50%' }}
-          >
-            <input type="radio" id="age1" name="age" value="30" /> <label for="age1"> Ghrit Jyoti Kalash </label>
-          </div>
-          <div
-            className={jyotFormStyle.label}
-            style={{ width:'50%' }}
-          >
-            <input type="radio" id="age1" name="age" value="30" /> <label for="age1"> Tail Jyoti Kalash</label>
-          </div>
-          
-          {/* <div
-            className={jyotFormStyle.label}
-            style={{ border: "1px solid yellow" }}
-          >
-            <input type="radio" id="age1" name="age" value="30" />
-            <label for="age1"> 0 - 30</label>
-          </div> */}
+        <div className={jyotFormStyle.inputHolder}>
+          <label className={jyotFormStyle.label}>
+            <span style={{ color: "red" }}>* </span>
+            {Constants.JYOTTYPE_TEXT}
+          </label>
 
-          {/* <div
-            className={jyotFormStyle.inputWithError}
-            style={{ border: "1px solid green" }}
-          >
-            <select className={jyotFormStyle.inputBox} name="" id="">
-              <option selected value="">
-                पर्व766 1
-              </option>
-            </select>
-            {formik.touched.name && formik.errors.name ? (
-              <span style={{ color: "red" }}>{formik.errors.name}</span>
-            ) : null}
-          </div> */}
+          <div className={jyotFormStyle.label} style={{width:'60%',display:'flex',flexWrap:'wrap' }}>
+            {props.jyotData.map((option) => (
+              <div key={option.id} style={{ paddingLeft:'2%' }}>
+                <input
+                  type="radio"
+                  value={option.id}
+                  checked={parseInt(selectedJyotTypeOption) === option.id}
+                  onChange={handleJyotOptionChange}
+                /> <span style={{marginBottom:'4%'}}>
+                  {option.name.charAt(0).toUpperCase() + option.name.slice(1)}
+                  </span>
+              </div>
+            ))}
+          </div>
         </div>
 
         <div className={jyotFormStyle.inputHolder}>
@@ -147,7 +152,7 @@ const JyotForm = (props) => {
         <div className={jyotFormStyle.inputHolder}>
           <label className={jyotFormStyle.label}>
             <span style={{ color: "red" }}>* </span>
-            {Constants.DOBTEXT}
+            {Constants.AGE_TEXT}
           </label>
           <div className={jyotFormStyle.inputWithError}>
             <input
@@ -168,37 +173,19 @@ const JyotForm = (props) => {
             <span style={{ color: "red" }}>* </span>
             {Constants.GENDER_TEXT}
           </label>
-          {/* <div className={jyotFormStyle.inputWithError}>
-            <input
-              type="text"
-              name="name"
-              {...formik.getFieldProps("name")}
-              maxLength={50}
-              className={jyotFormStyle.inputBox}
-            />
-            {formik.touched.name && formik.errors.name ? (
-              <span style={{ color: "red" }}>{formik.errors.name}</span>
-            ) : null}
-          </div> */}
-          <div
-            className={jyotFormStyle.label}
-            style={{ width:'17%' }}
-          >
-            <input type="radio" id="age1" name="age" value="30" /> <label for="age1"> {Constants.MALE_TEXT} </label>
-          </div>
-          <div
-            className={jyotFormStyle.label}
-            style={{ width:'17%' }}
-          >
-            <input type="radio" id="age1" name="age" value="30" /> <label for="age1">{Constants.FEMALE_TEXT} </label>
-          </div>
-          <div
-            className={jyotFormStyle.label}
-            style={{ width:'17%' }}
-          >
-            <input type="radio" id="age1" name="age" value="30" /> <label for="age1"> {Constants.OTHER_TEXT} </label>
-          </div>
 
+          <div className={jyotFormStyle.label} style={{ width: "17%" }}>
+            <input type="radio" id="age1" name="age" value="30" />{" "}
+            <label for="age1"> {Constants.MALE_TEXT} </label>
+          </div>
+          <div className={jyotFormStyle.label} style={{ width: "17%" }}>
+            <input type="radio" id="age1" name="age" value="30" />{" "}
+            <label for="age1">{Constants.FEMALE_TEXT} </label>
+          </div>
+          <div className={jyotFormStyle.label} style={{ width: "17%" }}>
+            <input type="radio" id="age1" name="age" value="30" />{" "}
+            <label for="age1"> {Constants.OTHER_TEXT} </label>
+          </div>
         </div>
 
         <div className={jyotFormStyle.inputHolder}>
@@ -248,18 +235,24 @@ const JyotForm = (props) => {
             {Constants.DATE_TEXT}
           </label>
           <div className={jyotFormStyle.inputWithError}>
+            <div style={{display:'flex',flexDirection:'row'}}>
             <input
               name="contact_number"
               id="contact_number"
               pattern="[1-9]{1}[0-9]{9}"
               {...formik.getFieldProps("contact_number")}
+              value={props.parvData.fromDate}
+              // className={jyotFormStyle.inputBox}
+            />
+            <input
+              name="contact_number"
+              id="contact_number"
+              pattern="[1-9]{1}[0-9]{9}"
+              {...formik.getFieldProps("contact_number")}
+              value={props.parvData.endDate}
               className={jyotFormStyle.inputBox}
             />
-            {formik.touched.contact_number && formik.errors.contact_number ? (
-              <span style={{ color: "red" }}>
-                {formik.errors.contact_number}
-              </span>
-            ) : null}
+            </div>
           </div>
         </div>
 
@@ -275,6 +268,9 @@ const JyotForm = (props) => {
               {...formik.getFieldProps("name")}
               maxLength={50}
               className={jyotFormStyle.inputBox}
+              value={
+                selectedJyotOptionData ? selectedJyotOptionData.amount : "N/A"
+              }
             />
             {formik.touched.name && formik.errors.name ? (
               <span style={{ color: "red" }}>{formik.errors.name}</span>
@@ -282,52 +278,76 @@ const JyotForm = (props) => {
           </div>
         </div>
 
-        <div style={{display:'flex',justifyContent:'center',}}>
+        <div style={{ display: "flex", justifyContent: "center" }}>
           {/* <label
             className={jyotFormStyle.label}
             style={{ width: "100%", fontSize: "12px" }}
           > */}
-            <div style={{ color: "black",fontWeight:'bold' }}>
+          <div style={{ color: "black", fontWeight: "bold" }}>
             कृपया भुगतान के बाद पुष्टि करें :-
-            </div>
+          </div>
           {/* </label> */}
         </div>
-        <div className={jyotFormStyle.buttonContainer} style={{paddingTop:'2%',display:'flex',justifyContent:'center'}}>
-          <button className={jyotFormStyle.button} style={{width:'30%'}} type="submit">
+        <div
+          className={jyotFormStyle.buttonContainer}
+          style={{
+            paddingTop: "2%",
+            display: "flex",
+            justifyContent: "center",
+          }}
+        >
+          <button
+            className={jyotFormStyle.button}
+            style={{ width: "30%" }}
+            type="submit"
+          >
             {Constants.SUBMIT_TEXT}
           </button>
         </div>
 
         {/* <div className={jyotFormStyle.inputHolder}> */}
-          <label
-            className={jyotFormStyle.label}
-            style={{ width: "100%", fontSize: "12px",fontWeight:'500',color: "red" }}
-          >
-            <span style={{ color: "#ffc107" }}>• </span>
-            मंदिर निजाम सरका रच्या काळा त अस्थि त्वात हो ते
-          </label>
-         
-          <label
-            className={jyotFormStyle.label}
-            style={{ width: "100%", fontSize: "12px",fontWeight:'500',color: "red" }}
-          >
-            <span style={{ color: "#ffc107" }}>• </span>
-            पूजा-याच्या भांडणातून सार्वजनिक शांतता भंग होण्या चा धोका असल्या
-            मुळे निजाम
-          </label>
-       
-          <label
-            className={jyotFormStyle.label}
-            style={{ width: "100%", fontSize: "12px",fontWeight:'500',color: "red" }}
-          >
-            <span style={{ color: "#ffc107" }}>• </span>
-            सरकारने मंदिर व्यवस्थापनासाठी १९०९ साली आपल्या ताब्या त घेतले..
-          </label>
+        <label
+          className={jyotFormStyle.label}
+          style={{
+            width: "100%",
+            fontSize: "12px",
+            fontWeight: "500",
+            color: "red",
+          }}
+        >
+          <span style={{ color: "#ffc107" }}>• </span>
+          मंदिर निजाम सरका रच्या काळा त अस्थि त्वात हो ते
+        </label>
+
+        <label
+          className={jyotFormStyle.label}
+          style={{
+            width: "100%",
+            fontSize: "12px",
+            fontWeight: "500",
+            color: "red",
+          }}
+        >
+          <span style={{ color: "#ffc107" }}>• </span>
+          पूजा-याच्या भांडणातून सार्वजनिक शांतता भंग होण्या चा धोका असल्या मुळे
+          निजाम
+        </label>
+
+        <label
+          className={jyotFormStyle.label}
+          style={{
+            width: "100%",
+            fontSize: "12px",
+            fontWeight: "500",
+            color: "red",
+          }}
+        >
+          <span style={{ color: "#ffc107" }}>• </span>
+          सरकारने मंदिर व्यवस्थापनासाठी १९०९ साली आपल्या ताब्या त घेतले..
+        </label>
 
         <br />
-       
       </form>
-      
     </div>
   );
 };

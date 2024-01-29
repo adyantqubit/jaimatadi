@@ -225,7 +225,17 @@ class SiteConfiguration(models.Model):
 # Reason - To have model for storing parv details
 class Parv(models.Model):
     name = models.CharField(max_length=50)
-    amount = models.DecimalField(max_digits=10, decimal_places=2)
+    # Commented by Om Shrivastava on 28-01-24
+    # Reason : As per discussion with Preeti mam no need to add this field 
+    # amount = models.DecimalField(max_digits=10, decimal_places=2)
+    # End of Commented by Om Shrivastava on 28-01-24
+    # Reason : As per discussion with Preeti mam no need to add this field 
+    # Addition by Om Shrivastava on 28-01-24
+    # Reason : Need to add two date field
+    fromDate = models.DateTimeField(null=True)
+    endDate = models.DateTimeField(null=True)
+    # End of Addition by Om Shrivastava on 28-01-24
+    # Reason : Need to add two date field
     is_selected = models.BooleanField(default=False)
 
     def __str__(self) -> str:
@@ -300,12 +310,28 @@ class JyotRequest(models.Model):
     parv = models.ForeignKey(to=Parv, null=True, on_delete=models.SET_NULL)
     jyot_type = models.ForeignKey(to=JyotType, null=True, on_delete=models.SET_NULL)
     name = models.CharField(max_length=50)
-    dob = models.DateTimeField()
+    # Modification and addition by Om Shrivastava on 28-01-24
+    # Reason : Change this field date to char 
+    # dob = models.DateTimeField()
+    dob = models.CharField(null=True,blank=True,verbose_name="Age",max_length=10,)
+    # End of Modification and addition by Om Shrivastava on 28-01-24
+    # Reason : Change this field date to char 
+
     gender = models.CharField(choices=GENDER_CHOICES, max_length=10)
     address = models.TextField()
     contact_number = models.CharField(max_length=10)
-    date = models.DateTimeField()
+    # Commented by Om Shrivastava on 29-01-24
+    # Reason : No need to show this field
+    # date = models.DateTimeField()
+    # End of commented by Om Shrivastava on 29-01-24
+    # Reason : No need to show this field
     amount = models.DecimalField(max_digits=12, decimal_places=2)
+    # Addition by Om Shrivastava on 28-01-24
+    # Reason : Need to add two date field
+    fromDate = models.DateTimeField(null=True)
+    endDate = models.DateTimeField(null=True)
+    # End of Addition by Om Shrivastava on 28-01-24
+    # Reason : Need to add two date field
     payment_status = models.CharField(
         max_length=10, choices=PAYMENT_STATUS, default="Pending"
     )
@@ -356,8 +382,19 @@ class PaymentDetails(models.Model):
     scanner_image = models.ImageField(upload_to="Images/Scanner/")
     contact_number = models.CharField(max_length=10)
     name = models.CharField(max_length=50, blank=True, null=True)
-    account_number = models.CharField(max_length=18, blank=True, null=True)
-    bank_name = models.CharField(max_length=50, blank=True, null=True)
+    # Commented by Om Shrivastava on 28-01-24
+    # Reason : As per discussiton with preeti mam no need to show the account number 
+    # account_number = models.CharField(max_length=18, blank=True, null=True)
+    # End of commented by Om Shrivastava on 28-01-24
+    # Reason : As per discussiton with preeti mam no need to show the account number
+    bank_name = models.CharField(max_length=50, blank=True, null=True
+                                #  Addition by Om Shrivastava on 28-01-24
+                                #  Reason : Need to change the this field name 
+                                ,verbose_name="UPI Id"
+                                #  End of Addition by Om Shrivastava on 28-01-24
+                                #  Reason : Need to change the this field name
+                                 )
+   
 
 
 # End of code addition by - Ashish Dewangan on 25-01-2024

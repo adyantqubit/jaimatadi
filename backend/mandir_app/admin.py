@@ -428,7 +428,18 @@ def name(self):
 
 @admin.register(Parv)
 class ParvAdmin(admin.ModelAdmin):
-    list_display = ("action", name, "amount", "is_selected")
+    list_display = ("action", name, 
+                    # Commented by Om Shrivastava on 28-01-24
+                    # Reason : Do not show this field 
+                    # "amount", 
+                    # End of Commented by Om Shrivastava on 28-01-24
+                    # Reason : Do not show this field 
+                    # Addition by Om Shrivastava on 28-01-24
+                    # Reason : Need to display this field
+                    "fromDate","endDate",
+                    # End of Addition by Om Shrivastava on 28-01-24
+                    # Reason : Need to display this field
+                    "is_selected")
     list_display_links = ("action",)
 
     def __init__(self, model, admin_site):
@@ -491,6 +502,13 @@ class JyotTypeAdmin(admin.ModelAdmin):
 # End of code addition by - Ashish Dewangan on 24-01-2024
 # Reason - To register and design admin page - jyot type
 
+# Addition by Om Shrivastava on 22-01-24
+# Reason : Restrict the link when its greater than 5
+    def has_add_permission(self, request):
+        return not JyotType.objects.count() >= 5
+
+# End of Addition by Om Shrivastava on 22-01-24
+# Reason : Restrict the link when its greater than 5
 
 # Added by - Ashish Dewangan on 24-01-2024
 # Reason - To register and design admin page for jyot request
@@ -518,7 +536,11 @@ class JyotRequestAdmin(admin.ModelAdmin):
         "contact_number",
         "amount",
         "payment_status",
-        "date",
+        # Commented by Om Shrivastava on 28-01-24
+        # Reason : Need to remove this field
+        # "date",
+        # Commented by Om Shrivastava on 28-01-24
+        # Reason : Need to remove this field
     )
     list_display_links = ("action",)
     readonly_fields = (
@@ -565,7 +587,13 @@ def name(self):
 
 @admin.register(PaymentDetails)
 class PaymentDetailsAdmin(admin.ModelAdmin):
-    list_display = ("action", name, "contact_number", "scanner_image")
+    list_display = ("action", name, "contact_number", "scanner_image"
+                    # Addition by Om Shrivastava on 28-01-24
+                    # Reason : Need to display this field
+                    ,"bank_name",
+                    # End of Addition by Om Shrivastava on 28-01-24
+                    # Reason : Need to display this field
+                    )
     list_display_links = ("action",)
 
     def __init__(self, model, admin_site):
