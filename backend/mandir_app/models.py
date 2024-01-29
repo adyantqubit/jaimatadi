@@ -311,21 +311,30 @@ class JyotRequest(models.Model):
     jyot_type = models.ForeignKey(to=JyotType, null=True, on_delete=models.SET_NULL)
     name = models.CharField(max_length=50)
     # Modification and addition by Om Shrivastava on 28-01-24
-    # Reason : Change this field date to char 
+    # Reason : Change this field date to char
     # dob = models.DateTimeField()
-    dob = models.CharField(null=True,blank=True,verbose_name="Age",max_length=10,)
+    dob = models.CharField(
+        null=True,
+        blank=True,
+        verbose_name="Age",
+        max_length=10,
+    )
     # End of Modification and addition by Om Shrivastava on 28-01-24
-    # Reason : Change this field date to char 
+    # Reason : Change this field date to char
     # Modification and addition by Om Shrivastava on 28-01-24
-    # Reason : Change this field date to char 
+    # Reason : Change this field date to char
     # gender = models.CharField(choices=GENDER_CHOICES, max_length=10)
-    gender = models.CharField(max_length=10,null=True,blank=True,)
+    gender = models.CharField(
+        max_length=10,
+        null=True,
+        blank=True,
+    )
     # Modification and addition by Om Shrivastava on 28-01-24
-    # Reason : Change this field date to char 
+    # Reason : Change this field date to char
     # Modification and addition by Om Shrivastava on 29-01-24
     # Reason : Need to remove mandatory this field
     # address = models.TextField()
-    address = models.TextField(null=True,blank=True)
+    address = models.TextField(null=True, blank=True)
     # End of Modification and addition by Om Shrivastava on 29-01-24
     # Reason : Need to remove mandatory this field
 
@@ -393,18 +402,21 @@ class PaymentDetails(models.Model):
     contact_number = models.CharField(max_length=10)
     name = models.CharField(max_length=50, blank=True, null=True)
     # Commented by Om Shrivastava on 28-01-24
-    # Reason : As per discussiton with preeti mam no need to show the account number 
+    # Reason : As per discussiton with preeti mam no need to show the account number
     # account_number = models.CharField(max_length=18, blank=True, null=True)
     # End of commented by Om Shrivastava on 28-01-24
     # Reason : As per discussiton with preeti mam no need to show the account number
-    bank_name = models.CharField(max_length=50, blank=True, null=True
-                                #  Addition by Om Shrivastava on 28-01-24
-                                #  Reason : Need to change the this field name 
-                                ,verbose_name="UPI Id"
-                                #  End of Addition by Om Shrivastava on 28-01-24
-                                #  Reason : Need to change the this field name
-                                 )
-   
+    bank_name = models.CharField(
+        max_length=50,
+        blank=True,
+        null=True
+        #  Addition by Om Shrivastava on 28-01-24
+        #  Reason : Need to change the this field name
+        ,
+        verbose_name="UPI Id"
+        #  End of Addition by Om Shrivastava on 28-01-24
+        #  Reason : Need to change the this field name
+    )
 
 
 # End of code addition by - Ashish Dewangan on 25-01-2024

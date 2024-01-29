@@ -376,10 +376,17 @@ class JyotView(APIView):
             data["gender"] = request.data["gender"]
             data["address"] = request.data["address"]
             data["contact_number"] = request.data["contact_number"]
-            data["date"] = request.data["date"]
+            # Modification and addition by Om Shrivastava on 29-01-24
+            # Reason : No need to show this field
+            # data["date"] = request.data["date"]
+            # End of Modification and addition by Om Shrivastava on 29-01-24
+            # Reason : No need to show this field
             data["amount"] = request.data["amount"]
-            data["payment_status"] = request.data["payment_status"]
-
+            # Modification and addition by Om Shrivastava on 29-01-24
+            # Reason : No need to show this field
+            # data["payment_status"] = request.data["payment_status"]
+            # End of Modification and addition by Om Shrivastava on 29-01-24
+            # Reason : No need to show this field
             lastJyotRequest = JyotRequest.objects.last()
 
             if lastJyotRequest != None:

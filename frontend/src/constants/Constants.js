@@ -49,7 +49,12 @@ const Constants = {
   MALE_TEXT : "पुरुष",
   FEMALE_TEXT : "महिला",
   OTHER_TEXT : "अन्य",
-  SUBMIT_TEXT : "दर्ज करें",
+  // Modification and addition by Om Shrivastava on 29-04-24
+  // Reason : Need to change the text
+  // SUBMIT_TEXT : "दर्ज करें",
+  SUBMIT_TEXT : "सबमिट करें",
+  // End of Modification and addition by Om Shrivastava on 29-04-24
+  // Reason : Need to change the text
   JYOTTYPE_TEXT : 'ज्योत प्रकार',
   AGE_TEXT : 'आयु',
   

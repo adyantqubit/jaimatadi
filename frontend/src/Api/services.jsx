@@ -159,7 +159,7 @@ export const getJyotReceiptApi = async (jyotRequestId) => {
 
 /**
  * Added by - Om Shrivastava on 28-01-2024
- * Reason - To get contact us details from backend
+ * Reason - To get jyot details from backend
  */
 export const getJyotDetailsApi = async () => {
   const response = await API.get(`/get_jyot_details/`, {
@@ -171,12 +171,12 @@ export const getJyotDetailsApi = async () => {
 };
 /**
  * End of code addition by - Om Shrivastava on 28-01-2024
- * Reason - To get contact us details from backend
+ * Reason - To get jyot details from backend
  */
 
 /**
  * Added by - Om Shrivastava on 28-01-2024
- * Reason - To post contact us request to backend
+ * Reason - To post jyot details to backend
  */
 export const postJyotRequestApi = async (contactUsRequestData) => {
   const response = await API.post(
@@ -192,5 +192,5 @@ export const postJyotRequestApi = async (contactUsRequestData) => {
 };
 /**
  * End of code addition by - Om Shrivastava on 28-01-2024
- * Reason - To post contact us request to backend
+ * Reason - To post jyot details to backend
  */
