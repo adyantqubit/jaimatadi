@@ -454,3 +454,53 @@ class JyotReceiptView(APIView):
 
 # End of addition by - Ashish Dewangan on 27-01-2024
 # Reason - Added API class for jyot receipt
+
+# Added by - Ashlekh on 29-01-2024
+# Reason - API claas for jyot receipt history
+class JyotReceiptHistoryView(APIView):
+    def get(self, request, mobileNumber):
+        try:
+            jyotReceiptHistory = JyotRequest.objects.filter(contact_number=mobileNumber).order_by("-id")
+            jyotReceiptHistorySerializer = JyotReceiptSerializer(jyotReceiptHistory, many=True)
+            return Response(
+                {
+                    "jyot_receipt_history": jyotReceiptHistorySerializer.data
+                },
+                status=200,
+            )
+        except Exception as e:
+            print("error", e)
+            return Response(
+                {
+                    "error": "Not Found",
+                }, status=404
+            )
+
+
+
+
+        # jyotReceiptHistory = JyotRequest.objects.all().order_by("-id")
+        # # jyotReceiptHistory = JyotRequest.objects.filter(contact_number=mobileNumber).order_by("-id")
+        # jyotReceiptHistorySerializer = JyotReceiptSerializer(jyotReceiptHistory, many=True)
+        # return Response(
+        #     {
+        #         "jyot_receipt_history": jyotReceiptHistorySerializer.data,
+        #     },
+        #     status=200,
+        # )
+    
+    # def post(self, request):
+    #     jyotRequestSerializer = JyotRequestSerializer(data=request.data)
+    #     try:
+    #         if jyotRequestSerializer.is_valid(raise_exception=True):
+    #             jyotRequestSerializer.save()
+    #             return Response(
+    #                 {
+    #                     "message": "Jyot request saved successfully.",
+    #                 },
+    #                 status=200
+    #             )
+    #     except Exception as e:
+    #         return Response({"error": "An error occurred. Please try again."}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+# End of code addition by - Ashlekh on 29-01-2024
+# Reason - API class for jyot receipt history

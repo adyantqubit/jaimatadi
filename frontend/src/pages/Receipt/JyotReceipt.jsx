@@ -89,7 +89,7 @@ const JyotReceipt = () => {
             <div className={`${jyotReceiptStyle.value}`}>
               :
               {jyotReceipt.jyot_number != null ? (
-                jyotReceipt.jyot_number
+                <span>{" "}{jyotReceipt.jyot_number}</span>
               ) : (
                 <span style={{ paddingLeft: "13%" }}>-</span>
               )}
@@ -102,7 +102,7 @@ const JyotReceipt = () => {
             <div className={`${jyotReceiptStyle.value}`}>
               :
               {jyotReceipt?.parv_value != "" ? (
-                jyotReceipt?.parv_value
+                <span>{" "}{jyotReceipt?.parv_value}</span>
               ) : (
                 <span style={{ paddingLeft: "13%" }}>-</span>
               )}
@@ -115,7 +115,7 @@ const JyotReceipt = () => {
             <div className={`${jyotReceiptStyle.value}`}>
               :
               {jyotReceipt?.jyot_kalash_type != "" ? (
-                jyotReceipt?.jyot_type_value
+                <span>{" "}{jyotReceipt?.jyot_type_value}</span>
               ) : (
                 <span style={{ paddingLeft: "13%" }}>-</span>
               )}
@@ -128,7 +128,7 @@ const JyotReceipt = () => {
             <div className={`${jyotReceiptStyle.value}`}>
               :
               {jyotReceipt?.name != "" || jyotReceipt?.name != null ? (
-                jyotReceipt?.name
+                <span>{" "}{jyotReceipt?.name}</span>
               ) : (
                 <span style={{ paddingLeft: "13%" }}>-</span>
               )}
@@ -141,7 +141,7 @@ const JyotReceipt = () => {
             <div className={`${jyotReceiptStyle.value}`}>
               :
               {jyotReceipt?.dob != null ? (
-                jyotReceipt?.dob
+                <span>{" "}{jyotReceipt?.dob}</span>
               ) : (
                 <span style={{ paddingLeft: "13%" }}>-</span>
               )}
@@ -154,7 +154,7 @@ const JyotReceipt = () => {
             <div className={`${jyotReceiptStyle.value}`}>
               :
               {jyotReceipt?.gender != null ? (
-                jyotReceipt?.gender
+                <span>{" "}{jyotReceipt?.gender}</span>
               ) : (
                 <span style={{ paddingLeft: "13%" }}>-</span>
               )}
@@ -167,7 +167,7 @@ const JyotReceipt = () => {
             <div className={`${jyotReceiptStyle.value}`}>
               :
               {jyotReceipt?.address != "" ? (
-                jyotReceipt.address
+                <span>{" "}{jyotReceipt.address}</span>
               ) : (
                 <span style={{ paddingLeft: "13%" }}>-</span>
               )}
@@ -180,7 +180,7 @@ const JyotReceipt = () => {
             <div className={`${jyotReceiptStyle.value}`}>
               :
               {jyotReceipt?.contact_number != "" ? (
-                jyotReceipt?.contact_number
+                <span>{" "}{jyotReceipt?.contact_number}</span>
               ) : (
                 <span style={{ paddingLeft: "13%" }}>-</span>
               )}
@@ -193,7 +193,7 @@ const JyotReceipt = () => {
             <div className={`${jyotReceiptStyle.value}`}>
               :
               {jyotReceipt?.amount != "" ? (
-                jyotReceipt?.amount
+                <span>{" "}{jyotReceipt?.amount}</span>
               ) : (
                 <span style={{ paddingLeft: "13%" }}>-</span>
               )}

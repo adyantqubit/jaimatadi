@@ -194,3 +194,21 @@ export const postJyotRequestApi = async (contactUsRequestData) => {
  * End of code addition by - Om Shrivastava on 28-01-2024
  * Reason - To post jyot details to backend
  */
+
+/**
+ * Added by - Ashlekh on 29-01-2024
+ * Reason - To post mobile number for receipt history
+ */
+export const getJyotReceiptHistoryApi = async (mobileNumber) => {
+  const response = await API.get(`/jyot_receipt_history/${mobileNumber}`, {
+    headers: {
+      "Content-Type": "multipart/form-data",
+      // "Content-Type": "application/json",
+    },
+  }).catch((err) => console.log(err));
+  return response ? response.data : {};
+};
+/**
+ * End of code addition by - Ashlekh on 29-01-2024
+ * Reason - To post mobile number for receipt history
+ */

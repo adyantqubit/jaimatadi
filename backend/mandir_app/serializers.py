@@ -177,7 +177,7 @@ class JyotRequestSerializer(serializers.ModelSerializer):
     # Reason : get the parv and kalash type name
     parv_name = serializers.CharField(source='parv.name',allow_null=True,required=False)
     jyot_kalash_type = serializers.CharField(source='jyot_type.name',allow_null=True,required=False)
-    # End of ddition by Om Shrivastava on 30-01-24
+    # End of addition by Om Shrivastava on 30-01-24
     # Reason : get the parv and kalash type name
     class Meta:
         model = JyotRequest
@@ -209,6 +209,9 @@ class JyotReceiptSerializer(serializers.ModelSerializer):
     class Meta:
         model = JyotRequest
         fields = [
+            # Added by - Ashlekh on 30-01-2024
+            "id",
+            # End of code addition by - Ashlekh on 30-01-2024
             "jyot_number",
             "receipt_number",
             "parv",
@@ -220,7 +223,9 @@ class JyotReceiptSerializer(serializers.ModelSerializer):
             "gender",
             "address",
             "contact_number",
+            # Commented by - Ashlekh on 30-01-2024
             "date",
+            # End of comment by - Ashlekh on 30-01-2024
             "amount",
             "payment_status",
         ]

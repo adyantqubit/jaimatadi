@@ -89,7 +89,7 @@ const Header = () => {
             <Link to="/volunteer" className={`${style.navigation} `}>
               वॉलंटियर
             </Link>
-            <Link to="/receipt" className={`${style.navigation} `}>
+            <Link to="/jyot_receipt_history" className={`${style.navigation} `}>
             {Constants.receiptTitleText}
 
             </Link>
@@ -207,7 +207,7 @@ const Header = () => {
             </Link> <hr style={{color: "black"}}/>
           </li>
           <li className={style.li}>
-            <Link onClick={closeDrawer} to="/receipt" className={style.link}>
+            <Link onClick={closeDrawer} to="/jyot_receipt_history" className={style.link}>
               {Constants.receiptTitleText}
             </Link> <hr style={{color: "black"}}/>
           </li>

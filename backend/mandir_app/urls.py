@@ -51,6 +51,11 @@ urlpatterns = [
     path("get_jyot_receipt/<jyotRequestId>", JyotReceiptView.as_view()),
     # End of code addition by - Ashish Dewangan on 27-01-2024
     # Reason - Added url for getting details of jyot receipt
+    # Added by - Ashlekh on 29-01-2024
+    # Reason - url for getting details of jyot history
+    path("jyot_receipt_history/<mobileNumber>", JyotReceiptHistoryView.as_view()),
+    # End of code addition by - Ashlekh on 29-01-2024
+    # Reason - url for getting details of jyot history
 ]
 # End of code addition by - Ashish Dewangan on 11-01-2024
 # Reason - To specify url for api

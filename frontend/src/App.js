@@ -87,7 +87,7 @@ function App() {
 
         {/* Added by - Ashlekh on 26-01-2024
         Reason - To have route for receipt page */}
-        <Route path="/receipt" element={<JyotReceiptHistory />} />
+        <Route path="/jyot_receipt_history" element={<JyotReceiptHistory />} />
         {/* End of code addition by - Ashlekh on 26-01-2024
         Reason - To have route for receipt page */}
       </Routes>
