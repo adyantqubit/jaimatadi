@@ -224,7 +224,7 @@ class JyotReceiptSerializer(serializers.ModelSerializer):
             "address",
             "contact_number",
             # Commented by - Ashlekh on 30-01-2024
-            "date",
+            #"date",
             # End of comment by - Ashlekh on 30-01-2024
             "amount",
             "payment_status",

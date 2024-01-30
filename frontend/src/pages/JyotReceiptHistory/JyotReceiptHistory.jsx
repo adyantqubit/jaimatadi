@@ -10,24 +10,26 @@ import { Link, useNavigate } from "react-router-dom";
 import { useFormik } from "formik";
 import * as yup from "yup";
 import JyotReceipt from "../Receipt/JyotReceipt";
-import { getJyotReceiptApi } from "../../Api/services";
+import {
+  getJyotReceiptApi,
+  getJyotReceiptHistoryApi,
+} from "../../Api/services";
+import notificationObject from "../../components/Widgets/Notification/Notification";
 
 const JyotReceiptHistory = (props) => {
-  const [mobileNumber, setMobileNumber] = useState("");
-  const [jyotId, setJyotId] = useState("");
+  const [jyotReceiptList, setJyotReceiptList] = useState("");
 
   const navigate = useNavigate();
   useEffect(() => {
     window.scrollTo(0, 0);
-    getJyotReceipt();
+    // getJyotReceiptHistory();
   }, []);
 
-  const getJyotReceipt = async () => {
-    const response = await getJyotReceiptApi(jyotId);
-    console.log("response@jyotreceipthistory", response);
-  };
+  // const getJyotReceiptHistory = async () => {
+  //   const response = await getJyotReceiptHistoryApi();
+  //   console.log("response@JyotReceiptHistory", response);
+  // };
 
-  async function submitMobileNumber(values) {}
   const formik = useFormik({
     initialValues: {
       contact_number: "",
@@ -37,7 +39,6 @@ const JyotReceiptHistory = (props) => {
       submitMobileNumber(values);
     },
     validationSchema: yup.object({
-      name: yup.string().required("कृपया नाम दर्ज करें"),
       contact_number: yup
         .number()
         .transform((value, originalValue) =>
@@ -48,10 +49,27 @@ const JyotReceiptHistory = (props) => {
         .required("कृपया मोबाइल नंबर दर्ज करें")
         .min(1000000000, "कृपया 10 अंको का मोबाइल नंबर दर्ज करें")
         .max(9999999999, "कृपया 10 अंको का मोबाइल नंबर दर्ज करें"),
-      query: yup.string().required("कृपया सवाल लिखें"),
     }),
   });
 
+  async function submitMobileNumber(values) {
+    const requestData = {
+      contact_number: values.contact_number,
+    };
+    const response = await getJyotReceiptHistoryApi(values.contact_number);
+    console.log("response@=============", response);
+    setJyotReceiptList(response?.jyot_receipt_history);
+
+    if (response.message) {
+      formik.resetForm();
+      document.getElementById("form").reset();
+      notificationObject.success(response.message);
+    } else if (response.error) {
+      notificationObject.error(response.error);
+    }
+  }
+
+  function viewJyotReceipt() {}
   return (
     <div className={`${jyotReceiptHistory.pageContainer}`}>
       <div className={`${jyotReceiptHistory.title}`}>
@@ -75,29 +93,97 @@ const JyotReceiptHistory = (props) => {
       <div className={`${jyotReceiptHistory.submitButton}`}>
         <button >Submit</button>
       </div> */}
-      <div className={jyotReceiptHistory.inputHolder}>
-        <label className={jyotReceiptHistory.label}>
-          <span style={{ color: "red" }}>*</span>
-          {" नंबर :"}
-        </label>
-        <div className={jyotReceiptHistory.inputWithError}>
-          <input
-            name="contact_number"
-            id="contact_number"
-            pattern="[1-9]{1}[0-9]{9}"
-            {...formik.getFieldProps("contact_number")}
-            className={jyotReceiptHistory.inputBox}
-          />
-          {formik.touched.contact_number && formik.errors.contact_number ? (
-            <span style={{ color: "red" }}>{formik.errors.contact_number}</span>
-          ) : null}
+      <form id="form" onSubmit={formik.handleSubmit} noValidate={true}>
+        <div className={jyotReceiptHistory.inputHolder}>
+          <label className={jyotReceiptHistory.label}>
+            <span style={{ color: "red" }}>*</span>
+            {" मोबाइल नंबर : "}
+          </label>
+          <div className={jyotReceiptHistory.inputWithError}>
+            <input
+              name="contact_number"
+              id="contact_number"
+              pattern="[1-9]{1}[0-9]{9}"
+              {...formik.getFieldProps("contact_number")}
+              className={jyotReceiptHistory.inputBox}
+            />
+            {formik.touched.contact_number && formik.errors.contact_number ? (
+              <span style={{ color: "red" }}>
+                {formik.errors.contact_number}
+              </span>
+            ) : null}
+          </div>
         </div>
-      </div>
-      <div className={`${jyotReceiptHistory.buttonContainer}`}>
-        <button className={`${jyotReceiptHistory.button}`} type="submit">
-          {"सबमिट"}
-        </button>
-      </div>
+        <div className={`${jyotReceiptHistory.buttonContainer}`}>
+          <button className={`${jyotReceiptHistory.button}`} type="submit">
+            {"सबमिट"}
+          </button>
+        </div>
+      </form>
+      {/* <div>
+        <div>Receipt Information</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Receipt Number</th>
+              <th>Name</th>
+              <th>Contact Number</th>
+              <th>Payment Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {Object.values(mobileNumber)?.map((item, index) => (
+              <tr key={index}>
+                <td>{item.receipt_number}</td>
+                <td>{item.name}</td>
+                <td>{item.contact_number}</td>
+                <td>{item.payment_status}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div> */}
+      {jyotReceiptList != null && jyotReceiptList?.length > 0 ? (
+        
+        <table style={{width: "800px", marginLeft: "auto", marginRight: "auto", border: "collapse", border: "1px solid black"}}>
+          <thead >
+            <tr>
+              <th style={{ border: "1px solid black" }}>Receipt Number</th>
+              <th style={{ border: "1px solid black" }}>Name</th>
+              <th style={{ border: "1px solid black" }}>Contact Number</th>
+              <th style={{ border: "1px solid black" }}>Payment Status</th>
+              <th style={{ border: "1px solid black" }}>View Receipt</th>
+            </tr>
+          </thead>
+          <tbody >
+            {Object.values(jyotReceiptList)?.map((item, index) => (
+              <tr key={index} style={{ border: "1px solid black" }}>
+                <td style={{ border: "1px solid black" }}>
+                  {item.receipt_number}
+                </td>
+                <td  style={{wordBreak: "break-all", border: "1px solid black"}}>
+                  {item.name}
+                </td>
+                <td style={{ border: "1px solid black" }}>
+                  {item.contact_number}
+                </td>
+                <td style={{ border: "1px solid black" }}>
+                  {item.payment_status}
+                </td>
+                <td style={{ border: "1px solid black" }}>
+                  <Link
+                    to={"/jyot_receipt"}
+                    state={item}
+                    style={{ textDecoration: "none", color: "black" }}
+                  >
+                    View Receipt
+                  </Link>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ) : null}
     </div>
   );
 };
