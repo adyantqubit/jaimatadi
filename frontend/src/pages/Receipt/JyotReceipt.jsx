@@ -15,28 +15,25 @@ const JyotReceipt = () => {
   const location = useLocation();
   const dataReceived = location.state;
 
-
-const jyotId = dataReceived.id;
-
+  const jyotId = dataReceived.id;
 
   useEffect(() => {
     notificationObject.dismissAll();
     window.scrollTo(0, 0);
   }, []);
 
-
   useEffect(() => {
     if (jyotId != null && jyotId != "") {
-      // getJyotReceipt();
+      getJyotReceipt();
     }
   }, [jyotId]);
 
-  // const getJyotReceipt = async () => {
-  //   const response = await getJyotReceiptApi(jyotId);
-  //   if (response?.jyot_receipt) {
-  //     setJyotReceipt(response?.jyot_receipt);
-  //   }
-  // };
+  const getJyotReceipt = async () => {
+    const response = await getJyotReceiptApi(jyotId);
+    if (response?.jyot_receipt) {
+      setJyotReceipt(response?.jyot_receipt);
+    }
+  };
 
   function extractDateTime(format) {
     var date = format?.substring(0, 10);
@@ -45,11 +42,11 @@ const jyotId = dataReceived.id;
   }
   const date = new Date();
 
-let day = date.getDate();
-let month = date.getMonth() + 1;
-let year = date.getFullYear();
+  let day = date.getDate();
+  let month = date.getMonth() + 1;
+  let year = date.getFullYear();
 
-let currentDate = `${day}-${month}-${year}`;
+  let currentDate = `${day}-${month}-${year}`;
 
   return (
     <div className={`${jyotReceiptStyle.pageContainer}`}>
@@ -65,13 +62,12 @@ let currentDate = `${day}-${month}-${year}`;
                 {Constants.receiptTitleText}
               </div>
               <div className={`${jyotReceiptStyle.value}`}>
-                : 
-                {dataReceived?.receipt_number!=''?dataReceived.receipt_number :
- <span style={{paddingLeft:'13%'}}>
- -
- </span>
- }
-
+                :
+                {dataReceived?.receipt_number != "" ? (
+                  dataReceived.receipt_number
+                ) : (
+                  <span style={{ paddingLeft: "13%" }}>-</span>
+                )}
               </div>
             </div>
             <div className={`${jyotReceiptStyle.row}`} style={{ width: "40%" }}>
@@ -91,13 +87,12 @@ let currentDate = `${day}-${month}-${year}`;
               {Constants.JYOT_NUMBER_TEXT}
             </div>
             <div className={`${jyotReceiptStyle.value}`}>
-              : 
-              {dataReceived.jyot_number!=""?dataReceived.jyot_type :
-              <span style={{paddingLeft:'13%'}}>
-              -
-              </span>
-              }
-
+              :
+              {jyotReceipt.jyot_number != null ? (
+                jyotReceipt.jyot_number
+              ) : (
+                <span style={{ paddingLeft: "13%" }}>-</span>
+              )}
             </div>
           </div>
           <div className={`${jyotReceiptStyle.row}`}>
@@ -105,13 +100,12 @@ let currentDate = `${day}-${month}-${year}`;
               {Constants.PARV_TEXT}
             </div>
             <div className={`${jyotReceiptStyle.value}`}>
-              : 
-              {dataReceived?.parv_name!=''?dataReceived?.parv_name :
-              
-              <span style={{paddingLeft:'13%'}}>
-              -
-              </span> }
-
+              :
+              {jyotReceipt?.parv_value != "" ? (
+                jyotReceipt?.parv_value
+              ) : (
+                <span style={{ paddingLeft: "13%" }}>-</span>
+              )}
             </div>
           </div>
           <div className={`${jyotReceiptStyle.row}`}>
@@ -119,13 +113,12 @@ let currentDate = `${day}-${month}-${year}`;
               {Constants.JYOT_TITLE_TEXT}
             </div>
             <div className={`${jyotReceiptStyle.value}`}>
-              : 
-              {dataReceived?.jyot_kalash_type!=''?dataReceived?.jyot_kalash_type :
-               <span style={{paddingLeft:'13%'}}>
-               -
-               </span>
-              }
-
+              :
+              {jyotReceipt?.jyot_kalash_type != "" ? (
+                jyotReceipt?.jyot_type_value
+              ) : (
+                <span style={{ paddingLeft: "13%" }}>-</span>
+              )}
             </div>
           </div>
           <div className={`${jyotReceiptStyle.row}`}>
@@ -133,13 +126,12 @@ let currentDate = `${day}-${month}-${year}`;
               {Constants.NAME_TEXT}
             </div>
             <div className={`${jyotReceiptStyle.value}`}>
-              : 
-              {dataReceived?.name!=''||dataReceived?.name!=null?dataReceived?.name :
-               <span style={{paddingLeft:'13%'}}>
-               -
-               </span>
-              }
-
+              :
+              {jyotReceipt?.name != "" || jyotReceipt?.name != null ? (
+                jyotReceipt?.name
+              ) : (
+                <span style={{ paddingLeft: "13%" }}>-</span>
+              )}
             </div>
           </div>
           <div className={`${jyotReceiptStyle.row}`}>
@@ -147,13 +139,12 @@ let currentDate = `${day}-${month}-${year}`;
               {Constants.AGE_TEXT}
             </div>
             <div className={`${jyotReceiptStyle.value}`}>
-              : 
-              {dataReceived?.dob!=''?dataReceived?.dob :
-               <span style={{paddingLeft:'13%'}}>
-               -
-               </span>
-              }
-
+              :
+              {jyotReceipt?.dob != null ? (
+                jyotReceipt?.dob
+              ) : (
+                <span style={{ paddingLeft: "13%" }}>-</span>
+              )}
             </div>
           </div>
           <div className={`${jyotReceiptStyle.row}`}>
@@ -161,13 +152,12 @@ let currentDate = `${day}-${month}-${year}`;
               {Constants.GENDER_TEXT}
             </div>
             <div className={`${jyotReceiptStyle.value}`}>
-              : 
-              {dataReceived?.gender!=''?dataReceived?.gender :
-               <span style={{paddingLeft:'13%'}}>
-               -
-               </span>
-              }
-
+              :
+              {jyotReceipt?.gender != null ? (
+                jyotReceipt?.gender
+              ) : (
+                <span style={{ paddingLeft: "13%" }}>-</span>
+              )}
             </div>
           </div>
           <div className={`${jyotReceiptStyle.row}`}>
@@ -175,13 +165,12 @@ let currentDate = `${day}-${month}-${year}`;
               {Constants.ADDRESS_TEXT}
             </div>
             <div className={`${jyotReceiptStyle.value}`}>
-              : 
-              {dataReceived?.address!=''?dataReceived.address :
-               <span style={{paddingLeft:'13%'}}>
-               -
-               </span>
-              }
-
+              :
+              {jyotReceipt?.address != "" ? (
+                jyotReceipt.address
+              ) : (
+                <span style={{ paddingLeft: "13%" }}>-</span>
+              )}
             </div>
           </div>
           <div className={`${jyotReceiptStyle.row}`}>
@@ -189,13 +178,12 @@ let currentDate = `${day}-${month}-${year}`;
               {Constants.CONTACT_TEXT}
             </div>
             <div className={`${jyotReceiptStyle.value}`}>
-              : 
-              {dataReceived?.contact_number!=''?dataReceived?.contact_number :
-               <span style={{paddingLeft:'13%'}}>
-               -
-               </span>
-              }
-
+              :
+              {jyotReceipt?.contact_number != "" ? (
+                jyotReceipt?.contact_number
+              ) : (
+                <span style={{ paddingLeft: "13%" }}>-</span>
+              )}
             </div>
           </div>
           <div className={`${jyotReceiptStyle.row}`}>
@@ -203,13 +191,12 @@ let currentDate = `${day}-${month}-${year}`;
               {Constants.RUPEE_TEXT}
             </div>
             <div className={`${jyotReceiptStyle.value}`}>
-              : 
-              {dataReceived?.amount!=''?dataReceived?.amount :
-               <span style={{paddingLeft:'13%'}}>
-               -
-               </span>
-              }
-
+              :
+              {jyotReceipt?.amount != "" ? (
+                jyotReceipt?.amount
+              ) : (
+                <span style={{ paddingLeft: "13%" }}>-</span>
+              )}
             </div>
           </div>
         </div>

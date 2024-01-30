@@ -12,6 +12,7 @@ import { getAllDetailsApi } from "../../Api/services";
 import { Link } from "react-router-dom";
 import "./Header.css";
 import { Drawer } from "antd";
+import Constants from "../../constants/Constants";
 // import 'antd/dist/antd.css';
 
 const Header = () => {
@@ -70,7 +71,8 @@ const Header = () => {
               गैलरी
             </Link>
             <Link to="/about_us" className={`${style.navigation} `}>
-              परिचय
+            {Constants.aboutUsTitleText}
+
             </Link>
             <Link to="/contact_us" className={`${style.navigation} `}>
               संपर्क करें
@@ -88,7 +90,8 @@ const Header = () => {
               वॉलंटियर
             </Link>
             <Link to="/receipt" className={`${style.navigation} `}>
-              रिसिप्ट
+            {Constants.receiptTitleText}
+
             </Link>
           </div>
         </div>
@@ -189,7 +192,8 @@ const Header = () => {
           </li>
           <li className={style.li}>
             <Link onClick={closeDrawer} to="/about_us" className={style.link}>
-              परिचय
+            {Constants.aboutUsTitleText}
+
             </Link> <hr style={{color: "black"}}/>
           </li>
           <li className={style.li}>
@@ -204,7 +208,7 @@ const Header = () => {
           </li>
           <li className={style.li}>
             <Link onClick={closeDrawer} to="/receipt" className={style.link}>
-              रिसिप्ट
+              {Constants.receiptTitleText}
             </Link> <hr style={{color: "black"}}/>
           </li>
         </ul>
