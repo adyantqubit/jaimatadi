@@ -74,7 +74,19 @@
   /* height: 10sv; */
   /* filter: blur(1px); */
   /* height: 10vh; */
-  height: 7vh;
+  /**
+    Modified by - Ashish Dewangan on 30-01-2024
+    Reason - To design logo on responsive
+    **/
+  /* heigh: 6vh; */
+  height: 14vh;
+  background-color: rgb(249, 191, 82);
+  border-radius: 0% 0% 50% 50%;
+  border: 1px solid lightgray;
+  /**
+    End of modification by - Ashish Dewangan on 30-01-2024
+    Reason - To design logo on responsive
+    **/
 }
 
 .button {
@@ -148,7 +160,16 @@
 
   .logo {
     /* width: 9svh; */
-    height: 6vh;
+    /**
+    Modified by - Ashish Dewangan on 30-01-2024
+    Reason - To design logo on responsive
+    **/
+    /* height: 6vh; */
+    height: 12vh;
+    /**
+    End of modification by - Ashish Dewangan on 30-01-2024
+    Reason - To design logo on responsive
+    **/
   }
 
   .button {
@@ -221,8 +242,18 @@
   .logo {
     /* height: 9vh; */
     /* margin-left: 20px; */
-    padding-left: 10px;
-    height: 6vh;
+    /* padding-left: 10px; */
+    /**
+    Modified by - Ashish Dewangan on 30-01-2024
+    Reason - To design logo on responsive
+    **/
+    /* height: 6vh; */
+    height: 12vh;
+    border-radius: 0% 50% 50% 0%;
+    /**
+    End of modification by - Ashish Dewangan on 30-01-2024
+    Reason - To design logo on responsive
+    **/
   }
 
   .li {

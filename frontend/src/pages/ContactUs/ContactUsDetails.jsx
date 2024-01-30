@@ -47,7 +47,12 @@ const ContactUsDetails = (props) => {
             props?.contactUsDetails?.contact_number1?.length > 0 && (
               <div className={`${contactUsDetailsStyle.paragraph}`}>
                 <BsFillTelephoneFill />
-                {" दूरभाष क्रमांक 1 : "}
+                {/* Modified by - Ashish Dewangan on 29-01-2024
+                Reason - To change label  */}
+                {/* {" दूरभाष क्रमांक 1 : "} */}
+                {/* Modified by - Ashish Dewangan on 29-01-2024
+                Reason - To change label  */}
+                {" मोबाइल नंबर 1 : "}
                 {"+91-"}
                 {props?.contactUsDetails?.contact_number1}
               </div>
@@ -59,7 +64,12 @@ const ContactUsDetails = (props) => {
                 style={{ display: "flex", alignItems: "center" }}
               >
                 <BsFillTelephoneFill style={{ marginRight: "5px" }} />
-                {" दूरभाष क्रमांक 2 : "}
+                {/* Modified by - Ashish Dewangan on 29-01-2024
+                Reason - To change label  */}
+                {/* {" दूरभाष क्रमांक 2 : "} */}
+                {/* Modified by - Ashish Dewangan on 29-01-2024
+                Reason - To change label  */}
+                {" मोबाइल नंबर 2 : "}
                 {"+91-"}
                 {props?.contactUsDetails?.contact_number2}
               </div>

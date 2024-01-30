@@ -44,17 +44,17 @@ const CoverImage = (props) => {
       slidesToSlide: 1,
     },
     // End of Addition by Om Shrivastava on 22-01-24
-  // Reason :Need to fix the resposiveness
+    // Reason :Need to fix the resposiveness
   };
 
   return (
     <div className={`${coverImageStyle.coverImageContainer}`}>
-      <div className={`${coverImageStyle.sliderContainer}`} >
+      <div className={`${coverImageStyle.sliderContainer}`}>
         {/* Modification and addition by Om Shrivastava on 22-01-24
         Reason : Need to change the library*/}
         {/* <Carousel autoPlay={true} transitionTime={1} infiniteLoop={true}>
           {/* {coverPhotos.map(e => */}
-          {/* {props?.coverPhotos.map((e) => (
+        {/* {props?.coverPhotos.map((e) => (
             <Carousel.Item key={e.id}>
               <div className={`${coverImageStyle.imageDiv}`}>
                 <img
@@ -66,8 +66,19 @@ const CoverImage = (props) => {
             </Carousel.Item>
           ))}
         </Carousel>
-         */} 
-          <Carousel responsive={responsive} showDots={true}>
+         */}
+        {/* Modified by - Ashish Dewangan on 29-01-2024
+         Reason - To have auto rotate functionality on cover images */}
+        {/* <Carousel responsive={responsive} showDots={true} autoPlay={true} infinite={true} autoPlaySpeed={2000}> */}
+        <Carousel
+          responsive={responsive}
+          showDots={true}
+          autoPlay={true}
+          infinite={true}
+          autoPlaySpeed={2000}
+        >
+          {/* End of addition by - Ashish Dewangan on 29-01-2024
+         Reason - To have auto rotate functionality on cover images */}
           {props?.coverPhotos.map((e, index) => {
             return (
               // <Carousel.Item key={index}>
@@ -77,12 +88,12 @@ const CoverImage = (props) => {
                   src={config.baseURL + e.photo}
                   alt=""
                 />
-             </div>
+              </div>
               // </Carousel.Item>
             );
           })}
         </Carousel>
-         {/* End of modification and addition by Om Shrivastava on 22-01-24
+        {/* End of modification and addition by Om Shrivastava on 22-01-24
         Reason : Need to change the library*/}
       </div>
     </div>

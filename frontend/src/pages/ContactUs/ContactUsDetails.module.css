@@ -18,6 +18,7 @@ Reason - To have styling of contact us details
   font-size: var(--page-content-font-size);
   color: var(--page-content-font-color);
   font-weight: var(--page-content-font-weight);
+  
 }
 .noContentFoundText {
   margin-bottom: 15px;
