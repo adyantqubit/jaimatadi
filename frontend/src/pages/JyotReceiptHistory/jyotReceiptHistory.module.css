@@ -102,7 +102,6 @@
   text-align: center;
 }
 
-
 .tableBody {
   display: flex;
   flex-direction: column;
@@ -115,6 +114,10 @@
 
 /***********************************************************************************/
 @media screen and (max-width: 720px) {
+  .tableContainer {
+    width: 100%;
+    overflow-x: scroll;
+  }
   .inputHolder {
     width: 80%;
     justify-content: space-evenly;
