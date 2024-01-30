@@ -73,5 +73,6 @@ const Constants = {
   receiptMobileNumber: "मोबाइल नंबर :",
   // End of code addition by - Ashlekh on 25-01-2024
   // Reason - Volunteer & Receipt values
+  JYOT_NUMBER_TEXT : 'ज्योत संख्या'
 };
 export default Constants;

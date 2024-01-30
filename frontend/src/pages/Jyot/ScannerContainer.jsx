@@ -10,7 +10,6 @@ import { BsFillTelephoneFill } from "react-icons/bs";
 import config from "../../Api/config";
 
 const ScannerContainer = (props) => {
-  console.log(props.bankDetails);
   return (
     <div className={`${scannerContainerStyle.contactUsDetailsContainer}`}>
       <div className={`${scannerContainerStyle.qrDataConatainer}`}>

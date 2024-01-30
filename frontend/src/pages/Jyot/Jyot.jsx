@@ -48,7 +48,6 @@ const Jyot = () => {
     // }
 
   };
-  console.log(jyotTypeDetails, parvDetails)
 
   const date = new Date();
 

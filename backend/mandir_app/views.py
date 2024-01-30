@@ -387,6 +387,12 @@ class JyotView(APIView):
             # data["payment_status"] = request.data["payment_status"]
             # End of Modification and addition by Om Shrivastava on 29-01-24
             # Reason : No need to show this field
+            # Addition by Om Shrivastava on 30-01-24
+            # Reason : Need to set from date and to date for the save jyot data
+            data["fromDate"] = request.data["fromDate"] 
+            data["endDate"] = request.data["endDate"]
+            # End of Addition by Om Shrivastava on 30-01-24
+            # Reason : Need to set from date and to date for the save jyot data
             lastJyotRequest = JyotRequest.objects.last()
 
             if lastJyotRequest != None:
@@ -409,7 +415,8 @@ class JyotView(APIView):
                         {
                             "message": constants.get(
                                 "JYOT_REQUEST_SUBMITED_SUCCESSFULLY_TEXT"
-                            )
+                            ),
+                            'jyot_request_details':jyotRequestSerializer.data
                         },
                         status=200,
                     )

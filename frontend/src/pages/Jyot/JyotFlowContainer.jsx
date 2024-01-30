@@ -7,7 +7,6 @@ import jyotFlowContainerStyle from "./JyotFlowContainer.module.css";
 import Constants from "../../constants/Constants";
 import { MdEmail } from "react-icons/md";
 import { BsFillTelephoneFill } from "react-icons/bs";
-import jyotFlowImg from "../Images/formpath.jpg";
 import Collapsible from "react-collapsible";
 
 const JyotFlowContainer = () => {
@@ -25,26 +24,29 @@ let currentDate = `${day}-${month}-${year}`;
       <div className={`${jyotFlowContainerStyle.imageContainer}`}>
         <img
           className={`${jyotFlowContainerStyle.image}`}
-          src={jyotFlowImg}
+
+          // src={jyotFlowImg}
+          src="formpath.jpg"
           alt=""
         />
       </div>
 
       <div className={`${jyotFlowContainerStyle.parentCollapse}`} >
         <div style={{display:'flex'}}>
-        <Collapsible
+        {/* <Collapsible
           className={`${jyotFlowContainerStyle.collapseContent}`}
           trigger="पूजा फॉर्म "
-        >
+        > */}
           <img
           className={`${jyotFlowContainerStyle.image}`}
-          src={jyotFlowImg}
+          // src={jyotFlowImg}
+          src="form_path_mobile_view.png"
           alt=""
         />
-        </Collapsible>
-        <div style={{fontWeight:'bold',fontSize:'13px'}}>
+        {/* </Collapsible> */}
+        {/* <div style={{fontWeight:'bold',fontSize:'13px'}}>
             {currentDate}
-        </div>
+        </div> */}
         </div>
       </div>
     </div>

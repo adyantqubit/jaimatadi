@@ -11,10 +11,12 @@ import { useFormik } from "formik";
 import * as yup from "yup";
 import Constants from "../../constants/Constants";
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const JyotForm = (props) => {
   const [isDataLoaded, setIsDataLoaded] = useState(false);
   const [parvDataId, setParvDataId] = useState("");
+  const nav = useNavigate();
 
   const [selectedJyotTypeOption, setSelectedJyotTypeOption] = useState(
     props.jyotData[0]?.id
@@ -49,7 +51,7 @@ const JyotForm = (props) => {
       gender: "",
       address: "",
       contact_number: "",
-      amount: selectedJyotOptionData?.amount,
+      amount:  selectedJyotOptionData?.amount,
       fromDate: props.parvData.fromDate,
       endDate: props.parvData.endDate,
     },
@@ -60,6 +62,7 @@ const JyotForm = (props) => {
     // Reason : Set the reinitalize data 
 
     onSubmit: (values) => {
+    alert(JSON.stringify(values));
       submitJyotRequest(values);
     },
     validationSchema: yup.object({
@@ -101,6 +104,8 @@ const JyotForm = (props) => {
       formik.resetForm();
       document.getElementById("form").reset();
       notificationObject.success(response.message);
+      nav('/jyot_receipt', { state: response.jyot_request_details });
+
     } else if (response.error) {
       notificationObject.error(response.error);
     }
@@ -109,6 +114,14 @@ const JyotForm = (props) => {
    * End of code addition by - Om Shrivastava on 29-01-2024
    * Reason - Added method to submit jyot query to backend
    */
+
+  function ExtractDateTime(format) {
+    var d = new Date(format);
+    var date = format?.substring(0, 10)
+    var time = format?.substring(11, 19)
+
+    return { date, time }
+}
 
   return (
     <div className={`${jyotFormStyle.formContainer}`}>
@@ -120,8 +133,8 @@ const JyotForm = (props) => {
           noValidate={true}
         >
           <div className={jyotFormStyle.inputHolder}>
-            <label className={jyotFormStyle.label}>
-              <span style={{ color: "red" }}>*</span>
+            <label className={jyotFormStyle.label} style={{paddingLeft:'1px'}}>
+              {/* <span style={{ color: "red" }}>*</span> */}
               {Constants.PARV_TEXT}
             </label>
             <div className={jyotFormStyle.inputWithError}>
@@ -140,8 +153,8 @@ const JyotForm = (props) => {
           </div>
 
           <div className={jyotFormStyle.inputHolder}>
-            <label className={jyotFormStyle.label}>
-              <span style={{ color: "red" }}>* </span>
+            <label className={jyotFormStyle.label} style={{paddingLeft:'1px'}}>
+              {/* <span style={{ color: "red" }}>* </span> */}
               {Constants.JYOTTYPE_TEXT}
             </label>
 
@@ -169,7 +182,7 @@ const JyotForm = (props) => {
           </div>
 
           <div className={jyotFormStyle.inputHolder}>
-            <label className={jyotFormStyle.label}>
+            <label className={jyotFormStyle.label} >
               <span style={{ color: "red" }}>* </span>
               {Constants.NAME_TEXT}
             </label>
@@ -188,8 +201,8 @@ const JyotForm = (props) => {
           </div>
 
           <div className={jyotFormStyle.inputHolder}>
-            <label className={jyotFormStyle.label}>
-              <span style={{ color: "red" }}>* </span>
+            <label className={jyotFormStyle.label} style={{paddingLeft:'1px'}}>
+              {/* <span style={{ color: "red" }}>* </span> */}
               {Constants.AGE_TEXT}
             </label>
             <div className={jyotFormStyle.inputWithError}>
@@ -206,8 +219,8 @@ const JyotForm = (props) => {
           </div>
 
           <div className={jyotFormStyle.inputHolder}>
-            <label className={jyotFormStyle.label}>
-              <span style={{ color: "red" }}>* </span>
+            <label className={jyotFormStyle.label} style={{paddingLeft:'1px'}}>
+              {/* <span style={{ color: "red" }}>* </span> */}
               {Constants.GENDER_TEXT}
             </label>
 
@@ -244,8 +257,8 @@ const JyotForm = (props) => {
           </div>
 
           <div className={jyotFormStyle.inputHolder}>
-            <label className={jyotFormStyle.label}>
-              <span style={{ color: "red" }}>* </span>
+            <label className={jyotFormStyle.label} style={{paddingLeft:'1px'}}>
+              {/* <span style={{ color: "red" }}>* </span> */}
               {Constants.ADDRESS_TEXT}
             </label>
             <div className={jyotFormStyle.inputWithError}>
@@ -282,38 +295,49 @@ const JyotForm = (props) => {
           </div>
 
           <div className={jyotFormStyle.inputHolder}>
-            <label className={jyotFormStyle.label}>
-              <span style={{ color: "red" }}>* </span>
+            <label className={jyotFormStyle.label} style={{paddingLeft:'1px'}}>
+              {/* <span style={{ color: "red" }}>* </span> */}
 
               {Constants.DATE_TEXT}
             </label>
             <div className={jyotFormStyle.inputWithError}>
-              <div style={{ display: "flex", flexDirection: "row" }}>
+              <div className={jyotFormStyle.dateContainer} 
+              // style={{ display: "flex", flexDirection: "row" }}
+              >
                 <input
                   name="fromDate"
                   // id="fromDate"
                   disabled
-                  pattern="[1-9]{1}[0-9]{9}"
+                  // pattern="[1-9]{1}[0-9]{9}"
                   {...formik.getFieldProps("fromDate")}
-                  value={props.parvData.fromDate}
-                  // className={jyotFormStyle.inputBox}
+                 
+                  // value={props.parvData.fromDate}
+                  
+                  value={ExtractDateTime(props.parvData.fromDate).date}
+                  className={jyotFormStyle.inputBox}
+                  style={{width:'50%'}}
                 />
+                {/* {ExtractDateTime(props.parvData.fromDate).date} */}
                 <input
                   name="endDate"
                   // id="endDate"
                   disabled
-                  pattern="[1-9]{1}[0-9]{9}"
+                  // pattern="[1-9]{1}[0-9]{9}"
                   {...formik.getFieldProps("endDate")}
-                  value={props.parvData.endDate}
+                  // value={props.parvData.endDate}
+                  value={ExtractDateTime(props.parvData.endDate).date}
+
                   className={jyotFormStyle.inputBox}
+                  style={{width:'50%'}}
+
                 />
               </div>
             </div>
           </div>
 
           <div className={jyotFormStyle.inputHolder}>
-            <label className={jyotFormStyle.label}>
-              <span style={{ color: "red" }}>* </span>
+            <label className={jyotFormStyle.label} style={{paddingLeft:'1px'}}>
+              {/* <span style={{ color: "red" }}>* </span> */}
               {Constants.RUPEE_TEXT}
             </label>
             <div className={jyotFormStyle.inputWithError}>
@@ -367,9 +391,7 @@ const JyotForm = (props) => {
           >
             <span style={{ color: "#ffc107" }}>• </span>
             महासमुन्द से 25 किमी दक्षिण की ओर खल्लारी गांव की पहाड़ी के शीर्ष पर
-            खल्लारी माता का मंदिर स्थित है। प्रतिवर्ष क्वांर एवं चैत्र नवरात्र
-            के दौरान बड़ी संख्या में भक्तों की भीड़ इस दुर्गम पहाड़ी में दर्शन के
-            लिये आती है।
+            खल्लारी माता का मंदिर स्थित है। 
           </label>
 
           <label
@@ -399,8 +421,7 @@ const JyotForm = (props) => {
           >
             <span style={{ color: "#ffc107" }}>• </span>
             ऐसा माना जाता है कि महाभारत युग में पांडव अपनी यात्रा के दौरान इस
-            पहाड़ी की चोटी पर आये थे, जिसका प्रमाण भीम के विशाल पदचिन्ह हैं जो इस
-            पहाड़ी पर स्पष्ट दिख रहे हैं।
+            पहाड़ी की चोटी पर आये थे।
           </label>
 
           <br />

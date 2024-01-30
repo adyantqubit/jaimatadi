@@ -173,6 +173,12 @@ class JyotTypeSerializer(serializers.ModelSerializer):
 # Added by - Ashish Dewangan on 25-01-2024
 # Reason - To serialize Jyot request
 class JyotRequestSerializer(serializers.ModelSerializer):
+    # Addition by Om Shrivastava on 30-01-24
+    # Reason : get the parv and kalash type name
+    parv_name = serializers.CharField(source='parv.name',allow_null=True,required=False)
+    jyot_kalash_type = serializers.CharField(source='jyot_type.name',allow_null=True,required=False)
+    # End of ddition by Om Shrivastava on 30-01-24
+    # Reason : get the parv and kalash type name
     class Meta:
         model = JyotRequest
         fields = "__all__"

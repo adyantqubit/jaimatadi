@@ -60,7 +60,11 @@
   /* Addition by Om Shrivastava on 27-01-24
   Reason : Need to remove this div section */
   .currentTimeData{
-    display: none;
+    /* display: none; */
+    margin-bottom: 1%;
+  }
+  .heading{
+    margin-left: auto auto auto 3%;
   }
   /* End of addition by Om Shrivastava on 27-01-24
   Reason : Need to remove this div section */
