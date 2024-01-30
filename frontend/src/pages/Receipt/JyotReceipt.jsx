@@ -11,33 +11,46 @@ import notificationObject from "../../components/Widgets/Notification/Notificati
 
 const JyotReceipt = () => {
   const [jyotReceipt, setJyotReceipt] = useState({});
-  const [jyotId, setJyotId] = useState("");
-  var state = useLocation();
+
+  const location = useLocation();
+  const dataReceived = location.state;
+
+
+const jyotId = dataReceived.id;
+
 
   useEffect(() => {
     notificationObject.dismissAll();
     window.scrollTo(0, 0);
-    if (state.id) setJyotId(state.id);
   }, []);
+
 
   useEffect(() => {
     if (jyotId != null && jyotId != "") {
-      getJyotReceipt();
+      // getJyotReceipt();
     }
   }, [jyotId]);
 
-  const getJyotReceipt = async () => {
-    const response = await getJyotReceiptApi(jyotId);
-    if (response?.jyot_receipt) {
-      setJyotReceipt(response?.jyot_receipt);
-    }
-  };
+  // const getJyotReceipt = async () => {
+  //   const response = await getJyotReceiptApi(jyotId);
+  //   if (response?.jyot_receipt) {
+  //     setJyotReceipt(response?.jyot_receipt);
+  //   }
+  // };
 
   function extractDateTime(format) {
     var date = format?.substring(0, 10);
     var time = format?.substring(11, 19);
     return { date, time };
   }
+  const date = new Date();
+
+let day = date.getDate();
+let month = date.getMonth() + 1;
+let year = date.getFullYear();
+
+let currentDate = `${day}-${month}-${year}`;
+
   return (
     <div className={`${jyotReceiptStyle.pageContainer}`}>
       {" "}
@@ -52,91 +65,151 @@ const JyotReceipt = () => {
                 {Constants.receiptTitleText}
               </div>
               <div className={`${jyotReceiptStyle.value}`}>
-                : {jyotReceipt.receipt_number}
+                : 
+                {dataReceived?.receipt_number!=''?dataReceived.receipt_number :
+ <span style={{paddingLeft:'13%'}}>
+ -
+ </span>
+ }
+
               </div>
             </div>
             <div className={`${jyotReceiptStyle.row}`} style={{ width: "40%" }}>
               <div className={`${jyotReceiptStyle.label}`}>
-                {Constants.dateText}
+                {Constants.DATE_TEXT}
               </div>
               <div
                 className={`${jyotReceiptStyle.value}`}
                 style={{ wordBreak: "break-all" }}
               >
-                : {extractDateTime(jyotReceipt?.date)?.date}
+                : {currentDate}
               </div>
             </div>
           </div>
           <div className={`${jyotReceiptStyle.row}`}>
             <div className={`${jyotReceiptStyle.label}`}>
-              {Constants.jyotNumberText}
+              {Constants.JYOT_NUMBER_TEXT}
             </div>
             <div className={`${jyotReceiptStyle.value}`}>
-              : {jyotReceipt.jyot_number}
+              : 
+              {dataReceived.jyot_number!=""?dataReceived.jyot_type :
+              <span style={{paddingLeft:'13%'}}>
+              -
+              </span>
+              }
+
             </div>
           </div>
           <div className={`${jyotReceiptStyle.row}`}>
             <div className={`${jyotReceiptStyle.label}`}>
-              {Constants.parvText}
+              {Constants.PARV_TEXT}
             </div>
             <div className={`${jyotReceiptStyle.value}`}>
-              : {jyotReceipt.parv_value}
+              : 
+              {dataReceived?.parv_name!=''?dataReceived?.parv_name :
+              
+              <span style={{paddingLeft:'13%'}}>
+              -
+              </span> }
+
             </div>
           </div>
           <div className={`${jyotReceiptStyle.row}`}>
             <div className={`${jyotReceiptStyle.label}`}>
-              {Constants.jyotTitleText}
+              {Constants.JYOT_TITLE_TEXT}
             </div>
             <div className={`${jyotReceiptStyle.value}`}>
-              : {jyotReceipt.jyot_type_value}
+              : 
+              {dataReceived?.jyot_kalash_type!=''?dataReceived?.jyot_kalash_type :
+               <span style={{paddingLeft:'13%'}}>
+               -
+               </span>
+              }
+
             </div>
           </div>
           <div className={`${jyotReceiptStyle.row}`}>
             <div className={`${jyotReceiptStyle.label}`}>
-              {Constants.nameText}
+              {Constants.NAME_TEXT}
             </div>
             <div className={`${jyotReceiptStyle.value}`}>
-              : {jyotReceipt.name}
+              : 
+              {dataReceived?.name!=''||dataReceived?.name!=null?dataReceived?.name :
+               <span style={{paddingLeft:'13%'}}>
+               -
+               </span>
+              }
+
             </div>
           </div>
           <div className={`${jyotReceiptStyle.row}`}>
             <div className={`${jyotReceiptStyle.label}`}>
-              {Constants.dobText}
+              {Constants.AGE_TEXT}
             </div>
             <div className={`${jyotReceiptStyle.value}`}>
-              : {extractDateTime(jyotReceipt?.dob)?.date}
+              : 
+              {dataReceived?.dob!=''?dataReceived?.dob :
+               <span style={{paddingLeft:'13%'}}>
+               -
+               </span>
+              }
+
             </div>
           </div>
           <div className={`${jyotReceiptStyle.row}`}>
             <div className={`${jyotReceiptStyle.label}`}>
-              {Constants.genderText}
+              {Constants.GENDER_TEXT}
             </div>
             <div className={`${jyotReceiptStyle.value}`}>
-              : {jyotReceipt.gender}
+              : 
+              {dataReceived?.gender!=''?dataReceived?.gender :
+               <span style={{paddingLeft:'13%'}}>
+               -
+               </span>
+              }
+
             </div>
           </div>
           <div className={`${jyotReceiptStyle.row}`}>
             <div className={`${jyotReceiptStyle.label}`}>
-              {Constants.addressText}
+              {Constants.ADDRESS_TEXT}
             </div>
             <div className={`${jyotReceiptStyle.value}`}>
-              : {jyotReceipt.address}
+              : 
+              {dataReceived?.address!=''?dataReceived.address :
+               <span style={{paddingLeft:'13%'}}>
+               -
+               </span>
+              }
+
             </div>
           </div>
           <div className={`${jyotReceiptStyle.row}`}>
             <div className={`${jyotReceiptStyle.label}`}>
-              {Constants.contactText}
+              {Constants.CONTACT_TEXT}
             </div>
             <div className={`${jyotReceiptStyle.value}`}>
-              : {jyotReceipt.contact_number}
+              : 
+              {dataReceived?.contact_number!=''?dataReceived?.contact_number :
+               <span style={{paddingLeft:'13%'}}>
+               -
+               </span>
+              }
+
             </div>
           </div>
           <div className={`${jyotReceiptStyle.row}`}>
             <div className={`${jyotReceiptStyle.label}`}>
-              {Constants.rupeeText}
+              {Constants.RUPEE_TEXT}
             </div>
             <div className={`${jyotReceiptStyle.value}`}>
-              : {jyotReceipt.amount}
+              : 
+              {dataReceived?.amount!=''?dataReceived?.amount :
+               <span style={{paddingLeft:'13%'}}>
+               -
+               </span>
+              }
+
             </div>
           </div>
         </div>

@@ -62,7 +62,7 @@ const JyotForm = (props) => {
     // Reason : Set the reinitalize data 
 
     onSubmit: (values) => {
-    alert(JSON.stringify(values));
+    // alert(JSON.stringify(values));
       submitJyotRequest(values);
     },
     validationSchema: yup.object({
@@ -207,7 +207,7 @@ const JyotForm = (props) => {
             </label>
             <div className={jyotFormStyle.inputWithError}>
               <input
-                type="text"
+                type="number"
                 name="dob"
                 id="dob"
                 {...formik.getFieldProps("dob")}
