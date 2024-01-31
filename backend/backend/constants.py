@@ -7,7 +7,7 @@ constants = {
     "JYOT_RECEIPT_NOT_FOUND": "ज्योत रसीद उपलब्ध नहीं है",
     # Addition by Om Shrivastava on 31-01-24
     # Reason : Store the message related to post for the email subscription
-    "EMAIL_REQUEST_SUCCESSFULLY_TEXT": "सफलतापूर्वक दर्ज़ हुआ",
+    "EMAIL_REQUEST_SUCCESSFULLY_TEXT": "सफलतापूर्वक दर्ज हुआ",
     "TRY_AGAIN_TEXT": "कृपया पुन: प्रयास करें",
     # Addition by Om Shrivastava on 31-01-24
     # Reason : Store the message related to post for the email subscription

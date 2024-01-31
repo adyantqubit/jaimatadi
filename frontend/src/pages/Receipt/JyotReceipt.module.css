@@ -75,9 +75,24 @@
   font-weight: var(--page-content-not-found-font-weight);
   text-align: var(--page-content-not-found-text-align);
 }
-
+.buttonContainer {
+  display: flex;
+}
+.button {
+  padding: 5px 10px;
+  background-color: brown;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  width: 30%;
+}
 @media screen and (max-width: 720px) {
   .borderedContainer {
     width: 100%;
+  }
+  .buttonContainer {
+    padding: 0;
+    justify-content: center;
   }
 }

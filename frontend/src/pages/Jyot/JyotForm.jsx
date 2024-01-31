@@ -227,30 +227,30 @@ const JyotForm = (props) => {
             <div className={jyotFormStyle.label} style={{ width: "17%" }}>
               <input
                 type="radio"
-                id="gender"
+                id="Male"
                 name="gender"
                 {...formik.getFieldProps("gender")}
-                value="Male"
+                value="पुरुष"
               />{" "}
               <label for="gender"> {Constants.MALE_TEXT} </label>
             </div>
             <div className={jyotFormStyle.label} style={{ width: "17%" }}>
               <input
                 type="radio"
-                id="gender"
+                id="Female"
                 name="gender"
                 {...formik.getFieldProps("gender")}
-                value="Female"
+                value="महिला"
               />{" "}
               <label for="gender">{Constants.FEMALE_TEXT} </label>
             </div>
             <div className={jyotFormStyle.label} style={{ width: "17%" }}>
               <input
                 type="radio"
-                id="gender"
+                id="Other"
                 name="gender"
                 {...formik.getFieldProps("gender")}
-                value="Others"
+                value="अन्य"
               />{" "}
               <label for="gender"> {Constants.OTHER_TEXT} </label>
             </div>
@@ -390,8 +390,7 @@ const JyotForm = (props) => {
             }}
           >
             <span style={{ color: "#ffc107" }}>• </span>
-            महासमुन्द से 25 किमी दक्षिण की ओर खल्लारी गांव की पहाड़ी के शीर्ष पर
-            खल्लारी माता का मंदिर स्थित है। 
+            तेल ज्योति कलश को प्रज्वलित करने के लिए तेल का उपयोग किया जाता हैं, जिसका मूल्य 1001/- होगा |
           </label>
 
           <label
@@ -405,8 +404,7 @@ const JyotForm = (props) => {
             }}
           >
             <span style={{ color: "#ffc107" }}>• </span>
-            हर साल चैत्र मास की पूर्णिमा के अवसर पर वार्षिक मेले का आयोजन किया
-            जाता है।
+            घी ज्योति कलश को प्रज्वलित करने के लिए देशी घी का उपयोग किया जाता हैं,जिसका मूल्य 2001/- होगा |
           </label>
 
           <label
@@ -420,8 +418,7 @@ const JyotForm = (props) => {
             }}
           >
             <span style={{ color: "#ffc107" }}>• </span>
-            ऐसा माना जाता है कि महाभारत युग में पांडव अपनी यात्रा के दौरान इस
-            पहाड़ी की चोटी पर आये थे।
+            ऊपर उल्लेखित ज्योति कलशों में से किसी को भी आपके नाम पर आजीवन जलाए रखने का विकल्प चुना जा सकता हैं (आजीवन) |
           </label>
 
           <br />

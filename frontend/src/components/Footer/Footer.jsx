@@ -211,7 +211,7 @@ const Footer = () => {
               name="email"
               {...formik.getFieldProps("email")}
               placeholder="
-                अपना ईमेल दर्ज करें"
+                अपना ई-मेल दर्ज करें"
             />
              {formik.touched.email && formik.errors.email ? (
               <div style={{ color: "red", fontSize:'10px',paddingLeft:'2%' }}>{formik.errors.email}</div>
