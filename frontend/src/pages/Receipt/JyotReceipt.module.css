@@ -85,7 +85,7 @@
   border: none;
   border-radius: 10px;
   font-size: 14px;
-  width: 30%;
+  width: 10%;
 }
 @media screen and (max-width: 720px) {
   .borderedContainer {
@@ -94,5 +94,8 @@
   .buttonContainer {
     padding: 0;
     justify-content: center;
+  }
+  .button{
+    width: 30%;
   }
 }

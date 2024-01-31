@@ -19,7 +19,7 @@ const JyotReceipt = () => {
   const jyotId = dataReceived.id;
 
   useEffect(() => {
-    notificationObject.dismissAll();
+    // notificationObject.dismissAll();
     window.scrollTo(0, 0);
   }, []);
 
@@ -226,7 +226,7 @@ const JyotReceipt = () => {
             trigger={() => (
               <button
                 className={jyotReceiptStyle.button}
-                style={{ width: "10%" }}
+                // style={{ width: "10%" }}
                 type="submit"
               >
                 {Constants.PRINT_RECEIPT}
