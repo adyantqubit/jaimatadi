@@ -36,43 +36,46 @@ const Volunteer = (props) => {
         {Constants.volunteerSubTitleText}
       </div>
       <div className={`${volunteerStyle.content}`}>
-        {Constants.volunteerContact}
+        {contactUsDetails?.contact_us_details != null &&
+        contactUsDetails?.contact_us_details?.length > 0
+          ? Constants.volunteerContact
+          : null}
         {/* <div><MdEmail/>{" ई-मेल एड्रेस : "}{contactUsDetails?.contact_us_details?.email}</div>
         <div><BsFillTelephoneFill/>{" दूरभाष क्रमांक 1 : "}
                 {"+91-"}{contactUsDetails?.contact_us_details?.contact_number1}</div>
         <div><BsFillTelephoneFill/>{" दूरभाष क्रमांक 2 : "}
                 {"+91-"}{contactUsDetails?.contact_us_details?.contact_number2}</div> */}
         {contactUsDetails?.contact_us_details?.email != null &&
-          contactUsDetails?.contact_us_details?.email?.length > 0 && (
-            <div
-              style={{ paddingTop: "10px" }}
-              // style={{ display: "flex", alignItems: "center" }}
-            >
-              <MdEmail
-              // style={{ marginRight: "5px" }}
-              />
-              {" ई-मेल एड्रेस : "}
-              {contactUsDetails?.contact_us_details?.email}
-            </div>
-          )}
+        contactUsDetails?.contact_us_details?.email?.length > 0 ? (
+          <div
+            style={{ paddingTop: "10px" }}
+            // style={{ display: "flex", alignItems: "center" }}
+          >
+            <MdEmail
+            // style={{ marginRight: "5px" }}
+            />
+            {" ई-मेल एड्रेस : "}
+            {contactUsDetails?.contact_us_details?.email}
+          </div>
+        ) : null}
         {contactUsDetails?.contact_us_details?.contact_number1 != null &&
-          contactUsDetails?.contact_us_details?.contact_number1?.length > 0 && (
-            <div style={{ paddingTop: "1px" }}>
-              <BsFillTelephoneFill />
-              {" मोबाइल नंबर 1 : "}
-              {"+91-"}
-              {contactUsDetails?.contact_us_details?.contact_number1}
-            </div>
-          )}
+        contactUsDetails?.contact_us_details?.contact_number1?.length > 0 ? (
+          <div style={{ paddingTop: "1px" }}>
+            <BsFillTelephoneFill />
+            {" मोबाइल नंबर 1 : "}
+            {"+91-"}
+            {contactUsDetails?.contact_us_details?.contact_number1}
+          </div>
+        ) : null}
         {contactUsDetails?.contact_us_details?.contact_number2 != null &&
-          contactUsDetails?.contact_us_details?.contact_number2?.length > 0 && (
-            <div style={{ paddingTop: "1px" }}>
-              <BsFillTelephoneFill />
-              {" मोबाइल नंबर 2 : "}
-              {"+91-"}
-              {contactUsDetails?.contact_us_details?.contact_number2}
-            </div>
-          )}
+        contactUsDetails?.contact_us_details?.contact_number2?.length > 0 ? (
+          <div style={{ paddingTop: "1px" }}>
+            <BsFillTelephoneFill />
+            {" मोबाइल नंबर 2 : "}
+            {"+91-"}
+            {contactUsDetails?.contact_us_details?.contact_number2}
+          </div>
+        ) : null}
       </div>
     </div>
   );

@@ -31,7 +31,8 @@ Reason : Set the padding top property  */
 
 @media screen and (max-width: 720px) {
   .image {
-    height: 25vh;
+    /* height: 25vh; */
+    height: 20vh;
     width: 100%;
   }
 }

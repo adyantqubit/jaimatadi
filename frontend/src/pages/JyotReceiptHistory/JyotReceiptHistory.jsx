@@ -45,10 +45,10 @@ const JyotReceiptHistory = (props) => {
           /\s/.test(originalValue) ? NaN : value
         )
         .integer()
-        .typeError("कृपया 10 अंको का मोबाइल नंबर दर्ज करें")
-        .required("कृपया मोबाइल नंबर दर्ज करें")
-        .min(1000000000, "कृपया 10 अंको का मोबाइल नंबर दर्ज करें")
-        .max(9999999999, "कृपया 10 अंको का मोबाइल नंबर दर्ज करें"),
+        .typeError("कृपया 10 अंको का मोबाइल नंबर दर्ज करें।")
+        .required("कृपया मोबाइल नंबर दर्ज करें।")
+        .min(1000000000, "कृपया 10 अंको का मोबाइल नंबर दर्ज करें।")
+        .max(9999999999, "कृपया 10 अंको का मोबाइल नंबर दर्ज करें।"),
     }),
   });
 
@@ -115,6 +115,9 @@ const JyotReceiptHistory = (props) => {
           </div>
         </div>
         <div className={`${jyotReceiptHistory.buttonContainer}`}>
+          <label className={`${jyotReceiptHistory.buttonSubContainer1}`}>
+            <span></span>
+          </label>
           <button className={`${jyotReceiptHistory.button}`} type="submit">
             {"सबमिट"}
           </button>
@@ -145,44 +148,125 @@ const JyotReceiptHistory = (props) => {
       </div> */}
       {jyotReceiptList != null && jyotReceiptList?.length > 0 ? (
         
-        <table style={{width: "800px", marginLeft: "auto", marginRight: "auto", border: "collapse", border: "1px solid black"}}>
-          <thead >
-            <tr>
-              <th style={{ border: "1px solid black" }}>Receipt Number</th>
-              <th style={{ border: "1px solid black" }}>Name</th>
-              <th style={{ border: "1px solid black" }}>Contact Number</th>
-              <th style={{ border: "1px solid black" }}>Payment Status</th>
-              <th style={{ border: "1px solid black" }}>View Receipt</th>
-            </tr>
-          </thead>
-          <tbody >
-            {Object.values(jyotReceiptList)?.map((item, index) => (
-              <tr key={index} style={{ border: "1px solid black" }}>
-                <td style={{ border: "1px solid black" }}>
-                  {item.receipt_number}
-                </td>
-                <td  style={{wordBreak: "break-all", border: "1px solid black"}}>
-                  {item.name}
-                </td>
-                <td style={{ border: "1px solid black" }}>
-                  {item.contact_number}
-                </td>
-                <td style={{ border: "1px solid black" }}>
-                  {item.payment_status}
-                </td>
-                <td style={{ border: "1px solid black" }}>
-                  <Link
-                    to={"/jyot_receipt"}
-                    state={item}
-                    style={{ textDecoration: "none", color: "black" }}
-                  >
-                    View Receipt
-                  </Link>
-                </td>
+        <div className={`${jyotReceiptHistory.tableContainer}`}>
+          <table
+            style={{
+              width: "800px",
+              marginLeft: "auto",
+              marginRight: "auto",
+              border: "collapse",
+              border: "1px solid black",
+            }}
+          >
+            <thead>
+              <tr>
+                <th
+                  style={{
+                    border: "1px solid black",
+                    padding: "8px 2px",
+                    width: "180px",
+                    textAlign: "center",
+                    fontSize: "18px",
+                  }}
+                >
+                  रसीद देखें
+                </th>
+                <th
+                  style={{
+                    border: "1px solid black",
+                    padding: "8px 2px",
+                    width: "150px",
+                    textAlign: "center",
+                    fontSize: "18px",
+                  }}
+                >
+                  रसीद नंबर
+                </th>
+                <th
+                  style={{
+                    border: "1px solid black",
+                    padding: "8px 2px",
+                    width: "150px",
+                    textAlign: "center",
+                    fontSize: "18px",
+                  }}
+                >
+                  नाम
+                </th>
+
+                <th
+                  style={{
+                    border: "1px solid black",
+                    padding: "8px 2px",
+                    width: "160px",
+                    textAlign: "center",
+                    fontSize: "18px",
+                  }}
+                >
+                  पेमेंट स्टेटस
+                </th>
+
+                <th
+                  style={{
+                    border: "1px solid black",
+                    padding: "8px 2px",
+                    width: "170px",
+                    textAlign: "center",
+                    fontSize: "18px",
+                  }}
+                >
+                  मोबाइल नंबर
+                </th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {Object.values(jyotReceiptList)?.map((item, index) => (
+                <tr key={index} style={{ border: "1px solid black" }}>
+                  <td
+                    style={{ border: "1px solid black", textAlign: "center" }}
+                  >
+                    <Link
+                      to={"/jyot_receipt"}
+                      state={item}
+                      className={`${jyotReceiptHistory.tableButton}`}
+                    >
+                      रसीद देखें
+                    </Link>
+                  </td>
+                  <td
+                    style={{
+                      border: "1px solid black",
+                      textAlign: "center",
+                      padding: "4px 2px",
+                    }}
+                  >
+                    {item.receipt_number}
+                  </td>
+                  <td
+                    style={{
+                      wordBreak: "break-all",
+                      border: "1px solid black",
+                      textAlign: "center",
+                    }}
+                  >
+                    {item.name}
+                  </td>
+
+                  <td
+                    style={{ border: "1px solid black", textAlign: "center" }}
+                  >
+                    {item.payment_status}
+                  </td>
+                  <td
+                    style={{ border: "1px solid black", textAlign: "center" }}
+                  >
+                    {item.contact_number}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       ) : null}
     </div>
   );

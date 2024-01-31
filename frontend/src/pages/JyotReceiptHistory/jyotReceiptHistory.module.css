@@ -32,7 +32,7 @@
 .subTitleText {
   text-align: center;
   /* font-weight: bold; */
-  font-size: 18px;
+  font-size: 16px;
   padding-bottom: 10px;
 }
 /* .inputMobileNumber {
@@ -49,21 +49,24 @@
   justify-content: center;
   /* align-items: center; */
   /* border: 1px solid red; */
+  align-items: baseline;
 }
 .label {
-  font-size: var(--form-label-font-size);
+  /* font-size: var(--form-label-font-size); */
+  font-size: 14px;
   color: var(--form-label-font-color);
-  font-weight: var(--form-label-font-weight);
-  width: 7%;
+  /* font-weight: var(--form-label-font-weight); */
+  font-weight: bold;
+  width: 8%;
 }
 .inputWithError {
   /* width: 60%; */
-  width: 20%;
+  width: 15%;
   display: flex;
   flex-direction: column;
 }
 .inputBox {
-  padding: 5px 10px;
+  padding: 3px 10px;
   outline: none;
 }
 
@@ -71,7 +74,14 @@
   padding-top: 10px;
   display: flex;
   justify-content: center;
+  margin-bottom: var(--bottom-margin-between-contents);
 }
+
+.buttonSubContainer1{
+  width: 8%;
+  /* border: 1px solid black; */
+}
+
 .button {
   padding: 5px 10px;
   background-color: brown;
@@ -83,24 +93,23 @@
 .button:hover {
   background-color: rgb(185, 75, 75);
 }
-/***********************************************************************************/
+
 .tableContainer {
-  display: flex;
-  flex-direction: column;
+  /* display: flex; */
+  /* flex-direction: column; */
   /* align-items: center; */
   /* justify-content: center; */
-  margin-left: auto;
-  margin-right: auto;
-  border:1px solid black;
-  width: 800px;
+  /* margin-left: auto; */
+  /* margin-right: auto; */
+  /* border: 1px solid black; */
+  /* width: 800px; */
 }
 
-.tableHeader {
+/* .tableHeader {
   display: flex;
   font-weight: bold;
-  /* gap: 20px; */
   text-align: center;
-}
+} */
 
 .tableBody {
   display: flex;
@@ -112,11 +121,35 @@
   /* gap: 20px; */
 }
 
-/***********************************************************************************/
+.tableButton{
+  text-decoration: none;
+  color: black;
+  background-color: #f8e9ad;
+  padding: 0.1px 2px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: bold;
+  border: 1px solid black;
+  display: inline-block;
+  text-align: center;
+}
+
+.tableHeader{
+  border: 1px solid black;
+  text-align: center;
+  font-size: 18px;
+}
+
+.tableHeading{
+  border: 1px solid black;
+  text-align: center;
+  font-size: 18px;
+}
+
 @media screen and (max-width: 720px) {
   .tableContainer {
     width: 100%;
-    overflow-x: scroll;
+    overflow-x: scroll !important;
   }
   .inputHolder {
     width: 80%;

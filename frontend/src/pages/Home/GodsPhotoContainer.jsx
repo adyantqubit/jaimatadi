@@ -95,8 +95,9 @@ const GodsPhotoContainer = (props) => {
           // </Carousel.Item>
         ))}
       </Carousel>
-      <hr />
-    </div>
+        {/* <hr/> */}
+      <div style={{borderBottom: "1px solid #C0C0C0", paddingTop: "10px"}}></div>
+    </div> 
   );
 };
 

@@ -7,7 +7,7 @@ const Constants = {
   noContentFoundText: "जानकारी उपलब्ध नहीं हैं",
   privacyPolicyTitleText: "प्राइवेसी पॉलिसी",
   termsAndConditionsTitleText: "नियम और शर्तें",
-  aboutUsTitleText: "हमारे बारे में",
+  aboutUsTitleText: "परिचय",
   galleryTitleText: "गैलरी",
   contactUsTitleText: "संपर्क करें",
 
@@ -69,7 +69,7 @@ const Constants = {
   volunteerTitleText: "वॉलंटियर",
   volunteerSubTitleText: "शीघ्र आने वाला है",
   volunteerContact: "संपर्क करें",
-  receiptSubTitleText: "कृपया रसीद प्राप्त करने के लिए मोबाइल नंबर दर्ज करें",
+  receiptSubTitleText: "कृपया रसीद प्राप्त करने के लिए मोबाइल नंबर दर्ज करें।",
   receiptMobileNumber: "मोबाइल नंबर :",
   // End of code addition by - Ashlekh on 25-01-2024
   // Reason - Volunteer & Receipt values

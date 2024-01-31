@@ -47,44 +47,56 @@ const MandirMembers = (props) => {
   return (
     // <div className={`${mandirMembersStyle.mandirMembersContainer}`}>
     <div className={`${mandirMembersStyle.container}`}>
-      <Carousel responsive={responsive}>
-        {/* <Carousel cols={4} rows={1} gap={50}> */}
-        {props?.mandirMemberDetails.map((mandirMember, index) => (
-          // <div key={index} className={`${mandirMembersStyle.mandirMembersSubContainer}`}>
-          //     <img className={`${mandirMembersStyle.memberImage}`}
-          //         src={`${config.baseURL}${mandirMember.image}`} alt="" />
-          //     <p className={`${mandirMembersStyle.memberName}`}>{mandirMember.name}</p>
-          //     <p className={`${mandirMembersStyle.memberDesignation}`}>{mandirMember.description}</p>
-          // </div>
-          // <Carousel.Item key={index}>
-          <div
-            className={`${mandirMembersStyle.mandirMembersContainer}`}
-            // style={{backgroundColor:`rgb(${index},${index},${index})`}}
-          >
-            <div className={`${mandirMembersStyle.mandirMembersSubContainer}`}>
-              <img
-                className={`${mandirMembersStyle.memberImage}`}
-                src={`${config.baseURL}${mandirMember.image}`}
-                alt=""
-              />
-              {/* <p className={`${mandirMembersStyle.memberName}`}>
+      {/* Added by - Ashlekh on 31-01-2024
+      Reason - To apply null and length condition in mandirmembers */}
+      {props?.mandirMemberDetails != null &&
+      props?.mandirMemberDetails.length > 0 ? (
+        <Carousel responsive={responsive}>
+          {/* End of code addition by - Ashlekh on 31-01-2024
+       Reason - To apply null and length condition in mandirmembers */}
+          {/* <Carousel cols={4} rows={1} gap={50}> */}
+
+          {props?.mandirMemberDetails?.map((mandirMember, index) => (
+            // <div key={index} className={`${mandirMembersStyle.mandirMembersSubContainer}`}>
+            //     <img className={`${mandirMembersStyle.memberImage}`}
+            //         src={`${config.baseURL}${mandirMember.image}`} alt="" />
+            //     <p className={`${mandirMembersStyle.memberName}`}>{mandirMember.name}</p>
+            //     <p className={`${mandirMembersStyle.memberDesignation}`}>{mandirMember.description}</p>
+            // </div>
+            // <Carousel.Item key={index}>
+            <div
+              className={`${mandirMembersStyle.mandirMembersContainer}`}
+              // style={{backgroundColor:`rgb(${index},${index},${index})`}}
+            >
+              <div
+                className={`${mandirMembersStyle.mandirMembersSubContainer}`}
+              >
+                <img
+                  className={`${mandirMembersStyle.memberImage}`}
+                  src={`${config.baseURL}${mandirMember.image}`}
+                  alt=""
+                />
+                {/* <p className={`${mandirMembersStyle.memberName}`}>
                 {mandirMember.name}
               </p>
               <p className={`${mandirMembersStyle.memberDesignation}`}>
                 {mandirMember.description}
               </p> */}
-              <p className={`${mandirMembersStyle.memberNameAndDesignation}`}>
-                {mandirMember.name}
-              </p>
-              <p className={`${mandirMembersStyle.memberNameAndDesignation}`}>
-                {mandirMember.description}
-              </p>
+                <p className={`${mandirMembersStyle.memberNameAndDesignation}`}>
+                  {mandirMember.name}
+                </p>
+                <p className={`${mandirMembersStyle.memberNameAndDesignation}`}>
+                  {mandirMember.description}
+                </p>
+              </div>
             </div>
-          </div>
-          // </Carousel.Item>
-        ))}
-        {/* </Carousel> */}
-      </Carousel>
+            // </Carousel.Item>
+          ))}
+          {/* </Carousel> */}
+          {/* Added by - Ashlekh on 31-01-2024 */}
+        </Carousel>
+      ) : null}
+      {/* End of code addition by - Ashlekh on 31-01-2024 */}
     </div>
   );
 };
