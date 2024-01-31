@@ -111,10 +111,13 @@ Reason - To specify global css styling
     */
     --page-margin-left: 10px;
     --page-margin-right: 10px;
-    --page-min-height: 69vh;
+    --page-min-height: 76vh;
     --page-content-margin-left: 0px;
     --page-content-margin-right: 0px;
 
+    --page-margin-top: 7vh;
+    --page-margin-bottom: 0;
+    
     --horizontal-line-thickness: 2px;
     --horizontal-line-background-color: #e6e6e8;
     /*

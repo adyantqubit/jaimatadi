@@ -3,6 +3,26 @@
  * Reason - To have styling of gallery page
  */
 
+/**
+ Added by - Ashish Dewangan on 31-01-2024
+ Reason - To provide background image
+ **/
+.pageFrame {
+  background-image: url("../../../public/mandala_art_bg.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+.coloredBackground {
+  background-color: rgba(201, 168, 136, 0.2);
+}
+/**
+ End of addition by - Ashish Dewangan on 31-01-2024
+ Reason - To provide background image
+ **/
+
 .pageContainer {
   margin-left: var(--page-margin-left);
   margin-right: var(--page-margin-right);

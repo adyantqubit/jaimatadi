@@ -283,7 +283,7 @@ Reason : Set the header height  */
 @media screen and (max-width: 720px) {
   .mainHeaderContainer {
     display: flex;
-    height: 6.4vh;
+    height: 7vh;
   }
 }
 /* End of addition by Om Shrivastava on 25-01-24

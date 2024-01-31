@@ -3,24 +3,25 @@
  * Reason - To have styling of contact us page
  */
 
+/**
+ Added by - Ashish Dewangan on 31-01-2024
+ Reason - To provide background image
+ **/
 .pageFrame {
-  /**
-  Commented by - Ashish Dewangan on 31-01-2024
-  Reason - To remove background image
-  **/
-  background-image: url("../../../public/side_diya.png");
+  background-image: url("../../../public/mandala_art_bg.png");
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
-  /**
-  End of comment by - Ashish Dewangan on 31-01-2024
-  Reason - To remove background image
-  **/
+  background-attachment: fixed;
 }
 
 .coloredBackground {
-  background-color: rgba(201,168,136, 0.2);
+  background-color: rgba(201, 168, 136, 0.2);
 }
+/**
+ End of addition by - Ashish Dewangan on 31-01-2024
+ Reason - To provide background image
+ **/
 
 .pageContainer {
   margin-left: var(--page-margin-left);

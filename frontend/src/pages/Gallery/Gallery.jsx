@@ -61,14 +61,23 @@ const Gallery = () => {
      */
   };
   return (
-    <div className={`${galleryStyle.pageContainer}`}>
-      {" "}
-      <div className={`${galleryStyle.title}`}>
-        {Constants.galleryTitleText}
-      </div>
-      {/* Modified by - Ashish Dewangan on 22-01-2024
+    /**
+     * Added by - Ashish Dewangan on 31-01-2024
+     * Reason - To provide background image
+     */
+    <div className={`${galleryStyle.pageFrame}`}>
+      <div className={`${galleryStyle.coloredBackground}`}>
+        {/* End of addition by - Ashish Dewangan on 31-01-2024
+      Reason - To provide background image */}
+
+        <div className={`${galleryStyle.pageContainer}`}>
+          {" "}
+          <div className={`${galleryStyle.title}`}>
+            {Constants.galleryTitleText}
+          </div>
+          {/* Modified by - Ashish Dewangan on 22-01-2024
       Reason - To show loading image while data is being fetched from api */}
-      {/* <div className={`${galleryStyle.content}`}>
+          {/* <div className={`${galleryStyle.content}`}>
           {images.length > 0 || videos.length > 0 || liveVideo != null ? (
             <div>
               {images.length > 0 && <ImagesContainer images={images} />}
@@ -83,41 +92,43 @@ const Gallery = () => {
             </div>
           )}
         </div> */}
-      {isLoading ? (
-        <div
-          className={`${galleryStyle.content}`}
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-          }}
-        >
-          {/* Modified by - Ashish Dewangan on 31-01-2024
+          {isLoading ? (
+            <div
+              className={`${galleryStyle.content}`}
+              style={{
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+              }}
+            >
+              {/* Modified by - Ashish Dewangan on 31-01-2024
           Reason - Changed loader from diya to adyant cloud */}
-          {/* <img src="diya.gif" /> */}
-          <img src="adyant_loader.gif" />
-          {/* End of modification by - Ashish Dewangan on 31-01-2024
+              {/* <img src="diya.gif" /> */}
+              <img src="adyant_loader.gif" />
+              {/* End of modification by - Ashish Dewangan on 31-01-2024
           Reason - Changed loader from diya to adyant cloud */}
-        </div>
-      ) : (
-        <div className={`${galleryStyle.content}`}>
-          {images.length > 0 || videos.length > 0 || liveVideo != null ? (
-            <div>
-              {images.length > 0 && <ImagesContainer images={images} />}
-              {liveVideo != null && (
-                <LiveVideoContainer liveVideo={liveVideo} />
-              )}
-              {videos.length > 0 && <VideosContainer videos={videos} />}
             </div>
           ) : (
-            <div className={`${galleryStyle.noContentFoundText}`}>
-              {Constants.dataNotFoundText}
+            <div className={`${galleryStyle.content}`}>
+              {images.length > 0 || videos.length > 0 || liveVideo != null ? (
+                <div>
+                  {images.length > 0 && <ImagesContainer images={images} />}
+                  {liveVideo != null && (
+                    <LiveVideoContainer liveVideo={liveVideo} />
+                  )}
+                  {videos.length > 0 && <VideosContainer videos={videos} />}
+                </div>
+              ) : (
+                <div className={`${galleryStyle.noContentFoundText}`}>
+                  {Constants.dataNotFoundText}
+                </div>
+              )}
             </div>
           )}
-        </div>
-      )}
-      {/* End of modification by - Ashish Dewangan on 22-01-2024
+          {/* End of modification by - Ashish Dewangan on 22-01-2024
       Reason - To show loading image while data is being fetched from api */}
+        </div>
+      </div>
     </div>
   );
 };
