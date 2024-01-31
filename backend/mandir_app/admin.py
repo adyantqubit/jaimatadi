@@ -552,6 +552,13 @@ class JyotRequestAdmin(admin.ModelAdmin):
     readonly_fields = (
         "receipt_number",
         "jyot_number",
+        # Added by - Ashish Dewangan on 31-01-2024
+        # Reason - To make these fields read only
+        "amount",
+        "fromDate",
+        "endDate",
+        # End of addition by - Ashish Dewangan on 31-01-2024
+        # Reason - To make these fields read only
     )
 
     def __init__(self, model, admin_site):

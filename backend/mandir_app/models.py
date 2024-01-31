@@ -349,11 +349,11 @@ class JyotRequest(models.Model):
     # date = models.DateTimeField()
     # End of commented by Om Shrivastava on 29-01-24
     # Reason : No need to show this field
-    amount = models.DecimalField(max_digits=12, decimal_places=2)
+    amount = models.DecimalField(max_digits=12, decimal_places=2,null=True,blank=True)
     # Addition by Om Shrivastava on 28-01-24
     # Reason : Need to add two date field
-    fromDate = models.DateTimeField(null=True)
-    endDate = models.DateTimeField(null=True)
+    fromDate = models.DateTimeField(null=True,blank=True)
+    endDate = models.DateTimeField(null=True,blank=True)
     # End of Addition by Om Shrivastava on 28-01-24
     # Reason : Need to add two date field
     payment_status = models.CharField(
@@ -361,6 +361,13 @@ class JyotRequest(models.Model):
     )
 
     def save(self, *args, **kwargs):
+        # Added by - Ashish Dewangan on 31-01-2024
+        # Reason - To save amount of jyot type and dates of parv automatically
+        self.amount = self.jyot_type.amount
+        self.fromDate = self.parv.fromDate
+        self.endDate = self.parv.endDate
+        # End of addition by - Ashish Dewangan on 31-01-2024
+        # Reason - To save amount of jyot type and dates of parv automatically
         if self.payment_status == "Completed" and self.jyot_number == None:
             siteConfiguration = SiteConfiguration.objects.first()
             if siteConfiguration:
