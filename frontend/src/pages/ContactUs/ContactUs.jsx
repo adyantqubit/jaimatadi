@@ -55,9 +55,30 @@ const ContactUs = () => {
             className={`${contactUsStyle.content} ${contactUsStyle.section}`}
           >
             <ContactUsDetails contactUsDetails={contactUsDetails} />
-            <VerticalLine />
+            {/* <VerticalLine /> */}
             <ContactUsForm contactUsDetails={contactUsDetails} />
           </div>
+          {/* Added by - Ashish Dewangan on 31-01-2024
+          Reason - To resize map */}
+          <div
+            className={`${contactUsStyle.content} ${contactUsStyle.section}`}
+            style={{ justifyContent: "center" }}
+          >
+            {" "}
+            {contactUsDetails?.google_map_link?.length > 0 && (
+              <iframe
+                className={`${contactUsStyle.map}`}
+                title="Map"
+                src={contactUsDetails?.google_map_link}
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                style={{ border: "0", outline: "none" }}
+              ></iframe>
+            )}
+          </div>
+          {/* End of addition by - Ashish Dewangan on 31-01-2024
+          Reason - To resize map */}
         </div>
       </div>
     </div>

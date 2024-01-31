@@ -4,14 +4,22 @@
  */
 
 .pageFrame {
-  background-image: url("../../../public/cantact_us_page.jpg");
+  /**
+  Commented by - Ashish Dewangan on 31-01-2024
+  Reason - To remove background image
+  **/
+  background-image: url("../../../public/side_diya.png");
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
+  /**
+  End of comment by - Ashish Dewangan on 31-01-2024
+  Reason - To remove background image
+  **/
 }
 
 .coloredBackground {
-  background-color: rgba(256, 256, 256, 0.2);
+  background-color: rgba(201,168,136, 0.2);
 }
 
 .pageContainer {
@@ -52,6 +60,7 @@
 .section {
   display: flex;
   justify-content: space-between;
+  margin-bottom: var(--bottom-margin-between-contents);
 }
 
 .noContentFoundText {
@@ -62,9 +71,32 @@
   font-weight: var(--page-content-not-found-font-weight);
   text-align: var(--page-content-not-found-text-align);
 }
+/**
+Added by - Ashish Dewangan on 31-01-2024
+Reason - Resized map
+**/
+.map {
+  width: 70%;
+  height: 250px;
+}
+/**
+End of addition by - Ashish Dewangan on 31-01-2024
+Reason - Resized map
+**/
 
 @media screen and (max-width: 720px) {
   .section {
     flex-direction: column;
   }
+  /**
+Added by - Ashish Dewangan on 31-01-2024
+Reason - Resized map
+**/
+  .map {
+    width: 100%;
+  }
+  /**
+End of addition by - Ashish Dewangan on 31-01-2024
+Reason - Resized map
+**/
 }

@@ -162,7 +162,9 @@ const ContactUsForm = (props) => {
           </button>
         </div>
       </form>
-      <div className={contactUsFormStyle.mapContainer}>
+      {/* Commented by - Ashish Dewangan on 31-01-2024
+      Reason - Moved map from from section */}
+      {/* <div className={contactUsFormStyle.mapContainer}>
         {" "}
         {props?.contactUsDetails?.google_map_link?.length > 0 && (
           <iframe
@@ -188,7 +190,9 @@ const ContactUsForm = (props) => {
           //     Error: Embedded data could not be displayed.
           // </object>
         )}
-      </div>
+      </div> */}
+      {/* End of comment by - Ashish Dewangan on 31-01-2024
+      Reason - Moved map from from section */}
     </div>
   );
 };

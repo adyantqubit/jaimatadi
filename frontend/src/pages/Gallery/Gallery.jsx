@@ -92,7 +92,12 @@ const Gallery = () => {
             alignItems: "center",
           }}
         >
-          <img src="diya.gif" />
+          {/* Modified by - Ashish Dewangan on 31-01-2024
+          Reason - Changed loader from diya to adyant cloud */}
+          {/* <img src="diya.gif" /> */}
+          <img src="adyant_loader.gif" />
+          {/* End of modification by - Ashish Dewangan on 31-01-2024
+          Reason - Changed loader from diya to adyant cloud */}
         </div>
       ) : (
         <div className={`${galleryStyle.content}`}>

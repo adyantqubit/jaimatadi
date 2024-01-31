@@ -5,8 +5,8 @@ Reason - To specify global css styling
 @import url("externalLibrariesStyles.css");
 
 :root {
-  --page-margin-left: 2cm;
-  --page-margin-right: 2cm;
+  --page-margin-left: 30px;
+  --page-margin-right: 30px;
   /* Modification and addition by Om Shrivastava on 25-01-24
   Reason : Set the margin top functionality */
   /* --page-margin-top: 10vh; */

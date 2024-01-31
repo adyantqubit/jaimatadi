@@ -46,7 +46,7 @@ const VideosContainer = (props) => {
           {props?.videos.map((videoData, index) => {
             return (
               // <Carousel.Item key={index}>
-
+              <div key={index}>
               <ReactPlayer
                 className={`${videosContainerStyle.video}`}
                 url={videoData?.video}
@@ -55,7 +55,7 @@ const VideosContainer = (props) => {
                 height={175}
                 style={{ margin: "15px auto" }}
               />
-              // </Carousel.Item>
+              </div>
             );
           })}
         </Carousel>
