@@ -212,3 +212,24 @@ export const getJyotReceiptHistoryApi = async (mobileNumber) => {
  * End of code addition by - Ashlekh on 29-01-2024
  * Reason - To post mobile number for receipt history
  */
+
+/**
+ * Added by - Om Shrivastava on 31-01-2024
+ * Reason - To post the email request data in backend
+ */
+export const postEmailRequestApi = async (emailReaquestAPI) => {
+  const response = await API.post(
+    `/post_email_request/`,
+    emailReaquestAPI,
+    {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    }
+  ).catch((err) => console.log(err));
+  return response ? response.data : {};
+};
+/**
+ * End of code addition by - Om Shrivastava on 31-01-2024
+ * Reason - To post the email request data in backend
+ */

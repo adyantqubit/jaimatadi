@@ -3,6 +3,12 @@
 constants = {
     "TRY_AGAIN_TEXT": "कृपया पुन: प्रयास करें",
     "CONTACTUS_REQUEST_SAVED_SUCCESSFULLY_TEXT": "सफलतापूर्वक जमा हो गया हैं",
-    "JYOT_REQUEST_SUBMITED_SUCCESSFULLY_TEXT":"सफलतापूर्वक जमा हो गया हैं",
-    "JYOT_RECEIPT_NOT_FOUND":"ज्योत रसीद उपलब्ध नहीं है",
+    "JYOT_REQUEST_SUBMITED_SUCCESSFULLY_TEXT": "सफलतापूर्वक जमा हो गया हैं",
+    "JYOT_RECEIPT_NOT_FOUND": "ज्योत रसीद उपलब्ध नहीं है",
+    # Addition by Om Shrivastava on 31-01-24
+    # Reason : Store the message related to post for the email subscription
+    "EMAIL_REQUEST_SUCCESSFULLY_TEXT": "सफलतापूर्वक दर्ज़ हुआ",
+    "TRY_AGAIN_TEXT": "कृपया पुन: प्रयास करें",
+    # Addition by Om Shrivastava on 31-01-24
+    # Reason : Store the message related to post for the email subscription
 }

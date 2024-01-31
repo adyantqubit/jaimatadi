@@ -204,6 +204,8 @@
   width: 400px;
   max-width: 100%;
   position: relative;
+
+
 }
 
 .wrapper .inputBtn {
@@ -213,9 +215,23 @@
   /* padding: 1rem 2rem; */
   padding: 2px 2px 2px 2px;
   background-color: white;
-margin-top: 2%;
+  font-size: 12px;
   width: 100%;
+height: 38px;
+/* margin-top: 2%; */
+  /* height: 25px;
+  width: 100%;
+  font-size: 12px; */
 }
+.wrapper .inputBtn2 {
+  height: 25px;
+  width: 80%;
+  font-size: 12px;
+  width: 100%;
+  border: 2px solid white;
+  border-radius: 50px;
+}
+
 
 .wrapper .submitBtn {
   background: black;
@@ -225,9 +241,23 @@ margin-top: 2%;
   /* height: 60%; */
   
   position: absolute;
-  top: 10%;
+    top: 0%;
+    right: 3px;
+    margin-top: 1%;
+    height: 50%
+}
+.wrapper .submitBtn2{
+  background: black;
+  border-radius: 50px;
+  aspect-ratio: 1;
+  height: 80%;
+  /* height: 60%; */
+  
+  position: absolute;
+  top: 2%;
   right: 3px;
   margin-top: 1%;
+  height: 80%;
 }
 
 @media screen and (max-width: 720px) {
@@ -244,16 +274,53 @@ margin-top: 2%;
     order: 0;
     width: 80%;
     display: flex;
-    flex-direction: column;
+    /* Modification and addition by Om Shrivastava on 31-01-24
+    Reason : Fix the footer bug (Number : 15)*/
+    /* flex-direction: column; */
+    flex-direction: row;
+align-items: center;
     justify-content: space-between;
-    width: 100%  }
+    width: 100% ;
+  height: 28px;
+  }
 
   .footerSection4 {
     order: 1;
     width: 80%;
-    padding-top: 2%;
+    /* padding-top: 2%; */
+    height: 30%;
+    /* margin-left: -4%; */
   }
-
+  .wrapper .inputBtn{
+    /* border: 1px solid aqua; */
+    /* width: 50%; */
+  }
+  .footerSection1{
+    display: none;
+  }
+.wrapper{
+  width: 350px;
+}
+.wrapper .inputBtn2 {
+  padding: 2px 2px 2px 2px;
+  background-color: white;
+  font-size: 12px;
+  width: 100%;
+height: 38px;
+}
+.wrapper .submitBtn{
+  background: black;
+  border-radius: 50px;
+  aspect-ratio: 1;
+  height: 80%;
+  /* height: 60%; */
+  
+  position: absolute;
+  top: 2%;
+  right: 3px;
+  margin-top: 1%;
+  height: 60%;
+}
   .footerSection1Text {
     display: none;
   }
@@ -297,11 +364,11 @@ margin-top: 2%;
     text-align: center;
   }
   .footerSection2{
-    padding-left:10%;
+    padding-left:3%;
     padding-top: 2%;
   }
   .footerSection3{
-    padding-left: 10%;
+    padding-right: 2%;
   }
 .element{
   margin-top: 0%;

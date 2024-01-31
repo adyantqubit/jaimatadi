@@ -6,11 +6,14 @@
 import React, { useEffect, useState } from "react";
 import config from "../../Api/config";
 import { GiHamburgerMenu } from "react-icons/gi";
-import { getAllDetailsApi } from "../../Api/services";
+import { getAllDetailsApi, postEmailRequestApi } from "../../Api/services";
 import { Link } from "react-router-dom";
 import { TfiAngleDoubleRight } from "react-icons/tfi";
 import style from "./footer.module.css";
 import { AiOutlineSend } from "react-icons/ai";
+import { useFormik } from "formik";
+import * as yup from "yup";
+import notificationObject from "../Widgets/Notification/Notification";
 
 const Footer = () => {
   const [whatsappLogo, setWhatsappLogo] = useState("");
@@ -22,6 +25,44 @@ const Footer = () => {
   useEffect(() => {
     getFooterLogo();
   }, []);
+
+  const formik = useFormik({
+    initialValues: {
+      email: "",
+    },
+
+    onSubmit: (values) => {
+      submitEmailRequest(values);
+    },
+    validationSchema: yup.object({
+      email: 
+      yup.string().trim().email("कृपया सही फार्मेट में ईमेल दर्ज करें").required("कृपया ई-मेल दर्ज़ करे"),
+    }),
+  });
+/**
+   * Addition by - Om Shrivastava on 31-01-24
+   * Reason - Added method to Submit the email post functionality
+   */
+
+  async function submitEmailRequest(values) {
+    const requestData = {
+      email: values.email,
+    };
+
+    const response = await postEmailRequestApi(requestData);
+    if (response.message) {
+      formik.resetForm();
+      document.getElementById("form").reset();
+      notificationObject.success(response.message);
+    } else if (response.error) {
+      notificationObject.error(response.error);
+    }
+  }
+/**
+   * End of code addition by - Om Shrivastava on 31-01-24
+   * Reason - Added method to Submit the email post functionality
+   */
+
   const getFooterLogo = async () => {
     const response = await getAllDetailsApi();
     // console.log("response", response);
@@ -144,10 +185,16 @@ const Footer = () => {
       </div>
 
       <div className={`${style.footerSection4}`}>
-        {/* <div className={`${style.subscribe}`}> */}
-        {/* Modification and addition by Om Shrivastava on 22-01-24
+        <form
+          // className={contactUsFormStyle.form}
+        id="form"
+        onSubmit={formik.handleSubmit}
+        noValidate={true}
+        >
+          {/* <div className={`${style.subscribe}`}> */}
+          {/* Modification and addition by Om Shrivastava on 22-01-24
           Reason : Need to design the email button and apply the post functionality */}
-        {/* <img src="" alt="" className={`${style.emailLogo}`} />
+          {/* <img src="" alt="" className={`${style.emailLogo}`} />
           <input
             className={`${style.emailInput}`}
             type="email"
@@ -157,40 +204,49 @@ const Footer = () => {
             onChange={(e) => setEmail(e.target.value)}
           />
           <img src="" alt="" className={`${style.emailLogo}`} /> */}
-        <div className={`${style.wrapper}`}>
-          <input
-            className={`${style.inputBtn}`}
-            type="text"
-            placeholder="
+          <div className={`${style.wrapper}`}>
+            <input
+              className={formik.touched.email && formik.errors.email ? `${style.inputBtn2}`:`${style.inputBtn}`}
+              type="text"
+              name="email"
+              {...formik.getFieldProps("email")}
+              placeholder="
                 अपना ईमेल दर्ज करें"
-            required
-          />
-          {/* When we apply formik then we need to apply height 40%,
+            />
+             {formik.touched.email && formik.errors.email ? (
+              <div style={{ color: "red", fontSize:'10px',paddingLeft:'2%' }}>{formik.errors.email}</div>
+            ) : null}
+            {/* When we apply formik then we need to apply height 40%,
          but when error not show then button height will be 80px */}
-          {/* <p style={{ color: "red" }}>
+            {/* <p style={{ color: "red" }}>
           {formik.errors.query}
           </p> */}
-          <button className={`${style.submitBtn}`} type="submit">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="20"
-              height="25"
-              color="white"
-              viewBox="0 0 24 24"
-              stroke-width="2"
-              stroke="currentColor"
-              fill="none"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-              <path d="M5 12l14 0"></path>
-              <path d="M13 18l6 -6"></path>
-              <path d="M13 6l6 6"></path>
-            </svg>
-          </button>
-        </div>
-
+            <button  
+             className={formik.touched.email && formik.errors.email ? `${style.submitBtn}`:`${style.submitBtn2}`}
+            // style={{height:"40%"}}
+             type="submit">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                // width="20"
+                // height="25"
+                width={formik.touched.email && formik.errors.email?"20":"25"}
+                height={formik.touched.email && formik.errors.email?"20":"10"}
+                color="white"
+                viewBox="0 0 24 24"
+                stroke-width="2"
+                stroke="currentColor"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+                <path d="M5 12l14 0"></path>
+                <path d="M13 18l6 -6"></path>
+                <path d="M13 6l6 6"></path>
+              </svg>
+            </button>
+          </div>
+        </form>
         {/* End of modification and addition by Om Shrivastava on 22-01-24
           Reason : Need to design the email button and apply the post functionality */}
         {/* </div> */}
@@ -210,7 +266,7 @@ const Footer = () => {
         <a
           // Addition by om Shrivastav on 22-01-24
           // Reason : set the font size
-          style={{color:'black', textDecoration:'none'}}
+          style={{ color: "black", textDecoration: "none" }}
           href="https://adyant.co.in/"
           target="blank"
           // Addition by om Shrivastav on 22-01-24

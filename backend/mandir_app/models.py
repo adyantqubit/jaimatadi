@@ -90,9 +90,14 @@ class SocialLinks(models.Model):
 # Added by - Ashlekh on 11-01-2024
 # Reason - To have model for email subscription
 class EmailSubscription(models.Model):
-    email = models.EmailField(unique=True)
-    is_active = models.BooleanField(default=True)
+    # Modification and addition by Om Shrivastava on 31-01-24
+    # Reason : Need to remove the unique property
+    # email = models.EmailField(unique=True)
+    email = models.EmailField()
+    # End of Modification and addition by Om Shrivastava on 31-01-24
+    # Reason : Need to remove the unique property
 
+    is_active = models.BooleanField(default=True)
 
 # End of code addition by - Ashlekh on 11-01-2024
 # Reason - To have model for email subscription

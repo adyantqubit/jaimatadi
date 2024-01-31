@@ -416,7 +416,7 @@ class JyotView(APIView):
                             "message": constants.get(
                                 "JYOT_REQUEST_SUBMITED_SUCCESSFULLY_TEXT"
                             ),
-                            'jyot_request_details':jyotRequestSerializer.data
+                            "jyot_request_details": jyotRequestSerializer.data,
                         },
                         status=200,
                     )
@@ -455,17 +455,20 @@ class JyotReceiptView(APIView):
 # End of addition by - Ashish Dewangan on 27-01-2024
 # Reason - Added API class for jyot receipt
 
+
 # Added by - Ashlekh on 29-01-2024
 # Reason - API claas for jyot receipt history
 class JyotReceiptHistoryView(APIView):
     def get(self, request, mobileNumber):
         try:
-            jyotReceiptHistory = JyotRequest.objects.filter(contact_number=mobileNumber).order_by("-id")
-            jyotReceiptHistorySerializer = JyotReceiptSerializer(jyotReceiptHistory, many=True)
+            jyotReceiptHistory = JyotRequest.objects.filter(
+                contact_number=mobileNumber
+            ).order_by("-id")
+            jyotReceiptHistorySerializer = JyotReceiptSerializer(
+                jyotReceiptHistory, many=True
+            )
             return Response(
-                {
-                    "jyot_receipt_history": jyotReceiptHistorySerializer.data
-                },
+                {"jyot_receipt_history": jyotReceiptHistorySerializer.data},
                 status=200,
             )
         except Exception as e:
@@ -473,11 +476,9 @@ class JyotReceiptHistoryView(APIView):
             return Response(
                 {
                     "error": "Not Found",
-                }, status=404
+                },
+                status=404,
             )
-
-
-
 
         # jyotReceiptHistory = JyotRequest.objects.all().order_by("-id")
         # # jyotReceiptHistory = JyotRequest.objects.filter(contact_number=mobileNumber).order_by("-id")
@@ -488,7 +489,7 @@ class JyotReceiptHistoryView(APIView):
         #     },
         #     status=200,
         # )
-    
+
     # def post(self, request):
     #     jyotRequestSerializer = JyotRequestSerializer(data=request.data)
     #     try:
@@ -502,5 +503,31 @@ class JyotReceiptHistoryView(APIView):
     #             )
     #     except Exception as e:
     #         return Response({"error": "An error occurred. Please try again."}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+
+
 # End of code addition by - Ashlekh on 29-01-2024
 # Reason - API class for jyot receipt history
+
+
+# Added by - Om Shrivastava on 31-01-24
+# Reason - API to apply post operation for the email subscription
+class EmailRequestView(APIView):
+    def post(self, request):
+        emailSubscirptionSerailizer = EmailSubscriptionSerializer(data=request.data)
+        try:
+            if emailSubscirptionSerailizer.is_valid(raise_exception=True):
+                emailSubscirptionSerailizer.save()
+                return Response(
+                    {
+                        "message": constants.get(
+                            "EMAIL_REQUEST_SUCCESSFULLY_TEXT"
+                        )
+                    },
+                    status=200,
+                )
+        except Exception as e:
+            return Response({"error": constants.get("TRY_AGAIN_TEXT")}, status=200)
+
+
+# End of code addition by - Om Shrivastava on 31-01-24
+# Reason - API to apply post operation for the email subscription
