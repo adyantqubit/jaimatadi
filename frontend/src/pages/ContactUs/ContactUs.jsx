@@ -44,8 +44,14 @@ const ContactUs = () => {
   };
 
   return (
+    /**
+     * Added by - Ashish Dewangan on 01-02-2024
+     * Reason - To have background image
+     */
     <div className={`${contactUsStyle.pageFrame}`}>
       <div className={`${contactUsStyle.coloredBackground}`}>
+        {/* End of code addition by - Ashish Dewangan on 01-02-2024
+      Reason - To have background image */}
         <div className={`${contactUsStyle.pageContainer}`}>
           {" "}
           <div className={`${contactUsStyle.title}`}>

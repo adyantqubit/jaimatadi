@@ -3,6 +3,26 @@
  * Reason - To have styling of jyot receipt page
  */
 
+/**
+ Added by - Ashish Dewangan on 01-02-2024
+ Reason - To provide background image
+ **/
+.pageFrame {
+  background-image: var(--page-background-image);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+.coloredBackground {
+  background-color: var(--page-background-color);
+}
+/**
+ End of addition by - Ashish Dewangan on 01-02-2024
+ Reason - To provide background image
+ **/
+
 .pageContainer {
   margin-left: var(--page-margin-left);
   margin-right: var(--page-margin-right);
@@ -44,9 +64,36 @@
   border: 1px solid black;
   display: flex;
   flex-direction: column;
-  padding: 15px;
+
   width: 30%;
+
+  /**
+  Added by - Ashish Dewangan on 01-02-2024
+  Reason - To provide background image on receipt as watermark
+  **/
+  background-image: url("../../../public/watermark_5.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  /**
+  End of code addition by - Ashish Dewangan on 01-02-2024
+  Reason - To provide background image on receipt as watermark
+  **/
 }
+
+/**
+  Added by - Ashish Dewangan on 01-02-2024
+  Reason - To provide background image on receipt as watermark
+  **/
+.watermarkBackground {
+  padding: 15px;
+  background-color: rgba(256, 256, 256, 0.9);
+}
+/**
+  End of code addition by - Ashish Dewangan on 01-02-2024
+  Reason - To provide background image on receipt as watermark
+  **/
+
 .row {
   display: flex;
   justify-content: space-between;
@@ -95,7 +142,7 @@
     padding: 0;
     justify-content: center;
   }
-  .button{
+  .button {
     width: 30%;
   }
 }

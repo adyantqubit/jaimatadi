@@ -39,23 +39,34 @@ const PrivacyPolicy = () => {
     }
   };
   return (
-    <div className={`${privacyPolicyStyle.pageContainer}`}>
-      {" "}
-      <div className={`${privacyPolicyStyle.title}`}>
-        {Constants.privacyPolicyTitleText}
-      </div>
-      <div className={`${privacyPolicyStyle.content}`}>
-        {parse(
-          privacyPolicyDetails != null && privacyPolicyDetails.trim().length > 0
-            ? privacyPolicyDetails
-            : ""
-        )}
-        {(privacyPolicyDetails == null ||
-          privacyPolicyDetails.trim().length == 0) && (
-          <div className={`${privacyPolicyStyle.noContentFoundText}`}>
-            {Constants.dataNotFoundText}
+    /**
+     * Added by - Ashish Dewangan on 01-02-2024
+     * Reason - To have background image
+     */
+    <div className={`${privacyPolicyStyle.pageFrame}`}>
+      <div className={`${privacyPolicyStyle.coloredBackground}`}>
+        {/* End of code addition by - Ashish Dewangan on 01-02-2024
+      Reason - To have background image */}
+        <div className={`${privacyPolicyStyle.pageContainer}`}>
+          {" "}
+          <div className={`${privacyPolicyStyle.title}`}>
+            {Constants.privacyPolicyTitleText}
           </div>
-        )}
+          <div className={`${privacyPolicyStyle.content}`}>
+            {parse(
+              privacyPolicyDetails != null &&
+                privacyPolicyDetails.trim().length > 0
+                ? privacyPolicyDetails
+                : ""
+            )}
+            {(privacyPolicyDetails == null ||
+              privacyPolicyDetails.trim().length == 0) && (
+              <div className={`${privacyPolicyStyle.noContentFoundText}`}>
+                {Constants.dataNotFoundText}
+              </div>
+            )}
+          </div>
+        </div>
       </div>
     </div>
   );

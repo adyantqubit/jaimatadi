@@ -63,25 +63,36 @@ const AboutGod = (props) => {
     }
   };
   return (
-    <div className={`${aboutGodStyle.pageContainer}`}>
-      {" "}
-      <div className={`${aboutGodStyle.title}`}>{detailsOfGod?.name} </div>
-      <div className={`${aboutGodStyle.content}`}>
-        <div className={`${aboutGodStyle.detailsContainer}`}>
-          <div className={`${aboutGodStyle.imageSection}`}>
-            {detailsOfGod?.image != null && detailsOfGod?.image?.length > 0 && (
-              <img
-                className={`${aboutGodStyle.image}`}
-                src={config.baseURL + detailsOfGod?.image}
-              />
-            )}
-          </div>
-          <div className={`${aboutGodStyle.descriptionSection}`}>
-            {parse(
-              detailsOfGod?.description?.length > 0
-                ? detailsOfGod?.description
-                : ""
-            )}
+    /**
+     * Added by - Ashish Dewangan on 01-02-2024
+     * Reason - To have background image
+     */
+    <div className={`${aboutGodStyle.pageFrame}`}>
+      <div className={`${aboutGodStyle.coloredBackground}`}>
+        {/* End of code addition by - Ashish Dewangan on 01-02-2024
+      Reason - To have background image */}
+        <div className={`${aboutGodStyle.pageContainer}`}>
+          {" "}
+          <div className={`${aboutGodStyle.title}`}>{detailsOfGod?.name} </div>
+          <div className={`${aboutGodStyle.content}`}>
+            <div className={`${aboutGodStyle.detailsContainer}`}>
+              <div className={`${aboutGodStyle.imageSection}`}>
+                {detailsOfGod?.image != null &&
+                  detailsOfGod?.image?.length > 0 && (
+                    <img
+                      className={`${aboutGodStyle.image}`}
+                      src={config.baseURL + detailsOfGod?.image}
+                    />
+                  )}
+              </div>
+              <div className={`${aboutGodStyle.descriptionSection}`}>
+                {parse(
+                  detailsOfGod?.description?.length > 0
+                    ? detailsOfGod?.description
+                    : ""
+                )}
+              </div>
+            </div>
           </div>
         </div>
       </div>

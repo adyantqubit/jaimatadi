@@ -51,8 +51,14 @@ const Home = (props) => {
   //Reason - To get all details
 
   return (
+    /**
+     * Added by - Ashish Dewangan on 01-02-2024
+     * Reason - To have background image
+     */
     <div className={`${homeStyle.pageFrame}`}>
       <div className={`${homeStyle.coloredBackground}`}>
+        {/* End of code addition by - Ashish Dewangan on 01-02-2024
+      Reason - To have background image */}
         <div className={`${homeStyle.pageContainer}`}>
           {/* Added by - Ashlekh on 14-01-2024
           Reason -  For different contents in home page*/}

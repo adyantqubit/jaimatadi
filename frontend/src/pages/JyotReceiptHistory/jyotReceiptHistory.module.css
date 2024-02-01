@@ -2,6 +2,27 @@
  * Created by - Ashlekh on 26-01-2024
  * Reason - For styling in receipt section
  */
+
+/**
+ Added by - Ashish Dewangan on 01-02-2024
+ Reason - To provide background image
+ **/
+.pageFrame {
+  background-image: var(--page-background-image);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+.coloredBackground {
+  background-color: var(--page-background-color);
+}
+/**
+ End of addition by - Ashish Dewangan on 01-02-2024
+ Reason - To provide background image
+ **/
+
 .pageContainer {
   margin-left: var(--page-margin-left);
   margin-right: var(--page-margin-right);
@@ -77,7 +98,7 @@
   margin-bottom: var(--bottom-margin-between-contents);
 }
 
-.buttonSubContainer1{
+.buttonSubContainer1 {
   width: 8%;
   /* border: 1px solid black; */
 }
@@ -121,7 +142,7 @@
   /* gap: 20px; */
 }
 
-.tableButton{
+.tableButton {
   text-decoration: none;
   color: black;
   background-color: #f8e9ad;
@@ -134,13 +155,13 @@
   text-align: center;
 }
 
-.tableHeader{
+.tableHeader {
   border: 1px solid black;
   text-align: center;
   font-size: 18px;
 }
 
-.tableHeading{
+.tableHeading {
   border: 1px solid black;
   text-align: center;
   font-size: 18px;

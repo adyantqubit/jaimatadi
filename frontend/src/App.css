@@ -31,6 +31,18 @@ Reason - To specify global css styling
   End of code addition by - Ashish Dewangan on 29-01-2024
   Reason - To have bottom margin on title
   **/
+
+  /**
+  Added by - Ashish Dewangan on 01-02-2024
+  Reason - To have background image on all pages globally
+  **/
+  --page-background-image: url("../public/mandala_art_bg.png");
+  --page-background-color: rgb(255, 254, 253, 0.7);
+  /**
+  End of code addition by - Ashish Dewangan on 01-02-2024
+  Reason - To have background image on all pages globally
+  **/
+
   --page-subTitle-font-size: 18px;
   --page-subTitle-font-color: black;
   --page-subTitle-font-weight: bold;
@@ -117,7 +129,7 @@ Reason - To specify global css styling
 
     --page-margin-top: 7vh;
     --page-margin-bottom: 0;
-    
+
     --horizontal-line-thickness: 2px;
     --horizontal-line-background-color: #e6e6e8;
     /*

@@ -35,22 +35,32 @@ const AboutUs = () => {
     }
   };
   return (
-    <div className={`${aboutUsStyle.pageContainer}`}>
-      {" "}
-      <div className={`${aboutUsStyle.title}`}>
-        {Constants.aboutUsTitleText}
-      </div>
-      <div className={`${aboutUsStyle.content}`}>
-        {parse(
-          aboutUsDetails != null && aboutUsDetails.trim().length > 0
-            ? aboutUsDetails
-            : ""
-        )}
-        {(aboutUsDetails == null || aboutUsDetails.trim().length == 0) && (
-          <div className={`${aboutUsStyle.noContentFoundText}`}>
-            {Constants.noContentFoundText}
+    /**
+     * Added by - Ashish Dewangan on 01-02-2024
+     * Reason - To have background image
+     */
+    <div className={`${aboutUsStyle.pageFrame}`}>
+      <div className={`${aboutUsStyle.coloredBackground}`}>
+        {/* End of code addition by - Ashish Dewangan on 01-02-2024
+      Reason - To have background image */}
+        <div className={`${aboutUsStyle.pageContainer}`}>
+          {" "}
+          <div className={`${aboutUsStyle.title}`}>
+            {Constants.aboutUsTitleText}
           </div>
-        )}
+          <div className={`${aboutUsStyle.content}`}>
+            {parse(
+              aboutUsDetails != null && aboutUsDetails.trim().length > 0
+                ? aboutUsDetails
+                : ""
+            )}
+            {(aboutUsDetails == null || aboutUsDetails.trim().length == 0) && (
+              <div className={`${aboutUsStyle.noContentFoundText}`}>
+                {Constants.noContentFoundText}
+              </div>
+            )}
+          </div>
+        </div>
       </div>
     </div>
   );

@@ -3,6 +3,26 @@
  * Reason - To have styling of jyot page
  */
 
+/**
+ Added by - Ashish Dewangan on 01-02-2024
+ Reason - To provide background image
+ **/
+.pageFrame {
+  background-image: var(--page-background-image);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+.coloredBackground {
+  background-color: var(--page-background-color);
+}
+/**
+ End of addition by - Ashish Dewangan on 01-02-2024
+ Reason - To provide background image
+ **/
+
 .pageContainer {
   margin-left: var(--page-margin-left);
   margin-right: var(--page-margin-right);
@@ -59,11 +79,11 @@
   }
   /* Addition by Om Shrivastava on 27-01-24
   Reason : Need to remove this div section */
-  .currentTimeData{
+  .currentTimeData {
     /* display: none; */
     margin-bottom: 1%;
   }
-  .heading{
+  .heading {
     margin-left: auto auto auto 3%;
   }
   /* End of addition by Om Shrivastava on 27-01-24

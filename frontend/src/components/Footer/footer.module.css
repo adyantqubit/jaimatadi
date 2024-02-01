@@ -31,6 +31,19 @@
   left: 0;
   bottom: 0;
   /* width: 100%; */
+
+  /**
+Added by - Ashish Dewangan on 01-02-2024
+Reason - To add background image on footer
+**/
+  background-image: url("../../../public/footer.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  /**
+End of code addition by - Ashish Dewangan on 01-02-2024
+Reason - To add background image on footer
+**/
 }
 
 .footerSection1 {
@@ -155,8 +168,6 @@
   /* gap: 40px; */
 }
 
-
-
 .responsiveCopyRight {
   display: none;
 }
@@ -184,7 +195,6 @@
 
   font-size: 17px;
   font-weight: 500;
- 
 }
 
 .inputBtn:focus {
@@ -195,8 +205,6 @@
   color: rgba(255, 255, 255, 0.6);
   color: rgba(50, 50, 50, 0.411);
   font-size: 12px;
-
-  
 }
 
 /* .submitBtn on top of the .inputBtn */
@@ -204,8 +212,6 @@
   width: 400px;
   max-width: 100%;
   position: relative;
-
-
 }
 
 .wrapper .inputBtn {
@@ -217,8 +223,8 @@
   background-color: white;
   font-size: 12px;
   width: 100%;
-height: 38px;
-/* margin-top: 2%; */
+  height: 38px;
+  /* margin-top: 2%; */
   /* height: 25px;
   width: 100%;
   font-size: 12px; */
@@ -232,27 +238,26 @@ height: 38px;
   border-radius: 50px;
 }
 
-
 .wrapper .submitBtn {
   background: black;
   border-radius: 50px;
   aspect-ratio: 1;
   height: 80%;
   /* height: 60%; */
-  
+
   position: absolute;
-    top: 0%;
-    right: 3px;
-    margin-top: 1%;
-    height: 50%
+  top: 0%;
+  right: 3px;
+  margin-top: 1%;
+  height: 50%;
 }
-.wrapper .submitBtn2{
+.wrapper .submitBtn2 {
   background: black;
   border-radius: 50px;
   aspect-ratio: 1;
   height: 80%;
   /* height: 60%; */
-  
+
   position: absolute;
   top: 2%;
   right: 3px;
@@ -267,7 +272,6 @@ height: 38px;
     /* margin-top: 1px; */
     height: 22vh;
     height: 17vh;
-
   }
 
   .combined {
@@ -278,10 +282,10 @@ height: 38px;
     Reason : Fix the footer bug (Number : 15)*/
     /* flex-direction: column; */
     flex-direction: row;
-align-items: center;
+    align-items: center;
     justify-content: space-between;
-    width: 100% ;
-  height: 28px;
+    width: 100%;
+    height: 28px;
   }
 
   .footerSection4 {
@@ -291,36 +295,36 @@ align-items: center;
     height: 30%;
     /* margin-left: -4%; */
   }
-  .wrapper .inputBtn{
+  .wrapper .inputBtn {
     /* border: 1px solid aqua; */
     /* width: 50%; */
   }
-  .footerSection1{
+  .footerSection1 {
     display: none;
   }
-.wrapper{
-  width: 350px;
-}
-.wrapper .inputBtn2 {
-  padding: 2px 2px 2px 2px;
-  background-color: white;
-  font-size: 12px;
-  width: 100%;
-height: 38px;
-}
-.wrapper .submitBtn{
-  background: black;
-  border-radius: 50px;
-  aspect-ratio: 1;
-  height: 80%;
-  /* height: 60%; */
-  
-  position: absolute;
-  top: 2%;
-  right: 3px;
-  margin-top: 1%;
-  height: 60%;
-}
+  .wrapper {
+    width: 350px;
+  }
+  .wrapper .inputBtn2 {
+    padding: 2px 2px 2px 2px;
+    background-color: white;
+    font-size: 12px;
+    width: 100%;
+    height: 38px;
+  }
+  .wrapper .submitBtn {
+    background: black;
+    border-radius: 50px;
+    aspect-ratio: 1;
+    height: 80%;
+    /* height: 60%; */
+
+    position: absolute;
+    top: 2%;
+    right: 3px;
+    margin-top: 1%;
+    height: 60%;
+  }
   .footerSection1Text {
     display: none;
   }
@@ -337,7 +341,7 @@ height: 38px;
     /* align-self: flex-end; */
     /* align-self: end; */
     /* End of Modification and addition by Om Shrivastava on 22-01-24
-    Reason : Need to add end property */  
+    Reason : Need to add end property */
 
     /* width: 88%; */
     /* Addition by Om Shrivastava on 22-01-24
@@ -347,7 +351,7 @@ height: 38px;
     justify-content: space-around;
     /* Addition by Om Shrivastava on 22-01-24
     Reason : Set the responsiveness property for the footer section */
-  
+
     /* Addition by Om Shrivastava on 22-01-24
     Reason : Set the responsiveness property for the footer section */
     gap: 40px;
@@ -363,20 +367,20 @@ height: 38px;
     font-weight: bold;
     text-align: center;
   }
-  .footerSection2{
-    padding-left:3%;
+  .footerSection2 {
+    padding-left: 3%;
     padding-top: 2%;
   }
-  .footerSection3{
+  .footerSection3 {
     padding-right: 2%;
   }
-.element{
-  margin-top: 0%;
-}
-.footerLink {
-  font-size: 12px;
-}
-.footerSection5Text {
-  font-size: 12px;
-}
+  .element {
+    margin-top: 0%;
+  }
+  .footerLink {
+    font-size: 12px;
+  }
+  .footerSection5Text {
+    font-size: 12px;
+  }
 }
