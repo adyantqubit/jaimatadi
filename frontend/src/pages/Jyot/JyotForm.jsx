@@ -117,8 +117,8 @@ const JyotForm = (props) => {
 
   function ExtractDateTime(format) {
     var d = new Date(format);
-    var date = format.substring(0, 10).split("-").reverse().join("-");
-    var time = format.substring(11, 19);
+    var date = format?.substring(0, 10).split("-").reverse().join("-");
+    var time = format?.substring(11, 19);
 
     return { date, time }
 }
