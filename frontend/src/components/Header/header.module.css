@@ -15,7 +15,15 @@
   /* height: 10vh; */
   height: 7vh;
   /* background: linear-gradient(to right, #ffde59, #ff914d); */
-  background: linear-gradient(to right, #f0e78c, #febe10);
+  /* background: linear-gradient(to right, #f0e78c, #febe10); */
+  /* Code added by - Ashlekh on 31-01-2024
+  Reason - To set header */
+  background-image: url("../../../public/header4.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  /* End of code addition by - Ashlekh on 31-01-2024
+  Reason - To set header */
   display: flex;
   justify-content: space-between;
   align-items: center;
