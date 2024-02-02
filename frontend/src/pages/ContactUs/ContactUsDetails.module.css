@@ -14,11 +14,20 @@ Reason - To have styling of contact us details
   text-align: var(--page-content-title-text-align) !important;
 }
 .paragraph {
-  margin-bottom: var(--bottom-margin-between-contents);
+  /**
+  Modified by - Ashish Dewangan on 02-02-2024
+  Reason - To remove extra padding
+  **/
+  /* margin-bottom: var(--bottom-margin-between-contents); */
+  margin-bottom: 10px;
+  /**
+  End of modification by - Ashish Dewangan on 02-02-2024
+  Reason - To remove extra padding
+  **/
+
   font-size: var(--page-content-font-size);
   color: var(--page-content-font-color);
   font-weight: var(--page-content-font-weight);
-  
 }
 .noContentFoundText {
   margin-bottom: 15px;

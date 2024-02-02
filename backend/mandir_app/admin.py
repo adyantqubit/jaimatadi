@@ -82,9 +82,9 @@ class SocialLinksAdmin(admin.ModelAdmin):
         # Reason : Need to fix the total number of footer data
         # return not SocialLinks.objects.count() >= 5
         return not SocialLinks.objects.count() >= 3
-     # Modification and addition by Om Shrivastava on 31-01-24
-        # Reason : Need to fix the total number of footer data
-    
+
+    # Modification and addition by Om Shrivastava on 31-01-24
+    # Reason : Need to fix the total number of footer data
 
     # End of Addition by Om Shrivastava on 22-01-24
     # Reason : Restrict the link when its greater than 5
@@ -308,9 +308,17 @@ class HomePagePhotosAdmin(admin.ModelAdmin):
     action.allow_tags = True
 
 
+# Added by - Ashish Dewangan on 02-02-2024
+# Reason - To allow only 30 characters to be displayed on
+def image(self):
+    return truncatechars(mark_safe(strip_tags(value=self.image)), 30)
+
+
+# End of code addition by - Ashish Dewangan on 02-02-2024
+# Reason - To allow only 30 characters to be displayed on
 @admin.register(MandirMembers)
 class MandirMembersAdmin(admin.ModelAdmin):
-    list_display = ("action", "name", "image", "description")
+    list_display = ("action", "name", image, "description")
     list_display_links = ("action",)
 
     def __init__(self, model, admin_site):
@@ -434,18 +442,22 @@ def name(self):
 
 @admin.register(Parv)
 class ParvAdmin(admin.ModelAdmin):
-    list_display = ("action", name, 
-                    # Commented by Om Shrivastava on 28-01-24
-                    # Reason : Do not show this field 
-                    # "amount", 
-                    # End of Commented by Om Shrivastava on 28-01-24
-                    # Reason : Do not show this field 
-                    # Addition by Om Shrivastava on 28-01-24
-                    # Reason : Need to display this field
-                    "fromDate","endDate",
-                    # End of Addition by Om Shrivastava on 28-01-24
-                    # Reason : Need to display this field
-                    "is_selected")
+    list_display = (
+        "action",
+        name,
+        # Commented by Om Shrivastava on 28-01-24
+        # Reason : Do not show this field
+        # "amount",
+        # End of Commented by Om Shrivastava on 28-01-24
+        # Reason : Do not show this field
+        # Addition by Om Shrivastava on 28-01-24
+        # Reason : Need to display this field
+        "fromDate",
+        "endDate",
+        # End of Addition by Om Shrivastava on 28-01-24
+        # Reason : Need to display this field
+        "is_selected",
+    )
     list_display_links = ("action",)
 
     def __init__(self, model, admin_site):
@@ -504,17 +516,18 @@ class JyotTypeAdmin(admin.ModelAdmin):
 
     action.allow_tags = True
 
+    # End of code addition by - Ashish Dewangan on 24-01-2024
+    # Reason - To register and design admin page - jyot type
 
-# End of code addition by - Ashish Dewangan on 24-01-2024
-# Reason - To register and design admin page - jyot type
-
-# Addition by Om Shrivastava on 22-01-24
-# Reason : Restrict the link when its greater than 5
+    # Addition by Om Shrivastava on 22-01-24
+    # Reason : Restrict the link when its greater than 5
     def has_add_permission(self, request):
         return not JyotType.objects.count() >= 5
 
+
 # End of Addition by Om Shrivastava on 22-01-24
 # Reason : Restrict the link when its greater than 5
+
 
 # Added by - Ashish Dewangan on 24-01-2024
 # Reason - To register and design admin page for jyot request
@@ -561,6 +574,12 @@ class JyotRequestAdmin(admin.ModelAdmin):
         # Reason - To make these fields read only
     )
 
+    # Added by - Ashish Dewangan on 02-02-2024
+    # Reason - To Add pagination for this table
+    list_per_page = 10
+
+    # End of code addition by - Ashish Dewangan on 02-02-2024
+    # Reason - To Add pagination for this table
     def __init__(self, model, admin_site):
         self.request = None
         super().__init__(model, admin_site)
@@ -600,13 +619,18 @@ def name(self):
 
 @admin.register(PaymentDetails)
 class PaymentDetailsAdmin(admin.ModelAdmin):
-    list_display = ("action", name, "contact_number", "scanner_image"
-                    # Addition by Om Shrivastava on 28-01-24
-                    # Reason : Need to display this field
-                    ,"bank_name",
-                    # End of Addition by Om Shrivastava on 28-01-24
-                    # Reason : Need to display this field
-                    )
+    list_display = (
+        "action",
+        name,
+        "contact_number",
+        "scanner_image"
+        # Addition by Om Shrivastava on 28-01-24
+        # Reason : Need to display this field
+        ,
+        "bank_name",
+        # End of Addition by Om Shrivastava on 28-01-24
+        # Reason : Need to display this field
+    )
     list_display_links = ("action",)
 
     def __init__(self, model, admin_site):
@@ -671,11 +695,12 @@ class SiteConfigurationAdmin(admin.ModelAdmin):
 # End of code addition by - Ashish Dewangan on 25-01-2024
 # Reason - To register and design admin page for site configurations
 
+
 # Added by - Om Shrivastava on 31-01-24
 # Reason :To register and design admin page for email subscription
 @admin.register(EmailSubscription)
 class EmailSubscriptionAdmin(admin.ModelAdmin):
-    list_display = ("action", "email","is_active")
+    list_display = ("action", "email", "is_active")
     list_display_links = ("action",)
 
     def __init__(self, model, admin_site):
@@ -697,5 +722,7 @@ class EmailSubscriptionAdmin(admin.ModelAdmin):
         )
 
     action.allow_tags = True
+
+
 # End of addition by - Om Shrivastava on 31-01-24
 # Reason :To register and design admin page for email subscription

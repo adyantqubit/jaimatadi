@@ -99,6 +99,7 @@ class EmailSubscription(models.Model):
 
     is_active = models.BooleanField(default=True)
 
+
 # End of code addition by - Ashlekh on 11-01-2024
 # Reason - To have model for email subscription
 
@@ -106,10 +107,16 @@ class EmailSubscription(models.Model):
 # Added by - Ashish Dewangan on 12-01-2024
 # Reason - To have model for storing details of gods
 class DetailsOfGods(models.Model):
-    name = models.CharField(max_length=50, blank=True, null=True)
-    image = models.ImageField(
-        upload_to="Images/Gods/", max_length=200, blank=True, null=True
-    )
+    # Modified by - Ashish Dewangan on 02-02-2024
+    # Reason - To make name and image field mandatory
+    # name = models.CharField(max_length=50, blank=True, null=True)
+    # image = models.ImageField(
+    #     upload_to="Images/Gods/", max_length=200, blank=True, null=True
+    # )
+    name = models.CharField(max_length=50)
+    image = models.ImageField(upload_to="Images/Gods/", max_length=200)
+    # End of modification by - Ashish Dewangan on 02-02-2024
+    # Reason - To make name and image field mandatory
     description = RichTextField(blank=True, null=True)
 
 
@@ -195,7 +202,7 @@ class MandirMembers(models.Model):
 class ContactUsDetails(models.Model):
     contact_number1 = models.CharField(max_length=10)
     contact_number2 = models.CharField(max_length=10, null=True, blank=True)
-    email = models.CharField(max_length=320, null=True, blank=True)
+    email = models.EmailField(max_length=320, null=True, blank=True)
     address = models.TextField(null=True, blank=True)
     google_map_link = models.CharField(max_length=500, null=True, blank=True)
 
@@ -231,10 +238,10 @@ class SiteConfiguration(models.Model):
 class Parv(models.Model):
     name = models.CharField(max_length=50)
     # Commented by Om Shrivastava on 28-01-24
-    # Reason : As per discussion with Preeti mam no need to add this field 
+    # Reason : As per discussion with Preeti mam no need to add this field
     # amount = models.DecimalField(max_digits=10, decimal_places=2)
     # End of Commented by Om Shrivastava on 28-01-24
-    # Reason : As per discussion with Preeti mam no need to add this field 
+    # Reason : As per discussion with Preeti mam no need to add this field
     # Addition by Om Shrivastava on 28-01-24
     # Reason : Need to add two date field
     fromDate = models.DateTimeField(null=True)
@@ -305,7 +312,7 @@ GENDER_CHOICES = (
 PAYMENT_STATUS = (
     ("Pending", "Pending"),
     ("Completed", "Completed"),
-    ("Failed", "Failed"),
+    ("Cancelled", "Cancelled"),
 )
 
 
@@ -349,11 +356,11 @@ class JyotRequest(models.Model):
     # date = models.DateTimeField()
     # End of commented by Om Shrivastava on 29-01-24
     # Reason : No need to show this field
-    amount = models.DecimalField(max_digits=12, decimal_places=2,null=True,blank=True)
+    amount = models.DecimalField(max_digits=12, decimal_places=2, null=True, blank=True)
     # Addition by Om Shrivastava on 28-01-24
     # Reason : Need to add two date field
-    fromDate = models.DateTimeField(null=True,blank=True)
-    endDate = models.DateTimeField(null=True,blank=True)
+    fromDate = models.DateTimeField(null=True, blank=True)
+    endDate = models.DateTimeField(null=True, blank=True)
     # End of Addition by Om Shrivastava on 28-01-24
     # Reason : Need to add two date field
     payment_status = models.CharField(

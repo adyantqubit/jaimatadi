@@ -217,7 +217,7 @@ class GalleryView(APIView):
         # Added by - Ashish Dewangan on 22-01-2024
         # Reason - Added order by id before submiting the data to backend
         # galleryVideos = GalleryVideo.objects.all()
-        galleryVideos = GalleryVideo.objects.all().order_by("id")
+        galleryVideos = GalleryVideo.objects.all().order_by("-id")
         # End of code addition by - Ashish Dewangan on 22-01-2024
         # Reason - Added order by id before submiting the data to backend
         galleryvideoSerializer = GalleryVideoSerializer(galleryVideos, many=True)
