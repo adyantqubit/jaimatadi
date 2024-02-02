@@ -6,7 +6,13 @@ import { Notyf } from "notyf";
 import "notyf/notyf.min.css";
 
 const notificationObject = new Notyf({
-  duration: 5000,
+  // Modification and addition by Om Shrivastava on 01-2-24
+  // Reason : Need to decrease the message timing
+  // duration: 5000,
+  duration: 2000,
+  // End of modification and addition by Om Shrivastava on 01-2-24
+  // Reason : Need to decrease the message timing
+
   position: {
     x: "right",
     y: "top",

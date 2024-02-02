@@ -74,6 +74,9 @@ const Constants = {
   // End of code addition by - Ashlekh on 25-01-2024
   // Reason - Volunteer & Receipt values
   JYOT_NUMBER_TEXT : 'ज्योत संख्या',
-  PRINT_RECEIPT: "प्रिंट रसीद"
+  PRINT_RECEIPT: "प्रिंट रसीद",
+  // Addition by Om Shrivastava on 01-02-24
+  // Reason : Need to set the 
+  RUPEE_IN_HINDI : "रुपये"
 };
 export default Constants;

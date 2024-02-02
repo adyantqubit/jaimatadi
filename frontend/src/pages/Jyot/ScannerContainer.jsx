@@ -47,7 +47,7 @@ const ScannerContainer = (props) => {
         ) : null}
         {props?.bankDetails?.bank_name ? (
           <div className={`${scannerContainerStyle.dataContainer}`}>
-            <div className={`${scannerContainerStyle.row1}`}>UPI Id</div>
+            <div className={`${scannerContainerStyle.row1}`}>UPI ID</div>
             <div className={`${scannerContainerStyle.row2}`}> - </div>
             <div className={`${scannerContainerStyle.row3}`}>
               {props?.bankDetails?.bank_name}

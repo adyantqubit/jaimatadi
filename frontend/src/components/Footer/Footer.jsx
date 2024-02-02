@@ -48,10 +48,11 @@ const Footer = () => {
     const requestData = {
       email: values.email,
     };
+    formik.resetForm();
 
     const response = await postEmailRequestApi(requestData);
     if (response.message) {
-      formik.resetForm();
+      
       document.getElementById("form").reset();
       notificationObject.success(response.message);
     } else if (response.error) {
@@ -170,7 +171,7 @@ const Footer = () => {
             ""
           )} */}
           {socialMediaDetails?.map((socialMedia, index) => (
-            <Link key={index} to={socialMedia.link}>
+            <Link key={index} to={socialMedia.link} target="blank">
               <img
                 src={config.baseURL + socialMedia.logo}
                 alt={socialMedia.name}
