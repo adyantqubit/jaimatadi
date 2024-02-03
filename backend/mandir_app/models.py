@@ -113,7 +113,10 @@ class DetailsOfGods(models.Model):
     # image = models.ImageField(
     #     upload_to="Images/Gods/", max_length=200, blank=True, null=True
     # )
-    name = models.CharField(max_length=50)
+    # Code changed by - Ashlekh on 02-02-2024
+    # name = models.CharField(max_length=50)
+    name = models.CharField(max_length=35)
+    # End of code changed by - Ashlekh on 02-02-2024
     image = models.ImageField(upload_to="Images/Gods/", max_length=200)
     # End of modification by - Ashish Dewangan on 02-02-2024
     # Reason - To make name and image field mandatory

@@ -531,3 +531,27 @@ class EmailRequestView(APIView):
 
 # End of code addition by - Om Shrivastava on 31-01-24
 # Reason - API to apply post operation for the email subscription
+
+# Added by - Ashlekh on 01-02-2024
+# Reason - For getting whatsapp number
+class WhatsAppDetailsView(APIView):
+    def get(self, request):
+        try:
+            website_contents = WebsiteContents.objects.first()
+            contact_details = ContactUsDetails.objects.first()
+
+            contactSerializer = ContactUsDetailsSerializer(contact_details) 
+            websiteSerializer = WebsiteContentSerializer(website_contents) 
+
+            response_data = {
+                "contact_number1": contactSerializer.data["contact_number1"], 
+                "header_logo": websiteSerializer.data["header_logo"] 
+            }
+
+            return Response(response_data, status=200)
+
+        except Exception as e:
+            print("error", e)
+            return Response({"error": "Not Found"}, status=200) 
+# End of code addition by - Ashlekh on 01-02-2024
+# Reason - For getting whatsapp number

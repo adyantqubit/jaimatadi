@@ -265,6 +265,11 @@ Reason - To add background image on footer
   height: 80%;
 }
 
+.whatsAppIcon{
+  position: absolute;
+  bottom: 10px;
+}
+
 @media screen and (max-width: 720px) {
   .footerContainer {
     flex-direction: column;

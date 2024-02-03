@@ -58,6 +58,8 @@ Reason - To give bottom margin globally
   text-align: center;
   font-weight: bold;
   word-break: break-all;
+  word-wrap: break-word;
+  /* word-spacing: normal; */
   font-size: 14px;
   margin-bottom: 0px !important;
   width: 80%;

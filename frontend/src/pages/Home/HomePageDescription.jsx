@@ -24,7 +24,7 @@ const HomePageDescription = (props) => {
       {(props.homePageDescription == null ||
         props.homePageDescription.length == 0) && (
         <div className={`${homePageDescriptionStyle.noContentFoundText}`}>
-          {Constants.noContentFoundText}
+          {/* {Constants.noContentFoundText} */}
         </div>
       )}
     </div>

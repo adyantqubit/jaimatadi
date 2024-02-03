@@ -158,7 +158,7 @@ const ContactUsForm = (props) => {
 
         <div className={contactUsFormStyle.buttonContainer}>
           <button className={contactUsFormStyle.button} type="submit">
-            {"जमा करे"}
+            {"दर्ज करें"}
           </button>
         </div>
       </form>

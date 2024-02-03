@@ -54,7 +54,8 @@
   font-size: var(--page-content-font-size);
   color: var(--page-content-font-color);
   font-weight: var(--page-content-font-weight);
-  text-align: var(--page-content-text-align);
+  /* text-align: var(--page-content-text-align); */
+  text-align: center;
   margin-left: var(--page-content-margin-left);
   margin-right: var(--page-content-margin-right);
 }
@@ -66,11 +67,11 @@
     text-align: var(--page-title-text-align); */
   text-align: center;
   /* font-weight: bold; */
-  font-size: 20px;
+  /* font-size: 20px; */
   padding-bottom: 10px;
+  font-size: var(--page-content-font-size);
 }
-.content {
+/* .content {
   text-align: center;
-  /* font-weight: bold; */
   font-size: 20px;
-}
+} */

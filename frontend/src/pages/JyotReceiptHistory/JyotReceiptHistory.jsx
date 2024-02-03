@@ -208,7 +208,7 @@ const JyotReceiptHistory = (props) => {
                       style={{
                         border: "1px solid black",
                         padding: "8px 2px",
-                        width: "100px",
+                        width: "80px",
                         textAlign: "center",
                         fontSize: "18px",
                       }}
@@ -219,7 +219,7 @@ const JyotReceiptHistory = (props) => {
                       style={{
                         border: "1px solid black",
                         padding: "8px 2px",
-                        width: "100px",
+                        width: "80px",
                         textAlign: "center",
                         fontSize: "18px",
                       }}
@@ -242,7 +242,7 @@ const JyotReceiptHistory = (props) => {
                       style={{
                         border: "1px solid black",
                         padding: "8px 2px",
-                        width: "100px",
+                        width: "80px",
                         textAlign: "center",
                         fontSize: "18px",
                       }}

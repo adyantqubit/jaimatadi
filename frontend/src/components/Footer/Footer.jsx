@@ -6,7 +6,7 @@
 import React, { useEffect, useState } from "react";
 import config from "../../Api/config";
 import { GiHamburgerMenu } from "react-icons/gi";
-import { getAllDetailsApi, postEmailRequestApi } from "../../Api/services";
+import { getAllDetailsApi, getWhatsAppDetailsApi, postEmailRequestApi } from "../../Api/services";
 import { Link } from "react-router-dom";
 import { TfiAngleDoubleRight } from "react-icons/tfi";
 import style from "./footer.module.css";
@@ -14,6 +14,7 @@ import { AiOutlineSend } from "react-icons/ai";
 import { useFormik } from "formik";
 import * as yup from "yup";
 import notificationObject from "../Widgets/Notification/Notification";
+import { FloatingWhatsApp } from "react-floating-whatsapp";
 
 const Footer = () => {
   const [whatsappLogo, setWhatsappLogo] = useState("");
@@ -21,9 +22,12 @@ const Footer = () => {
   const [facebookLogo, setFacebookLogo] = useState("");
   const [email, setEmail] = useState("");
   const [socialMediaDetails, setSocialMediaDetails] = useState([]);
+  const [whatsAppDetails, setWhatsAppDetails] = useState([]);
+  const [logo, setLogo] = useState([]);
 
   useEffect(() => {
     getFooterLogo();
+    getWhatsAppDetails();
   }, []);
 
   const formik = useFormik({
@@ -52,7 +56,7 @@ const Footer = () => {
 
     const response = await postEmailRequestApi(requestData);
     if (response.message) {
-      
+      formik.resetForm();
       document.getElementById("form").reset();
       notificationObject.success(response.message);
     } else if (response.error) {
@@ -93,6 +97,17 @@ const Footer = () => {
     }
     // console.log(socialPlatforms,'linkkkkkk')
   };
+
+  //Added by - Ashlekh on 01-02-2024
+  const getWhatsAppDetails = async() => {
+    const response = await getWhatsAppDetailsApi();
+    // console.log("response@footer", response);
+    if(response != null) {
+      setWhatsAppDetails(response);
+      setLogo(response?.header_logo);
+    }
+  }
+  //End of code addition by - Ashlekh on 01-02-2024
 
   return (
     <div className={`${style.footerContainer}`}>
@@ -277,6 +292,21 @@ const Footer = () => {
           Powered By Adyant
         </a>
       </div>
+      {/* Added by - Ashlekh on 02-02-2024
+      Reason - For whatsapp  */}
+      {whatsAppDetails.contact_number1 != null && whatsAppDetails?.contact_number1?.length > 0 ?
+        <div className={`${style.whatsAppIcon}`} draggable={true}>
+          <FloatingWhatsApp
+            style={{right: -30}}
+            buttonStyle={{width: 40, height: 40, bottom: "8%"}}
+            phoneNumber={whatsAppDetails?.contact_number1}
+            avatar={config.baseURL+logo}
+            accountName="Khallari Mata Mandir"
+          />
+        </div>
+       :null}
+       {/* End of code addition by - Ashlekh on 02-02-2024
+       Reason - For whatsapp */}
     </div>
   );
 };
