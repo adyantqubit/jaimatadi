@@ -44,7 +44,7 @@ const Header = () => {
       <div className={`${style.mainHeaderContainer} `}>
         {/* Added by - Ashlekh on 27-01-2024
         Reason - To keep logo in and home jyot gallery about contact in one div */}
-        <div className={`${style.subContainer1}`} onClick={closeDrawer}>
+        <div className={`${style.subContainer1}`} >
           <div className={`${style.logoContainer} `}>
             <div>
               {logo?.length > 0 ? (

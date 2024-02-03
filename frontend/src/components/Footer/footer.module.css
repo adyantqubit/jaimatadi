@@ -268,10 +268,17 @@ Reason - To add background image on footer
   border: none;
   background-color: unset;
 }
+
 .emailBtnn{
   margin-top: -50%;
   font-size: 15px;
 }
+
+.whatsAppIcon{
+  position: absolute;
+  bottom: 10px;
+}
+
 @media screen and (max-width: 720px) {
   .footerContainer {
     flex-direction: column;
@@ -381,17 +388,22 @@ Reason - To add background image on footer
   .footerSection3 {
     padding-right: 2%;
   }
-  .element {
-    margin-top: 0%;
-  }
-  .footerLink {
-    font-size: 12px;
-  }
-  .footerSection5Text {
-    font-size: 12px;
-  }
-  .emailBtnn{
+.element{
+  margin-top: 0%;
+}
+.footerLink {
+  font-size: 12px;
+}
+.footerSection5Text {
+  font-size: 12px;
+}
+emailBtnn{
     margin-top: -25%;
     font-size: 20px;
   }
+  
+.whatsAppIcon{
+  /* position: right; */
+  /* position: fixed; */
+}
 }
