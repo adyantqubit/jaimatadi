@@ -6,7 +6,7 @@
 import React, { useEffect, useState } from "react";
 import config from "../../Api/config";
 import { GiHamburgerMenu } from "react-icons/gi";
-import { getAllDetailsApi, getWhatsAppDetailsApi, postEmailRequestApi } from "../../Api/services";
+import { getAllDetailsApi, postEmailRequestApi } from "../../Api/services";
 import { Link } from "react-router-dom";
 import { TfiAngleDoubleRight } from "react-icons/tfi";
 import style from "./footer.module.css";
@@ -14,7 +14,6 @@ import { AiOutlineSend } from "react-icons/ai";
 import { useFormik } from "formik";
 import * as yup from "yup";
 import notificationObject from "../Widgets/Notification/Notification";
-import { FloatingWhatsApp } from "react-floating-whatsapp";
 
 const Footer = () => {
   const [whatsappLogo, setWhatsappLogo] = useState("");
@@ -22,12 +21,9 @@ const Footer = () => {
   const [facebookLogo, setFacebookLogo] = useState("");
   const [email, setEmail] = useState("");
   const [socialMediaDetails, setSocialMediaDetails] = useState([]);
-  const [whatsAppDetails, setWhatsAppDetails] = useState([]);
-  const [logo, setLogo] = useState([]);
 
   useEffect(() => {
     getFooterLogo();
-    getWhatsAppDetails();
   }, []);
 
   const formik = useFormik({
@@ -56,7 +52,7 @@ const Footer = () => {
 
     const response = await postEmailRequestApi(requestData);
     if (response.message) {
-      formik.resetForm();
+      
       document.getElementById("form").reset();
       notificationObject.success(response.message);
     } else if (response.error) {
@@ -97,17 +93,6 @@ const Footer = () => {
     }
     // console.log(socialPlatforms,'linkkkkkk')
   };
-
-  //Added by - Ashlekh on 01-02-2024
-  const getWhatsAppDetails = async() => {
-    const response = await getWhatsAppDetailsApi();
-    // console.log("response@footer", response);
-    if(response != null) {
-      setWhatsAppDetails(response);
-      setLogo(response?.header_logo);
-    }
-  }
-  //End of code addition by - Ashlekh on 01-02-2024
 
   return (
     <div className={`${style.footerContainer}`}>
@@ -222,7 +207,12 @@ const Footer = () => {
           <img src="" alt="" className={`${style.emailLogo}`} /> */}
           <div className={`${style.wrapper}`}>
             <input
-              className={formik.touched.email && formik.errors.email ? `${style.inputBtn2}`:`${style.inputBtn}`}
+            // Modification and addition by Om Shrivastava on 02-02-24
+            // Reason : Need to fix the height
+              // className={formik.touched.email && formik.errors.email ? `${style.inputBtn2}`:`${style.inputBtn}`}
+              className={`${style.inputBtn2}`}
+              // End of modification and addition by Om Shrivastava on 02-02-24
+            // Reason : Need to fix the height
               type="text"
               name="email"
               {...formik.getFieldProps("email")}
@@ -241,12 +231,13 @@ const Footer = () => {
              className={formik.touched.email && formik.errors.email ? `${style.submitBtn}`:`${style.submitBtn2}`}
             // style={{height:"40%"}}
              type="submit">
-              <svg
+              {/* <svg
                 xmlns="http://www.w3.org/2000/svg"
                 // width="20"
                 // height="25"
-                width={formik.touched.email && formik.errors.email?"20":"25"}
-                height={formik.touched.email && formik.errors.email?"20":"10"}
+                width={formik.touched.email && formik.errors.email?"25":"25"}
+                height={formik.touched.email && formik.errors.email?"23":"10"}
+                paddingtop
                 color="white"
                 viewBox="0 0 24 24"
                 stroke-width="2"
@@ -259,7 +250,12 @@ const Footer = () => {
                 <path d="M5 12l14 0"></path>
                 <path d="M13 18l6 -6"></path>
                 <path d="M13 6l6 6"></path>
-              </svg>
+              </svg> */}
+               <AiOutlineSend className={`${style.emailBtnn}`} color="black"  
+              //  style={{marginTop:'-50%',border:'2px solid red',fontSize:'20px'}}
+            // onClick={closeDrawer}
+            // className={`${style.button}`}
+          />
             </button>
           </div>
         </form>
@@ -292,21 +288,6 @@ const Footer = () => {
           Powered By Adyant
         </a>
       </div>
-      {/* Added by - Ashlekh on 02-02-2024
-      Reason - For whatsapp  */}
-      {whatsAppDetails.contact_number1 != null && whatsAppDetails?.contact_number1?.length > 0 ?
-        <div className={`${style.whatsAppIcon}`} draggable={true}>
-          <FloatingWhatsApp
-            style={{right: -30}}
-            buttonStyle={{width: 40, height: 40, bottom: "8%"}}
-            phoneNumber={whatsAppDetails?.contact_number1}
-            avatar={config.baseURL+logo}
-            accountName="Khallari Mata Mandir"
-          />
-        </div>
-       :null}
-       {/* End of code addition by - Ashlekh on 02-02-2024
-       Reason - For whatsapp */}
     </div>
   );
 };

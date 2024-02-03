@@ -10,6 +10,7 @@
   End of modification by - Ashish Dewangan on 29-01-2024
   Reason - To have margin bottom globally
   **/
+  margin-left: 1%;
 }
 .mandirMembersContainer {
   /* justify-content: center; */
@@ -74,4 +75,13 @@
 
 .memberImage:hover {
   /* outline: 10px solid red; */
+}
+@media screen and (max-width: 720px) {
+  /* Addition by Om Shrivastava on 22-01-24
+Reason : Set the padding top property  */
+  .container {
+    margin-left: 0;
+  }
+  /* End of Addition by Om Shrivastava on 22-01-24
+Reason : Set the padding top property */
 }

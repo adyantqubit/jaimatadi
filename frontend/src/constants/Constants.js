@@ -77,6 +77,9 @@ const Constants = {
   PRINT_RECEIPT: "प्रिंट रसीद",
   // Addition by Om Shrivastava on 01-02-24
   // Reason : Need to set the 
-  RUPEE_IN_HINDI : "रुपये"
+  RUPEE_IN_HINDI : "रुपये",
+  // Addition by Om Shrivastava on 02-02-24
+  // Reason : Need to add Download text
+  DOWNLOAD_TEXT : 'डाउनलोड रसीद'
 };
 export default Constants;

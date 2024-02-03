@@ -201,6 +201,13 @@ Reason - To specify global css styling
     /* width: calc(100vw -55px); */
     width: 70vw;
   }
+  /* Addition by Om Shrivastava on 02-02-24
+  Reason : Need to set the width of notification  */
+  .notyf__toast{
+    width: auto !important;
+  }
+   /* End of addition by Om Shrivastava on 02-02-24
+  Reason : Need to set the width of notification  */
 }
 /* End of code addition by - Ashlekh on 13-01-2024
    Reason - For styling of hamburger in header */

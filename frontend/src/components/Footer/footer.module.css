@@ -118,7 +118,7 @@ Reason - To add background image on footer
   width: 100%;
   position: relative;
   border-radius: 10px;
-  border: 1px solid black;
+  /* border: 1px solid black; */
   margin: 1%;
 }
 
@@ -239,7 +239,7 @@ Reason - To add background image on footer
 }
 
 .wrapper .submitBtn {
-  background: black;
+  /* background: black; */
   border-radius: 50px;
   aspect-ratio: 1;
   height: 80%;
@@ -250,9 +250,11 @@ Reason - To add background image on footer
   right: 3px;
   margin-top: 1%;
   height: 50%;
+  background-color: unset;
+
 }
 .wrapper .submitBtn2 {
-  background: black;
+  /* background: black; */
   border-radius: 50px;
   aspect-ratio: 1;
   height: 80%;
@@ -263,13 +265,13 @@ Reason - To add background image on footer
   right: 3px;
   margin-top: 1%;
   height: 80%;
+  border: none;
+  background-color: unset;
 }
-
-.whatsAppIcon{
-  position: absolute;
-  bottom: 10px;
+.emailBtnn{
+  margin-top: -50%;
+  font-size: 15px;
 }
-
 @media screen and (max-width: 720px) {
   .footerContainer {
     flex-direction: column;
@@ -318,7 +320,7 @@ Reason - To add background image on footer
     height: 38px;
   }
   .wrapper .submitBtn {
-    background: black;
+    /* background: oran; */
     border-radius: 50px;
     aspect-ratio: 1;
     height: 80%;
@@ -387,5 +389,9 @@ Reason - To add background image on footer
   }
   .footerSection5Text {
     font-size: 12px;
+  }
+  .emailBtnn{
+    margin-top: -25%;
+    font-size: 20px;
   }
 }

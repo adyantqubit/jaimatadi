@@ -78,11 +78,20 @@ const JyotForm = (props) => {
     initialValues: {
       parv: parvDataId,
       jyot_type: selectedJyotTypeOption,
-      name: "",
-      dob: "",
+      // Modification and addition by Om Shrivastava on 02-02-24
+      // Reason : Need to assign value
+      // name: "",
+      // dob: "",
+      // gender: "",
+      // address: "",
+      // contact_number: "",
+      name: document.getElementById("userName")?.value,
+      dob: document.getElementById("userAge")?.value,
       gender: "",
-      address: "",
-      contact_number: "",
+      address: document.getElementById("userAddress")?.value,
+      contact_number: document.getElementById("userContact")?.value,
+      // End of modification and addition by Om Shrivastava on 02-02-24
+      // Reason : Need to assign value
       amount: selectedJyotOptionData?.amount,
       fromDate: props.parvData.fromDate,
       endDate: props.parvData.endDate,
@@ -222,7 +231,7 @@ const JyotForm = (props) => {
             <input
               type="text"
               name="name"
-              id="name"
+              id="userName"
               {...formik.getFieldProps("name")}
               maxLength={50}
               className={jyotFormStyle.inputBox}
@@ -243,7 +252,8 @@ const JyotForm = (props) => {
               type="number"
               name="dob"
               style={{ width: "30%" }}
-              id="dob"
+              // id="dob"
+              id="userAge"
               {...formik.getFieldProps("dob")}
               maxLength={50}
               className={jyotFormStyle.inputBox}
@@ -308,6 +318,7 @@ const JyotForm = (props) => {
             <textarea
               type="text"
               name="address"
+              id="userAddress"
               {...formik.getFieldProps("address")}
               className={`${jyotFormStyle.inputBox} ${jyotFormStyle.textArea}`}
             />
@@ -323,7 +334,8 @@ const JyotForm = (props) => {
           <div className={jyotFormStyle.inputWithError}>
             <input
               name="contact_number"
-              id="contact_number"
+              // id="contact_number"
+              id="userContact"
               pattern="[1-9]{1}[0-9]{9}"
               {...formik.getFieldProps("contact_number")}
               className={jyotFormStyle.inputBox}
@@ -427,6 +439,7 @@ const JyotForm = (props) => {
             paddingTop: "2%",
             display: "flex",
             justifyContent: "center",
+            // paddingTop:'2%'
           }}
         >
           <button
@@ -438,7 +451,7 @@ const JyotForm = (props) => {
           </button>
         </div>
 
-        <label
+        <div
           className={jyotFormStyle.label}
           style={{
             width: "100%",
@@ -447,18 +460,20 @@ const JyotForm = (props) => {
             color: "red",
             paddingLeft: "1%",
             display: "flex",
+            paddingTop:'1%'
+
             // alignItems:'center'
           }}
         >
           <span style={{ color: "red" }}>• </span>
-          <p style={{ paddingLeft: "1%" }}>
+          <span style={{ paddingLeft: "1%" }}>
             {" "}
             तेल ज्योति कलश को प्रज्वलित करने के लिए तेल का उपयोग किया जाता हैं,
             जिसका मूल्य 1001/- होगा |
-          </p>
-        </label>
+          </span>
+        </div>
 
-        <label
+        <div
           className={jyotFormStyle.label}
           style={{
             width: "100%",
@@ -466,19 +481,20 @@ const JyotForm = (props) => {
             fontWeight: "500",
             color: "red",
             paddingLeft: "1%",
+            paddingTop:'1%',
 
             display: "flex",
           }}
         >
           <span style={{ color: "red" }}>• </span>
-          <p style={{ paddingLeft: "1%" }}>
+          <span style={{ paddingLeft: "1%" }}>
             {" "}
             घी ज्योति कलश को प्रज्वलित करने के लिए देशी घी का उपयोग किया जाता
             हैं,जिसका मूल्य 2001/- होगा |
-          </p>
-        </label>
+          </span>
+        </div>
 
-        <label
+        <div
           className={jyotFormStyle.label}
           style={{
             width: "100%",
@@ -486,17 +502,18 @@ const JyotForm = (props) => {
             fontWeight: "500",
             color: "red",
             paddingLeft: "1%",
+            paddingTop:'1%',
 
             display: "flex",
           }}
         >
           <span style={{ color: "red" }}>• </span>
-          <p style={{ paddingLeft: "1%" }}>
+          <span style={{ paddingLeft: "1%" }}>
             {" "}
             ऊपर उल्लेखित ज्योति कलशों में से किसी को भी आपके नाम पर आजीवन जलाए
             रखने का विकल्प चुना जा सकता हैं (आजीवन) |
-          </p>
-        </label>
+          </span>
+        </div>
 
         <br />
       </form>

@@ -74,6 +74,7 @@ const MandirMembers = (props) => {
                 <img
                   className={`${mandirMembersStyle.memberImage}`}
                   src={`${config.baseURL}${mandirMember.image}`}
+
                   alt=""
                 />
                 {/* <p className={`${mandirMembersStyle.memberName}`}>
@@ -82,10 +83,14 @@ const MandirMembers = (props) => {
               <p className={`${mandirMembersStyle.memberDesignation}`}>
                 {mandirMember.description}
               </p> */}
-                <p className={`${mandirMembersStyle.memberNameAndDesignation}`}>
+                <p className={`${mandirMembersStyle.memberNameAndDesignation}`}
+                
+                >
                   {mandirMember.name}
                 </p>
-                <p className={`${mandirMembersStyle.memberNameAndDesignation}`}>
+                <p className={`${mandirMembersStyle.memberNameAndDesignation}`}
+                
+                >
                   {mandirMember.description}
                 </p>
               </div>

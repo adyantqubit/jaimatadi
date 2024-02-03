@@ -4,10 +4,6 @@
  */
 
 import jyotFlowContainerStyle from "./JyotFlowContainer.module.css";
-import Constants from "../../constants/Constants";
-import { MdEmail } from "react-icons/md";
-import { BsFillTelephoneFill } from "react-icons/bs";
-import Collapsible from "react-collapsible";
 
 const JyotFlowContainer = () => {
 
@@ -26,7 +22,13 @@ let currentDate = `${day}-${month}-${year}`;
           className={`${jyotFlowContainerStyle.image}`}
 
           // src={jyotFlowImg}
-          src="formpath.jpg"
+          // Modification and addition by Om Shrivastava on 02-02-24
+          // Reason : Need to to change the image 
+          // src="formpath.jpg"
+          src="formpath.png"
+          // End of Modification and addition by Om Shrivastava on 02-02-24
+          // Reason : Need to to change the image
+
           alt=""
         />
       </div>
