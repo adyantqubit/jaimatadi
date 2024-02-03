@@ -233,3 +233,22 @@ export const postEmailRequestApi = async (emailReaquestAPI) => {
  * End of code addition by - Om Shrivastava on 31-01-2024
  * Reason - To post the email request data in backend
  */
+
+/**
+ * Added by - Ashlekh on 01-02-2024
+ * Reason - To get whatsapp details
+ */
+export const getWhatsAppDetailsApi = async () => {
+  const response = await API.get(`/whatsapp_details_request/`, {
+    headers: {
+      // "Content-Type": "multipart/form-data",
+      "Content-Type": "application/json",
+    },
+  }).catch((err) => console.log(err));
+  return response ? response.data : {};
+};
+
+/**
+ * End of code addition by - Ashlekh on 01-02-2024
+ * Reason - To get whatsapp details
+ */
