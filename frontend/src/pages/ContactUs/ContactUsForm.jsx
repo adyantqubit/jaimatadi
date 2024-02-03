@@ -7,6 +7,7 @@ import { postContactUsRequestApi } from "../../Api/services";
 import notificationObject from "../../components/Widgets/Notification/Notification";
 import { useFormik } from "formik";
 import * as yup from "yup";
+import Constants from "../../constants/Constants";
 
 const ContactUsForm = (props) => {
   /**
@@ -96,7 +97,13 @@ const ContactUsForm = (props) => {
         <div className={contactUsFormStyle.inputHolder}>
           <label className={contactUsFormStyle.label}>
             <span style={{ color: "red" }}>*</span>
-            {" नाम :"}
+
+            {/* Modified by - Ashish Dewangan on 03-02-2024
+                Reason - To get text label from constants file */}
+            {/* {" नाम :"} */}
+            {" " + Constants.NAME_TEXT + " : "}
+            {/* End of modification by - Ashish Dewangan on 03-02-2024
+                Reason - To get text label from constants file */}
           </label>
           <div className={contactUsFormStyle.inputWithError}>
             <input
@@ -118,7 +125,13 @@ const ContactUsForm = (props) => {
             {/* Modified by - Ashish Dewangan on 22-01-2024
             Reason - To change spelling of नम्बर */}
             {/* {" नम्बर :"} */}
-            {" नंबर :"}
+
+            {/* Modified by - Ashish Dewangan on 03-02-2024
+                Reason - To get text label from constants file */}
+            {/* {" नंबर :"} */}
+            {" " + Constants.CONTACT_TEXT + " : "}
+            {/* End of modification by - Ashish Dewangan on 03-02-2024
+                Reason - To get text label from constants file */}
             {/* End of modification by - Ashish Dewangan on 22-01-2024
             Reason - To change spelling of नम्बर */}
           </label>
@@ -141,7 +154,13 @@ const ContactUsForm = (props) => {
         <div className={contactUsFormStyle.inputHolder}>
           <label className={contactUsFormStyle.label}>
             <span style={{ color: "red" }}>*</span>
-            {" सवाल पूछे :"}
+
+            {/* Modified by - Ashish Dewangan on 03-02-2024
+                Reason - To get text label from constants file */}
+            {/* {" सवाल पूछे :"} */}
+            {" " + Constants.ASK_QUESTION_TEXT + " : "}
+            {/* End of modification by - Ashish Dewangan on 03-02-2024
+                Reason - To get text label from constants file */}
           </label>
           <div className={contactUsFormStyle.inputWithError}>
             <textarea
@@ -158,7 +177,12 @@ const ContactUsForm = (props) => {
 
         <div className={contactUsFormStyle.buttonContainer}>
           <button className={contactUsFormStyle.button} type="submit">
-            {"दर्ज करें"}
+            {/* Modified by - Ashish Dewangan on 03-02-2024
+                Reason - To get text label from constants file */}
+            {/* {"दर्ज करें"} */}
+            {Constants.SUBMIT_TEXT}
+            {/* End of modification by - Ashish Dewangan on 03-02-2024
+                Reason - To get text label from constants file */}
           </button>
         </div>
       </form>

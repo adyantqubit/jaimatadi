@@ -8,6 +8,7 @@ import imagesContainerStyle from "./ImagesContainer.module.css";
 import config from "../../Api/config";
 import { saveAs } from "file-saver";
 import { HiDownload } from "react-icons/hi";
+import Constants from "../../constants/Constants";
 
 const ImagesContainer = (props) => {
   const [images, SetImages] = useState([]);
@@ -22,7 +23,12 @@ const ImagesContainer = (props) => {
       <div
         className={`${imagesContainerStyle.subTitle} ${imagesContainerStyle.extraBottomMargin}`}
       >
-        {"फोटो"}
+        {/* Modified by - Ashish Dewangan on 03-02-2024
+        Reason - To get text label from constants file */}
+        {/* {"फोटो"} */}
+        {Constants.PHOTO_TEXT}
+        {/* End of modification by - Ashish Dewangan on 03-02-2024
+        Reason - To get text label from constants file */}
       </div>
       <div className={`${imagesContainerStyle.imagesContainer}`}>
         {props?.images.map((imageData, index) => {

@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import ReactPlayer from "react-player";
 
 import liveVideoContainerStyle from "./LiveVideoContainer.module.css";
+import Constants from "../../constants/Constants";
 
 const LiveVideoContainer = (props) => {
   const [videoWidth, setVideoWidth] = useState(500);
@@ -31,7 +32,12 @@ const LiveVideoContainer = (props) => {
     <div>
       <hr className={`${liveVideoContainerStyle.horizontalLine}`} />
       <div className={`${liveVideoContainerStyle.subTitle}`}>
-        {"लाइव वीडियो"}
+        {/* Modified by - Ashish Dewangan on 03-02-2024
+        Reason - To get text label from constants file */}
+        {/* {"लाइव वीडियो"} */}
+        {Constants.LIVE_VIDEO_TEXT}
+        {/* End of modification by - Ashish Dewangan on 03-02-2024
+        Reason - To get text label from constants file */}
       </div>
       <div className={`${liveVideoContainerStyle.liveVideoContainer}`}>
         <ReactPlayer

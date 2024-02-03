@@ -3,8 +3,18 @@
  * Reason - To store constants values
  */
 const Constants = {
-  dataNotFoundText: "जानकारी उपलब्ध नहीं हैं",
-  noContentFoundText: "जानकारी उपलब्ध नहीं हैं",
+  /**
+   * Modified by - Ashish Dewangan on 03-02-2024
+   * Reason - To add full stop sign at the end of the text
+   */
+  // dataNotFoundText: "जानकारी उपलब्ध नहीं हैं",
+  // noContentFoundText: "जानकारी उपलब्ध नहीं हैं",
+  dataNotFoundText: "जानकारी उपलब्ध नहीं हैं|",
+  noContentFoundText: "जानकारी उपलब्ध नहीं हैं|",
+  /**
+   * End of modification by - Ashish Dewangan on 03-02-2024
+   * Reason - To add full stop sign at the end of the text
+   */
   privacyPolicyTitleText: "प्राइवेसी पॉलिसी",
   termsAndConditionsTitleText: "नियम और शर्तें",
   aboutUsTitleText: "परिचय",
@@ -36,28 +46,27 @@ const Constants = {
   // dateText:"तिथि",
   // rupeeText:"रुपया"
   JYOT_TITLE_TEXT: "ज्योत",
-  PARV_TEXT:" पर्व ",
-  ACCOUNT_TEXT:" खाता संख्या ",
+  PARV_TEXT: " पर्व ",
+  ACCOUNT_TEXT: " खाता संख्या ",
   NAME_TEXT: "नाम",
-  CONTACT_TEXT:"नंबर",
-  ADDRESS_TEXT:"पता",
-  DOBTEXT:"जन्मतिथि",
-  GENDER_TEXT:"लिंग",
-  DATE_TEXT:"तिथि",
-  RUPEE_TEXT:"राशि",
+  CONTACT_TEXT: "नंबर",
+  ADDRESS_TEXT: "पता",
+  DOBTEXT: "जन्मतिथि",
+  GENDER_TEXT: "लिंग",
+  DATE_TEXT: "तिथि",
+  RUPEE_TEXT: "राशि",
 
-  MALE_TEXT : "पुरुष",
-  FEMALE_TEXT : "महिला",
-  OTHER_TEXT : "अन्य",
+  MALE_TEXT: "पुरुष",
+  FEMALE_TEXT: "महिला",
+  OTHER_TEXT: "अन्य",
   // Modification and addition by Om Shrivastava on 29-04-24
   // Reason : Need to change the text
   // SUBMIT_TEXT : "दर्ज करें",
-  SUBMIT_TEXT : "सबमिट करें",
+  SUBMIT_TEXT: "सबमिट करें",
   // End of Modification and addition by Om Shrivastava on 29-04-24
   // Reason : Need to change the text
-  JYOTTYPE_TEXT : 'ज्योत प्रकार',
-  AGE_TEXT : 'आयु',
-  
+  JYOTTYPE_TEXT: "ज्योत प्रकार",
+  AGE_TEXT: "आयु",
 
   // End of Modification and addition by Om Shrivastava on 27-01-24
   // Reason : Need to capitalize this const
@@ -73,13 +82,39 @@ const Constants = {
   receiptMobileNumber: "मोबाइल नंबर :",
   // End of code addition by - Ashlekh on 25-01-2024
   // Reason - Volunteer & Receipt values
-  JYOT_NUMBER_TEXT : 'ज्योत संख्या',
+  JYOT_NUMBER_TEXT: "ज्योत संख्या",
   PRINT_RECEIPT: "प्रिंट रसीद",
   // Addition by Om Shrivastava on 01-02-24
-  // Reason : Need to set the 
-  RUPEE_IN_HINDI : "रुपये",
+  // Reason : Need to set the
+  RUPEE_IN_HINDI: "रुपये",
   // Addition by Om Shrivastava on 02-02-24
   // Reason : Need to add Download text
-  DOWNLOAD_TEXT : 'डाउनलोड रसीद'
+  DOWNLOAD_TEXT: "डाउनलोड रसीद",
+
+  /**
+   * Added by - Ashish Dewangan on 03-02-2024
+   * Reason - To control gallery page texts from this file file
+   */
+  PHOTO_TEXT: "फोटो",
+  LIVE_VIDEO_TEXT: "लाइव वीडियो",
+  VIDEO_TEXT: "वीडियो",
+  /**
+   * End of addition by - Ashish Dewangan on 03-02-2024
+   * Reason - To control gallery page texts from this file file
+   */
+
+  /**
+   * Added by - Ashish Dewangan on 03-02-2024
+   * Reason - To control contact us page texts from this file file
+   */
+  YOU_CAN_CONTACT_US_TEXT: "आप निम्न पते पर भी हमसे संपर्क कर सकते हैं : ",
+  MOBILE_NUMBER_1_TEXT: " मोबाइल नंबर 1",
+  MOBILE_NUMBER_2_TEXT: " मोबाइल नंबर 2",
+  EMAIL_ADDRESS_TEXT: " ई-मेल एड्रेस",
+  ASK_QUESTION_TEXT: "सवाल पूछे",
+  /**
+   * End of addition by - Ashish Dewangan on 03-02-2024
+   * Reason - To control contact us page texts from this file file
+   */
 };
 export default Constants;
