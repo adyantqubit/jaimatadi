@@ -65,7 +65,12 @@ Reason : When the lappi view then this div is not show */
     display: none;
 }
 .image{
-    width: 108vw;
+  /* Modification and addition by Om Shrivastava on 03-02-24
+  Reason Need to decrease the width  */
+    /* width: 108vw; */
+    width: 100vw;
+/* End of modification and addition by Om Shrivastava on 03-02-24
+  Reason Need to decrease the width  */
 }
 
 /* End of addition by Om Shrivastava on 27-01-24

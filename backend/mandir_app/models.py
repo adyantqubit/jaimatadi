@@ -40,7 +40,12 @@ class WebsiteContents(models.Model):
 
     # Modification and addition by Om Shrivastava on 24-01-24
     # Reason : Need to add the max length for the home content
-    home_content = RichTextField(null=True, blank=True, max_length=1800)
+    # Modification and addition by Om Shrivastava on 03-02-24
+    # Reason : Need to add the max length for the home content
+    # home_content = RichTextField(null=True, blank=True, max_length=1800)
+    home_content = RichTextField(null=True, blank=True, max_length=1900)
+    # End of modification and addition by Om Shrivastava on 03-02-24
+    # Reason : Need to add the max length for the home content
     # home_content = models.CharField(null=True,blank=True,max_length=)
     # End of modification and addition by Om Shrivastava on 24-01-24
     # Reason : Need to add the max length for the home content
@@ -190,10 +195,26 @@ class HomePagePhotos(models.Model):
 # Added by - Ashlekh on  17-01-2024
 # Reason - To have model for mandir members
 class MandirMembers(models.Model):
-    name = models.CharField(max_length=50, blank=True, null=True)
-    image = models.ImageField(upload_to="Images/MandirMembers/", blank=True, null=True)
+    # Modification and addition by Om Shrivastava on 02-02-24
+    # Reason : Need to set this field is mandatory and also fix the length 
+    # name = models.CharField(max_length=50, blank=True, null=True)
+    name = models.CharField(max_length=20, null=True)
+    # End of Modification and addition by Om Shrivastava on 02-02-24
+    # Reason : Need to set this field is mandatory and also fix the length 
+    # Modification and addition by Om Shrivastava on 02-02-24
+    # Reason : Need to set this field is mandatory
+    # image = models.ImageField(upload_to="Images/MandirMembers/", blank=True, null=True)
+    image = models.ImageField(upload_to="Images/MandirMembers/", null=True)
+    # End of modification and addition by Om Shrivastava on 02-02-24
+    # Reason : Need to set set this field is mandatory
     # description=RichTextField(blank=True,null=True)
-    description = models.CharField(max_length=50, blank=True, null=True)
+    # Modification and addition by Om Shrivastava on 02-02-24
+    # Reason : Need to set the maxlength only 20 characters
+    # description = models.CharField(max_length=50, blank=True, null=True)
+    description = models.CharField(max_length=30, blank=True, null=True)
+    # End of modification and addition by Om Shrivastava on 02-02-24
+    # Reason : Need to set the maxlength only 20 characters
+
 
 
 # End of code addition by - Ashlekh on 17-01-2024

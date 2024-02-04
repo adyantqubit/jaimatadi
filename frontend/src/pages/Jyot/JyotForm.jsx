@@ -16,6 +16,16 @@ const JyotForm = (props) => {
   const [isDataLoaded, setIsDataLoaded] = useState(false);
   const [parvDataId, setParvDataId] = useState("");
   const nav = useNavigate();
+  // Addition by Om Shrivastava on 03-02-24
+  // Reason : Need to create genderData
+  const [genderDetails, setGenderDetails] = useState([
+    { id: 0, name: Constants.MALE_TEXT },
+    { id: 1, name: Constants.FEMALE_TEXT },
+    { id: 2, name: Constants.OTHER_TEXT },
+  ]);
+  const [genderSelect, setGenderSelect] = useState(genderDetails[0]?.name);
+  // End of addition by Om Shrivastava on 03-02-24
+  // Reason : Need to create genderData
 
   const [selectedJyotTypeOption, setSelectedJyotTypeOption] = useState(
     props.jyotData[0]?.id
@@ -26,6 +36,11 @@ const JyotForm = (props) => {
     // rupeeConverter();
   };
 
+  const handleGenderValueChange = (event) => {
+    setGenderSelect(event.target.value);
+    // rupeeConverter();
+  };
+
   var selectedJyotOptionData = props.jyotData.find(
     (option) => parseInt(option.id) === parseInt(selectedJyotTypeOption)
   );
@@ -33,7 +48,13 @@ const JyotForm = (props) => {
   useEffect(() => {
     setSelectedJyotTypeOption(props.jyotData[0]?.id);
   }, [props.jyotData[0]?.id]);
-
+  // Addition by Om Shrivastava on 03-02-24
+  // Reason : Need to Set the gender name
+  useEffect(() => {
+    setGenderSelect(genderDetails[0]?.name);
+  }, [genderDetails[0]?.name]);
+  // Addition by Om Shrivastava on 03-02-24
+  // Reason : Need to Set the gender name
   useEffect(() => {
     setParvDataId(props.parvData?.id);
   }, [props.parvData?.id]);
@@ -87,7 +108,12 @@ const JyotForm = (props) => {
       // contact_number: "",
       name: document.getElementById("userName")?.value,
       dob: document.getElementById("userAge")?.value,
-      gender: "",
+      // Addition by Om Shrivastava on 03-02-24
+      // Reason : Need to create genderData
+      // gender: "",
+      gender: genderSelect,
+      // Addition by Om Shrivastava on 03-02-24
+      // Reason : Need to create genderData
       address: document.getElementById("userAddress")?.value,
       contact_number: document.getElementById("userContact")?.value,
       // End of modification and addition by Om Shrivastava on 02-02-24
@@ -204,7 +230,14 @@ const JyotForm = (props) => {
             style={{ width: "60%", display: "flex", flexWrap: "wrap" }}
           >
             {props.jyotData.map((option) => (
-              <div key={option.id} style={{ paddingLeft: "2%" }}>
+              <div
+                key={option.id}
+                style={{
+                  paddingLeft: "2%",
+                  display: "flex",
+                  alignItems: "center",
+                }}
+              >
                 <input
                   type="radio"
                   name="jyot_type"
@@ -213,10 +246,11 @@ const JyotForm = (props) => {
                   value={option.id}
                   checked={parseInt(selectedJyotTypeOption) === option.id}
                   onChange={handleJyotOptionChange}
-                />{" "}
-                <span style={{ marginBottom: "4%" }}>
+                />
+                &nbsp;{" "}
+                <label style={{ marginTop: "1%" }} htmlFor="html">
                   {option.name.charAt(0).toUpperCase() + option.name.slice(1)}
-                </span>
+                </label>
               </div>
             ))}
           </div>
@@ -266,8 +300,9 @@ const JyotForm = (props) => {
             {/* <span style={{ color: "red" }}>* </span> */}
             {Constants.GENDER_TEXT}
           </label>
-
-          <div
+          {/* Modification and addition by Om Shrivastava on 04-02-24
+Reason : Need to create hardcode gender data, so I need to mapped the data */}
+          {/* <div
             // className={jyotFormStyle.label}
             className={`${jyotFormStyle.label} ${jyotFormStyle.radioWidth1}`}
             // style={{ width: "13%" }}
@@ -306,9 +341,36 @@ const JyotForm = (props) => {
               value="अन्य"
             />{" "}
             <label for="gender"> {Constants.OTHER_TEXT} </label>
-          </div>
-        </div>
+          </div> */}
 
+          {genderDetails.map((option) => (
+            <div
+              key={option.id}
+              style={{
+                paddingLeft: "2%",
+                display: "flex",
+                alignItems: "center",
+                marginTop: "1%",
+              }}
+            >
+              <input
+                type="radio"
+                name="gender"
+                {...formik.getFieldProps("gender")}
+                id="gender"
+                value={option.name}
+                checked={genderSelect === option.name}
+                onChange={handleGenderValueChange}
+              />
+              &nbsp;
+              <label htmlFor="html" style={{ fontWeight: "bold" }}>
+                {option.name.charAt(0).toUpperCase() + option.name.slice(1)}
+              </label>
+            </div>
+          ))}
+        </div>
+        {/* End of Modification and addition by Om Shrivastava on 04-02-24
+Reason : Need to create hardcode gender data, so I need to mapped the data */}
         <div className={jyotFormStyle.inputHolder}>
           <label className={jyotFormStyle.label} style={{ paddingLeft: "1px" }}>
             {/* <span style={{ color: "red" }}>* </span> */}
@@ -423,7 +485,7 @@ const JyotForm = (props) => {
               {...formik.getFieldProps("amount")}
               maxLength={50}
               className={jyotFormStyle.inputBox}
-              value={amountInHindi}
+              // value={amountInHindi}
             />
           </div>
         </div> */}
@@ -460,7 +522,7 @@ const JyotForm = (props) => {
             color: "red",
             paddingLeft: "1%",
             display: "flex",
-            paddingTop:'1%'
+            paddingTop: "1%",
 
             // alignItems:'center'
           }}
@@ -481,7 +543,7 @@ const JyotForm = (props) => {
             fontWeight: "500",
             color: "red",
             paddingLeft: "1%",
-            paddingTop:'1%',
+            paddingTop: "1%",
 
             display: "flex",
           }}
@@ -502,7 +564,7 @@ const JyotForm = (props) => {
             fontWeight: "500",
             color: "red",
             paddingLeft: "1%",
-            paddingTop:'1%',
+            paddingTop: "1%",
 
             display: "flex",
           }}

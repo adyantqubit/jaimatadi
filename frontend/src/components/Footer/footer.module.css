@@ -320,7 +320,7 @@ Reason - To add background image on footer
     width: 350px;
   }
   .wrapper .inputBtn2 {
-    padding: 2px 2px 2px 2px;
+    padding: 2px 2px 2px 12px;
     background-color: white;
     font-size: 12px;
     width: 100%;

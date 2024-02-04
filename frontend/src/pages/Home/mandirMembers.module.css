@@ -10,7 +10,7 @@
   End of modification by - Ashish Dewangan on 29-01-2024
   Reason - To have margin bottom globally
   **/
-  margin-left: 1%;
+  margin-left: 1.4%;
 }
 .mandirMembersContainer {
   /* justify-content: center; */
@@ -84,4 +84,11 @@ Reason : Set the padding top property  */
   }
   /* End of Addition by Om Shrivastava on 22-01-24
 Reason : Set the padding top property */
+/* Addition by Om Shrivastava on 03-02-24
+Reason : Need to set the width */
+.mandirMembersSubContainer{
+  width: 500px;
+}
+/* End of addition by Om Shrivastava on 03-02-24
+Reason : Need to set the width   */
 }

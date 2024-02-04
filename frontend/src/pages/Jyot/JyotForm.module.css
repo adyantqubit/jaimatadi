@@ -55,7 +55,7 @@
   Reason : Need to decrease the width */
   /* width: 30%; */
   /* width: 15%; */
-  width: 30%;
+  /* width: 30%; */
 
   /* End of Modification and addition by Om Shrivastava on 01-02-24
   Reason : Need to decrease the width */
@@ -81,6 +81,7 @@
   }
   .inputWithError {
     width: 70%;
+    width: 74.4%;
   }
   .label {
     width: 25%;
@@ -115,4 +116,29 @@
   }
    /* End of addition by Om Shrivastava 01-02-24
   Reason : Need to add addition by Om Shrivastava on 01-02-24 */
+  /* Addition by Om shrivastava on 03-02-24
+  Reason : Need to resize the radio button in mobile view  */
+    input[type='radio'] {
+      -webkit-transform: scale(0.7); /* Safari and Chrome */
+      -moz-transform: scale(0.7); /* Firefox */
+      -ms-transform: scale(0.7); /* IE 9 */
+      -o-transform: scale(0.7); /* Opera */
+      transform: scale(0.7); /* General */
+    }
+    input[type='radio']:checked {
+      -webkit-transform: scale(0.7); /* Safari and Chrome */
+      -moz-transform: scale(0.7); /* Firefox */
+      -ms-transform: scale(0.7); /* IE 9 */
+      -o-transform: scale(0.7); /* Opera */
+      transform: scale(0.7); /* General */
+    }
+  
+    /* End of addition by Om shrivastava on 03-02-24
+  Reason : Need to resize the radio button in mobile view  */
+}
+@media screen and (max-width: 360px) {
+  .inputWithError {
+    width: 75%;
+    /* border: 1px solid red; */
+  }
 }
