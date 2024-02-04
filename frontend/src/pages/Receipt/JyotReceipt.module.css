@@ -7,7 +7,7 @@
  Added by - Ashish Dewangan on 01-02-2024
  Reason - To provide background image
  **/
-.pageFrame {
+ .pageFrame {
   background-image: var(--page-background-image);
   background-position: center;
   background-repeat: no-repeat;
@@ -47,7 +47,10 @@
   End of code addition by - Ashish Dewangan on 29-01-2024
   Reason - To have bottom margin for title
   **/
+  display:flex;
+  justify-content: center;
 }
+
 
 .content {
   font-size: var(--page-content-font-size);
@@ -124,6 +127,10 @@
 }
 .buttonContainer {
   display: flex;
+  padding-top: 1%;
+  justify-content: space-around;
+  width: 20%;
+  
 }
 .button {
   padding: 5px 10px;
@@ -132,17 +139,33 @@
   border: none;
   border-radius: 10px;
   font-size: 14px;
-  width: 10%;
 }
+/* Addition by Om Shrivastava on 04-02-24
+  Reason : Need to set the width  */
+.dateField{
+  width: 35%;
+}
+/* End of addition by Om Shrivastava on 04-02-24
+  Reason : Need to set the width  */
+
 @media screen and (max-width: 720px) {
   .borderedContainer {
     width: 100%;
   }
   .buttonContainer {
     padding: 0;
-    justify-content: center;
+    justify-content: space-around;
+    padding-top: 2%;
+    width: 100%;
   }
   .button {
     width: 30%;
   }
+  /* Addition by Om Shrivastava on 04-02-24
+  Reason : Need to set the width  */
+  .dateField{
+    width: 32%;
+  }
+  /* End of addition by Om Shrivastava on 04-02-24
+  Reason : Need to set the width  */
 }

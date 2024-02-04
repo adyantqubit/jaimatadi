@@ -84,7 +84,7 @@ const JyotForm = (props) => {
     },
   });
 
-  // var amountInHindi = toWords?.convert(selectedJyotOptionData?.amount);
+  var amountInHindi = toWords?.convert(selectedJyotOptionData?.amount != undefined ? selectedJyotOptionData?.amount :0);
 
   // const amountInHindi = toWords;
   // function rupeeConverter() {
@@ -449,7 +449,14 @@ Reason : Need to create hardcode gender data, so I need to mapped the data */}
           </div>
         </div>
 
-        <div className={jyotFormStyle.inputHolder}>
+        <div 
+        // Addition by Om Shrivastava on 04-02-24
+        // Reason : Need to add one classname for amount section
+        // className={jyotFormStyle.inputHolder} style={{margin:'15px 15px 0px 15px'}}
+        className={`${jyotFormStyle.inputHolder} ${jyotFormStyle.inputHolderamount}`}
+        // End of  Addition by Om Shrivastava on 04-02-24
+        // Reason : Need to add one classname for amount section
+        >
           <label className={jyotFormStyle.label} style={{ paddingLeft: "1px" }}>
             {/* <span style={{ color: "red" }}>* </span> */}
             {Constants.RUPEE_TEXT}
@@ -472,12 +479,20 @@ Reason : Need to create hardcode gender data, so I need to mapped the data */}
         </div>
         {/* Addition by Om Shrivastava on 01-02-24
           Reason : Add the rupees in word section */}
-        {/* <div className={jyotFormStyle.inputHolder}>
+        <div 
+         // Addition by Om Shrivastava on 04-02-24
+        // Reason : Need to add one classname for amount section
+        // className={jyotFormStyle.inputHolder} style={{margin:'15px 15px 0px 15px'}}
+        className={`${jyotFormStyle.inputHolder} ${jyotFormStyle.inputHolderamountInWord}`}
+        // End of  Addition by Om Shrivastava on 04-02-24
+        // Reason : Need to add one classname for amount section
+        
+        >
           <label className={jyotFormStyle.label} style={{ paddingLeft: "1px" }}>
-            {Constants.RUPEE_TEXT}
+            {Constants.RUPEE_IN_WORD}
           </label>
           <div className={jyotFormStyle.inputWithError}>
-            <input
+            {/* <input
               type="text"
               name="amount"
               disabled
@@ -485,10 +500,11 @@ Reason : Need to create hardcode gender data, so I need to mapped the data */}
               {...formik.getFieldProps("amount")}
               maxLength={50}
               className={jyotFormStyle.inputBox}
-              // value={amountInHindi}
-            />
+              value={amountInHindi}
+            /> */}
+            ( {amountInHindi})
           </div>
-        </div> */}
+        </div>
 
         <div style={{ display: "flex", justifyContent: "center" }}>
           <div style={{ color: "black", fontWeight: "bold" }}>
@@ -531,7 +547,7 @@ Reason : Need to create hardcode gender data, so I need to mapped the data */}
           <span style={{ paddingLeft: "1%" }}>
             {" "}
             तेल ज्योति कलश को प्रज्वलित करने के लिए तेल का उपयोग किया जाता हैं,
-            जिसका मूल्य 1001/- होगा |
+            जिसका मूल्य 1001/- होगा।
           </span>
         </div>
 
@@ -552,7 +568,7 @@ Reason : Need to create hardcode gender data, so I need to mapped the data */}
           <span style={{ paddingLeft: "1%" }}>
             {" "}
             घी ज्योति कलश को प्रज्वलित करने के लिए देशी घी का उपयोग किया जाता
-            हैं,जिसका मूल्य 2001/- होगा |
+            हैं,जिसका मूल्य 2001/- होगा।
           </span>
         </div>
 
@@ -573,7 +589,7 @@ Reason : Need to create hardcode gender data, so I need to mapped the data */}
           <span style={{ paddingLeft: "1%" }}>
             {" "}
             ऊपर उल्लेखित ज्योति कलशों में से किसी को भी आपके नाम पर आजीवन जलाए
-            रखने का विकल्प चुना जा सकता हैं (आजीवन) |
+            रखने का विकल्प चुना जा सकता हैं (आजीवन)।
           </span>
         </div>
 

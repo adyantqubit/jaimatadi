@@ -344,9 +344,16 @@ GENDER_CHOICES = (
     ("Others", "Others"),
 )
 PAYMENT_STATUS = (
-    ("Pending", "Pending"),
-    ("Completed", "Completed"),
-    ("Cancelled", "Cancelled"),
+    # Modification and addition by Om Shrivastava on 04-02-24
+    # Reason : Need to change the english word to hindi word
+    # ("Pending", "Pending"),
+    # ("Completed", "Completed"),
+    # ("Cancelled", "Cancelled"),
+    ("???????", "???????"),
+    ("?????????", "?????????"),
+    ("???????", "???????"),
+    # End of modification and addition by Om Shrivastava on 04-02-24
+    # Reason : Need to change the english word to hindi word
 )
 
 
@@ -398,7 +405,11 @@ class JyotRequest(models.Model):
     # End of Addition by Om Shrivastava on 28-01-24
     # Reason : Need to add two date field
     payment_status = models.CharField(
-        max_length=10, choices=PAYMENT_STATUS, default="Pending"
+        # Modification and addition by Om Shrivastava on 04-02-24
+        # Reason : 
+        # max_length=10, choices=PAYMENT_STATUS, default="Pending"
+        max_length=10, choices=PAYMENT_STATUS, default="???????"
+
     )
 
     def save(self, *args, **kwargs):
@@ -409,7 +420,13 @@ class JyotRequest(models.Model):
         self.endDate = self.parv.endDate
         # End of addition by - Ashish Dewangan on 31-01-2024
         # Reason - To save amount of jyot type and dates of parv automatically
-        if self.payment_status == "Completed" and self.jyot_number == None:
+        # Addition by Om Shrivastava 04-02-24
+        # Reason : Need to change the complete word english to hindi
+        # if self.payment_status == "Completed" and self.jyot_number == None:
+        if self.payment_status == "?????????" and self.jyot_number == None:
+        # End of addition by Om Shrivastava 04-02-24
+        # Reason : Need to change the complete word english to hindi
+
             siteConfiguration = SiteConfiguration.objects.first()
             if siteConfiguration:
                 self.jyot_number = siteConfiguration.jyot_number

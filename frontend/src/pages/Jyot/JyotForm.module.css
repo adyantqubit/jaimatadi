@@ -12,6 +12,17 @@
   width: 100%;
   margin: 15px;
 }
+/* Addition by Om Shrivastava on 04-02-24
+Reason : Need to add classname for the rupee and rupee in word section */
+.inputHolderamount{
+margin: 15px 15px 0px 15px ;
+}
+.inputHolderamountInWord{
+  margin: 7px 15px 15px 15px ;
+
+}
+/*End of addition by Om Shrivastava on 04-02-24
+Reason : Need to add classname for the rupee and rupee in word section */
 .label {
   font-size: var(--form-label-font-size);
   color: var(--form-label-font-color);

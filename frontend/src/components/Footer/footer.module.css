@@ -209,7 +209,9 @@ Reason - To add background image on footer
 
 /* .submitBtn on top of the .inputBtn */
 .wrapper {
-  width: 400px;
+  /* width: 400px; */
+  width: 280px;
+
   max-width: 100%;
   position: relative;
 }
@@ -236,6 +238,7 @@ Reason - To add background image on footer
   width: 100%;
   border: 2px solid white;
   border-radius: 50px;
+  padding-left:5px;
 }
 
 .wrapper .submitBtn {
@@ -401,7 +404,7 @@ Reason - For styling in whatsapp icon */
 .footerSection5Text {
   font-size: 12px;
 }
-emailBtnn{
+.emailBtnn{
     margin-top: -25%;
     font-size: 20px;
   }

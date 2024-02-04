@@ -9,6 +9,7 @@ import jyotReceiptStyle from "./JyotReceipt.module.css";
 import Constants from "../../constants/Constants";
 import notificationObject from "../../components/Widgets/Notification/Notification";
 import ReactToPrint from "react-to-print";
+import { usePDF } from "react-to-pdf";
 
 const JyotReceipt = () => {
   const [jyotReceipt, setJyotReceipt] = useState({});
@@ -17,6 +18,11 @@ const JyotReceipt = () => {
   const dataReceived = location.state;
 
   const jyotId = dataReceived.id;
+  // Addition by Om Shrivastava on 04-02-24
+  // Reaosn : Need to create this const for save the jyot receipt
+  const { toPDF, targetRef } = usePDF({ filename: "jyot_receipt.pdf" });
+  // End of addition by Om Shrivastava on 04-02-24
+  // Reaosn : Need to create this const for save the jyot receipt
 
   useEffect(() => {
     // notificationObject.dismissAll();
@@ -62,183 +68,183 @@ const JyotReceipt = () => {
       Reason - To have background image */}
         <div className={`${jyotReceiptStyle.pageContainer}`}>
           {" "}
-          <div ref={(el) => (componentRef = el)}>
-            <div className={`${jyotReceiptStyle.title}`}>
-              {Constants.receiptTitleText}
-            </div>
-            <div className={`${jyotReceiptStyle.content}`}>
-              <div className={`${jyotReceiptStyle.borderedContainer}`}>
-                {/* Added by - Ashish Dewangan on 01-02-2024
+          {/* Addition by Om Shrivastava on 04-02-24
+          Reason : Need to create div for download the receipt */}
+          <div ref={targetRef}>
+            <div ref={(el) => (componentRef = el)}>
+              <div className={`${jyotReceiptStyle.title}`}>
+                {Constants.receiptTitleText}
+              </div>
+              <div className={`${jyotReceiptStyle.content}`}>
+                <div className={`${jyotReceiptStyle.borderedContainer}`}>
+                  {/* Added by - Ashish Dewangan on 01-02-2024
                 Reason - To add watermark on receipt */}
-                <div className={`${jyotReceiptStyle.watermarkBackground}`}>
-                  {/* End of addition by - Ashish Dewangan on 01-02-2024
+                  <div className={`${jyotReceiptStyle.watermarkBackground}`}>
+                    {/* End of addition by - Ashish Dewangan on 01-02-2024
                   Reason - To add watermark on receipt */}
-                  <div className={`${jyotReceiptStyle.row}`}>
-                    <div
-                      className={`${jyotReceiptStyle.row}`}
-                      style={{ width: "40%" }}
-                    >
+                    <div className={`${jyotReceiptStyle.row}`}>
+                      <div
+                        className={`${jyotReceiptStyle.row}`}
+                        style={{ width: "40%" }}
+                      >
+                        <div className={`${jyotReceiptStyle.label}`}>
+                          {Constants.receiptTitleText}
+                        </div>
+                        <div className={`${jyotReceiptStyle.value}`}>
+                        :&nbsp; &nbsp;
+                          {dataReceived?.receipt_number != "" ? (
+                            dataReceived.receipt_number
+                          ) : (
+                            <span style={{ paddingLeft: "13%" }}>-</span>
+                          )}
+                        </div>
+                      </div>
+                      <div
+                        // className={`${jyotReceiptStyle.row}`}
+                        className={`${jyotReceiptStyle.row} ${jyotReceiptStyle.dateField}`}
+                      >
+                        <div className={`${jyotReceiptStyle.label}`}>
+                          {Constants.DATE_TEXT}
+                        </div>
+                        <div
+                          className={`${jyotReceiptStyle.value}`}
+                          style={{ wordBreak: "break-all" }}
+                        >
+                          :&nbsp;&nbsp;{currentDate}
+                        </div>
+                      </div>
+                    </div>
+                    <div className={`${jyotReceiptStyle.row}`}>
                       <div className={`${jyotReceiptStyle.label}`}>
-                        {Constants.receiptTitleText}
+                        {Constants.JYOT_NUMBER_TEXT}
                       </div>
                       <div className={`${jyotReceiptStyle.value}`}>
-                        :
-                        {dataReceived?.receipt_number != "" ? (
-                          dataReceived.receipt_number
+                        :&nbsp;
+                        {jyotReceipt.jyot_number != null ? (
+                          <span> {jyotReceipt.jyot_number}</span>
                         ) : (
                           <span style={{ paddingLeft: "13%" }}>-</span>
                         )}
                       </div>
                     </div>
-                    <div
-                      className={`${jyotReceiptStyle.row}`}
-                      style={{ width: "40%" }}
-                    >
+                    <div className={`${jyotReceiptStyle.row}`}>
                       <div className={`${jyotReceiptStyle.label}`}>
-                        {Constants.DATE_TEXT}
+                        {Constants.PARV_TEXT}
                       </div>
-                      <div
-                        className={`${jyotReceiptStyle.value}`}
-                        style={{ wordBreak: "break-all" }}
-                      >
-                        : {currentDate}
+                      <div className={`${jyotReceiptStyle.value}`}>
+                        :&nbsp;
+                        {jyotReceipt?.parv_value != "" ? (
+                          <span> {jyotReceipt?.parv_value}</span>
+                        ) : (
+                          <span style={{ paddingLeft: "13%" }}>-</span>
+                        )}
                       </div>
                     </div>
-                  </div>
-                  <div className={`${jyotReceiptStyle.row}`}>
-                    <div className={`${jyotReceiptStyle.label}`}>
-                      {Constants.JYOT_NUMBER_TEXT}
+                    <div className={`${jyotReceiptStyle.row}`}>
+                      <div className={`${jyotReceiptStyle.label}`}>
+                        {Constants.JYOT_TITLE_TEXT}
+                      </div>
+                      <div className={`${jyotReceiptStyle.value}`}>
+                        :&nbsp;
+                        {jyotReceipt?.jyot_kalash_type != "" ? (
+                          <span> {jyotReceipt?.jyot_type_value}</span>
+                        ) : (
+                          <span style={{ paddingLeft: "13%" }}>-</span>
+                        )}
+                      </div>
                     </div>
-                    <div className={`${jyotReceiptStyle.value}`}>
-                      :
-                      {jyotReceipt.jyot_number != null ? (
-                        <span> {jyotReceipt.jyot_number}</span>
-                      ) : (
-                        <span style={{ paddingLeft: "13%" }}>-</span>
-                      )}
+                    <div className={`${jyotReceiptStyle.row}`}>
+                      <div className={`${jyotReceiptStyle.label}`}>
+                        {Constants.NAME_TEXT}
+                      </div>
+                      <div className={`${jyotReceiptStyle.value}`}>
+                        :&nbsp;
+                        {jyotReceipt?.name != "" ||
+                        jyotReceipt?.name != null ? (
+                          <span> {jyotReceipt?.name}</span>
+                        ) : (
+                          <span style={{ paddingLeft: "13%" }}>-</span>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                  <div className={`${jyotReceiptStyle.row}`}>
-                    <div className={`${jyotReceiptStyle.label}`}>
-                      {Constants.PARV_TEXT}
+                    <div className={`${jyotReceiptStyle.row}`}>
+                      <div className={`${jyotReceiptStyle.label}`}>
+                        {Constants.AGE_TEXT}
+                      </div>
+                      <div className={`${jyotReceiptStyle.value}`}>
+                        :&nbsp;
+                        {jyotReceipt?.dob != null ? (
+                          <span> {jyotReceipt?.dob}</span>
+                        ) : (
+                          <span style={{ paddingLeft: "13%" }}>-</span>
+                        )}
+                      </div>
                     </div>
-                    <div className={`${jyotReceiptStyle.value}`}>
-                      :
-                      {jyotReceipt?.parv_value != "" ? (
-                        <span> {jyotReceipt?.parv_value}</span>
-                      ) : (
-                        <span style={{ paddingLeft: "13%" }}>-</span>
-                      )}
+                    <div className={`${jyotReceiptStyle.row}`}>
+                      <div className={`${jyotReceiptStyle.label}`}>
+                        {Constants.GENDER_TEXT}
+                      </div>
+                      <div className={`${jyotReceiptStyle.value}`}>
+                        :&nbsp;
+                        {jyotReceipt?.gender != null ? (
+                          <span> {jyotReceipt?.gender}</span>
+                        ) : (
+                          <span style={{ paddingLeft: "13%" }}>-</span>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                  <div className={`${jyotReceiptStyle.row}`}>
-                    <div className={`${jyotReceiptStyle.label}`}>
-                      {Constants.JYOT_TITLE_TEXT}
+                    <div className={`${jyotReceiptStyle.row}`}>
+                      <div className={`${jyotReceiptStyle.label}`}>
+                        {Constants.ADDRESS_TEXT}
+                      </div>
+                      <div className={`${jyotReceiptStyle.value}`}>
+                        :&nbsp;
+                        {jyotReceipt?.address != "" ? (
+                          <span> {jyotReceipt.address}</span>
+                        ) : (
+                          <span style={{ paddingLeft: "13%" }}>-</span>
+                        )}
+                      </div>
                     </div>
-                    <div className={`${jyotReceiptStyle.value}`}>
-                      :
-                      {jyotReceipt?.jyot_kalash_type != "" ? (
-                        <span> {jyotReceipt?.jyot_type_value}</span>
-                      ) : (
-                        <span style={{ paddingLeft: "13%" }}>-</span>
-                      )}
+                    <div className={`${jyotReceiptStyle.row}`}>
+                      <div className={`${jyotReceiptStyle.label}`}>
+                        {Constants.CONTACT_TEXT}
+                      </div>
+                      <div className={`${jyotReceiptStyle.value}`}>
+                        :&nbsp;
+                        {jyotReceipt?.contact_number != "" ? (
+                          <span> {jyotReceipt?.contact_number}</span>
+                        ) : (
+                          <span style={{ paddingLeft: "13%" }}>-</span>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                  <div className={`${jyotReceiptStyle.row}`}>
-                    <div className={`${jyotReceiptStyle.label}`}>
-                      {Constants.NAME_TEXT}
+                    <div className={`${jyotReceiptStyle.row}`}>
+                      <div className={`${jyotReceiptStyle.label}`}>
+                        {Constants.RUPEE_TEXT}
+                      </div>
+                      <div className={`${jyotReceiptStyle.value}`}>
+                        :&nbsp;
+                        {jyotReceipt?.amount != "" ? (
+                          <span> {jyotReceipt?.amount}</span>
+                        ) : (
+                          <span style={{ paddingLeft: "13%" }}>-</span>
+                        )}
+                      </div>
+                      {/* Added by - Ashish Dewangan on 01-02-2024
+                      Reason - To add watermark on receipt */}
                     </div>
-                    <div className={`${jyotReceiptStyle.value}`}>
-                      :
-                      {jyotReceipt?.name != "" || jyotReceipt?.name != null ? (
-                        <span> {jyotReceipt?.name}</span>
-                      ) : (
-                        <span style={{ paddingLeft: "13%" }}>-</span>
-                      )}
-                    </div>
-                  </div>
-                  <div className={`${jyotReceiptStyle.row}`}>
-                    <div className={`${jyotReceiptStyle.label}`}>
-                      {Constants.AGE_TEXT}
-                    </div>
-                    <div className={`${jyotReceiptStyle.value}`}>
-                      :
-                      {jyotReceipt?.dob != null ? (
-                        <span> {jyotReceipt?.dob}</span>
-                      ) : (
-                        <span style={{ paddingLeft: "13%" }}>-</span>
-                      )}
-                    </div>
-                  </div>
-                  <div className={`${jyotReceiptStyle.row}`}>
-                    <div className={`${jyotReceiptStyle.label}`}>
-                      {Constants.GENDER_TEXT}
-                    </div>
-                    <div className={`${jyotReceiptStyle.value}`}>
-                      :
-                      {jyotReceipt?.gender != null ? (
-                        <span> {jyotReceipt?.gender}</span>
-                      ) : (
-                        <span style={{ paddingLeft: "13%" }}>-</span>
-                      )}
-                    </div>
-                  </div>
-                  <div className={`${jyotReceiptStyle.row}`}>
-                    <div className={`${jyotReceiptStyle.label}`}>
-                      {Constants.ADDRESS_TEXT}
-                    </div>
-                    <div className={`${jyotReceiptStyle.value}`}>
-                      :
-                      {jyotReceipt?.address != "" ? (
-                        <span> {jyotReceipt.address}</span>
-                      ) : (
-                        <span style={{ paddingLeft: "13%" }}>-</span>
-                      )}
-                    </div>
-                  </div>
-                  <div className={`${jyotReceiptStyle.row}`}>
-                    <div className={`${jyotReceiptStyle.label}`}>
-                      {Constants.CONTACT_TEXT}
-                    </div>
-                    <div className={`${jyotReceiptStyle.value}`}>
-                      :
-                      {jyotReceipt?.contact_number != "" ? (
-                        <span> {jyotReceipt?.contact_number}</span>
-                      ) : (
-                        <span style={{ paddingLeft: "13%" }}>-</span>
-                      )}
-                    </div>
-                  </div>
-                  <div className={`${jyotReceiptStyle.row}`}>
-                    <div className={`${jyotReceiptStyle.label}`}>
-                      {Constants.RUPEE_TEXT}
-                    </div>
-                    <div className={`${jyotReceiptStyle.value}`}>
-                      :
-                      {jyotReceipt?.amount != "" ? (
-                        <span> {jyotReceipt?.amount}</span>
-                      ) : (
-                        <span style={{ paddingLeft: "13%" }}>-</span>
-                      )}
-                    </div>
-                    {/* Added by - Ashish Dewangan on 01-02-2024
+                    {/* End of code addition by - Ashish Dewangan on 01-02-2024
                       Reason - To add watermark on receipt */}
                   </div>
-                  {/* End of code addition by - Ashish Dewangan on 01-02-2024
-                      Reason - To add watermark on receipt */}
                 </div>
               </div>
             </div>
           </div>
+          {/* End of addition by Om Shrivastava on 04-02-24
+          Reason : Need to create div for download the receipt */}
           <div className={`${jyotReceiptStyle.title}`}>
-            <div
-              className={jyotReceiptStyle.buttonContainer}
-              style={{
-                paddingTop: "2%",
-                display: "flex",
-                justifyContent: "center",
-              }}
-            >
+            <div className={jyotReceiptStyle.buttonContainer}>
               <ReactToPrint
                 trigger={() => (
                   <button
@@ -251,13 +257,15 @@ const JyotReceipt = () => {
                 )}
                 content={() => componentRef}
               ></ReactToPrint>
-              {/* <button
-              className={jyotReceiptStyle.button}
-              style={{ width: "30%" }}
-              type="submit"
-            >
-              {Constants.PRINT_RECEIPT}
-            </button> */}
+
+              <button
+                className={jyotReceiptStyle.button}
+                // style={{ width: "10%" }}
+                type="submit"
+                onClick={() => toPDF()}
+              >
+                {Constants.DOWNLOAD_TEXT}
+              </button>
             </div>
           </div>
         </div>

@@ -9,8 +9,8 @@ const Constants = {
    */
   // dataNotFoundText: "जानकारी उपलब्ध नहीं हैं",
   // noContentFoundText: "जानकारी उपलब्ध नहीं हैं",
-  dataNotFoundText: "जानकारी उपलब्ध नहीं हैं|",
-  noContentFoundText: "जानकारी उपलब्ध नहीं हैं|",
+  dataNotFoundText: "जानकारी उपलब्ध नहीं हैं।",
+  noContentFoundText: "जानकारी उपलब्ध नहीं हैं।",
   /**
    * End of modification by - Ashish Dewangan on 03-02-2024
    * Reason - To add full stop sign at the end of the text
@@ -96,7 +96,7 @@ const Constants = {
    * Reason - To control gallery page texts from this file file
    */
   PHOTO_TEXT: "फोटो",
-  LIVE_VIDEO_TEXT: "लाइव वीडियो",
+  LIVE_VIDEO_TEXT: "लाइव ",
   VIDEO_TEXT: "वीडियो",
   /**
    * End of addition by - Ashish Dewangan on 03-02-2024
@@ -116,5 +116,10 @@ const Constants = {
    * End of addition by - Ashish Dewangan on 03-02-2024
    * Reason - To control contact us page texts from this file file
    */
+  // Addition by Om Shrivastava on 04-02-24
+  // Reason : Need to add rupee in word
+  RUPEE_IN_WORD: "शब्दों में"
+  // End of Addition by Om Shrivastava on 04-02-24
+  // Reason : Need to add add rupee in word
 };
 export default Constants;
