@@ -155,43 +155,6 @@ const JyotReceiptHistory = (props) => {
         </table>
       </div> */}
           {jyotReceiptList != null && jyotReceiptList?.length > 0 ? (
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
             <div className={`${jyotReceiptHistory.tableContainer}`}>
               <table
                 style={{

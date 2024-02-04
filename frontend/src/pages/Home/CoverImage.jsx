@@ -82,7 +82,7 @@ const CoverImage = (props) => {
           {props?.coverPhotos.map((e, index) => {
             return (
               // <Carousel.Item key={index}>
-              <div>
+              <div key={index}>
                 <img
                   className={`${coverImageStyle.image}`}
                   src={config.baseURL + e.photo}

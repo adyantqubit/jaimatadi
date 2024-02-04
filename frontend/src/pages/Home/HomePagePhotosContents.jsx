@@ -72,7 +72,7 @@ const HomePagePhotosContents = (props) => {
           {props?.homePagePhotos.map((e, index) => {
             return (
               // <Carousel.Item key={index}>
-              <div>
+              <div key={index}>
                 <img
                   className={`${homePagePhotosContentsStyle.image}`}
                   src={config.baseURL + e.photo}

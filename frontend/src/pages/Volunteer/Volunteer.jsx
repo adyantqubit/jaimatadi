@@ -24,7 +24,7 @@ const Volunteer = (props) => {
     if (response?.contact_us_details != null) {
       setContactUsDetails(response);
     }
-    console.log("contactUsDetailsss", contactUsDetails);
+    
   };
   return (
     /**

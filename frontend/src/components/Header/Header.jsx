@@ -169,12 +169,12 @@ const Header = () => {
           <li className={style.li}>
             <Link onClick={closeDrawer} to="/" className={style.link}>
               होम
-            </Link> <hr style={{color: "black"}}/>
+            </Link> <hr style={{color: "black" , margin: "0.5rem 0"}}/>
           </li>
           <li className={style.li}>
             <Link onClick={closeDrawer} to="/jyot" className={style.link}>
               ज्योत
-            </Link> <hr style={{color: "black"}}/>
+            </Link> <hr style={{color: "black", margin: "0.5rem 0"}}/>
           </li>
           {/* Commented by - Ashlekh on 24-01-2024
           Reason - to remove aarti section */}
@@ -188,28 +188,28 @@ const Header = () => {
           <li className={style.li}>
             <Link onClick={closeDrawer} to="/gallery" className={style.link}>
               गैलरी
-            </Link> <hr style={{color: "black"}}/>
+            </Link> <hr style={{color: "black", margin: "0.5rem 0"}}/>
           </li>
           <li className={style.li}>
             <Link onClick={closeDrawer} to="/about_us" className={style.link}>
             {Constants.aboutUsTitleText}
 
-            </Link> <hr style={{color: "black"}}/>
+            </Link> <hr style={{color: "black", margin: "0.5rem 0"}}/>
           </li>
           <li className={style.li}>
             <Link onClick={closeDrawer} to="/contact_us" className={style.link}>
               संपर्क करें
-            </Link> <hr style={{color: "black"}}/>
+            </Link> <hr style={{color: "black", margin: "0.5rem 0"}}/>
           </li>
           <li className={style.li}>
             <Link onClick={closeDrawer} to="/volunteer" className={style.link}>
               वॉलंटियर
-            </Link> <hr style={{color: "black"}}/>
+            </Link> <hr style={{color: "black", margin: "0.5rem 0"}}/>
           </li>
           <li className={style.li}>
             <Link onClick={closeDrawer} to="/jyot_receipt_history" className={style.link}>
               {Constants.receiptTitleText}
-            </Link> <hr style={{color: "black"}}/>
+            </Link> <hr style={{color: "black", margin: "0.5rem 0"}}/>
           </li>
         </ul>
       </Drawer>

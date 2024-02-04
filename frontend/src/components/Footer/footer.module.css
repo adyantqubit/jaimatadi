@@ -274,10 +274,14 @@ Reason - To add background image on footer
   font-size: 15px;
 }
 
+/* Added by - Ashlekh on 02-02-2024
+Reason - For styling in whatsapp icon */
 .whatsAppIcon{
   position: absolute;
   bottom: 10px;
 }
+/* End of code addition by - Ashlekh on 02-02-2024
+Reason - For styling in whatsapp icon */
 
 @media screen and (max-width: 720px) {
   .footerContainer {

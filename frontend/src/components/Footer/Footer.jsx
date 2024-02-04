@@ -22,12 +22,16 @@ const Footer = () => {
   const [facebookLogo, setFacebookLogo] = useState("");
   const [email, setEmail] = useState("");
   const [socialMediaDetails, setSocialMediaDetails] = useState([]);
+  //Added by - Ashlekh on 02-02-2024
   const [whatsAppDetails, setWhatsAppDetails] = useState([]);
   const [logo, setLogo] = useState([]);
+  //End of code addition by - Ashlekh on 02-02-2024
 
   useEffect(() => {
     getFooterLogo();
+    //Added by - Ashlekh on 02-02-2024
     getWhatsAppDetails();
+    //End of code addition by - Ashlekh on 02-02-2024
   }, []);
 
   const formik = useFormik({

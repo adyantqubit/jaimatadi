@@ -183,7 +183,9 @@ Reason - To specify global css styling
     width: 50vw;
   }
   .ant-drawer-content-wrapper {
-    width: 70vw !important;
+    /*Code changed by - Ashlekh on 03-02-2024 */
+    /* width: 70vw !important; */
+    width: 55vw !important;
   }
 
   .ant-drawer-title {

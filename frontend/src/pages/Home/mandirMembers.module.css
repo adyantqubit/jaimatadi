@@ -15,12 +15,16 @@
 .mandirMembersContainer {
   /* justify-content: center; */
   /* margin-top: 10%; */
-  display: flex;
-  border-radius: 8px !important;
+  /* Code commented by - Ashlekh on 03-02-2024 */
+  /* display: flex;
+  border-radius: 8px !important; */
+  /* End of comment by - Ashlekh on 03-02-2024 */
   /* border: 1px solid black; */
   /* box-sizing: border-box; */
   /* justify-content: space-around; */
-  align-items: center;
+  /* Code commented by - Ashlekh on 03-02-2024 */
+  /* align-items: center; */
+  /* End of comment by - Ashlekh on 03-02-2024 */
   /* height: 46.5vh; */
   /* margin-bottom: 10%; */
 }
@@ -34,9 +38,19 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  /* border: 1px solid red; */
+  /* border: 1px solid black; */
   /* margin-bottom: 20px; */
 }
+/* Code added by - Ashlekh on 03-02-2024
+Reason - To change colour by even & odd */
+.even{
+  background-color: rgba(251,139,36,.1490196078);;
+}
+.odd{
+  background-color: rgba(154,3,30,.1490196078);
+}
+/* End of code addition by - Ashlekh on 03-02-2024
+Reason - To change colour by even & odd */
 
 .memberImage {
   /* margin-left: 55px; */
@@ -46,7 +60,8 @@
   height: 170px;
   border-radius: 50% 50%;
   align-self: center;
-  /* border: 1px solid red; */
+  padding-bottom: 3px;
+  /* border: 1px solid black; */
 }
 /* .memberImage:hover{
   border: 2px solid red;
@@ -71,6 +86,19 @@
   text-align: center;
   font-weight: bold;
   /* border: 1px solid blue; */
+  /* Code added by - Ashlekh on 03-02-2024
+  Reason - To fix name and description */
+  min-height: 50px;
+  /* min-width: 70%; */
+  /* width: 90%; */
+  word-break: break-all;
+  word-wrap: break-word;
+  padding-left: 12%;
+  padding-right: 12%;
+  margin-bottom: 0.5rem;
+  /* font-size: 10px; */
+  /* End of code addition by - Ashlekh on 03-02-2024
+  Reason - To fix name and description */
 }
 
 .memberImage:hover {

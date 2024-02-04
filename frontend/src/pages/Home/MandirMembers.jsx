@@ -64,17 +64,21 @@ const MandirMembers = (props) => {
             //     <p className={`${mandirMembersStyle.memberDesignation}`}>{mandirMember.description}</p>
             // </div>
             // <Carousel.Item key={index}>
-            <div
+            <div key={index}
               className={`${mandirMembersStyle.mandirMembersContainer}`}
               // style={{backgroundColor:`rgb(${index},${index},${index})`}}
             >
               <div
-                className={`${mandirMembersStyle.mandirMembersSubContainer}`}
+                // Code changed by - Ashlekh on 03-02-2024
+                // Reason - To change colour by even & odd
+                // className={`${mandirMembersStyle.mandirMembersSubContainer}`}
+                className={`${mandirMembersStyle.mandirMembersSubContainer} ${index % 2 === 0 ? mandirMembersStyle.even : mandirMembersStyle.odd}`}
+                // End of code by - Ashlekh on 03-02-2024
+                // Reason - To change colour by even & odd
               >
                 <img
                   className={`${mandirMembersStyle.memberImage}`}
                   src={`${config.baseURL}${mandirMember.image}`}
-
                   alt=""
                 />
                 {/* <p className={`${mandirMembersStyle.memberName}`}>
@@ -83,14 +87,10 @@ const MandirMembers = (props) => {
               <p className={`${mandirMembersStyle.memberDesignation}`}>
                 {mandirMember.description}
               </p> */}
-                <p className={`${mandirMembersStyle.memberNameAndDesignation}`}
-                
-                >
+                <p className={`${mandirMembersStyle.memberNameAndDesignation}`}>
                   {mandirMember.name}
                 </p>
-                <p className={`${mandirMembersStyle.memberNameAndDesignation}`}
-                
-                >
+                <p className={`${mandirMembersStyle.memberNameAndDesignation}`}>
                   {mandirMember.description}
                 </p>
               </div>

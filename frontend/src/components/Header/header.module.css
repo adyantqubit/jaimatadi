@@ -207,6 +207,9 @@
   }
   .link {
     text-decoration: none;
+    /* Added by - Ashlekh on 03-02-2024 */
+    color: #a21f3b;
+    /* End of code addition by - Ashlekh on 03-02-2024 */
   }
   .navigationSubContainer1 {
     display: none;
@@ -266,7 +269,11 @@
   }
 
   .li {
-    margin-bottom: 4.7vh;
+    /* Code commented by - Ashlekh on 03-02-2024
+    Reason - To remove spacing */
+    /* margin-bottom: 4.7vh; */
+    /* End of comment by - Ashlekh on 03-02-2024
+    Reason - To remove spacing */
   }
 
   .hamburgerDrawer {
