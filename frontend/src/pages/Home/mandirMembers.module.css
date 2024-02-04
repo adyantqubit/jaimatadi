@@ -95,8 +95,8 @@ Reason - To change colour by even & odd */
   word-wrap: break-word;
   padding-left: 12%;
   padding-right: 12%;
-  margin-bottom: 0.5rem;
-  /* font-size: 10px; */
+  margin-bottom: 0.1rem;
+  font-size: 15px;
   /* End of code addition by - Ashlekh on 03-02-2024
   Reason - To fix name and description */
 }
