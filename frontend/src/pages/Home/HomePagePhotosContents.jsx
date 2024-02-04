@@ -68,7 +68,13 @@ const HomePagePhotosContents = (props) => {
             </Carousel.Item>
           ))}
         </Carousel> */}
-        <Carousel responsive={responsive} showDots={true}>
+        <Carousel responsive={responsive} showDots={true} 
+        // Added by - Ashlekh on 04-02-2024
+        // Reason - In homePagePhotos if there is more than one image then arrow will display
+        arrows={props?.homePagePhotos?.length > 1 ? true : false}
+        // End of code addition by - Ashlekh on 04-02-2024
+        // Reason - In homePagePhotos if there is more than one image then arrow will display
+        >
           {props?.homePagePhotos.map((e, index) => {
             return (
               // <Carousel.Item key={index}>

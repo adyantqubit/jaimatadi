@@ -92,7 +92,12 @@ Reason : Set the padding top property  */
     padding-top: 15%;
   }
   .noContentFoundText {
-    height: 2vh;
+    /* Code modified by - Ashlekh on 04-02-2024
+       Reason - For not displaying text in responsive */
+    /* height: 2vh; */
+    display: none;
+    /* End of modification by - Ashlekh on 04-02-2024
+       Reason - For not displaying text in responsive */
   }
 }
 /* End of Addition by Om Shrivastava on 24-01-24

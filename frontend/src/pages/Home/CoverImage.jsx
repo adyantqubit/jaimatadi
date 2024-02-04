@@ -73,9 +73,19 @@ const CoverImage = (props) => {
         <Carousel
           responsive={responsive}
           showDots={true}
-          autoPlay={true}
+          // Commented and added by - Ashlekh on 04-02-2024
+          // Reason - If there is one image then image will not autorotate
+          // autoPlay={true}
+          autoPlay={props?.coverPhotos?.length > 1 ? true : false}
+          // End of comment by - Ashlekh on 04-02-2024
+          // Reason - If there is one image then image will not autorotate
           infinite={true}
           autoPlaySpeed={2000}
+          // Added by - Ashlekh on 04-02-2024
+          // Reason - If there is more than one image then arrow will display
+          arrows={props?.coverPhotos?.length > 1 ? true : false}
+          // End of code addition by - Ashlekh on 04-02-2024
+          // Reason - If there is more than one image then arrow will display
         >
           {/* End of addition by - Ashish Dewangan on 29-01-2024
          Reason - To have auto rotate functionality on cover images */}

@@ -95,9 +95,18 @@ const GodsPhotoContainer = (props) => {
           // </Carousel.Item>
         ))}
       </Carousel>
-        {/* <hr/> */}
-      <div style={{borderBottom: "1px solid #C0C0C0", paddingTop: "10px"}}></div>
-    </div> 
+      {/* <hr/> */}
+      {/* Code commented and added by - Ashlekh on 04-02-2024
+        Reason - When there is no Gods image then horizontal line will not display */}
+      {/* <div style={{borderBottom: "1px solid #C0C0C0", paddingTop: "10px"}}></div> */}
+      {props?.godDetails?.length > 0 ? (
+        <div
+          style={{ borderBottom: "1px solid #C0C0C0", paddingTop: "10px" }}
+        ></div>
+      ) : null}
+      {/* End of comment by - Ashlekh on 04-02-2024
+      Reason - When there is no Gods image then horizontal line will not display */}
+    </div>
   );
 };
 
