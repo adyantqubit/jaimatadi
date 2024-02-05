@@ -349,9 +349,9 @@ PAYMENT_STATUS = (
     # ("Pending", "Pending"),
     # ("Completed", "Completed"),
     # ("Cancelled", "Cancelled"),
-    ("???????", "???????"),
-    ("?????????", "?????????"),
-    ("???????", "???????"),
+    ("पेंडिंग", "पेंडिंग"),
+    ("कंप्लीटेड", "कंप्लीटेड"),
+    ("कैंसल्ड", "कैंसल्ड"),
     # End of modification and addition by Om Shrivastava on 04-02-24
     # Reason : Need to change the english word to hindi word
 )
@@ -408,7 +408,7 @@ class JyotRequest(models.Model):
         # Modification and addition by Om Shrivastava on 04-02-24
         # Reason : 
         # max_length=10, choices=PAYMENT_STATUS, default="Pending"
-        max_length=10, choices=PAYMENT_STATUS, default="???????"
+        max_length=10, choices=PAYMENT_STATUS, default="पेंडिंग"
 
     )
 
@@ -423,7 +423,7 @@ class JyotRequest(models.Model):
         # Addition by Om Shrivastava 04-02-24
         # Reason : Need to change the complete word english to hindi
         # if self.payment_status == "Completed" and self.jyot_number == None:
-        if self.payment_status == "?????????" and self.jyot_number == None:
+        if self.payment_status == "कंप्लीटेड" and self.jyot_number == None:
         # End of addition by Om Shrivastava 04-02-24
         # Reason : Need to change the complete word english to hindi
 
