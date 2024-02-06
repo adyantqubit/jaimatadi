@@ -106,6 +106,17 @@ Reason - To specify global css styling
 
   --vertical-line-thickness: 2px;
   --vertical-line-background-color: #e6e6e8;
+
+  /**
+    * Added by - Ashlekh on 05-02-2024
+    * Reason - For styling in drawer
+    */
+  --horizontal-line-drawer-color: black;
+  --horizontal-line-drawer-margin: 0.5rem 0;
+  /**
+    * End of code addition by - Ashlekh on 05-02-2024
+    * Reason - For styling in drawer
+    */ 
 }
 
 .Collapsible__trigger {

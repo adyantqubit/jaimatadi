@@ -72,7 +72,12 @@ const CoverImage = (props) => {
         {/* <Carousel responsive={responsive} showDots={true} autoPlay={true} infinite={true} autoPlaySpeed={2000}> */}
         <Carousel
           responsive={responsive}
-          showDots={true}
+          // Code changed by - Ashlekh on 05-02-2024
+          // Reason - If there is one image in cover photo then dot will not appear
+          // showDots={true}
+          showDots={props?.coverPhotos?.length > 1 ? true : false}
+          // End of modification by - Ashlekh on 05-02-2024
+          // Reason - If there is one image in cover photo then dot will not appear
           // Commented and added by - Ashlekh on 04-02-2024
           // Reason - If there is one image then image will not autorotate
           // autoPlay={true}

@@ -115,7 +115,13 @@ Reason : Set the padding top property */
 /* Addition by Om Shrivastava on 03-02-24
 Reason : Need to set the width */
 .mandirMembersSubContainer{
-  width: 500px;
+  /* Code commented and added by - Ashlekh on 04-02-2024 
+  Reason - To set height and width*/
+  /* width: 500px; */
+  width: 373px;
+  height: 350px;
+  /* End of comment and code addition by - Ashlekh on 04-02-2024
+  Reason - To set height and width*/
 }
 /* End of addition by Om Shrivastava on 03-02-24
 Reason : Need to set the width   */

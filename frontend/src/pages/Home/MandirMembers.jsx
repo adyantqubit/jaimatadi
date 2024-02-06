@@ -78,7 +78,12 @@ const MandirMembers = (props) => {
               >
                 <img
                   className={`${mandirMembersStyle.memberImage}`}
-                  src={`${config.baseURL}${mandirMember.image}`}
+                  // Code changed by - Ashlekh on 05-02-2024
+                  // Reason - To display by default image
+                  // src={`${config.baseURL}${mandirMember.image}`}
+                  src={mandirMember.image != null && mandirMember.image.trim() != '' && mandirMember?.image?.length > 1 ? `${config.baseURL}${mandirMember.image}` : `${`default_mandir_member.jpg`}`}
+                  // End of code addition by - Ashlekh on 05-02-2024
+                  // Reason - To display by default image
                   alt=""
                 />
                 {/* <p className={`${mandirMembersStyle.memberName}`}>

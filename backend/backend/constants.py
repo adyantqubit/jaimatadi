@@ -17,4 +17,9 @@ constants = {
     "TRY_AGAIN_TEXT": "कृपया पुन: प्रयास करें",
     # Addition by Om Shrivastava on 31-01-24
     # Reason : Store the message related to post for the email subscription
+    # Added by - Ashlekh on 05-02-2024
+    # Reason - To store message if jyot receipt not found
+    "JYOT_RECEIPT_HISTORY_NOT_FOUND": "उपलब्ध नहीं है",
+    # End of code addition by - Ashlekh on 05-02-2024
+    # Reason - To store message if jyot receipt not found
 }

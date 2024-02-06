@@ -467,10 +467,24 @@ class JyotReceiptHistoryView(APIView):
             jyotReceiptHistorySerializer = JyotReceiptSerializer(
                 jyotReceiptHistory, many=True
             )
-            return Response(
-                {"jyot_receipt_history": jyotReceiptHistorySerializer.data},
-                status=200,
-            )
+            # Code commented and added by - Ashlekh on 05-02-2024
+            # Reason - To send not found message 
+            # return Response(
+            #     {"jyot_receipt_history": jyotReceiptHistorySerializer.data},
+            #     status=200,
+            # )
+            if not jyotReceiptHistorySerializer.data:
+                return Response(
+                    {"message": constants.get("JYOT_RECEIPT_HISTORY_NOT_FOUND")},
+                        status=200,
+                )
+            else:
+                return Response(
+                    {"jyot_receipt_history": jyotReceiptHistorySerializer.data},
+                        status=200,
+                )
+            # End of comment and addition by - Ashlekh on 05-02-2024
+            # Reason - To send not found message
         except Exception as e:
             print("error", e)
             return Response(
