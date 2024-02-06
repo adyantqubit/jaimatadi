@@ -157,6 +157,17 @@
   flex-direction: row;
 } */
 
+/* Added by - Ashlekh on 05-02-2024
+Reason - For styling in horizontal line */
+.horizontalLine{
+  /* color: black;
+  margin: 0.5rem 0; */
+  color: var(--horizontal-line-drawer-color);
+  margin: var(--horizontal-line-drawer-margin);
+}
+/* End of comment by - Ashlekh on 05-02-2024
+Reason - For styling in horizontal line */
+
 @media screen and (max-width: 960px) {
   .mainHeaderContainer {
     display: flex;
