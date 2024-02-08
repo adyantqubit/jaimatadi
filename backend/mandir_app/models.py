@@ -201,7 +201,12 @@ class MandirMembers(models.Model):
     # Code changed by - Ashlekh on 03-02-2024
     # Reason - To increase max length
     # name = models.CharField(max_length=20, null=True)
-    name = models.CharField(max_length=80, null=True)
+    # Modification and addition by Om Shrivastava on 07-02-24
+    # Reason : Need to set the max-length 
+    # name = models.CharField(max_length=80, null=True)
+    name = models.CharField(max_length=30, null=True)
+    # End of modification and addition by Om Shrivastava on 07-02-24
+    # Reason : Need to set the max-length 
     # End of code modification by - Ashlekh on 03-02-2024
     # Reason - To increase max length
     # End of Modification and addition by Om Shrivastava on 02-02-24
@@ -219,7 +224,13 @@ class MandirMembers(models.Model):
     # Code changed by - Ashlekh on 03-02-2024
     # Reason - To increase max length
     # description = models.CharField(max_length=30, blank=True, null=True)
-    description = models.CharField(max_length=80, blank=True, null=True)
+    # Modification and addition by Om Shrivastava on 07-02-24
+    # Reason : Need to set the max-length 
+    # description = models.CharField(max_length=80, blank=True, null=True)
+    description = models.CharField(max_length=50, blank=True, null=True)
+    # End of Modification and addition by Om Shrivastava on 07-02-24
+    # Reason : Need to set the max-length 
+
     # End of modification by - Ashlekh on 03-02-2024
     # Reason - To increase max length
     # End of modification and addition by Om Shrivastava on 02-02-24

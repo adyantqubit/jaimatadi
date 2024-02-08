@@ -4,6 +4,10 @@
  */
 .formContainer {
   width: 55%;
+  width: 80%;
+
+  /* width: 30%; */
+  /* border: 1px solid aqua; */
 }
 .inputHolder {
   display: flex;
@@ -11,14 +15,20 @@
   flex-wrap: wrap;
   width: 100%;
   margin: 15px;
+
+  margin-left: 4%;
 }
 /* Addition by Om Shrivastava on 04-02-24
 Reason : Need to add classname for the rupee and rupee in word section */
 .inputHolderamount{
-margin: 15px 15px 0px 15px ;
+/* margin: 15px 15px 0px 15px ; */
+margin: 15px 15px 0px 31px ;
+
 }
 .inputHolderamountInWord{
-  margin: 7px 15px 15px 15px ;
+  /* margin: 7px 15px 15px 15px ; */
+margin: 7px 15px 15px 31px ;
+
 
 }
 /*End of addition by Om Shrivastava on 04-02-24
@@ -40,6 +50,7 @@ Reason : Need to add classname for the rupee and rupee in word section */
 }
 .inputWithError {
   width: 60%;
+  width: 70%;
   display: flex;
   flex-direction: column;
 }

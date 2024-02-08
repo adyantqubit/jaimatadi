@@ -133,7 +133,15 @@ const JyotForm = (props) => {
       submitJyotRequest(values);
     },
     validationSchema: yup.object({
-      name: yup.string().required("कृपया नाम दर्ज करें"),
+      // Modification and addition by Om Shrivastava on 07-02-24
+      // Reason : Need to add validation when user enter symbolic characters for name field
+      // name: yup.string().required("कृपया नाम दर्ज करें"),
+      name: yup.string()
+      .matches(/^[a-zA-Z0-9\s]+$/, 'कृपया सही प्रारूप में नाम दर्ज करे')
+      .required('कृपया नाम दर्ज करें'),
+      // End of Modification and addition by Om Shrivastava on 07-02-24
+      // Reason : Need to add validation when user enter symbolic characters for name field
+
       contact_number: yup
         .number()
         .transform((value, originalValue) =>
@@ -593,7 +601,7 @@ Reason : Need to create hardcode gender data, so I need to mapped the data */}
           </span>
         </div>
 
-        <br />
+        {/* <br /> */}
       </form>
       {/* ) : (
         <div>Loading...</div> // Or any loading indicator

@@ -16,7 +16,9 @@ let year = date.getFullYear();
 let currentDate = `${day}-${month}-${year}`;
 
   return (
-    <div className={`${jyotFlowContainerStyle.contactUsDetailsContainer}`}>
+    <div className={`${jyotFlowContainerStyle.contactUsDetailsContainer}`} 
+    // style={{border:'1px solid red'}}
+    >
       <div className={`${jyotFlowContainerStyle.imageContainer}`}>
         <img
           className={`${jyotFlowContainerStyle.image}`}

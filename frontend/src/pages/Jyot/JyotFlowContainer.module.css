@@ -4,6 +4,10 @@ Reason - To have styling of jyot flow component
 */
 .contactUsDetailsContainer {
   width: 35%;
+  /* width: 20%; */
+  /* border: 1px solid black; */
+
+
   display: flex;
   flex-direction: column;
 }

@@ -10,7 +10,9 @@
   End of modification by - Ashish Dewangan on 29-01-2024
   Reason - To have margin bottom globally
   **/
-  margin-left: 1.4%;
+  /* margin-left: 1.4%; */
+  margin-left: 2.8%;
+  margin-right: 2.8%;
 }
 .mandirMembersContainer {
   /* justify-content: center; */
@@ -31,13 +33,15 @@
 
 .mandirMembersSubContainer {
   height: 335px;
-  width: 335px;
+  width: 338px;
+  /* width: 290px; */
+
   /* width: 310px; */
   border-radius: 5%;
   background-color: #f6ccaa;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  /* justify-content: center; */
   /* border: 1px solid black; */
   /* margin-bottom: 20px; */
 }
@@ -88,7 +92,9 @@ Reason - To change colour by even & odd */
   /* border: 1px solid blue; */
   /* Code added by - Ashlekh on 03-02-2024
   Reason - To fix name and description */
-  min-height: 50px;
+  /* min-height: 50px; */
+  min-height: 35px;
+
   /* min-width: 70%; */
   /* width: 90%; */
   word-break: break-all;
@@ -118,8 +124,11 @@ Reason : Need to set the width */
   /* Code commented and added by - Ashlekh on 04-02-2024 
   Reason - To set height and width*/
   /* width: 500px; */
-  width: 373px;
-  height: 350px;
+  /* width: 373px;
+  height: 350px;*/
+  width: 333px;
+  height: 340px;
+
   /* End of comment and code addition by - Ashlekh on 04-02-2024
   Reason - To set height and width*/
 }

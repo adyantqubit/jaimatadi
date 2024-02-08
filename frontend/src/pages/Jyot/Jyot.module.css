@@ -55,13 +55,16 @@
   color: var(--page-content-font-color);
   font-weight: var(--page-content-font-weight);
   text-align: var(--page-content-text-align);
-  margin-left: var(--page-content-margin-left);
-  margin-right: var(--page-content-margin-right);
+  /* margin-left: var(--page-content-margin-left);
+  margin-right: var(--page-content-margin-right); */
 }
 
 .section {
   display: flex;
-  justify-content: space-between;
+  /* justify-content: space-between; */
+  justify-content: space-around;
+
+  /* border: 1px solid black; */
 }
 
 .noContentFoundText {

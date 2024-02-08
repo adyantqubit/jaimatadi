@@ -405,7 +405,9 @@ Reason - For styling in whatsapp icon */
   font-size: 12px;
 }
 .emailBtnn{
-    margin-top: -25%;
+    /* margin-top: -25%; */
+    margin-top: -14%;
+
     font-size: 20px;
   }
   

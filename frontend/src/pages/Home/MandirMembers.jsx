@@ -75,9 +75,12 @@ const MandirMembers = (props) => {
                 className={`${mandirMembersStyle.mandirMembersSubContainer} ${index % 2 === 0 ? mandirMembersStyle.even : mandirMembersStyle.odd}`}
                 // End of code by - Ashlekh on 03-02-2024
                 // Reason - To change colour by even & odd
+
               >
+                <div style={{display:'flex',justifyContent:'center',marginTop:'8%'}}>
                 <img
                   className={`${mandirMembersStyle.memberImage}`}
+
                   // Code changed by - Ashlekh on 05-02-2024
                   // Reason - To display by default image
                   // src={`${config.baseURL}${mandirMember.image}`}
@@ -86,6 +89,7 @@ const MandirMembers = (props) => {
                   // Reason - To display by default image
                   alt=""
                 />
+                </div>
                 {/* <p className={`${mandirMembersStyle.memberName}`}>
                 {mandirMember.name}
               </p>
