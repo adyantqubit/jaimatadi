@@ -118,7 +118,7 @@ const Constants = {
    */
   // Addition by Om Shrivastava on 04-02-24
   // Reason : Need to add rupee in word
-  RUPEE_IN_WORD: "शब्दों में"
+  RUPEE_IN_WORD: " राशि ( शब्दों में )"
   // End of Addition by Om Shrivastava on 04-02-24
   // Reason : Need to add add rupee in word
 };

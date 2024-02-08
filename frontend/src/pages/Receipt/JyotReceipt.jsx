@@ -10,6 +10,8 @@ import Constants from "../../constants/Constants";
 import notificationObject from "../../components/Widgets/Notification/Notification";
 import ReactToPrint from "react-to-print";
 import { usePDF } from "react-to-pdf";
+import { ToWords } from "to-words";
+
 
 const JyotReceipt = () => {
   const [jyotReceipt, setJyotReceipt] = useState({});
@@ -56,6 +58,33 @@ const JyotReceipt = () => {
   let year = date.getFullYear();
 
   let currentDate = `${day}-${month}-${year}`;
+  // Addition by Om Shrivastava on 08-02-24
+  // Reason : Need to add the hindi word for the amount section
+  var toWords = new ToWords({
+    localeCode: "hi-IN",
+    converterOptions: {
+      currency: true,
+      ignoreDecimal: false,
+      ignoreZeroCurrency: false,
+      doNotAddOnly: false,
+      currencyOptions: {
+        // can be used to override defaults for the selected locale
+        name: "Rupee",
+        plural: "रुपये ",
+        symbol: "₹",
+        fractionalUnit: {
+          name: "Paisa",
+          plural: "Paise",
+          symbol: "",
+        },
+      },
+    },
+  });
+
+  var amountInHindi = toWords?.convert(jyotReceipt?.amount != undefined ? jyotReceipt?.amount :0); 
+  // End of Modification and addition by Om Shrivastava on 08-02-24
+  // Reason : Need to add the hindi word for the amount section
+
 
   return (
     /**
@@ -91,7 +120,7 @@ const JyotReceipt = () => {
                           {Constants.receiptTitleText}
                         </div>
                         <div className={`${jyotReceiptStyle.value}`}>
-                        :&nbsp; &nbsp;
+                          :&nbsp; &nbsp;
                           {dataReceived?.receipt_number != "" ? (
                             dataReceived.receipt_number
                           ) : (
@@ -236,6 +265,22 @@ const JyotReceipt = () => {
                     </div>
                     {/* End of code addition by - Ashish Dewangan on 01-02-2024
                       Reason - To add watermark on receipt */}
+                    {/* Addition by Om Shrivastava on 08-02-24
+                    Reason : Need to show the rupees in word  */}
+                    <div className={`${jyotReceiptStyle.row}`}>
+                      <div className={`${jyotReceiptStyle.label}`}>
+                        {Constants.RUPEE_IN_WORD}
+                      </div>
+                      
+                      <div className={`${jyotReceiptStyle.value}`}>
+                        :&nbsp;
+                        ( {amountInHindi})
+                      </div>
+
+                      {/* End of addition by Om Shrivastava on 08-02-24
+                    Reason : Need to show the rupees in word  */}
+                     
+                    </div>
                   </div>
                 </div>
               </div>

@@ -114,7 +114,15 @@ const ContactUsForm = (props) => {
               className={contactUsFormStyle.inputBox}
             />
             {formik.touched.name && formik.errors.name ? (
-              <span style={{ color: "red" }}>{formik.errors.name}</span>
+              <span 
+              // Modification and addition by Om Shrivastav on 08-02-24
+              // Reason : Need to set the error font size globally
+              // style={{ color: "red" }}
+              className={`${contactUsFormStyle.validationMsgContainer}`}
+              // Modification and addition by Om Shrivastav on 08-02-24
+              // Reason : Need to set the error font size globally
+              
+              >{formik.errors.name}</span>
             ) : null}
           </div>
         </div>
@@ -144,7 +152,14 @@ const ContactUsForm = (props) => {
               className={contactUsFormStyle.inputBox}
             />
             {formik.touched.contact_number && formik.errors.contact_number ? (
-              <span style={{ color: "red" }}>
+              <span 
+              // Modification and addition by Om Shrivastav on 08-02-24
+              // Reason : Need to set the error font size globally
+              // style={{ color: "red" }}
+              className={`${contactUsFormStyle.validationMsgContainer}`}
+              // Modification and addition by Om Shrivastav on 08-02-24
+              // Reason : Need to set the error font size globally
+              >
                 {formik.errors.contact_number}
               </span>
             ) : null}
@@ -170,7 +185,15 @@ const ContactUsForm = (props) => {
               className={`${contactUsFormStyle.inputBox} ${contactUsFormStyle.textArea}`}
             />
             {formik.touched.query && formik.errors.query ? (
-              <span style={{ color: "red" }}>{formik.errors.query}</span>
+              <span 
+              // Modification and addition by Om Shrivastav on 08-02-24
+              // Reason : Need to set the error font size globally
+              // style={{ color: "red" }}
+              className={`${contactUsFormStyle.validationMsgContainer}`}
+              // Modification and addition by Om Shrivastav on 08-02-24
+              // Reason : Need to set the error font size globally
+              
+              >{formik.errors.query}</span>
             ) : null}
           </div>
         </div>

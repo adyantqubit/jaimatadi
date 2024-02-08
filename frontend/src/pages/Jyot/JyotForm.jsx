@@ -84,7 +84,11 @@ const JyotForm = (props) => {
     },
   });
 
-  var amountInHindi = toWords?.convert(selectedJyotOptionData?.amount != undefined ? selectedJyotOptionData?.amount :0);
+  var amountInHindi = toWords?.convert(
+    selectedJyotOptionData?.amount != undefined
+      ? selectedJyotOptionData?.amount
+      : 0
+  );
 
   // const amountInHindi = toWords;
   // function rupeeConverter() {
@@ -136,9 +140,10 @@ const JyotForm = (props) => {
       // Modification and addition by Om Shrivastava on 07-02-24
       // Reason : Need to add validation when user enter symbolic characters for name field
       // name: yup.string().required("कृपया नाम दर्ज करें"),
-      name: yup.string()
-      .matches(/^[a-zA-Z0-9\s]+$/, 'कृपया सही प्रारूप में नाम दर्ज करे')
-      .required('कृपया नाम दर्ज करें'),
+      name: yup
+        .string()
+        .matches(/^[a-zA-Z0-9\s]+$/, "कृपया सही प्रारूप में नाम दर्ज करे")
+        .required("कृपया नाम दर्ज करें"),
       // End of Modification and addition by Om Shrivastava on 07-02-24
       // Reason : Need to add validation when user enter symbolic characters for name field
 
@@ -279,7 +284,16 @@ const JyotForm = (props) => {
               className={jyotFormStyle.inputBox}
             />
             {formik.touched.name && formik.errors.name ? (
-              <span style={{ color: "red" }}>{formik.errors.name}</span>
+              <span
+                //              Modification and addition by Om Shrivastav on 08-02-24
+                // Reason : Need to set the error font size globally
+                // style={{ color: "red" }}
+                className={`${jyotFormStyle.validationMsgContainer}`}
+                //              Modification and addition by Om Shrivastav on 08-02-24
+                // Reason : Need to set the error font size globally
+              >
+                {formik.errors.name}
+              </span>
             ) : null}
           </div>
         </div>
@@ -411,7 +425,14 @@ Reason : Need to create hardcode gender data, so I need to mapped the data */}
               className={jyotFormStyle.inputBox}
             />
             {formik.touched.contact_number && formik.errors.contact_number ? (
-              <span style={{ color: "red" }}>
+              <span
+                //              Modification and addition by Om Shrivastav on 08-02-24
+                // Reason : Need to set the error font size globally
+                // style={{ color: "red" }}
+                className={`${jyotFormStyle.validationMsgContainer}`}
+                //              Modification and addition by Om Shrivastav on 08-02-24
+                // Reason : Need to set the error font size globally
+              >
                 {formik.errors.contact_number}
               </span>
             ) : null}
@@ -457,13 +478,13 @@ Reason : Need to create hardcode gender data, so I need to mapped the data */}
           </div>
         </div>
 
-        <div 
-        // Addition by Om Shrivastava on 04-02-24
-        // Reason : Need to add one classname for amount section
-        // className={jyotFormStyle.inputHolder} style={{margin:'15px 15px 0px 15px'}}
-        className={`${jyotFormStyle.inputHolder} ${jyotFormStyle.inputHolderamount}`}
-        // End of  Addition by Om Shrivastava on 04-02-24
-        // Reason : Need to add one classname for amount section
+        <div
+          // Addition by Om Shrivastava on 04-02-24
+          // Reason : Need to add one classname for amount section
+          // className={jyotFormStyle.inputHolder} style={{margin:'15px 15px 0px 15px'}}
+          className={`${jyotFormStyle.inputHolder} ${jyotFormStyle.inputHolderamount}`}
+          // End of  Addition by Om Shrivastava on 04-02-24
+          // Reason : Need to add one classname for amount section
         >
           <label className={jyotFormStyle.label} style={{ paddingLeft: "1px" }}>
             {/* <span style={{ color: "red" }}>* </span> */}
@@ -487,14 +508,13 @@ Reason : Need to create hardcode gender data, so I need to mapped the data */}
         </div>
         {/* Addition by Om Shrivastava on 01-02-24
           Reason : Add the rupees in word section */}
-        <div 
-         // Addition by Om Shrivastava on 04-02-24
-        // Reason : Need to add one classname for amount section
-        // className={jyotFormStyle.inputHolder} style={{margin:'15px 15px 0px 15px'}}
-        className={`${jyotFormStyle.inputHolder} ${jyotFormStyle.inputHolderamountInWord}`}
-        // End of  Addition by Om Shrivastava on 04-02-24
-        // Reason : Need to add one classname for amount section
-        
+        <div
+          // Addition by Om Shrivastava on 04-02-24
+          // Reason : Need to add one classname for amount section
+          // className={jyotFormStyle.inputHolder} style={{margin:'15px 15px 0px 15px'}}
+          className={`${jyotFormStyle.inputHolder} ${jyotFormStyle.inputHolderamountInWord}`}
+          // End of  Addition by Om Shrivastava on 04-02-24
+          // Reason : Need to add one classname for amount section
         >
           <label className={jyotFormStyle.label} style={{ paddingLeft: "1px" }}>
             {Constants.RUPEE_IN_WORD}

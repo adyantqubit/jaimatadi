@@ -18,7 +18,11 @@ import notificationObject from "../../components/Widgets/Notification/Notificati
 
 const JyotReceiptHistory = (props) => {
   const [jyotReceiptList, setJyotReceiptList] = useState("");
-
+ {/* Addition by Om Shrivastava on 08-02-24
+Reason : NEed to set the validation message */}
+  let [validationMsg, setValidationMsg] = useState("");
+ {/* End of addition by Om Shrivastava on 08-02-24
+Reason : NEed to set the validation message */}
   const navigate = useNavigate();
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -62,9 +66,12 @@ const JyotReceiptHistory = (props) => {
     if (response.message) {
       formik.resetForm();
       document.getElementById("form").reset();
-      notificationObject.success(response.message);
-    } else if (response.error) {
-      notificationObject.error(response.error);
+      // notificationObject.success(response.message);
+      setValidationMsg(response.message);
+    } else if (response.jyot_receipt_history) {
+      // notificationObject.error(response.error);
+      // console.log('ppp')
+      setValidationMsg("");
     }
   }
 
@@ -116,10 +123,26 @@ const JyotReceiptHistory = (props) => {
                 />
                 {formik.touched.contact_number &&
                 formik.errors.contact_number ? (
-                  <span style={{ color: "red" }}>
+                  <span
+                    className={`${jyotReceiptHistory.validationMsgContainer}`}
+                  >
                     {formik.errors.contact_number}
                   </span>
                 ) : null}
+                {/* Addition by Om Shrivastava on 08-02-24
+Reason : Need to set the validation message */}
+                {
+                  (validationMsg = !null ? (
+                    <span
+                      className={`${jyotReceiptHistory.validationMsgContainer}`}
+                      style={{ color: "red" }}
+                    >
+                      {validationMsg}
+                    </span>
+                  ) : null)
+                }
+                {/* End of addition by Om Shrivastava on 08-02-24
+Reason : Need to set the validation message */}
               </div>
             </div>
             <div className={`${jyotReceiptHistory.buttonContainer}`}>

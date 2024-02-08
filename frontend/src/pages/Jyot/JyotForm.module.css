@@ -96,7 +96,10 @@ Reason : Need to add classname for the rupee and rupee in word section */
   flex-direction: row;
   gap: 2px;
 }
-
+.validationMsgContainer{
+  font-size: var(--page-validation-font-size);
+  color: red;
+}
 @media screen and (max-width: 720px) {
   .formContainer {
     width: 100%;

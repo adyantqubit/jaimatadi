@@ -81,6 +81,11 @@ Reason - To specify global css styling
   --page-content-not-found-font-size: 12px;
   --page-content-not-fount-font-color: black;
   --page-content-not-found-font-weight: 400;
+  /* Addition by Om Shrivastav on 08-02-24
+REason : Need to set the error font size globally */
+  --page-validation-font-size: 12px;
+  /* End of addition by Om Shrivastav on 08-02-24
+REason : Need to set the error font size globally  */
 
   /**
   Added by - Ashish Dewangan on 18-01-2024
@@ -116,7 +121,7 @@ Reason - To specify global css styling
   /**
     * End of code addition by - Ashlekh on 05-02-2024
     * Reason - For styling in drawer
-    */ 
+    */
 }
 
 .Collapsible__trigger {
@@ -214,12 +219,13 @@ Reason - To specify global css styling
     /* width: calc(100vw -55px); */
     width: 70vw;
   }
+
   /* Addition by Om Shrivastava on 02-02-24
   Reason : Need to set the width of notification  */
-  .notyf__toast{
+  .notyf__toast {
     width: auto !important;
   }
-   /* End of addition by Om Shrivastava on 02-02-24
+  /* End of addition by Om Shrivastava on 02-02-24
   Reason : Need to set the width of notification  */
 }
 /* End of code addition by - Ashlekh on 13-01-2024
@@ -233,3 +239,13 @@ Reason - To specify global css styling
     transform: rotate(360deg);
   }
 }
+/* Addition by om Shrivastava on 08-02-24
+Reason : Need to fix the whatsapp icon  */
+@media screen and (max-width: 720px) {
+  .styles-module_whatsappButton__tVits {
+    border: 2px solid red;
+    margin-bottom: 17% !important;
+  }
+}
+/* End of Addition by om Shrivastava on 08-02-24
+Reason : Need to fix the whatsapp icon  */

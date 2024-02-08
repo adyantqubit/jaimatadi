@@ -28,6 +28,19 @@
   margin: 15px;
 }
 
+/* Addition by Om Shrivastava on 08-02-24
+Reason : Need to set the blink property of the div */
+.blinkDiv {
+  animation: blinker 1s linear infinite;
+}
+
+@keyframes blinker {
+  50% {
+    opacity: 0;
+  }
+}
+/* End of addition by Om Shrivastava on 08-02-24
+Reason : Need to set the blink property of the div */
 @media screen and (max-width: 720px) {
   .video {
     width: 100%;

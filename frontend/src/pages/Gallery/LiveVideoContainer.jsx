@@ -35,6 +35,11 @@ const LiveVideoContainer = (props) => {
         {/* Modified by - Ashish Dewangan on 03-02-2024
         Reason - To get text label from constants file */}
         {/* {"लाइव वीडियो"} */}
+        {/* Addition by Om Shrivastava on 08-02-24
+        Reason : Need to set the blink property of the div */}
+        <span style={{color:'red',fontSize:'25px'}} className={`${liveVideoContainerStyle.blinkDiv}`}> •</span>
+          {/* End of addition by Om Shrivastava on 08-02-24
+        Reason : Need to set the blink property of the div */}
         {Constants.LIVE_VIDEO_TEXT}
         {/* End of modification by - Ashish Dewangan on 03-02-2024
         Reason - To get text label from constants file */}

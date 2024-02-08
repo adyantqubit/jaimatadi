@@ -51,7 +51,12 @@ Reason - To change colour by even & odd */
   background-color: rgba(251, 139, 36, 0.1490196078);
 }
 .odd {
-  background-color: rgba(154, 3, 30, 0.1490196078);
+  /* Modification and addition by Om Shrivastava on 08-02-24
+  Reason : Need to set the same background-color */
+  /* background-color: rgba(154, 3, 30, 0.1490196078); */
+  background-color: rgba(251, 139, 36, 0.1490196078);
+  /* End of modification and addition by Om Shrivastava on 08-02-24
+  Reason : Need to set the same background-color */
 }
 /* End of code addition by - Ashlekh on 03-02-2024
 Reason - To change colour by even & odd */
