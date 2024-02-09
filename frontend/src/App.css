@@ -243,7 +243,6 @@ Reason - To specify global css styling
 Reason : Need to fix the whatsapp icon  */
 @media screen and (max-width: 720px) {
   .styles-module_whatsappButton__tVits {
-    border: 2px solid red;
     margin-bottom: 17% !important;
   }
 }
