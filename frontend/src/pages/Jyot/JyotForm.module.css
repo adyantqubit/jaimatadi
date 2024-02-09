@@ -100,6 +100,15 @@ Reason : Need to add classname for the rupee and rupee in word section */
   font-size: var(--page-validation-font-size);
   color: red;
 }
+/* Added by - Ashlekh on 08-02-2024
+Reason - To decrease width of age input box */
+.ageInputBox {
+  padding: 5px 10px;
+  width: 13%;
+  outline: none;
+}
+/* End of code by - Ashlekh on 08-02-2024
+Reason - To decrease width of age input box */
 @media screen and (max-width: 720px) {
   .formContainer {
     width: 100%;
@@ -160,6 +169,17 @@ Reason : Need to add classname for the rupee and rupee in word section */
   
     /* End of addition by Om shrivastava on 03-02-24
   Reason : Need to resize the radio button in mobile view  */
+  /**
+    * Added by - Ashlekh on 08-02-2024
+    * Reason - To handle age input field in mobile view
+    */
+  .ageInputBox {
+    width: 50px;
+  }
+  /**
+    * End of code addition by - Ashlekh on 08-02-2024
+    * Reason - To handle age input field in mobile view
+    */
 }
 @media screen and (max-width: 360px) {
   .inputWithError {

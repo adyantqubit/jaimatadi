@@ -111,7 +111,7 @@ const HomePagePhotosContents = (props) => {
         )}
         {(props?.homeContent == null || props?.homeContent.length == 0) && (
           <div className={`${homePagePhotosContentsStyle.noContentFoundText}`}>
-            {Constants.dataNotFoundText}
+            {/* {Constants.dataNotFoundText} */}
           </div>
         )}
       </div>

@@ -202,7 +202,12 @@ const JyotReceipt = () => {
                       </div>
                       <div className={`${jyotReceiptStyle.value}`}>
                         :&nbsp;
-                        {jyotReceipt?.dob != null ? (
+                        {/* Code changed by - Ashlekh on 08-02-2024
+                        Reason - For displaying (-) in age section */}
+                        {/* {jyotReceipt?.dob != null ? ( */}
+                        {jyotReceipt?.dob != "" ? (
+                        // End of code by - Ashlekh on 08-02-2024
+                        // Reason - For displaying (-) in age section
                           <span> {jyotReceipt?.dob}</span>
                         ) : (
                           <span style={{ paddingLeft: "13%" }}>-</span>

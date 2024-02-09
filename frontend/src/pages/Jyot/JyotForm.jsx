@@ -271,8 +271,13 @@ const JyotForm = (props) => {
 
         <div className={jyotFormStyle.inputHolder}>
           <label className={jyotFormStyle.label}>
-            <span style={{ color: "red" }}>* </span>
+            {/* Code commented by - Ashlekh on 08-02-2024
+            Reason - To align {*} sign with name age address etc */}
+            {/* <span style={{ color: "red" }}>* </span> */}
             {Constants.NAME_TEXT}
+            <span style={{ color: "red" }}> * </span>
+            {/* End of comment by - Ashlekh on 08-02-2024
+            Reason - To align {*} sign with name age address etc */}
           </label>
           <div className={jyotFormStyle.inputWithError}>
             <input
@@ -307,12 +312,21 @@ const JyotForm = (props) => {
             <input
               type="number"
               name="dob"
-              style={{ width: "30%" }}
+              // Code changed by - Ashlekh on 08-02-2024
+              // Reason - To decrease input width (of age)
+              // style={{ width: "30%"}}
+              // End of code - Ashlekh on 08-02-2024
+              // Reason - To decrease input width (of age)
               // id="dob"
               id="userAge"
               {...formik.getFieldProps("dob")}
               maxLength={50}
-              className={jyotFormStyle.inputBox}
+              // Code changed by - Ashlekh on 08-02-2024
+              // Reason - To change div for age input
+              // className={jyotFormStyle.inputBox}
+              className={jyotFormStyle.ageInputBox}
+              // End of code - Ashlekh on 08-02-2024
+              // Reason - To change div for age input
             />
           </div>
         </div>
@@ -411,9 +425,14 @@ Reason : Need to create hardcode gender data, so I need to mapped the data */}
 
         <div className={jyotFormStyle.inputHolder}>
           <label className={jyotFormStyle.label}>
-            <span style={{ color: "red" }}>* </span>
+            {/* Code commented by - Ashlekh on 08-02-2024
+            Reason - To align (*) with name age address etc */}
+            {/* <span style={{ color: "red" }}>* </span> */}
 
             {Constants.CONTACT_TEXT}
+            <span style={{ color: "red" }}> * </span>
+            {/* End of comment by - Ashlekh on 08-02-2024
+            Reason - To align (*) with name age address etc */}
           </label>
           <div className={jyotFormStyle.inputWithError}>
             <input
@@ -571,9 +590,14 @@ Reason : Need to create hardcode gender data, so I need to mapped the data */}
             // alignItems:'center'
           }}
         >
-          <span style={{ color: "red" }}>• </span>
-          <span style={{ paddingLeft: "1%" }}>
-            {" "}
+          {/* Code changed by - Ashlekh on 08-02-2024
+          Reason - To increase font size of dot and to reduce vertical gap */}
+          {/* <span style={{ color: "red" }}>• </span>
+          <span style={{ paddingLeft: "1%" }}> */}
+          <span style={{ color: "red", fontSize: "18px" }}>• </span>
+          <span style={{ paddingLeft: "1%", paddingTop: "4px" }}>
+            {/* End of code - Ashlekh on 08-02-2024
+          Reason - To increase font size of dot and to reduce vertical gap */}{" "}
             तेल ज्योति कलश को प्रज्वलित करने के लिए तेल का उपयोग किया जाता हैं,
             जिसका मूल्य 1001/- होगा।
           </span>
@@ -587,14 +611,22 @@ Reason : Need to create hardcode gender data, so I need to mapped the data */}
             fontWeight: "500",
             color: "red",
             paddingLeft: "1%",
-            paddingTop: "1%",
-
+            // Code commented by - Ashlekh on 08-02-2024
+            // Reason - To decrease gapping from top
+            // paddingTop: "1%",
+            // End of comment by - Ashlekh on 08-02-2024
+            // Reason - To decrease gapping from top
             display: "flex",
           }}
         >
-          <span style={{ color: "red" }}>• </span>
-          <span style={{ paddingLeft: "1%" }}>
-            {" "}
+          {/* Code changed by - Ashlekh on 08-02-2024
+          Reason - To increase size of dot and to reduce some vertical gap */}
+          {/* <span style={{ color: "red" }}>• </span>
+          <span style={{ paddingLeft: "1%" }}> */}
+          <span style={{ color: "red", fontSize: "18px" }}>• </span>
+          <span style={{ paddingLeft: "1%", paddingTop: "4px" }}>
+            {/* End of code addition by - Ashlekh on 08-02-2024
+          Reason - To increase size of dot and to reduce some vertical gap */}{" "}
             घी ज्योति कलश को प्रज्वलित करने के लिए देशी घी का उपयोग किया जाता
             हैं,जिसका मूल्य 2001/- होगा।
           </span>
@@ -608,16 +640,24 @@ Reason : Need to create hardcode gender data, so I need to mapped the data */}
             fontWeight: "500",
             color: "red",
             paddingLeft: "1%",
-            paddingTop: "1%",
-
+            // Code commented by - Ashlekh on 08-02-2024
+            // Reason - To decrease gapping from top
+            // paddingTop: "1%",
+            // End of comment by - Ashlekh on 08-02-2024
+            // Reason - To decrease gapping from top
             display: "flex",
           }}
         >
-          <span style={{ color: "red" }}>• </span>
-          <span style={{ paddingLeft: "1%" }}>
-            {" "}
+          {/* Code changed by - Ashlekh on 08-02-2024
+          Reason - To increase size of dot and to reduce some vertical gap */}
+          {/* <span style={{ color: "red" }}>• </span>
+          <span style={{ paddingLeft: "1%" }}> */}
+          <span style={{ color: "red", fontSize: "18px" }}>• </span>
+          <span style={{ paddingLeft: "1%", paddingTop: "4px" }}>
+            {/* End of comment by - Ashlekh on 08-02-2024
+          Reason - To increase size of dot and to reduce some vertical gap */}{" "}
             ऊपर उल्लेखित ज्योति कलशों में से किसी को भी आपके नाम पर आजीवन जलाए
-            रखने का विकल्प चुना जा सकता हैं (आजीवन)।
+            रखने का विकल्प चुना जा सकता हैं।
           </span>
         </div>
 
