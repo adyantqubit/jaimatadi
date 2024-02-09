@@ -20,7 +20,7 @@ const notificationObject = new Notyf({
   types: [
     {
       type: "success",
-      // background: '#68de7c',
+      background: '#4AB516',
     },
   ],
 });
