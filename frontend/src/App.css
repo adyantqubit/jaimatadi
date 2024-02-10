@@ -189,6 +189,22 @@ Reason - To specify global css styling
 .App-link {
   color: #61dafb;
 }
+/* Addition by Om Shrivastava on 10-02-24
+Reason : Need to remove the scroll functionality */
+:where(.css-dev-only-do-not-override-1qhpsh8).ant-drawer .ant-drawer-content{
+  overflow: hidden;
+  border-radius: 3% !important;
+}
+/* End of Addition by Om Shrivastava on 10-02-24
+Reason : Need to remove the scroll functionality  */
+
+ /* Addition by Om Shrivastava on 10-02-24
+  Reason : Need to remove the scroller  */
+:where(.css-dev-only-do-not-override-1qhpsh8).ant-drawer .ant-drawer-body {
+  overflow: hidden;
+}
+/* End of Addition by Om Shrivastava on 10-02-24
+  Reason : Need to remove the scroller */
 
 /* Added by - Ashlekh on 13-01-2024
    Reason - For styling of hamburger in header  */
@@ -213,6 +229,11 @@ Reason - To specify global css styling
   }
   :where(.css-dev-only-do-not-override-1qhpsh8).ant-drawer .ant-drawer-body {
     padding: 15px;
+    /* Addition by Om Shrivastava on 10-02-24
+    Reason : Need to remove the scroller  */
+    overflow: hidden;
+    /* End of Addition by Om Shrivastava on 10-02-24
+    Reason : Need to remove the scroller */
   }
   /* End of Added by Om Shrivastava on 09-02-24
   Reason : Need to remove the scroller in mobile view */
