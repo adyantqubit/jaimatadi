@@ -80,14 +80,33 @@
   .section {
     flex-direction: column;
   }
+  /* Added by - Ashlekh on 09-02-2024
+  Reason - To display heading in center */
+  .title{
+    display: flex;
+    flex-direction: row;
+    position: relative;
+  }
+  /* End of code - Ashlekh on 09-02-2024
+  Reason - To display heading in center */
   /* Addition by Om Shrivastava on 27-01-24
   Reason : Need to remove this div section */
   .currentTimeData {
     /* display: none; */
     margin-bottom: 1%;
+    /* Added by - Ashlekh on 09-02-2024
+    Reason - In mobile view heading will display in center and currentDate will display in left side */
+    margin-left: auto;
+    /* End of code - Ashlekh on 09-02-2024
+    Reason - In mobile view heading will display in center and currentDate will display in left side */
   }
   .heading {
     margin-left: auto auto auto 3%;
+    /* Added by - Ashlekh on 09-02-2024
+    Reason - In mobile view heading must display in center */
+    position: absolute;
+    /* End of code addition by - Ashlekh on 09-02-2024
+    Reason - In mobile view heading must display in center */
   }
   /* End of addition by Om Shrivastava on 27-01-24
   Reason : Need to remove this div section */

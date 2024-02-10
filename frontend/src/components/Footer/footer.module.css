@@ -306,7 +306,10 @@ Reason - For styling in whatsapp icon */
     align-items: center;
     justify-content: space-between;
     width: 100%;
-    height: 28px;
+    /* Code changed by - Ashlekh on 09-02-2024 */
+    /* height: 28px; */
+    height: 14px;
+    /* End of code - Ashlekh on 09-02-2024 */
   }
 
   .footerSection4 {
@@ -367,9 +370,15 @@ Reason - For styling in whatsapp icon */
     /* width: 88%; */
     /* Addition by Om Shrivastava on 22-01-24
     Reason : Set the responsiveness property for the footer section */
-    width: 100%;
+    /* Code changed by - Ashlekh on 09-02-2024 */
+    /* width: 100%; */
+    width: 95%;
+    /* End of code by - Ashlekh on 09-02-2024 */
     display: flex;
-    justify-content: space-around;
+    /* Code changed by - Ashlekh on 09-02-2024 */
+    /* justify-content: space-around; */
+    justify-content: space-between;
+    /* End of code by - Ashlekh on 09-02-2024 */
     /* Addition by Om Shrivastava on 22-01-24
     Reason : Set the responsiveness property for the footer section */
 
@@ -393,16 +402,31 @@ Reason - For styling in whatsapp icon */
     padding-top: 2%;
   }
   .footerSection3 {
-    padding-right: 2%;
+    /* Code changed by - Ashlekh on 09-02-2024
+    Reason - To fix footer social media links */
+    /* padding-right: 2%; */
+    padding-right: 3%;
+    padding-bottom: 2%;
+    /* End of code - Ashlekh on 09-02-2024
+    Reason - To fix footer social media links */
   }
 .element{
   margin-top: 0%;
 }
 .footerLink {
-  font-size: 12px;
+  /* Code changed by - Ashlekh on 09-02-2024
+  Reason - to decrease size */
+  /* font-size: 12px; */
+  font-size: 11px;
+  /* End of code - Ashlekh on 09-02-2024
+  Reason - To decrease size */
 }
 .footerSection5Text {
-  font-size: 12px;
+  /* Code changed by - Ashlekh on 09-02-2024 */
+  /* font-size: 12px; */
+  font-size: 11px;
+  font-weight: bold;
+  /* End of code by - Ashlekh on 09-02-2024 */
 }
 .emailBtnn{
     /* margin-top: -25%; */
@@ -415,4 +439,12 @@ Reason - For styling in whatsapp icon */
   /* position: right; */
   /* position: fixed; */
 }
+/* Added by - Ashlekh on 09-02-2024
+Reason - To decrease size of social media */
+.logo{
+  height: 2.5vh;
+}
+/* End of code by - Ashlekh on 09-02-2024
+Reason - To decrease size of social media  */
+
 }
