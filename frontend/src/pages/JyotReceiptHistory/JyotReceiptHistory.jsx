@@ -64,7 +64,7 @@ Reason : NEed to set the validation message */}
     setJyotReceiptList(response?.jyot_receipt_history);
 
     if (response.message) {
-      formik.resetForm();
+      // formik.resetForm();
       document.getElementById("form").reset();
       // notificationObject.success(response.message);
       setValidationMsg(response.message);
