@@ -45,21 +45,7 @@ const Header = () => {
         {/* Added by - Ashlekh on 27-01-2024
         Reason - To keep logo in and home jyot gallery about contact in one div */}
         <div className={`${style.subContainer1}`} >
-          <div className={`${style.logoContainer} `}>
-            <div>
-              {logo?.length > 0 ? (
-                <Link to="">
-                  <img
-                    src={config.baseURL + logo}
-                    alt=""
-                    className={`${style.logo}`}
-                  />
-                </Link>
-              ) : (
-                ""
-              )}
-            </div>
-          </div>
+          
           <div className={`${style.navigationSubContainer1}`}>
             <Link to="/" className={`${style.navigation} `}>
               होम
@@ -166,16 +152,32 @@ const Header = () => {
           }}
           className={`${style.drawerMenu}}`}
         >
-          <li className={style.li}>
+          <li className={style.li} >
+            {/* Addition by Om Shrivastav on 09-02-24
+            Reason : Need to set the image  */}
+            <div>
+              <img style={{width:'5vw',}} src="house.png" alt="" />
+            </div>
+            {/* End of /* Addition by Om Shrivastav on 09-02-24
+            Reason : Need to set the image  */  }
             <Link onClick={closeDrawer} to="/" className={style.link}>
               होम
-            </Link> <hr className={`${style.horizontalLine}`}/>
+            </Link> 
           </li>
+          <hr className={`${style.horizontalLine}`}/>
           <li className={style.li}>
+            {/* Addition by Om Shrivastav on 09-02-24
+            Reason : Need to set the image  */}
+            <div>
+              <img style={{width:'5vw',}} src="jyot.gif" alt="" />
+            </div>
+            {/* End of /* Addition by Om Shrivastav on 09-02-24
+            Reason : Need to set the image  */  }
             <Link onClick={closeDrawer} to="/jyot" className={style.link}>
               ज्योत
-            </Link> <hr className={`${style.horizontalLine}`}/>
+            </Link> 
           </li>
+          <hr className={`${style.horizontalLine}`}/>
           {/* Commented by - Ashlekh on 24-01-2024
           Reason - to remove aarti section */}
           {/* <li className={style.li}>
@@ -186,31 +188,71 @@ const Header = () => {
           {/* End of comment by - Ashlekh on 24-01-2024
           Reason - to remove aarti section */}
           <li className={style.li}>
+            {/* Addition by Om Shrivastav on 09-02-24
+            Reason : Need to set the image  */}
+            <div>
+              <img style={{width:'5vw',}} src="gallery.png" alt="" />
+            </div>
+            {/* End of /* Addition by Om Shrivastav on 09-02-24
+            Reason : Need to set the image  */  }
             <Link onClick={closeDrawer} to="/gallery" className={style.link}>
               गैलरी
-            </Link> <hr className={`${style.horizontalLine}`}/>
+            </Link> 
           </li>
+          <hr className={`${style.horizontalLine}`}/>
           <li className={style.li}>
+            {/* Addition by Om Shrivastav on 09-02-24
+            Reason : Need to set the image  */}
+            <div>
+              <img style={{width:'5vw',}} src="about.png" alt="" />
+            </div>
+            {/* End of /* Addition by Om Shrivastav on 09-02-24
+            Reason : Need to set the image  */  }
             <Link onClick={closeDrawer} to="/about_us" className={style.link}>
             {Constants.aboutUsTitleText}
 
-            </Link> <hr className={`${style.horizontalLine}`}/>
+            </Link> 
           </li>
+          <hr className={`${style.horizontalLine}`}/>
           <li className={style.li}>
+            {/* Addition by Om Shrivastav on 09-02-24
+            Reason : Need to set the image  */}
+            <div>
+              <img style={{width:'5vw',}} src="contact.png" alt="" />
+            </div>
+            {/* End of /* Addition by Om Shrivastav on 09-02-24
+            Reason : Need to set the image  */  }
             <Link onClick={closeDrawer} to="/contact_us" className={style.link}>
               संपर्क करें
-            </Link> <hr className={`${style.horizontalLine}`}/>
+            </Link> 
           </li>
+          <hr className={`${style.horizontalLine}`}/>
           <li className={style.li}>
+            {/* Addition by Om Shrivastav on 09-02-24
+            Reason : Need to set the image  */}
+            <div>
+              <img style={{width:'5vw',}} src="volunteer.png" alt="" />
+            </div>
+            {/* End of /* Addition by Om Shrivastav on 09-02-24
+            Reason : Need to set the image  */  }
             <Link onClick={closeDrawer} to="/volunteer" className={style.link}>
               वॉलंटियर
-            </Link> <hr className={`${style.horizontalLine}`}/>
+            </Link>
           </li>
+          <hr className={`${style.horizontalLine}`}/>
           <li className={style.li}>
+            {/* Addition by Om Shrivastav on 09-02-24
+            Reason : Need to set the image  */}
+            <div>
+              <img style={{width:'5vw',}} src="receipt.png" alt="" />
+            </div>
+            {/* End of /* Addition by Om Shrivastav on 09-02-24
+            Reason : Need to set the image  */  }
             <Link onClick={closeDrawer} to="/jyot_receipt_history" className={style.link}>
               {Constants.receiptTitleText}
-            </Link> <hr className={`${style.horizontalLine}`}/>
+            </Link> 
           </li>
+          {/* <hr className={`${style.horizontalLine}`}/> */}
         </ul>
       </Drawer>
     </div>
