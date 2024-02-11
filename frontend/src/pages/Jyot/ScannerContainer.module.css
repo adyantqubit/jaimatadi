@@ -35,9 +35,20 @@ Reason - To have styling of scanner container
 }
 .row3 {
   width: 50%;
+  /* Added by - Ashlekh on 10-02-2024
+  Reason - for displaying large name in multiple lines */
+  word-wrap: break-word;
+  word-break: break-all;
+  /* End of code - Ashlekh on 10-02-2024
+  Reason - for displaying large name in multiple lines */
 }
 .qrImage {
-  width: 20vw;
+  /* Code changed by - Ashlekh on 09-02-2024
+  Reason - To decrease width of scanner image */
+  /* width: 20vw; */
+  width: 16vw;
+  /* End of code - Ashlekh on 09-02-2024
+  Reason - To decrease width of scanner image */
   height: auto;
 }
 .contentTitle {
@@ -79,7 +90,12 @@ Reason - To have styling of scanner container
     /* Modification and addition by Om Shrivastava on 07-02-24
     Reason : Need to fix the width */
     /* width: 50vw; */
-    width: 70vw;
+    /* Code changed by - Ashlekh on 10-02-2024
+    Reason - To decrease scanner image in mobile view */
+    /* width: 70vw; */
+    width: 65vw;
+    /* End of code - Ashlekh on 10-02-2024
+    Reason - To decrease scanner image in mobile view */
     /* End of modification and addition by Om Shrivastava on 07-02-24
     Reason : Need to fix the width */
   }

@@ -218,6 +218,11 @@ const JyotForm = (props) => {
             {/* <span style={{ color: "red" }}>*</span> */}
             {Constants.PARV_TEXT}
           </label>
+          {/* Added by - Ashlekh on 10-02-2024
+              Reason - For colon after parv */}
+          <div className={`${jyotFormStyle.colon}`}> : </div>
+          {/* End of code by - Ashlekh on 10-02-2024
+              Reason - For colon after parv */}
           <div className={jyotFormStyle.inputWithError}>
             <input
               type="text"
@@ -237,7 +242,11 @@ const JyotForm = (props) => {
             {/* <span style={{ color: "red" }}>* </span> */}
             {Constants.JYOTTYPE_TEXT}
           </label>
-
+          {/* Added by - Ashlekh on 10-02-2024
+              Reason - For colon after jyot type */}
+          <div className={`${jyotFormStyle.colon}`}> : </div>
+          {/* End of code by - Ashlekh on 10-02-2024 
+              Reason - For colon after jyot type */}
           <div
             className={jyotFormStyle.label}
             style={{ width: "60%", display: "flex", flexWrap: "wrap" }}
@@ -279,6 +288,11 @@ const JyotForm = (props) => {
             {/* End of comment by - Ashlekh on 08-02-2024
             Reason - To align {*} sign with name age address etc */}
           </label>
+          {/* Added by - Ashlekh on 10-02-2024 
+              Reason - For colon after jyot type */}
+          <div className={`${jyotFormStyle.colon}`}> : </div>
+          {/* End of code by - Ashlekh on 10-02-2024 
+              Reason - For colon after jyot type */}
           <div className={jyotFormStyle.inputWithError}>
             <input
               type="text"
@@ -308,6 +322,11 @@ const JyotForm = (props) => {
             {/* <span style={{ color: "red" }}>* </span> */}
             {Constants.AGE_TEXT}
           </label>
+          {/* Added by - Ashlekh on 10-02-2024
+              Reason - For adding colon after age */}
+          <div className={`${jyotFormStyle.colon}`}> : </div>
+          {/* End of code by - Ashlekh on 10-02-2024
+              Reason - For adding colon after age */}
           <div className={jyotFormStyle.inputWithError}>
             <input
               type="number"
@@ -378,12 +397,21 @@ Reason : Need to create hardcode gender data, so I need to mapped the data */}
             />{" "}
             <label for="gender"> {Constants.OTHER_TEXT} </label>
           </div> */}
-
+          {/* Added by - Ashlekh on 10-02-2024
+              Reason - For adding colon after gender details */}
+          <div className={`${jyotFormStyle.colon}`}> : </div>
+          {/* End of code by - Ashlekh on 10-02-2024
+              Reason - For adding colon after gender details */}
           {genderDetails.map((option) => (
             <div
               key={option.id}
               style={{
-                paddingLeft: "2%",
+                // Code changed by - Ashlekh on 10-02-2024
+                // Reason - To shift gender details
+                // paddingLeft: "2%",
+                paddingLeft: "1%",
+                // End of code - Ashlekh on 10-02-2024
+                // Reason - To shift gender details
                 display: "flex",
                 alignItems: "center",
                 marginTop: "1%",
@@ -412,6 +440,11 @@ Reason : Need to create hardcode gender data, so I need to mapped the data */}
             {/* <span style={{ color: "red" }}>* </span> */}
             {Constants.ADDRESS_TEXT}
           </label>
+          {/* Added by - Ashlekh on 10-02-2024
+              Reason - For adding colon after address */}
+          <div className={`${jyotFormStyle.colon}`}> : </div>
+          {/* End of code by - Ashlekh on 10-02-2024
+              Reason - For adding colon after address */}
           <div className={jyotFormStyle.inputWithError}>
             <textarea
               type="text"
@@ -434,6 +467,11 @@ Reason : Need to create hardcode gender data, so I need to mapped the data */}
             {/* End of comment by - Ashlekh on 08-02-2024
             Reason - To align (*) with name age address etc */}
           </label>
+          {/* Added by - Ashlekh on 10-02-2024 
+              Reason - For adding colon after contact number */}
+          <div className={`${jyotFormStyle.colon}`}> : </div>
+          {/* End of code by - Ashlekh on 10-02-2024 
+              Reason - For adding colon after contact number */}
           <div className={jyotFormStyle.inputWithError}>
             <input
               name="contact_number"
@@ -464,6 +502,11 @@ Reason : Need to create hardcode gender data, so I need to mapped the data */}
 
             {Constants.DATE_TEXT}
           </label>
+          {/* Added by - Ashlekh on 10-02-2024 
+              Reason - For adding colon after date */}
+          <div className={`${jyotFormStyle.colon}`}> : </div>
+          {/* End of code by - Ashlekh on 10-02-2024 
+              Reason - For adding colon after date */}
           <div className={jyotFormStyle.inputWithError}>
             <div
               className={jyotFormStyle.dateContainer}
@@ -505,11 +548,21 @@ Reason : Need to create hardcode gender data, so I need to mapped the data */}
           // End of  Addition by Om Shrivastava on 04-02-24
           // Reason : Need to add one classname for amount section
         >
-          <label className={jyotFormStyle.label} style={{ paddingLeft: "1px" }}>
+          <label className={jyotFormStyle.label} style={{ paddingLeft: "3px" }}>
             {/* <span style={{ color: "red" }}>* </span> */}
             {Constants.RUPEE_TEXT}
           </label>
-          <div className={jyotFormStyle.inputWithError}>
+          {/* Added by - Ashlekh on 10-02-2024 
+              Reason - For adding colon after Rashii */}
+          <div className={`${jyotFormStyle.colon}`} style={{paddingLeft: "2px"}}> : </div>
+          {/* End of code by - Ashlekh on 10-02-2024 
+              Reason - For adding colon after Rashii */}
+          {/* Code changed by - Ashlekh on 10-02-2024
+          Reason - To shift input box towards left side */}
+          {/* <div className={jyotFormStyle.inputWithError} style={{paddingLeft: "2px"}}> */}
+          <div className={jyotFormStyle.inputWithError} style={{paddingLeft: "1px"}}>
+          {/* End of code - Ashlekh on 10-02-2024
+          Reason - To shift input box towards left side */}
             <input
               type="text"
               name="amount"
@@ -535,9 +588,14 @@ Reason : Need to create hardcode gender data, so I need to mapped the data */}
           // End of  Addition by Om Shrivastava on 04-02-24
           // Reason : Need to add one classname for amount section
         >
-          <label className={jyotFormStyle.label} style={{ paddingLeft: "1px" }}>
+          <label className={jyotFormStyle.label} style={{ paddingLeft: "3px" }}>
             {Constants.RUPEE_IN_WORD}
           </label>
+          {/* Added by - Ashlekh on 10-02-2024 
+              Reason - For adding colon after rupees in words */}
+          <div className={`${jyotFormStyle.colon}`} style={{paddingLeft: "2px"}}> : </div>
+          {/* End of code by - Ashlekh on 10-02-2024 
+              Reason - For adding colon after rupees in words */}
           <div className={jyotFormStyle.inputWithError}>
             {/* <input
               type="text"

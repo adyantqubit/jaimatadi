@@ -4,7 +4,12 @@
  */
 .formContainer {
   width: 55%;
-  width: 80%;
+  /* Code changed by - Ashlekh on 10-02-2024
+  Reason - To handle form when scanner image is decreased */
+  /* width: 80%; */
+  width: 100%;
+  /* End of code - Ashlekh on 10-02-2024
+  Reason - To handle form when scanner image is decreased */
 
   /* width: 30%; */
   /* border: 1px solid aqua; */
@@ -37,8 +42,16 @@ Reason : Need to add classname for the rupee and rupee in word section */
   font-size: var(--form-label-font-size);
   color: var(--form-label-font-color);
   font-weight: var(--form-label-font-weight);
-  width: 20%;
+  /* Code changed by - Ashlekh on 10-02-2024 */
+  /* width: 20%; */
+  width: 13%;
+  /* End of code - Ashlekh on 10-02-2024 */
 }
+/* Added by - Ashlekh on 10-02-2024 */
+.colon{
+  width: 2%;
+}
+/* End of code - Ashlekh on 10-02-2024 */
 .radioWidth1{
   width: 10%;
 }
@@ -118,8 +131,20 @@ Reason - To decrease width of age input box */
     width: 74.4%;
   }
   .label {
-    width: 25%;
+    /* Code changed by - Ashlekh on 10-02-2024 
+       Reason - To decrease width in mobile view */
+    /* width: 25%; */
+    width: 23%;
+    /* End of code - Ashlekh on 10-02-2024 
+       Reason - To decrease width in mobile view */
   }
+  /* Added by - Ashlekh on 10-02-2024
+     Reason -  For styling of colon in mobile view */
+  .colon{
+    width: 2%;
+  }
+  /* End of code - Ashlekh on 10-02-2024
+     Reason - For styling of colon in mobile view */
   .inputHolder {
     margin-left: 0px;
     margin-right: 0px;

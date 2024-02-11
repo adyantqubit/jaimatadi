@@ -64,7 +64,11 @@ Reason : NEed to set the validation message */}
     setJyotReceiptList(response?.jyot_receipt_history);
 
     if (response.message) {
+      // Commented by - Ashlekh on 10-02-2024
+      // Reason - Form must not reset
       // formik.resetForm();
+      // End of comment - Ashlekh on 10-02-2024
+      // Reason - Form must not reset
       document.getElementById("form").reset();
       // notificationObject.success(response.message);
       setValidationMsg(response.message);
