@@ -113,9 +113,13 @@ const Gallery = () => {
               {images.length > 0 || videos.length > 0 || liveVideo != null ? (
                 <div>
                   {images.length > 0 && <ImagesContainer images={images} />}
-                  {liveVideo != null && (
+                  {/* Commented by Om Shrivastava on 11-02-24
+                  Reason : Need to remove the live video component  */}
+                  {/* {liveVideo != null && (
                     <LiveVideoContainer liveVideo={liveVideo} />
-                  )}
+                  )} */}
+                   {/* End of commented by Om Shrivastava on 11-02-24
+                  Reason : Need to remove the live video component  */}
                   {videos.length > 0 && <VideosContainer videos={videos} />}
                 </div>
               ) : (

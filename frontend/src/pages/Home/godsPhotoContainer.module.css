@@ -69,3 +69,18 @@ Reason - To give bottom margin globally
 .godImage:hover {
   box-shadow: rgba(250, 200, 152) 0px 5px 15px 10px;
 }
+/* Addition by Om Shrivastava on 11-02-24
+Reason : Need to add the heading of khallari darsan */
+.khallariHeading{
+  font-weight: bold;
+  padding: 2% 15% 7% 0%;
+ 
+}
+@media screen and (max-width: 720px) {
+  .khallariHeading{
+    font-weight: bold;
+    padding: 2% 8% 7% 0%;
+  }
+}
+/* End of addition by Om Shrivastava on 11-02-24
+Reason : Need to add the heading of khallari darsan */

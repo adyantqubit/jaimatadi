@@ -3,7 +3,7 @@
  * Reason - To have about gods page
  */
 import { useEffect, useState } from "react";
-import { getAllDetailsApi } from "../../Api/services";
+import { getAllDetailsApi, getGalleryContentsApi } from "../../Api/services";
 
 import homeStyle from "./Home.module.css";
 import "../../../node_modules/bootstrap/dist/css/bootstrap.css";
@@ -14,6 +14,7 @@ import HomePagePhotosContents from "./HomePagePhotosContents";
 import MandirMembers from "./MandirMembers";
 import HomePageDescription from "./HomePageDescription";
 import Marquee from "react-fast-marquee";
+import LiveVideoContainer from "../Gallery/LiveVideoContainer";
 
 const Home = (props) => {
   const [backgroundImage, setBackgroundImage] = useState("");
@@ -24,17 +25,26 @@ const Home = (props) => {
   const [homeContent, setHomeContent] = useState("");
   const [mandirMemberDetails, setMandirMemberDetails] = useState([]);
   const [homePageDescription, setHomePageDescription] = useState("");
+  // Addition by Om Shrivastava on 11-02-24
+  // Reason : Need to set the live video data
+  const [liveVideo, setLiveVideo] = useState(null);
+  // End of addition by Om Shrivastava on 11-02-24
+  // Reason : Need to set the live video data
 
   useEffect(() => {
     window.scrollTo(0, 0);
     getDetails();
+    // Addition by Om Shrivastava on 11-02-24
+    // Reason : Need to set the live video data
+    getGalleryData();
+    // End of addition by Om Shrivastava on 11-02-24
+    // Reason : Need to set the live video data
   }, []);
 
   //Added by - Ashlekh on 14-01-2024
   //Reason - To get all details
   const getDetails = async () => {
     const response = await getAllDetailsApi();
-    // console.log("responseee", response);
 
     // if (response?.website_contents != null) {
     setBackgroundImage(response?.website_contents?.background_image);
@@ -49,6 +59,18 @@ const Home = (props) => {
   // }
   //End of code addition by - Ashlekh on 14-01-2024
   //Reason - To get all details
+
+  // Addition by Om Shrivastava on 11-02-24
+  // Reason : Get the gallery details data
+  const getGalleryData = async () => {
+    const response = await getGalleryContentsApi();
+    
+    if (response?.live_video != null) {
+      setLiveVideo(response?.live_video);
+    }
+  };
+  // End of addition by Om Shrivastava on 11-02-24
+  // Reason : Get the gallery details data
 
   return (
     /**
@@ -137,6 +159,12 @@ const Home = (props) => {
               )}
             </div>
           </div> */}
+          {/* Addition by Om Shrivastava on 11-02-24
+          Reason : Need to add the live video section  */}
+          <LiveVideoContainer liveVideo={liveVideo} />
+          {/* End of addition by Om Shrivastava on 11-02-24
+          Reason : Need to add the live video section  */}
+
           <HomePagePhotosContents
             homePagePhotos={homePagePhotos}
             homeContent={homeContent}

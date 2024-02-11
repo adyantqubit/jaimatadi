@@ -82,6 +82,14 @@ const GodsPhotoContainer = (props) => {
             key={index}
             className={`${godsPhotoContainerStyle.godsPhotoSubContainer}`}
           >
+            {/* Addition by Om Shrivastava on 11-02-24
+            Reason : Need to add the label for khallari darsan */}
+           <span className={`${godsPhotoContainerStyle.khallariHeading}`}
+            // style={{fontWeight:'bold',paddingBottom:'7%',paddingTop:'2%',paddingRight:'15%'}}
+            > खल्लारी दर्शन
+            </span>
+            {/* End of Addition by Om Shrivastava on 11-02-24
+            Reason : Need to add the label for khallari darsan   */}
             <Link to={`/about_god`} state={god.id}>
               <img
                 className={`${godsPhotoContainerStyle.godImage}`}

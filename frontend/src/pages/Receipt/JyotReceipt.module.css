@@ -7,7 +7,7 @@
  Added by - Ashish Dewangan on 01-02-2024
  Reason - To provide background image
  **/
- .pageFrame {
+.pageFrame {
   background-image: var(--page-background-image);
   background-position: center;
   background-repeat: no-repeat;
@@ -47,10 +47,9 @@
   End of code addition by - Ashish Dewangan on 29-01-2024
   Reason - To have bottom margin for title
   **/
-  display:flex;
+  display: flex;
   justify-content: center;
 }
-
 
 .content {
   font-size: var(--page-content-font-size);
@@ -130,7 +129,6 @@
   padding-top: 1%;
   justify-content: space-around;
   width: 20%;
-  
 }
 .button {
   padding: 5px 10px;
@@ -142,11 +140,146 @@
 }
 /* Addition by Om Shrivastava on 04-02-24
   Reason : Need to set the width  */
-.dateField{
+.dateField {
   width: 35%;
 }
 /* End of addition by Om Shrivastava on 04-02-24
   Reason : Need to set the width  */
+.donation_button {
+  width: fit-content;
+  height: 100%;
+  /* padding: 5px 30px; */
+  padding: 2px 2px 2px 2px;
+  border-radius: 8px;
+  font-weight: 700;
+  background-color: #fbfbfb;
+  border: 2px solid rgb(246, 214, 30);
+  color: black;
+  text-align: left;
+  cursor: none;
+}
+
+/* .donation_button:hover{
+      background-color: rgb(246, 214, 30);
+      border:2px solid black;
+      color: black;
+    } */
+/* Added by Om Shrivastava on 10-02-24s
+    Reason : Need to add the css for the receipt modules */
+.receiptContainer {
+  border: 1px solid black;
+  margin-left: 24%;
+  margin-right: 24%;
+  background-color: rgb(252 205 160 / 49%);
+  border-radius: 2%;
+  padding: 10px;
+
+  /* background-image: url("../../../public/watermark_5.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover; */
+
+}
+.heading {
+  text-align: center;
+  font-size: 15px;
+  font-weight: bold;
+}
+.receiptAddress {
+  text-align: center;
+  font-size: 13px;
+  font-weight: bold;
+}
+.receiptContact {
+  text-align: center;
+  font-size: 13px;
+  font-weight: bold;
+}
+.parvData {
+  text-align: center;
+  font-size: 13px;
+  font-weight: bold;
+}
+.receiptFirstRowContainer {
+  display: flex;
+  align-items: center;
+}
+.receiptImgContainer {
+  width: 15%;
+}
+.receiptImg {
+  width: 7vw;
+  padding-bottom: 2%;
+}
+.adminDetailsContainer {
+  width: 85%;
+  justify-content: center;
+}
+.receiptSecondRowContainer {
+}
+.receiptThirdRowContainer {
+  display: flex;
+}
+.receiptDataContainer {
+  display: flex;
+  /* flex-wrap: wrap; */
+  width: 100%;
+}
+.receiptFirstColumnDataContainer {
+  display: flex;
+  width: 100%;
+}
+.receiptFirstColumnData {
+  width: 25%;
+  font-weight: bold;
+  font-size: 13px;
+}
+.receiptSecondColumnData {
+  width: 8%;
+  font-weight: bold;
+}
+.receiptThirdColumnData {
+  border-bottom: 2px dotted black;
+  width: 60%;
+  font-size: 13px;
+}
+.receiptThirdColumnBtn {
+  border: none;
+}
+.receiptSignatureFirstColumnData {
+  width: 18%;
+  font-weight: bold;
+  font-size: 13px;
+}
+.receiptSignatureSecondColumnData {
+  width: 4%;
+  font-weight: bold;
+}
+.receiptSignatureThirdColumnData {
+  border-bottom: 2px dotted black;
+  width: 73%;
+  font-size: 13px;
+}
+.receiptAddressFirstColumnData {
+  width: 12.4%;
+  font-weight: bold;
+  font-size: 13px;
+}
+.receiptAddressSecondColumnData {
+  width: 4%;
+  font-weight: bold;
+}
+.receiptAddressThirdColumnData {
+  width: 70%;
+  border-bottom: 2px dotted black;
+  font-size: 13px;
+}
+.receiptSecondColumnDataContainer {
+  display: flex;
+  width: 100%;
+}
+/* End of addition by Om Shrivastava on 10-02-24s
+    Reason : Need to add the css for the receipt modules */
 
 @media screen and (max-width: 720px) {
   .borderedContainer {
@@ -163,7 +296,7 @@
   }
   /* Addition by Om Shrivastava on 04-02-24
   Reason : Need to set the width  */
-  .dateField{
+  .dateField {
     width: 32%;
   }
   /* End of addition by Om Shrivastava on 04-02-24

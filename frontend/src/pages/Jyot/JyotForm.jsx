@@ -142,7 +142,12 @@ const JyotForm = (props) => {
       // name: yup.string().required("कृपया नाम दर्ज करें"),
       name: yup
         .string()
-        .matches(/^[a-zA-Z0-9\s]+$/, "कृपया सही प्रारूप में नाम दर्ज करे")
+        // Modification and addition by Om Shrivastava on 11-02-24
+        // Reason : Need to set the regex for hindi word also
+        // .matches(/^[a-zA-Z0-9\s]+$/, "कृपया सही प्रारूप में नाम दर्ज करे")
+        .matches(/^[a-zA-Z0-9\u0900-\u097F\s]+$/, "कृपया सही प्रारूप में नाम दर्ज करे")
+        // End of Modification and addition by Om Shrivastava on 11-02-24
+        // Reason : Need to set the regex for hindi word also
         .required("कृपया नाम दर्ज करें"),
       // End of Modification and addition by Om Shrivastava on 07-02-24
       // Reason : Need to add validation when user enter symbolic characters for name field

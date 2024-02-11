@@ -79,7 +79,7 @@ const Constants = {
   volunteerSubTitleText: "शीघ्र आने वाला है",
   volunteerContact: "संपर्क करें",
   receiptSubTitleText: "कृपया रसीद प्राप्त करने के लिए मोबाइल नंबर दर्ज करें।",
-  receiptMobileNumber: "मोबाइल नंबर :",
+  receiptMobileNumber: "मोबाइल नंबर ",
   // End of code addition by - Ashlekh on 25-01-2024
   // Reason - Volunteer & Receipt values
   JYOT_NUMBER_TEXT: "ज्योत संख्या",
