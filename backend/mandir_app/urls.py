@@ -66,6 +66,11 @@ urlpatterns = [
     path("whatsapp_details_request/", WhatsAppDetailsView.as_view()),
     # End of code addition by - Ashlekh on 02-02-2024
     # Reason - For whatsapp details
+    # Added by - Ashlekh on 11-02-2024
+    # Reason - For temple trustee details
+    path("temple_trustee_details/", TempleTrusteeView.as_view()),
+    # End of code by - Ashlekh on 11-02-2024
+    # Reason - For temple trustee details
 ]
 # End of code addition by - Ashish Dewangan on 11-01-2024
 # Reason - To specify url for api

@@ -4,6 +4,7 @@ from django.db import models
 from ckeditor.fields import RichTextField
 from django.db.models import Q
 from datetime import datetime
+from django.core.exceptions import ValidationError
 
 # Create your models here.
 
@@ -502,3 +503,11 @@ class PaymentDetails(models.Model):
 
 # End of code addition by - Ashish Dewangan on 25-01-2024
 # Reason - To have model for storing payment details
+
+# Added by - Ashlekh on 11-02-2024
+# Reason - To have model for storing 
+class TempleTrustee(models.Model):
+    image = models.ImageField(upload_to="Images/TempleTrustee/", blank=True, null=True)
+    description = RichTextField(max_length=1000,blank=True,null=True)
+# End of code - Ashlekh on 11-02-2024
+# Reason - To have model for storing

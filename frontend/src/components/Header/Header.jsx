@@ -86,11 +86,19 @@ const Header = () => {
         Reason - To keep volunteer receipt in one div */}
         <div className={`${style.subContainer2}`} id="navigationLink">
           <div className={`${style.navigationSubContainer2}`}>
-            <Link to="/volunteer" className={`${style.navigation} `}>
+            {/* Code changed by - Ashlekh on 12-02-2024
+            Reason - To remove volunteer and add temple trustee */}
+            {/* <Link to="/" className={`${style.navigation} `}>
               वॉलंटियर
+            </Link> */}
+            <Link to="/temple_trustee" className={`${style.navigation} `}>
+              ट्रस्टी
             </Link>
+            {/* End of code - Ashlekh on 12-02-2024
+            Reason - To remove volunteer and add temple trustee */}
             <Link to="/jyot_receipt_history" className={`${style.navigation} `}>
-              {Constants.receiptTitleText}
+            {Constants.receiptTitleText}
+
             </Link>
           </div>
         </div>
@@ -247,9 +255,16 @@ const Header = () => {
             </div>
             {/* End of /* Addition by Om Shrivastav on 09-02-24
             Reason : Need to set the image  */}
-            <Link onClick={closeDrawer} to="/volunteer" className={style.link}>
+            {/* Commented by - Ashlekh on 12-02-2024
+            Reason - To remove volunteer and add temple trustee */}
+            {/* <Link onClick={closeDrawer} to="/volunteer" className={style.link}>
               वॉलंटियर
+            </Link> */}
+            <Link onClick={closeDrawer} to="/temple_trustee" className={style.link}>
+              ट्रस्टी
             </Link>
+            {/* End of comment - Ashlekh on 12-02-2024
+            Reason - To remove volunteer and temple trustee */}
           </li>
           <hr className={`${style.horizontalLine}`} />
           <li className={style.li}>

@@ -118,8 +118,13 @@ const Constants = {
    */
   // Addition by Om Shrivastava on 04-02-24
   // Reason : Need to add rupee in word
-  RUPEE_IN_WORD: " राशि ( शब्दों में )"
+  RUPEE_IN_WORD: " राशि ( शब्दों में )",
   // End of Addition by Om Shrivastava on 04-02-24
   // Reason : Need to add add rupee in word
+  // Added by - Ashlekh on 12-02-2024
+  // Reason - Need to add title of temple trustee
+  templeTrusteeTitle: "ट्रस्टी",
+  // End of code - Ashlekh on 12-02-2024
+  // Reason - Need to add title of temple trustee
 };
 export default Constants;

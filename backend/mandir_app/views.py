@@ -569,3 +569,17 @@ class WhatsAppDetailsView(APIView):
             return Response({"error": "Not Found"}, status=200) 
 # End of code addition by - Ashlekh on 01-02-2024
 # Reason - For getting whatsapp number
+        
+# Added by - Ashlekh on 11-02-2024
+# Reason - For getting temple trustee details
+class TempleTrusteeView(APIView):
+    def get(self, request):
+        try:
+            templeTrustees = TempleTrustee.objects.all().order_by("-id")
+            templeTrusteeSerializer = TempleTrusteeSerializer(templeTrustees, many=True)
+            return Response({"temple_trustees": templeTrusteeSerializer.data}, status=200)
+        except Exception as e:
+            return Response({"error": "error"}, status=200)
+
+# End of code - Ashlekh on 11-02-2024
+# Reason - For getting temple trustee details

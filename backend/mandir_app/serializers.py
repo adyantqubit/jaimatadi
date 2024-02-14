@@ -233,3 +233,12 @@ class JyotReceiptSerializer(serializers.ModelSerializer):
 
 # End of code addition by - Ashish Dewangan on 27-01-2024
 # Reason - To serialize Jyot receipt
+        
+# Added by - Ashlekh on 11-02-2024
+# Reason - For serializing temple trustee
+class TempleTrusteeSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = TempleTrustee
+        fields = '__all__'
+# End of code - Ashlekh on 11-02-2024
+# Reason - For serializing temple trustee

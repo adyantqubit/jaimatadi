@@ -15,6 +15,7 @@ import JyotReceipt from "./pages/Receipt/JyotReceipt";
 import Volunteer from "./pages/Volunteer/Volunteer";
 import Receipt from "./pages/JyotReceiptHistory/JyotReceiptHistory";
 import JyotReceiptHistory from "./pages/JyotReceiptHistory/JyotReceiptHistory";
+import TempleTrustee from "./pages/TempleTrustee/TempleTrustee";
 
 function App() {
   return (
@@ -81,7 +82,11 @@ function App() {
 
         {/* Added by - Ashlekh on 25-01-2024
         Reason - To have route for volunteer page */}
-        <Route path="/volunteer" element={<Volunteer />} />
+        {/* Commented by - Ashlekh on 12-02-2024
+        Reason - Volunteer page not required */}
+        {/* <Route path="/volunteer" element={<Volunteer />} /> */}
+        {/* End of comment - Ashlekh on 12-02-2024
+        Reason - Volunteer page not required */}
         {/* End of code addition by - Ashlekh on 25-01-2024
         Reason - To have route for volunteer page */}
 
@@ -90,6 +95,12 @@ function App() {
         <Route path="/jyot_receipt_history" element={<JyotReceiptHistory />} />
         {/* End of code addition by - Ashlekh on 26-01-2024
         Reason - To have route for receipt page */}
+
+        {/* Added by - Ashlekh on 12-02-2024
+        Reason - To have route for temple trustee */}
+        <Route path="/temple_trustee" element={<TempleTrustee/>} />
+        {/* End of code - Ashlekh on 12-02-2024
+        Reason - To have route for temple trustee */}
       </Routes>
       <Footer />
     </div>

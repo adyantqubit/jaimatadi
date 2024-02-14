@@ -726,3 +726,39 @@ class EmailSubscriptionAdmin(admin.ModelAdmin):
 
 # End of addition by - Om Shrivastava on 31-01-24
 # Reason :To register and design admin page for email subscription
+
+# Added by - Ashlekh on 11-02-2024
+# Reason - To register and design admin page for temple trustee
+def description(self):
+    return truncatechars(mark_safe(strip_tags(value=self.description)), 50)
+
+@admin.register(TempleTrustee)
+class TempleTrusteeAdmin(admin.ModelAdmin):
+    list_display = ("action", description)
+    # list_display = ("id","action",)
+    list_display_links = ("action",)
+
+    def __init__(self, model, admin_site):
+        self.request = None
+        super().__init__(model, admin_site)
+
+    def get_queryset(self, request):
+        self.request = request
+        return super().get_queryset(request)
+
+    def action(self, obj):
+        return format_html(
+            "<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='"
+            + settings.HTTP_METHOD
+            + self.request.get_host()
+            + "/admin/mandir_app/templetrustee/"
+            + str(obj.id)
+            + "/change/'>View Details</a>"
+        )
+
+    action.allow_tags = True
+
+    def has_add_permission(self, request):
+        return True
+# End of code - Ashlekh on 11-02-2024
+# Reason - To register and design admin page for temple trustee
