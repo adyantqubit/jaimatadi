@@ -16,6 +16,7 @@ import Volunteer from "./pages/Volunteer/Volunteer";
 import Receipt from "./pages/JyotReceiptHistory/JyotReceiptHistory";
 import JyotReceiptHistory from "./pages/JyotReceiptHistory/JyotReceiptHistory";
 import TempleTrustee from "./pages/TempleTrustee/TempleTrustee";
+import Donation from './pages/Donation/Donation'
 
 function App() {
   return (
@@ -101,6 +102,13 @@ function App() {
         <Route path="/temple_trustee" element={<TempleTrustee/>} />
         {/* End of code - Ashlekh on 12-02-2024
         Reason - To have route for temple trustee */}
+        
+        {/* Added by - Om Shrivastava on 14-02-24
+        Reason - To have routes for Donation page */}
+        <Route path="/donation" element={<Donation />} />
+        {/* End of addition by - Om Shrivastava on 14-02-24
+        Reason - To have routes for Donation page */}
+
       </Routes>
       <Footer />
     </div>

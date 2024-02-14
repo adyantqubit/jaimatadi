@@ -77,6 +77,13 @@ const Header = () => {
             <Link to="/contact_us" className={`${style.navigation} `}>
               संपर्क करें
             </Link>
+            {/* Addition by Om Shrivastava on 14-02-24
+            Reason : Need to add the donation  */}
+            <Link to="/donation" className={`${style.navigation} `}>
+              {Constants.DONATION_TEXT}
+            </Link>
+            {/* End of addition by Om Shrivastava on 14-02-24
+            Reason : Need to add the donation  */}
           </div>
         </div>
         {/* End of code addition by - Ashlekh on 27-01-2024
@@ -97,8 +104,7 @@ const Header = () => {
             {/* End of code - Ashlekh on 12-02-2024
             Reason - To remove volunteer and add temple trustee */}
             <Link to="/jyot_receipt_history" className={`${style.navigation} `}>
-            {Constants.receiptTitleText}
-
+              {Constants.receiptTitleText}
             </Link>
           </div>
         </div>
@@ -247,6 +253,20 @@ const Header = () => {
             </Link>
           </li>
           <hr className={`${style.horizontalLine}`} />
+          {/* Addition by Om Shrivastava on 14-02-24
+            Reason : Need to add the donation  */}
+          <li className={style.li}>
+            <div>
+              <img style={{ width: "5vw" }} src="contact.png" alt="" />
+            </div>
+            <Link to="/donation" className={`${style.link} `}>
+              {Constants.DONATION_TEXT}
+            </Link>
+          </li>
+          {/* End of addition by Om Shrivastava on 14-02-24
+            Reason : Need to add the donation  */}
+
+          <hr className={`${style.horizontalLine}`} />
           <li className={style.li}>
             {/* Addition by Om Shrivastav on 09-02-24
             Reason : Need to set the image  */}
@@ -260,7 +280,11 @@ const Header = () => {
             {/* <Link onClick={closeDrawer} to="/volunteer" className={style.link}>
               वॉलंटियर
             </Link> */}
-            <Link onClick={closeDrawer} to="/temple_trustee" className={style.link}>
+            <Link
+              onClick={closeDrawer}
+              to="/temple_trustee"
+              className={style.link}
+            >
               ट्रस्टी
             </Link>
             {/* End of comment - Ashlekh on 12-02-2024

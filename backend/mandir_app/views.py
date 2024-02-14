@@ -559,7 +559,12 @@ class WhatsAppDetailsView(APIView):
 
             response_data = {
                 "contact_number1": contactSerializer.data["contact_number1"], 
-                "header_logo": websiteSerializer.data["header_logo"] 
+                "header_logo": websiteSerializer.data["header_logo"],
+                # Addition by Om Shrivastava on 14-02-24
+                # Reason : Get the donation description data
+                "donation_description": websiteSerializer.data["donation_description"],
+                # End of Addition by Om Shrivastava on 14-02-24
+                # Reason : Get the donation description data 
             }
 
             return Response(response_data, status=200)
@@ -583,3 +588,41 @@ class TempleTrusteeView(APIView):
 
 # End of code - Ashlekh on 11-02-2024
 # Reason - For getting temple trustee details
+        
+# Added by - Om Shrivastava on 12-02-24
+# Reason - API to apply crud operation on Doantion request and get donation type data
+
+class DonationTypeView(APIView):
+    def get(self, request):
+        try:
+            donationType = DonationType.objects.all().order_by("-id")
+            donationTyperializer = DonationTypeSerailizer(donationType, many=True)\
+
+            paymentDetails = PaymentDetails.objects.first()
+            paymentDetailsSerializer = PaymentDetailsSerializer(paymentDetails)
+
+            return Response({"donation_type": donationTyperializer.data,
+                              "payment_details": paymentDetailsSerializer.data}, status=200)
+        except Exception as e:
+            return Response({"error": "error"}, status=200)
+
+class DonationRequestView(APIView):
+    def post(self, request):
+        donationRequestSerailizer = DonationRequestSerailizer(data=request.data)
+        try:
+            if donationRequestSerailizer.is_valid(raise_exception=True):
+                donationRequestSerailizer.save()
+                return Response(
+                    {
+                        "message": constants.get(
+                            "DONATION_REQUEST_SAVED_SUCCESSFULLY_TEXT"
+                        )
+                    },
+                    status=200,
+                )
+        except Exception as e:
+            return Response({"error": constants.get("TRY_AGAIN_TEXT")}, status=200)
+
+
+# End of code addition by - Om Shrivastava on 12-02-24
+# Reason - API to apply crud operation on Doantion request

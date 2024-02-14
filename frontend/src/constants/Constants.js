@@ -126,5 +126,13 @@ const Constants = {
   templeTrusteeTitle: "ट्रस्टी",
   // End of code - Ashlekh on 12-02-2024
   // Reason - Need to add title of temple trustee
+  // Addition by Om Shrivastava on 14-02-24
+  // Reason - Need to add title of Donation
+  DONATION_TEXT: "दान",
+  COMMENT_TEXT: "टिप्पणी",
+  DONATION_TYPE_TEXT: "दान के प्रकार",
+
+  // End of addition by Om Shrivastava on 14-02-24
+  // Reason - Need to add title of Donation
 };
 export default Constants;

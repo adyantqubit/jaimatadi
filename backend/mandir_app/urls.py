@@ -71,6 +71,16 @@ urlpatterns = [
     path("temple_trustee_details/", TempleTrusteeView.as_view()),
     # End of code by - Ashlekh on 11-02-2024
     # Reason - For temple trustee details
+    # Added by - Om Shrivastava on 14-02-24
+    # Reason - For Donation type
+    path("get_donation_type/", DonationTypeView.as_view()),
+    # End of code by - Om Shrivastava on 14-02-24
+    # Reason - For Donation type
+    # Added by - Om Shrivastava on 12-02-2024
+    # Reason - For donation request details
+    path("donation_request/", DonationRequestView.as_view()),
+    # End of code addition by - Om Shrivastava on 12-02-2024
+    # Reason - For donation request details
 ]
 # End of code addition by - Ashish Dewangan on 11-01-2024
 # Reason - To specify url for api

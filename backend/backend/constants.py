@@ -22,4 +22,9 @@ constants = {
     "JYOT_RECEIPT_HISTORY_NOT_FOUND": "इस मोबाइल नंबर पे रसीद उपलब्ध नहीं है।",
     # End of code addition by - Ashlekh on 05-02-2024
     # Reason - To store message if jyot receipt not found
+    # Addition by Om Shrivastava on 12-02-24 
+    # Reason : Need to store message for the donation request 
+    "DONATION_REQUEST_SAVED_SUCCESSFULLY_TEXT": "सफलतापूर्वक दर्ज हुआ",
+    # End of addition by Om Shrivastava on 12-02-24 
+    # Reason : Need to store message for the donation request 
 }

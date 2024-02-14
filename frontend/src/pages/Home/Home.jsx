@@ -161,7 +161,13 @@ const Home = (props) => {
           </div> */}
           {/* Addition by Om Shrivastava on 11-02-24
           Reason : Need to add the live video section  */}
+          {/* Condition added by Om Shrivastava on 14-02-24
+          Reason : Need to add the condition when data is null */}
+          {liveVideo!=null || liveVideo!=undefined ?
           <LiveVideoContainer liveVideo={liveVideo} />
+          :null}
+          {/* Condition added by Om Shrivastava on 14-02-24
+          Reason : Need to add the condition when data is null */}
           {/* End of addition by Om Shrivastava on 11-02-24
           Reason : Need to add the live video section  */}
 

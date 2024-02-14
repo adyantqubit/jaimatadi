@@ -47,6 +47,11 @@ class WebsiteContents(models.Model):
     home_content = RichTextField(null=True, blank=True, max_length=1900)
     # End of modification and addition by Om Shrivastava on 03-02-24
     # Reason : Need to add the max length for the home content
+    # Addition by Om Shrivastava on 14-02-24
+    # Reason : Need to add the donation description data 
+    donation_description = RichTextField(null=True, blank=True, max_length=1900)
+    # End of Addition by Om Shrivastava on 14-02-24
+    # Reason : Need to add the donation description data
     # home_content = models.CharField(null=True,blank=True,max_length=)
     # End of modification and addition by Om Shrivastava on 24-01-24
     # Reason : Need to add the max length for the home content
@@ -378,11 +383,16 @@ class JyotRequest(models.Model):
     # Modification and addition by Om Shrivastava on 28-01-24
     # Reason : Change this field date to char
     # dob = models.DateTimeField()
-    dob = models.CharField(
+    # dob = models.CharField(
+    #     null=True,
+    #     blank=True,
+    #     verbose_name="Age",
+    #     max_length=10,
+    # )
+    dob = models.TextField(
         null=True,
         blank=True,
         verbose_name="Age",
-        max_length=10,
     )
     # End of Modification and addition by Om Shrivastava on 28-01-24
     # Reason : Change this field date to char
@@ -418,10 +428,11 @@ class JyotRequest(models.Model):
     # Reason : Need to add two date field
     payment_status = models.CharField(
         # Modification and addition by Om Shrivastava on 04-02-24
-        # Reason : 
+        # Reason :
         # max_length=10, choices=PAYMENT_STATUS, default="Pending"
-        max_length=10, choices=PAYMENT_STATUS, default="पेंडिंग"
-
+        max_length=10,
+        choices=PAYMENT_STATUS,
+        default="पेंडिंग",
     )
 
     def save(self, *args, **kwargs):
@@ -436,8 +447,8 @@ class JyotRequest(models.Model):
         # Reason : Need to change the complete word english to hindi
         # if self.payment_status == "Completed" and self.jyot_number == None:
         if self.payment_status == "कंप्लीटेड" and self.jyot_number == None:
-        # End of addition by Om Shrivastava 04-02-24
-        # Reason : Need to change the complete word english to hindi
+            # End of addition by Om Shrivastava 04-02-24
+            # Reason : Need to change the complete word english to hindi
 
             siteConfiguration = SiteConfiguration.objects.first()
             if siteConfiguration:
@@ -511,3 +522,34 @@ class TempleTrustee(models.Model):
     description = RichTextField(max_length=1000,blank=True,null=True)
 # End of code - Ashlekh on 11-02-2024
 # Reason - To have model for storing
+
+
+# Added by - Om Shrivastava on 12-02-24
+# Reason - To have model for storing Donation type and donation request
+class DonationType(models.Model):
+    donation_type = models.CharField(max_length=255)
+
+    def __str__(self) -> str:
+        return self.donation_type
+
+
+class DonationRequest(models.Model):
+    name = models.CharField(max_length=50)
+    donation_type = models.ForeignKey(
+        to=DonationType, null=True, blank=True, on_delete=models.SET_NULL
+    )
+    gender = models.CharField(
+        max_length=10,
+        null=True,
+        blank=True,
+    )
+    contact_number = models.CharField(max_length=10)
+    email = models.EmailField(max_length=320, null=True, blank=True)
+    address = models.TextField(null=True, blank=True)
+    amount = models.DecimalField(max_digits=12, decimal_places=2)
+    comment = models.TextField(null=True, blank=True)
+
+    def __str__(self) -> str:
+        return self.name
+# End of code addition by - Om Shrivastava on 12-02-24
+# Reason - To have model for storing Donation type

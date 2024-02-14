@@ -597,6 +597,15 @@ class JyotRequestAdmin(admin.ModelAdmin):
             + str(obj.id)
             + "/change/'>View Details</a>"
         )
+    
+    # Added by Om Shrivastava on 11-02-24
+    # Reason - to design the form
+    def get_form(self, request, obj=None, **kwargs):
+        form = super(JyotRequestAdmin, self).get_form(request, obj, **kwargs)
+        form.base_fields['dob'].widget.attrs['style'] = 'width: 5em;height:1.5em;resize:none'
+        return form
+    # End of addition by by Om Shrivastava on 11-02-24
+    # Reason - to design form 
 
     action.allow_tags = True
 
@@ -762,3 +771,59 @@ class TempleTrusteeAdmin(admin.ModelAdmin):
         return True
 # End of code - Ashlekh on 11-02-2024
 # Reason - To register and design admin page for temple trustee
+   
+# Added by - Om Shrivastava on 12-02-24
+# Reason :To register and design admin page for Jyot request
+@admin.register(DonationType)
+class DonationTypeAdmin(admin.ModelAdmin):
+    list_display = ("donation_type",)
+    list_display_links = ("donation_type",)
+
+    def __init__(self, model, admin_site):
+        self.request = None
+        super().__init__(model, admin_site)
+
+    def get_queryset(self, request):
+        self.request = request
+        return super().get_queryset(request)
+
+    def action(self, obj):
+        return format_html(
+            "<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='"
+            + settings.HTTP_METHOD
+            + self.request.get_host()
+            + "/admin/mandir_app/donation_type/"
+            + str(obj.id)
+            + "/change/'>View Details</a>"
+        )
+
+    action.allow_tags = True
+
+@admin.register(DonationRequest)
+class DonationRequestAdmin(admin.ModelAdmin):
+    list_display = ("name","donation_type","gender","contact_number","email","address","amount","comment",)
+    list_display_links = ("name",)
+
+    def __init__(self, model, admin_site):
+        self.request = None
+        super().__init__(model, admin_site)
+
+    def get_queryset(self, request):
+        self.request = request
+        return super().get_queryset(request)
+
+    def action(self, obj):
+        return format_html(
+            "<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='"
+            + settings.HTTP_METHOD
+            + self.request.get_host()
+            + "/admin/mandir_app/donation_type_request/"
+            + str(obj.id)
+            + "/change/'>View Details</a>"
+        )
+
+    action.allow_tags = True
+
+
+# End of addition by - Om Shrivastava on 12-02-24
+# Reason :To register and design admin page for Jyot request

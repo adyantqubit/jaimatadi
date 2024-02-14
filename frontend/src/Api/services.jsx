@@ -271,3 +271,41 @@ export const getTempleTrusteeDetailsApi = async () => {
  * End of code addition by - Ashlekh on 11-02-2024
  * Reason - To get temple trustee details
  */
+
+/**
+ * Added by - Om Shrivastava on 14-02-24
+ * Reason - To get donation type from backend
+ */
+export const getDonationTypeApi = async () => {
+  const response = await API.get(`/get_donation_type/`, {
+    headers: {
+      "Content-Type": "application/json",
+    },
+  }).catch((err) => console.log(err));
+  return response ? response.data : {};
+};
+/**
+ * End of code addition by - Om Shrivastava on 14-02-24
+ * Reason - To get donation type from backend
+ */
+
+/**
+ * Added by - Om Shrivastava on 14-02-24
+ * Reason - To post donation details to backend
+ */
+export const postDonationRequestApi = async (contactUsRequestData) => {
+  const response = await API.post(
+    `/donation_request/`,
+    contactUsRequestData,
+    {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    }
+  ).catch((err) => console.log(err));
+  return response ? response.data : {};
+};
+/**
+ * End of code addition by - Om Shrivastava on 14-02-24
+ * Reason - To post donation details to backend
+ */
