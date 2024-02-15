@@ -13,8 +13,14 @@ from django.core.exceptions import ValidationError
 # Reason - To have model for website contents
 class WebsiteContents(models.Model):
     header_logo = models.ImageField(upload_to="Images/", blank=True, null=True)
-    privacy_policy = RichTextField()
-    terms_and_conditions = RichTextField()
+    # Code changed by - Ashlekh on 14-02-2024
+    # Reason - To remove mandatory from privacy policy and terms & conditions
+    # privacy_policy = RichTextField()
+    # terms_and_conditions = RichTextField()
+    privacy_policy = RichTextField(blank=True, null=True)
+    terms_and_conditions = RichTextField(blank=True, null=True)
+    # End of code - Ashlekh on 14-02-2024
+    # Reason - To remove mandatory from privacy policy and terms & conditions
 
     # Modification and addition by Om Shrivastava on 22-01-24
     # Reason : Need to remove max length
@@ -251,8 +257,23 @@ class MandirMembers(models.Model):
 # Added by - Ashish Dewangan on 15-01-2024
 # Reason - To have model for storing contact us details
 class ContactUsDetails(models.Model):
-    contact_number1 = models.CharField(max_length=10)
-    contact_number2 = models.CharField(max_length=10, null=True, blank=True)
+    # Added by - Ashlekh on 14-02-2024
+    # Reason - To remove character from contact number when we save
+    def validate_mobile_number(contact_number):
+        if not contact_number.isdigit():
+            raise ValidationError("Contact number can only contain numeric digits")
+        elif len(contact_number) < 10:
+            raise ValidationError("Contact number cannot be less than 10 digits")
+    # End of code - Ashlekh on 14-02-2024
+    # Reason - To remove character from contact number when we save
+    # Code changed by - Ashlekh on 14-02-2024
+    # Reason - To remove character from contact number when we save
+    # contact_number1 = models.CharField(max_length=10)
+    # contact_number2 = models.CharField(max_length=10, null=True, blank=True)
+    contact_number1 = models.CharField(max_length=10, validators=[validate_mobile_number])
+    contact_number2 = models.CharField(max_length=10, null=True, blank=True, validators=[validate_mobile_number])
+    # End of code - Ashlekh on 14-02-2024
+    # Reason - To remove character from contact number when we save
     email = models.EmailField(max_length=320, null=True, blank=True)
     address = models.TextField(null=True, blank=True)
     google_map_link = models.CharField(max_length=500, null=True, blank=True)
@@ -518,8 +539,10 @@ class PaymentDetails(models.Model):
 # Added by - Ashlekh on 11-02-2024
 # Reason - To have model for storing 
 class TempleTrustee(models.Model):
+    name = models.CharField(max_length=30, null=True)
+    designation = models.CharField(max_length=50, blank=True, null=True)
     image = models.ImageField(upload_to="Images/TempleTrustee/", blank=True, null=True)
-    description = RichTextField(max_length=1000,blank=True,null=True)
+    description = RichTextField(blank=True,null=True)
 # End of code - Ashlekh on 11-02-2024
 # Reason - To have model for storing
 
