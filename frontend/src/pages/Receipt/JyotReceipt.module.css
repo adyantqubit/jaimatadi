@@ -172,13 +172,14 @@
   margin-right: 24%;
   background-color: rgb(252 205 160 / 49%);
   border-radius: 2%;
-  padding: 10px;
+  /* padding: 10px; */
 
   /* background-image: url("../../../public/watermark_5.png");
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover; */
 
+  /* overflow: auto; */
 }
 .heading {
   text-align: center;
@@ -209,7 +210,7 @@
 }
 .receiptImg {
   width: 7vw;
-  padding-bottom: 2%;
+  padding-bottom: 20%;
 }
 .adminDetailsContainer {
   width: 85%;
@@ -219,6 +220,7 @@
 }
 .receiptThirdRowContainer {
   display: flex;
+  padding: 4px;
 }
 .receiptDataContainer {
   display: flex;
@@ -257,7 +259,7 @@
 }
 .receiptSignatureThirdColumnData {
   border-bottom: 2px dotted black;
-  width: 73%;
+  width: 75%;
   font-size: 13px;
 }
 .receiptAddressFirstColumnData {
@@ -270,7 +272,7 @@
   font-weight: bold;
 }
 .receiptAddressThirdColumnData {
-  width: 70%;
+  width: 80%;
   border-bottom: 2px dotted black;
   font-size: 13px;
 }
@@ -278,8 +280,53 @@
   display: flex;
   width: 100%;
 }
+.receiptHeadingImg{
+  width: 30vw;
+}
+.headingDateConatainer{
+  display: flex;
+  align-items: center;
+  margin-left: 15%;
+  
+}
+
 /* End of addition by Om Shrivastava on 10-02-24s
     Reason : Need to add the css for the receipt modules */
+
+@media screen and (max-width: 1200px) {
+  .receiptContainer {
+    overflow: auto;
+    margin: 0% 2% 0% 2%;
+  }
+  .receiptDataContainer{
+    width: 150vw;
+  }
+  .receiptFirstRowContainer{
+    /* border: 2px solid red; */
+    width: 150vw;
+  }
+  .receiptImg {
+    width: 25vw;
+    padding-bottom: 60%;
+  }
+  .receiptHeadingImg{
+    width: 90vw;
+    /* border: 1px solid green; */
+  }
+  .receiptSignatureFirstColumnData{
+    width: 33%;
+  }
+  .receiptSignatureThirdColumnData{
+    width: 80vw;
+  }
+  .receiptFirstColumnData{
+    width: 30%;
+  }
+  .receiptAddressFirstColumnData{
+    width: 15%;
+  }
+
+}
 
 @media screen and (max-width: 720px) {
   .borderedContainer {

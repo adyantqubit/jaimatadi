@@ -364,7 +364,12 @@ class Parv(models.Model):
 # Added by - Ashish Dewangan on 24-01-2024
 # Reason - To have model for storing jyot type
 class JyotType(models.Model):
-    name = models.CharField(max_length=50)
+    # Modification and addition by Om Shrivastav on 15-02-24
+    # Reason : Need to increase the max field of jyot_type name
+    # name = models.CharField(max_length=50)
+    name = models.CharField(max_length=100)
+    # End of modification and addition by Om Shrivastav on 15-02-24
+    # Reason : Need to increase the max field of jyot_type name
     amount = models.DecimalField(max_digits=10, decimal_places=2)
 
     def __str__(self) -> str:

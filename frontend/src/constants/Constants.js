@@ -131,6 +131,11 @@ const Constants = {
   DONATION_TEXT: "दान",
   COMMENT_TEXT: "टिप्पणी",
   DONATION_TYPE_TEXT: "दान के प्रकार",
+  // Addition by Om Shrivastava on 15-02-24
+  // Reason : Need to add the receiver signature text in hindi 
+  RECIEVER_SIGNATURE_TEXT : "प्राप्तकर्ता का हस्ताक्षर"
+  // End of addition by Om Shrivastava on 15-02-24
+  // Reason : Need to add the receiver signature text in hindi 
 
   // End of addition by Om Shrivastava on 14-02-24
   // Reason - Need to add title of Donation

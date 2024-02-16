@@ -85,7 +85,7 @@ const JyotReceipt = () => {
       currencyOptions: {
         // can be used to override defaults for the selected locale
         name: "Rupee",
-        plural: "रुपये मात्र",
+        plural: "रुपये मात्र ",
         symbol: "₹",
         fractionalUnit: {
           name: "Paisa",
@@ -107,7 +107,7 @@ const JyotReceipt = () => {
      * Added by - Ashish Dewangan on 01-02-2024
      * Reason - To have background image
      */
-    
+
     // Commnted by Om Shrivastava on 11-02-24
     // Reason : Need to remove this design
     // <div className={`${jyotReceiptStyle.pageFrame}`}>
@@ -329,12 +329,12 @@ const JyotReceipt = () => {
       <div className={`${jyotReceiptStyle.coloredBackground}`}>
         <div className={`${jyotReceiptStyle.pageContainer}`}>
           {" "}
-          <div ref={targetRef}>
+          <div ref={targetRef} >
             <div ref={(el) => (componentRef = el)}>
               <div className={`${jyotReceiptStyle.title}`}>
                 {Constants.receiptTitleText}
               </div>
-             
+
               <div className={`${jyotReceiptStyle.receiptContainer}`}>
                 <div className={`${jyotReceiptStyle.receiptFirstRowContainer}`}>
                   <div className={`${jyotReceiptStyle.receiptImgContainer}`}>
@@ -346,18 +346,52 @@ const JyotReceipt = () => {
                   </div>
 
                   <div className={`${jyotReceiptStyle.adminDetailsContainer}`}>
-                    <div className={`${jyotReceiptStyle.heading}`}>
-                      <img src="jyot_heading.png" alt="" />
+                    {/* Addition by Om Shrivastava on 15-02-24
+                    Reason : Need to add the current date */}
+                    <div
+                      className={`${jyotReceiptStyle.headingDateConatainer}`}
+                    >
+                      <div
+                        className={`${jyotReceiptStyle.heading}`}
+                        // style={{ border: "1px solid red", marginLeft: "6.5%" }}
+                      >
+                        <img
+                          className={`${jyotReceiptStyle.receiptHeadingImg}`}
+                          src="jyot_heading.png"
+                          alt=""
+                        />
+                      </div>
+                      <div style={{ fontSize: "12px", fontWeight: "bold" }}>
+                        {" "}
+                        {currentDate}
+                      </div>
                     </div>
-                    <div className={`${jyotReceiptStyle.receiptAddress}`}>
-                      {contactUsDetails?.address
-                        ? contactUsDetails.address
-                        : ""}
-                    </div>
+                    {/* End of addition by Om Shrivastava on 15-02-24
+                    Reason : Need to add the current date */}
+                    {/* Addition by Om Shrivastava on 15-02-24
+                    Reason : Need to add condtion when address is null then no need to so this div */}
+                    {contactUsDetails.address !== null ? (
+                      <div className={`${jyotReceiptStyle.receiptAddress}`}>
+                        {contactUsDetails?.address
+                          ? contactUsDetails.address
+                          : ""}
+                      </div>
+                    ) : null}
+                    {/* End of addition by Om Shrivastava on 15-02-24
+                    Reason : Need to add condtion when address is null then no need to so this div */}
+                    {console.log(contactUsDetails)}
+                    {/* Addition by Om Shrivastava on 15-02-24
+                    Reason : Need to set the contact data when its null  */}
+                    {/* {contactUsDetails!=undefined||contactUsDetails!=null|| contactUsDetails.length>0?  */}
                     <div className={`${jyotReceiptStyle.receiptContact}`}>
-                      Contact : {contactUsDetails.contact_number1}-
-                      {contactUsDetails.contact_number2}
+                      Contact : {contactUsDetails.contact_number1}
+                      {contactUsDetails.contact_number2 !== null ? (
+                        <>-{contactUsDetails.contact_number2}</>
+                      ) : null}
                     </div>
+                    {/* // :null} */}
+                    {/* End of addition by Om Shrivastava on 15-02-24
+                    Reason : Need to set the contact data when its null */}
                     <div className={`${jyotReceiptStyle.parvData}`}>
                       {dataReceived.parv_name} (
                       {ExtractDateTime(dataReceived.fromDate).date} -{" "}
@@ -368,7 +402,7 @@ const JyotReceipt = () => {
 
                 <div
                   className={`${jyotReceiptStyle.receiptSecondRowContainer}`}
-                  style={{ padding: "2%" }}
+                  style={{ padding: "0.5% 0% 0% 2%" }}
                 >
                   <div className={`${jyotReceiptStyle.receiptDataContainer}`}>
                     <div
@@ -425,31 +459,37 @@ const JyotReceipt = () => {
                     //   border: "1px solid green",
                     //   flexWrap: "wrap",
                     // }}
+                    style={{ paddingTop: "1%" }}
                   >
                     <div
                       className={`${jyotReceiptStyle.receiptFirstColumnDataContainer}`}
                     >
                       <div
-                        className={`${jyotReceiptStyle.receiptFirstColumnData}`}
+                        // className={`${jyotReceiptStyle.receiptFirstColumnData}`}
+                        className={`${jyotReceiptStyle.receiptAddressFirstColumnData}`}
                       >
                         {Constants.JYOT_TITLE_TEXT}{" "}
                       </div>
                       <div
-                        className={`${jyotReceiptStyle.receiptSecondColumnData}`}
+                        // className={`${jyotReceiptStyle.receiptSecondColumnData}`}
+                        className={`${jyotReceiptStyle.receiptAddressSecondColumnData}`}
                       >
                         :
                       </div>
                       <div
-                        className={`${jyotReceiptStyle.receiptThirdColumnData}`}
+                        // className={`${jyotReceiptStyle.receiptThirdColumnData}`}
+                        className={`${jyotReceiptStyle.receiptAddressThirdColumnData}`}
                       >
                         {jyotReceipt?.jyot_kalash_type != "" ? (
                           <span> {jyotReceipt?.jyot_type_value}</span>
                         ) : (
-                          <span style={{ paddingLeft: "13%" }}>-</span>
+                          <span style={{ paddingLeft: "5.6%" }}>-</span>
                         )}
                       </div>
                     </div>
-                    <div
+                    {/* Commented by Om Shrivastava on 15-02-24
+                    Reason : Need to remove this date and set the top of the page */}
+                    {/* <div
                       className={`${jyotReceiptStyle.receiptSecondColumnDataContainer}`}
                     >
                       <div
@@ -467,9 +507,14 @@ const JyotReceipt = () => {
                       >
                         {currentDate}
                       </div>
-                    </div>
+                    </div> */}
+                    {/* End of commented by Om Shrivastava on 15-02-24
+                    Reason : Need to remove this date and set the top of the page */}
                   </div>
-                  <div className={`${jyotReceiptStyle.receiptDataContainer}`}>
+                  <div
+                    className={`${jyotReceiptStyle.receiptDataContainer}`}
+                    style={{ paddingTop: "1%" }}
+                  >
                     <div
                       className={`${jyotReceiptStyle.receiptFirstColumnDataContainer}`}
                     >
@@ -590,7 +635,7 @@ const JyotReceipt = () => {
                         {jyotReceipt?.address != "" ? (
                           <span> {jyotReceipt.address}</span>
                         ) : (
-                          <span style={{ paddingLeft: "13%" }}>-</span>
+                          <span style={{ paddingLeft: "5.1%" }}>-</span>
                         )}
                       </div>
                     </div>
@@ -618,7 +663,6 @@ const JyotReceipt = () => {
                       >
                         <button
                           style={{
-                            width: "100%",
                             paddingLeft: "3px",
                             height: "40px",
                             cursor: "none",
@@ -628,7 +672,7 @@ const JyotReceipt = () => {
                           {jyotReceipt?.amount != "" ? (
                             <span> {jyotReceipt?.amount} /-</span>
                           ) : (
-                            <span style={{ paddingLeft: "13%" }}>-</span>
+                            <span style={{ paddingLeft: "12%" }}>-</span>
                           )}
                         </button>
                       </div>
@@ -664,7 +708,7 @@ const JyotReceipt = () => {
                   <div
                     className={`${jyotReceiptStyle.receiptSignatureFirstColumnData}`}
                   >
-                    Receiver Signature
+                    {Constants.RECIEVER_SIGNATURE_TEXT}
                   </div>
                   <div
                     className={`${jyotReceiptStyle.receiptSignatureSecondColumnData}`}

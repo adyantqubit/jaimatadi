@@ -3,14 +3,13 @@
  * Reason - To have donation form
  */
 import donationFormStyle from "./DonationForm.module.css";
-import { postDonationRequestApi, postJyotRequestApi } from "../../Api/services";
+import { postDonationRequestApi } from "../../Api/services";
 import notificationObject from "../../components/Widgets/Notification/Notification";
 import { useFormik } from "formik";
 import * as yup from "yup";
 import Constants from "../../constants/Constants";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ToWords } from "to-words";
 import parse from "html-react-parser";
 
 const JyotForm = (props) => {
@@ -35,10 +34,6 @@ const JyotForm = (props) => {
     setGenderSelect(event.target.value);
   };
 
-  //   var selectedJyotOptionData = props.jyotData.find(
-  //     (option) => parseInt(option.id) === parseInt(selectedDonationType)
-  //   );
-
   useEffect(() => {
     setSelectedDonationType(props.donationTypeData[0]?.id);
   }, [props.donationTypeData[0]?.id]);
@@ -46,12 +41,6 @@ const JyotForm = (props) => {
   useEffect(() => {
     setGenderSelect(genderDetails[0]?.name);
   }, [genderDetails[0]?.name]);
-
-
-  function formReeset() {
-    document.getElementById("userAddress").value = "";
-    // console.log("jjj");
-  }
 
   const formik = useFormik({
     initialValues: {
@@ -67,7 +56,6 @@ const JyotForm = (props) => {
     enableReinitialize: true,
 
     onSubmit: (values) => {
-      //   alert(JSON.stringify(values));
       submitJyotRequest(values);
     },
     validationSchema: yup.object({
@@ -111,16 +99,14 @@ const JyotForm = (props) => {
     if (response.message) {
       formik.resetForm();
       document.getElementById("form").reset();
-      //   formReeset();
-      //   notificationObject.dismissAll();
+      notificationObject.dismissAll();
       notificationObject.success(response.message);
-      //   nav("/jyot_receipt", { state: response.jyot_request_details });
+      nav("/donation_receipt");
     } else if (response.error) {
-      //   notificationObject.dismissAll();
+      notificationObject.dismissAll();
       notificationObject.error(response.error);
     }
   }
-//   console.log(props);
   return (
     <div className={`${donationFormStyle.formContainer}`}>
       <form
@@ -351,14 +337,9 @@ const JyotForm = (props) => {
             paddingTop: "2%",
             display: "flex",
             justifyContent: "center",
-            // paddingTop:'2%'
           }}
         >
-          <button
-            className={donationFormStyle.button}
-            // style={{ width: "30%" }}
-            type="submit"
-          >
+          <button className={donationFormStyle.button} type="submit">
             {Constants.SUBMIT_TEXT}
           </button>
         </div>
@@ -373,29 +354,16 @@ const JyotForm = (props) => {
             paddingLeft: "1%",
             display: "flex",
             paddingTop: "1%",
-
-            // alignItems:'center'
           }}
         >
-          {/* {props.donationDescription} */}
           {parse(
-        props.donationDescription != null &&
-          props.donationDescription.length > 0
-          ? props.donationDescription
-          : ""
-      )}
-     
+            props.donationDescription != null &&
+              props.donationDescription.length > 0
+              ? props.donationDescription
+              : ""
+          )}
         </div>
-
-        
-
-        
-
-        {/* <br /> */}
       </form>
-      {/* ) : (
-        <div>Loading...</div> // Or any loading indicator
-      )} */}
     </div>
   );
 };
