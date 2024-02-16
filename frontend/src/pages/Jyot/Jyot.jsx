@@ -2,7 +2,7 @@
  * Created by - Ashish Dewangan on 24-01-2024
  * Reason - To have jyot page
  */
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { getContactUsDetailsApi, getJyotDetailsApi } from "../../Api/services";
 
 import jyotStyle from "./Jyot.module.css";
@@ -12,6 +12,8 @@ import notificationObject from "../../components/Widgets/Notification/Notificati
 import JyotFlowContainer from "./JyotFlowContainer";
 import JyotForm from "./JyotForm";
 import ScannerContainer from "./ScannerContainer";
+import { GlobalContext } from "../../context/Context";
+import { useLocation } from "react-router-dom";
 
 const Jyot = () => {
   const [contactUsDetails, setContactUsDetails] = useState({});
@@ -20,9 +22,20 @@ const Jyot = () => {
 
   const [jyotTypeDetails, setJyotTypeDetails] = useState([]);
   const [parvDetails, setParvDetails] = useState("");
-
+  // Added by - Ashlekh on 14-02-2024
+  // Reason - To have context
+  var {globalCurrentRoute, setGlobalCurrentRoute} = useContext(GlobalContext);
+  const location = useLocation();
+  // End of code - Ashlekh on 14-02-2024
+  // Reason - To have context
   useEffect(() => {
     getJyotDetailsData();
+    // Added by - Ashlekh on 14-02-2024
+    // Reason - For storing currentRoute
+    // localStorage.setItem("currentRoute", location.pathname);
+    setGlobalCurrentRoute(location.pathname);
+    // End of code by - Ashlekh on 14-02-2024
+    // Reason - For storing currentRoute
   }, []);
 
   const getJyotDetailsData = async () => {

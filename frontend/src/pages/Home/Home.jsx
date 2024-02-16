@@ -2,7 +2,7 @@
  * Created by - Ashish Dewangan on 12-01-2024
  * Reason - To have about gods page
  */
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { getAllDetailsApi, getGalleryContentsApi } from "../../Api/services";
 
 import homeStyle from "./Home.module.css";
@@ -15,6 +15,8 @@ import MandirMembers from "./MandirMembers";
 import HomePageDescription from "./HomePageDescription";
 import Marquee from "react-fast-marquee";
 import LiveVideoContainer from "../Gallery/LiveVideoContainer";
+import { useLocation } from "react-router-dom";
+import { GlobalContext } from "../../context/Context";
 
 const Home = (props) => {
   const [backgroundImage, setBackgroundImage] = useState("");
@@ -31,6 +33,20 @@ const Home = (props) => {
   // End of addition by Om Shrivastava on 11-02-24
   // Reason : Need to set the live video data
 
+  // Added by - Ashlekh on 14-02-2024
+  // Reason - To have context
+  var {
+    globalCurrentRoute,
+    setGlobalCurrentRoute,
+    globalJyotReceiptList,
+    setGlobalJyotReceiptList,
+    globalJyotReceiptHistoryMobileNumber,
+    setGlobalJyotReceiptHistoryMobileNumber,
+  } = useContext(GlobalContext);
+  // End of code - Ashlekh on 14-02-2024
+  // Reason - To have context
+
+  const location = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);
     getDetails();
@@ -39,6 +55,14 @@ const Home = (props) => {
     getGalleryData();
     // End of addition by Om Shrivastava on 11-02-24
     // Reason : Need to set the live video data
+    // Added by - Ashlekh on 14-02-2024
+    // Reason - For storing currentRoute
+    // localStorage.setItem("currentRoute", location.pathname);
+    setGlobalCurrentRoute(location.pathname);
+    setGlobalJyotReceiptHistoryMobileNumber("");
+    setGlobalJyotReceiptList([]);
+    // End of code by - Ashlekh on 14-02-2024
+    // Reason - For storing currentRoute
   }, []);
 
   //Added by - Ashlekh on 14-01-2024

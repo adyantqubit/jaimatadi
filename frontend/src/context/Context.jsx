@@ -11,6 +11,12 @@ export const GlobalContext = createContext();
 export default function Context(props) {
   const location = useLocation();
   var [globalJyotReceiptList, setGlobalJyotReceiptList] = useState([]);
+  // Added by - Ashlekh on 14-02-2024
+  // Reason - For storing currentRoute in context
+  const [globalCurrentRoute, setGlobalCurrentRoute] = useState("");
+  const [globalJyotReceiptHistoryMobileNumber, setGlobalJyotReceiptHistoryMobileNumber] = useState("");
+  // End of code - Ashlekh on 14-02-2024
+  // Reason - For storing currentRoute in context
 
   useEffect(() => {
     
@@ -23,6 +29,14 @@ export default function Context(props) {
           globalJyotReceiptList,
           setGlobalJyotReceiptList,
           location,
+          // Added by - Ashlekh on 14-02-2024
+          // Reason - To make globalCurrentRoute setGlobalCurrentRoute globalJyotReceiptHistoryMobileNumber setGlobalJyotReceiptHistoryMobileNumber available to other components
+          globalCurrentRoute,
+          setGlobalCurrentRoute,
+          globalJyotReceiptHistoryMobileNumber,
+          setGlobalJyotReceiptHistoryMobileNumber,
+          // End of code - Ashlekh on 14-02-2024
+          // Reason - To make globalCurrentRoute setGlobalCurrentRoute globalJyotReceiptHistoryMobileNumber setGlobalJyotReceiptHistoryMobileNumber available to other components
         }}
       >
         {props.children}

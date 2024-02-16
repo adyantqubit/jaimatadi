@@ -3,10 +3,10 @@
  * Reason - For receipt section
  */
 
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import jyotReceiptHistory from "./jyotReceiptHistory.module.css";
 import Constants from "../../constants/Constants";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useFormik } from "formik";
 import * as yup from "yup";
 import JyotReceipt from "../Receipt/JyotReceipt";
@@ -15,6 +15,7 @@ import {
   getJyotReceiptHistoryApi,
 } from "../../Api/services";
 import notificationObject from "../../components/Widgets/Notification/Notification";
+import { GlobalContext } from "../../context/Context";
 
 const JyotReceiptHistory = (props) => {
   const [jyotReceiptList, setJyotReceiptList] = useState("");
@@ -24,9 +25,32 @@ Reason : NEed to set the validation message */}
  {/* End of addition by Om Shrivastava on 08-02-24
 Reason : NEed to set the validation message */}
   const navigate = useNavigate();
+  const location = useLocation();
+  // Added by - Ashlekh on 14-02-2024
+  // Reason - To have context
+  var {
+    globalJyotReceiptList,
+    setGlobalJyotReceiptList,
+    globalCurrentRoute,
+    setGlobalCurrentRoute,
+    globalJyotReceiptHistoryMobileNumber,
+    setGlobalJyotReceiptHistoryMobileNumber,
+  } = useContext(GlobalContext);
+  // End of code - Ashlekh on 14-02-2024
+  // Reason - To have context
   useEffect(() => {
     window.scrollTo(0, 0);
     // getJyotReceiptHistory();
+    // Added by - Ashlekh on 14-02-2024
+    // Reason - For checking route 
+    
+    if (globalCurrentRoute !== "/jyot_receipt") {
+      setGlobalJyotReceiptList([]);
+      setGlobalJyotReceiptHistoryMobileNumber("");
+    }
+    // End of code - Ashlekh on 14-02-2024
+    // Reason - For checking route
+    
   }, []);
 
   // const getJyotReceiptHistory = async () => {
@@ -36,7 +60,12 @@ Reason : NEed to set the validation message */}
 
   const formik = useFormik({
     initialValues: {
-      contact_number: "",
+      // Code changed by - Ashlekh on 15-02-2024
+      // reason - To add condition in contact_number
+      // contact_number: "",
+      contact_number: globalJyotReceiptHistoryMobileNumber === "" ? "" : globalJyotReceiptHistoryMobileNumber,
+      // End of code - Ashlekh on 15-02-2024
+      // Reason - To add condition in contact_number
     },
 
     onSubmit: (values) => {
@@ -61,6 +90,12 @@ Reason : NEed to set the validation message */}
       contact_number: values.contact_number,
     };
     const response = await getJyotReceiptHistoryApi(values.contact_number);
+    // Added by - Ashlekh on 14-02-2024
+    // Reason - to set all values in context variable
+    setGlobalJyotReceiptList(response?.jyot_receipt_history);
+    setGlobalJyotReceiptHistoryMobileNumber(values?.contact_number);
+    // End of code - Ashlekh on 14-02-2024
+    // Reason - to set all values in context variable
     setJyotReceiptList(response?.jyot_receipt_history);
 
     if (response.message) {
@@ -69,7 +104,11 @@ Reason : NEed to set the validation message */}
       // formik.resetForm();
       // End of comment - Ashlekh on 10-02-2024
       // Reason - Form must not reset
-      document.getElementById("form").reset();
+      // Commented by - Ashlekh on 15-02-2024
+      // Reason - Mobile number must not be empty when we click on submit
+      // document.getElementById("form").reset();
+      // End of comment by - Ashlekh on 15-02-2024
+      // Reason - Mobile number must not be empty when we click on submit
       // notificationObject.success(response.message);
       setValidationMsg(response.message);
     } else if (response.jyot_receipt_history) {
@@ -181,7 +220,12 @@ Reason : Need to set the validation message */}
           </tbody>
         </table>
       </div> */}
-          {jyotReceiptList != null && jyotReceiptList?.length > 0 ? (
+          {/* Code changed by - Ashlekh on 14-02-2024
+      Reason - To check values using context  */}
+          {/* {jyotReceiptList != null && jyotReceiptList?.length > 0 ? ( */}
+          {globalJyotReceiptList != null &&
+          globalJyotReceiptList?.length > 0 ? (
+            
             <div className={`${jyotReceiptHistory.tableContainer}`}>
               <table
                 style={{
@@ -254,7 +298,12 @@ Reason : Need to set the validation message */}
                   </tr>
                 </thead>
                 <tbody>
-                  {Object.values(jyotReceiptList)?.map((item, index) => (
+                  {/* Code changed by - Ashlekh on 14-02-2024
+                  Reason - To map using context */}
+                  {/* {Object.values(jyotReceiptList)?.map((item, index) => ( */}
+                  {Object.values(globalJyotReceiptList)?.map((item, index) => (
+                    // End of code - Ashlekh on 14-02-2024
+                    // Reason - To map using context
                     <tr key={index} style={{ border: "1px solid black" }}>
                       <td
                         style={{

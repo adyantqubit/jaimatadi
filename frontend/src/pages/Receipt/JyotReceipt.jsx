@@ -11,6 +11,8 @@ import notificationObject from "../../components/Widgets/Notification/Notificati
 import ReactToPrint from "react-to-print";
 import { usePDF } from "react-to-pdf";
 import { ToWords } from "to-words";
+import { GlobalContext } from "../../context/Context";
+import { useContext } from "react";
 
 const JyotReceipt = () => {
   const [jyotReceipt, setJyotReceipt] = useState({});
@@ -26,6 +28,12 @@ const JyotReceipt = () => {
   const { toPDF, targetRef } = usePDF({ filename: "jyot_receipt.pdf" });
   // End of addition by Om Shrivastava on 04-02-24
   // Reaosn : Need to create this const for save the jyot receipt
+
+  // Added by - Ashlekh on 14-02-2024
+  // Reason - To have context
+  var {globalCurrentRoute, setGlobalCurrentRoute} = useContext(GlobalContext);
+  // End of code - Ashlekh on 14-02-2024
+  // Reason - To have context
 
   useEffect(() => {
     // notificationObject.dismissAll();
@@ -48,8 +56,14 @@ const JyotReceipt = () => {
     if (jyotId != null && jyotId != "") {
       getJyotReceipt();
     }
+    // Added by - Ashlekh on 14-02-2024
+    // Reason - To store current Route
+    // localStorage.setItem("currentRoute", location.pathname);
+    setGlobalCurrentRoute(location.pathname);
+    // End of code - Ashlekh on 14-02-2024
+    // Reason - To store current Route
   }, [jyotId]);
-
+  
   const getJyotReceipt = async () => {
     const response = await getJyotReceiptApi(jyotId);
     if (response?.jyot_receipt) {

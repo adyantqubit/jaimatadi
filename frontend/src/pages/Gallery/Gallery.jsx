@@ -2,7 +2,7 @@
  * Created by - Ashish Dewangan on 13-01-2024
  * Reason - To have gallery page
  */
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { getAllDetailsApi, getGalleryContentsApi } from "../../Api/services";
 import galleryStyle from "./Gallery.module.css";
 import ImagesContainer from "./ImagesContainer";
@@ -10,17 +10,31 @@ import LiveVideoContainer from "./LiveVideoContainer";
 import Constants from "../../constants/Constants";
 import VideosContainer from "./VideosContainer";
 import notificationObject from "../../components/Widgets/Notification/Notification";
+import { useLocation } from "react-router-dom";
+import { GlobalContext } from "../../context/Context";
 
 const Gallery = () => {
   const [images, setImages] = useState([]);
   const [videos, setVideos] = useState([]);
   const [liveVideo, setLiveVideo] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
+  // Added by - Ashlekh on 14-02-2024
+  // Reason - To have context
+  var {globalCurrentRoute, setGlobalCurrentRoute} = useContext(GlobalContext);
+  const location = useLocation();
+  // End of code - Ashlekh on 14-02-2024
+  // Reason - To have context
 
   useEffect(() => {
     notificationObject.dismissAll();
     window.scrollTo(0, 0);
     getGalleryData();
+    // Added by - Ashlekh on 14-02-2024
+    // Reason - For storing currentRoute
+    // localStorage.setItem("currentRoute", location.pathname);
+    setGlobalCurrentRoute(location.pathname);
+    // End of code by - Ashlekh on 14-02-2024
+    // Reason - For storing currentRoute
   }, []);
 
   const getGalleryData = async () => {

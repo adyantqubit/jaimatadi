@@ -2,21 +2,35 @@
  * Created by - Ashish Dewangan on 12-01-2024
  * Reason - To have about us page
  */
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { getAboutUsDetailsApi, getAllDetailsApi } from "../../Api/services";
 
 import aboutUsStyle from "./AboutUs.module.css";
 import parse from "html-react-parser";
 import Constants from "../../constants/Constants";
 import notificationObject from "../../components/Widgets/Notification/Notification";
+import { GlobalContext } from "../../context/Context";
+import { useLocation } from "react-router-dom";
 
 const AboutUs = () => {
   const [aboutUsDetails, setAboutUsDetails] = useState("");
+  // Added by - Ashlekh on 14-02-2024
+  // Reason - To have context
+  var {globalCurrentRoute, setGlobalCurrentRoute} = useContext(GlobalContext);
+  const location = useLocation();
+  // End of code - Ashlekh on 14-02-2024
+  // Reason - To have context
 
   useEffect(() => {
     notificationObject.dismissAll();
     window.scrollTo(0, 0);
     getAboutUsDetails();
+    // Added by - Ashlekh on 14-02-2024
+    // Reason - For storing currentRoute
+    // localStorage.setItem("currentRoute", location.pathname);
+    setGlobalCurrentRoute(location.pathname);
+    // End of code by - Ashlekh on 14-02-2024
+    // Reason - For storing currentRoute
   }, []);
 
   const getAboutUsDetails = async () => {

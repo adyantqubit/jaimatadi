@@ -16,7 +16,12 @@
 }
 .inputHolder {
   display: flex;
-  align-items: flex-start;
+  /* Code changed by - Ashlekh on 15-02-2024
+  Reason - To align labels in center */
+  /* align-items: flex-start; */
+  align-items: center;
+  /* End of code - Ashlekh on 15-02-2024
+  Reason - To align labels in center */
   flex-wrap: wrap;
   width: 100%;
   margin: 15px;

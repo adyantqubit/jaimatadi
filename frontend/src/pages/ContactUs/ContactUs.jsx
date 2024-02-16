@@ -2,7 +2,7 @@
  * Created by - Ashish Dewangan on 18-01-2024
  * Reason - To have contact us page
  */
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import {
   getAllDetailsApi,
   getContactUsDetailsApi,
@@ -16,14 +16,28 @@ import VerticalLine from "../../components/Widgets/Line/VerticalLine";
 import ContactUsDetails from "./ContactUsDetails";
 import ContactUsForm from "./ContactUsForm";
 import notificationObject from "../../components/Widgets/Notification/Notification";
+import { GlobalContext } from "../../context/Context";
+import { useLocation } from "react-router-dom";
 
 const ContactUs = () => {
   const [contactUsDetails, setContactUsDetails] = useState({});
+  // Added by - Ashlekh on 14-02-2024
+  // Reason - To have context
+  var {globalCurrentRoute, setGlobalCurrentRoute} = useContext(GlobalContext);
+  const location = useLocation();
+  // End of code - Ashlekh on 14-02-2024
+  // Reason - To have context
 
   useEffect(() => {
     notificationObject.dismissAll();
     window.scrollTo(0, 0);
     getContactUsDetails();
+    // Added by - Ashlekh on 14-02-2024
+    // Reason - For storing currentRoute
+    // localStorage.setItem("currentRoute", location.pathname);
+    setGlobalCurrentRoute(location.pathname);
+    // End of code by - Ashlekh on 14-02-2024
+    // Reason - For storing currentRoute
   }, []);
 
   const getContactUsDetails = async () => {

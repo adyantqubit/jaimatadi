@@ -49,7 +49,7 @@ const Constants = {
   PARV_TEXT: " पर्व ",
   ACCOUNT_TEXT: " खाता संख्या ",
   NAME_TEXT: "नाम",
-  CONTACT_TEXT: "नंबर",
+  CONTACT_TEXT: "मोबाइल नंबर",
   ADDRESS_TEXT: "पता",
   DOBTEXT: "जन्मतिथि",
   GENDER_TEXT: "लिंग",

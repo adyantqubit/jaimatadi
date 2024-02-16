@@ -218,7 +218,12 @@ Reason : Need to remove the scroll functionality  */
     /*Code changed by - Ashlekh on 03-02-2024 */
     /* width: 70vw !important; */
     width: 55vw !important;
-    height: 48vh !important;
+    /* Code changed by - Ashlekh on 15-02-2024
+    Reason - To fix drawer height */
+    /* height: 48vh !important; */
+    height: 56vh;
+    /* End of code - Ashlekh on 15-02-2024
+    Reason - To fix drawer height */
   }
   /* Added by Om Shrivastava on 09-02-24
   Reason : Need to remove the scroller in mobile view  */
@@ -240,7 +245,6 @@ Reason : Need to remove the scroll functionality  */
   .ant-drawer-title {
     color: #fff;
     width: 50vw;
-
   }
 
   .ant-drawer-body {
@@ -251,8 +255,10 @@ Reason : Need to remove the scroll functionality  */
     /* text-align: center; */
     text-align: left;
     /* width: calc(100vw -55px); */
-    width: 70vw;
-
+    /* Code changed by - Ashlekh on 15-02-2024 */
+    /*width: 70vw; */
+    width: 55vw;
+    /* End of code - Ashlekh on 15-02-2024 */
   }
 
   /* Addition by Om Shrivastava on 02-02-24
