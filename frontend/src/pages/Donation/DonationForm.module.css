@@ -16,7 +16,13 @@
   }
   .inputHolder {
     display: flex;
-    align-items: flex-start;
+    /* Modification and addition by Om Shrivastava on 17-02-24
+    Reason : Need to center align the row  */
+    /* align-items: flex-start; */
+    align-items: center;
+    /* End of Modification and addition by Om Shrivastava on 17-02-24
+    Reason : Need to center align the row  */
+
     flex-wrap: wrap;
     width: 100%;
     margin: 15px;
@@ -122,6 +128,17 @@
   }
   /* End of code by - Ashlekh on 08-02-2024
   Reason - To decrease width of age input box */
+  /* Addition by Om Shrivastava on 17-02-24
+  Reason : Need to apply the properties for set the donation description part  */
+  .descriptionContainer{
+    width: 100%;
+    font-size: 12px;
+    font-weight: 500;
+    color: red;
+    padding-left: 1%;
+    padding-top: 1%;
+   padding: 1% 1% 2% 1%;
+  }
   @media screen and (max-width: 720px) {
     .formContainer {
       width: 100%;

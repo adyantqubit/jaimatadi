@@ -259,7 +259,13 @@ const Header = () => {
             <div>
               <img style={{ width: "6.5vw" }} src="donation.png" alt="" />
             </div>
-            <Link to="/donation" className={`${style.link} `}>
+            <Link 
+            // Addition by Om Shrivastava on 17-02-24
+            // Reason : Need to close the drawer when user navigate the donation form
+            onClick={closeDrawer}
+             // End of addition by Om Shrivastava on 17-02-24
+            // Reason : Need to close the drawer when user navigate the donation form
+            to="/donation" className={`${style.link} `}>
               {Constants.DONATION_TEXT}
             </Link>
           </li>

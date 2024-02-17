@@ -73,6 +73,14 @@ const GodsPhotoContainer = (props) => {
         // showDots={true}
         autoplay={true}
       > */}
+      {/* Addition by Om Shrivastava on 11-02-24
+            Reason : Need to add the label for khallari darsan */}
+      <div className={`${godsPhotoContainerStyle.khallariHeading}`}
+        // style={{fontWeight:'bold',paddingBottom:'7%',paddingTop:'2%',paddingRight:'15%'}}
+      > खल्लारी दर्शन
+      </div>
+      {/* End of addition by Om Shrivastava on 11-02-24
+            Reason : Need to add the label for khallari darsan */}
 
       <Carousel responsive={responsive}>
         {/* {godDetails?.map((god, index) => ( */}
@@ -82,12 +90,6 @@ const GodsPhotoContainer = (props) => {
             key={index}
             className={`${godsPhotoContainerStyle.godsPhotoSubContainer}`}
           >
-            {/* Addition by Om Shrivastava on 11-02-24
-            Reason : Need to add the label for khallari darsan */}
-           <span className={`${godsPhotoContainerStyle.khallariHeading}`}
-            // style={{fontWeight:'bold',paddingBottom:'7%',paddingTop:'2%',paddingRight:'15%'}}
-            > खल्लारी दर्शन
-            </span>
             {/* End of Addition by Om Shrivastava on 11-02-24
             Reason : Need to add the label for khallari darsan   */}
             <Link to={`/about_god`} state={god.id}>

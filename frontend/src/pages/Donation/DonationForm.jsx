@@ -44,12 +44,12 @@ const JyotForm = (props) => {
 
   const formik = useFormik({
     initialValues: {
-      name: document.getElementById("userName")?.value,
+      name: document.getElementById("usrName")?.value,
       donation_type: selectedDonationType,
       gender: genderSelect,
-      address: document.getElementById("userAddress")?.value,
+      address: document.getElementById("usrAddress")?.value,
       comment: document.getElementById("userComment")?.value,
-      contact_number: document.getElementById("userContact")?.value,
+      contact_number: document.getElementById("usrContact")?.value,
       amount: document.getElementById("userAmount")?.value,
       email: document.getElementById("userEmail")?.value,
     },
@@ -79,6 +79,14 @@ const JyotForm = (props) => {
         .max(9999999999, "कृपया 10 अंको का मोबाइल नंबर दर्ज करें"),
 
       amount: yup.string().required("कृपया राशि दर्ज करें"),
+      // Addiiton by Om Shrivastava on 17-02-24
+      // Reason : Need to add the validation for email 
+      email: yup
+        .string()
+        .trim()
+        .email("कृपया सही फार्मेट में ईमेल दर्ज करें")
+        // End of addition by Om Shrivastava on 17-02-24
+      // Reason : Need to add the validation for email 
     }),
   });
 
@@ -92,7 +100,6 @@ const JyotForm = (props) => {
       contact_number: values.contact_number,
       amount: values.amount,
       comment: values.comment,
-      email: values.email,
     };
 
     const response = await postDonationRequestApi(requestData);
@@ -125,7 +132,7 @@ const JyotForm = (props) => {
             <input
               type="text"
               name="name"
-              id="userName"
+              id="usrName"
               {...formik.getFieldProps("name")}
               maxLength={50}
               className={donationFormStyle.inputBox}
@@ -231,7 +238,7 @@ const JyotForm = (props) => {
             <textarea
               type="text"
               name="address"
-              id="userAddress"
+              id="usrAddress"
               {...formik.getFieldProps("address")}
               className={`${donationFormStyle.inputBox} ${donationFormStyle.textArea}`}
             />
@@ -249,7 +256,7 @@ const JyotForm = (props) => {
           <div className={donationFormStyle.inputWithError}>
             <input
               name="contact_number"
-              id="userContact"
+              id="usrContact"
               pattern="[1-9]{1}[0-9]{9}"
               {...formik.getFieldProps("contact_number")}
               className={donationFormStyle.inputBox}
@@ -279,6 +286,15 @@ const JyotForm = (props) => {
               maxLength={50}
               className={donationFormStyle.inputBox}
             />
+            {/* Addition by Om Shrivastava on 17-02-24 
+            Reason : Need to show the validation for the email field  */}
+            {formik.touched.email && formik.errors.email ? (
+              <span className={`${donationFormStyle.validationMsgContainer}`}>
+                {formik.errors.email}
+              </span>
+            ) : null}
+            {/* End of addition by Om Shrivastava on 17-02-24 
+            Reason : Need to show the validation for the email field  */}
           </div>
         </div>
 
@@ -345,16 +361,18 @@ const JyotForm = (props) => {
         </div>
 
         <div
-          className={donationFormStyle.label}
-          style={{
-            width: "100%",
-            fontSize: "12px",
-            fontWeight: "500",
-            color: "red",
-            paddingLeft: "1%",
-            display: "flex",
-            paddingTop: "1%",
-          }}
+        // Modification and addition by Om Shrivastava on 17-02-24
+        // Reason : Need to change the classname for the donation description section 
+          // className={donationFormStyle.label}
+          className={donationFormStyle.descriptionContainer}
+          // style={{
+          //   width: "100%",
+          //   fontSize: "12px",
+          //   fontWeight: "500",
+          //   color: "red",
+          //   paddingLeft: "1%",
+          //   paddingTop: "1%",
+          // }}
         >
           {parse(
             props.donationDescription != null &&
