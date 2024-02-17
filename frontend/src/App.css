@@ -289,3 +289,13 @@ Reason : Need to fix the whatsapp icon  */
 }
 /* End of Addition by om Shrivastava on 08-02-24
 Reason : Need to fix the whatsapp icon  */
+
+/* Added by - Ashlekh on 16-02-2024
+Reason - Need to fix drawer in responsive */
+@media screen and (max-width: 394px) {
+  .ant-drawer-content-wrapper {
+    height: 58vh;
+  }
+}
+/* End of code - Ashlekh on 16-02-2024
+Reason - Need to fix drawer in responsive */

@@ -31,7 +31,7 @@ const JyotReceipt = () => {
 
   // Added by - Ashlekh on 14-02-2024
   // Reason - To have context
-  var {globalCurrentRoute, setGlobalCurrentRoute} = useContext(GlobalContext);
+  var { globalCurrentRoute, setGlobalCurrentRoute } = useContext(GlobalContext);
   // End of code - Ashlekh on 14-02-2024
   // Reason - To have context
 
@@ -63,7 +63,7 @@ const JyotReceipt = () => {
     // End of code - Ashlekh on 14-02-2024
     // Reason - To store current Route
   }, [jyotId]);
-  
+
   const getJyotReceipt = async () => {
     const response = await getJyotReceiptApi(jyotId);
     if (response?.jyot_receipt) {
@@ -343,7 +343,7 @@ const JyotReceipt = () => {
       <div className={`${jyotReceiptStyle.coloredBackground}`}>
         <div className={`${jyotReceiptStyle.pageContainer}`}>
           {" "}
-          <div ref={targetRef} >
+          <div ref={targetRef}>
             <div ref={(el) => (componentRef = el)}>
               <div className={`${jyotReceiptStyle.title}`}>
                 {Constants.receiptTitleText}
@@ -397,12 +397,20 @@ const JyotReceipt = () => {
                     {/* Addition by Om Shrivastava on 15-02-24
                     Reason : Need to set the contact data when its null  */}
                     {/* {contactUsDetails!=undefined||contactUsDetails!=null|| contactUsDetails.length>0?  */}
-                    <div className={`${jyotReceiptStyle.receiptContact}`}>
-                      Contact : {contactUsDetails.contact_number1}
-                      {contactUsDetails.contact_number2 !== null ? (
-                        <>-{contactUsDetails.contact_number2}</>
-                      ) : null}
-                    </div>
+
+                    {contactUsDetails.contact_number1 != null ||
+                    contactUsDetails.contact_number1 != undefined ? (
+                      <div className={`${jyotReceiptStyle.receiptContact}`}>
+                        <>
+                          {Constants.contactUsTitleText}{" "}
+                          {contactUsDetails.contact_number1}
+                        </>
+
+                        {contactUsDetails.contact_number2 !== null ? (
+                          <>-{contactUsDetails.contact_number2}</>
+                        ) : null}
+                      </div>
+                    ) : null}
                     {/* // :null} */}
                     {/* End of addition by Om Shrivastava on 15-02-24
                     Reason : Need to set the contact data when its null */}
@@ -718,7 +726,7 @@ const JyotReceipt = () => {
                   </div>
                 </div>
 
-                <div className={`${jyotReceiptStyle.receiptThirdRowContainer}`}>
+                <div className={`${jyotReceiptStyle.receiptThirdRowContainer}`} style={{paddingBottom:'1.5%'}}>
                   <div
                     className={`${jyotReceiptStyle.receiptSignatureFirstColumnData}`}
                   >

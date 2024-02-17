@@ -257,7 +257,7 @@ const Header = () => {
             Reason : Need to add the donation  */}
           <li className={style.li}>
             <div>
-              <img style={{ width: "5vw" }} src="contact.png" alt="" />
+              <img style={{ width: "6.5vw" }} src="donation.png" alt="" />
             </div>
             <Link to="/donation" className={`${style.link} `}>
               {Constants.DONATION_TEXT}

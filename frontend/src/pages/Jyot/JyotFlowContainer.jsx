@@ -6,26 +6,25 @@
 import jyotFlowContainerStyle from "./JyotFlowContainer.module.css";
 
 const JyotFlowContainer = () => {
+  const date = new Date();
 
-const date = new Date();
+  let day = date.getDate();
+  let month = date.getMonth() + 1;
+  let year = date.getFullYear();
 
-let day = date.getDate();
-let month = date.getMonth() + 1;
-let year = date.getFullYear();
-
-let currentDate = `${day}-${month}-${year}`;
+  let currentDate = `${day}-${month}-${year}`;
 
   return (
-    <div className={`${jyotFlowContainerStyle.contactUsDetailsContainer}`} 
-    // style={{border:'1px solid red'}}
+    <div
+      className={`${jyotFlowContainerStyle.contactUsDetailsContainer}`}
+      // style={{border:'1px solid red'}}
     >
       <div className={`${jyotFlowContainerStyle.imageContainer}`}>
         <img
           className={`${jyotFlowContainerStyle.image}`}
-
           // src={jyotFlowImg}
           // Modification and addition by Om Shrivastava on 02-02-24
-          // Reason : Need to to change the image 
+          // Reason : Need to to change the image
           // src="formpath.jpg"
           src="formpath.png"
           // End of Modification and addition by Om Shrivastava on 02-02-24
@@ -35,20 +34,26 @@ let currentDate = `${day}-${month}-${year}`;
         />
       </div>
 
-      <div className={`${jyotFlowContainerStyle.parentCollapse}`} >
-        <div style={{display:'flex'}}>
-        {/* <Collapsible
+      <div className={`${jyotFlowContainerStyle.parentCollapse}`}>
+        <div style={{ display: "flex" }}>
+          {/* <Collapsible
           className={`${jyotFlowContainerStyle.collapseContent}`}
           trigger="पूजा फॉर्म "
         > */}
           <img
-          className={`${jyotFlowContainerStyle.image}`}
-          // src={jyotFlowImg}
-          src="form_path_mobile_view.png"
-          alt=""
-        />
-        {/* </Collapsible> */}
-        {/* <div style={{fontWeight:'bold',fontSize:'13px'}}>
+            className={`${jyotFlowContainerStyle.image}`}
+            // src={jyotFlowImg}
+            // Modification and addition by Om Shrivastava on 16-02-24
+            // Reason : Need to add the image, where adding is also show
+            // src="form_path_mobile_view.png"
+            src="form_path_mobile_view.jpg"
+            // End of Modification and addition by Om Shrivastava on 16-02-24
+            // Reason : Need to add the image, where adding is also show
+
+            alt=""
+          />
+          {/* </Collapsible> */}
+          {/* <div style={{fontWeight:'bold',fontSize:'13px'}}>
             {currentDate}
         </div> */}
         </div>

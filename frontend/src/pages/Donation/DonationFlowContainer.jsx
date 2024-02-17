@@ -27,7 +27,13 @@ let currentDate = `${day}-${month}-${year}`;
           // Modification and addition by Om Shrivastava on 02-02-24
           // Reason : Need to to change the image 
           // src="formpath.jpg"
-          src="formpath.png"
+          // Modification and addition by Om Shrivastava on 16-02-24 
+          // Reason : Need to change the donation form path
+          // src="formpath.png"
+          src="donation_form_path.png"
+          // End of modification and addition by Om Shrivastava on 16-02-24 
+          // Reason : Need to change the donation form path
+
           // End of Modification and addition by Om Shrivastava on 02-02-24
           // Reason : Need to to change the image
 
@@ -44,7 +50,13 @@ let currentDate = `${day}-${month}-${year}`;
           <img
           className={`${donationFlowConatainer.image}`}
           // src={jyotFlowImg}
-          src="form_path_mobile_view.png"
+           // Modification and addition by Om Shrivastava on 16-02-24 
+          // Reason : Need to change the donation form path
+          // src="form_path_mobile_view.png"
+          src="donation_form_path_mobile_view.jpg"
+         // End of modification and addition by Om Shrivastava on 16-02-24 
+          // Reason : Need to change the donation form path
+
           alt=""
         />
         {/* </Collapsible> */}
