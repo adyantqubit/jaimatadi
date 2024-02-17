@@ -77,7 +77,7 @@ const GodsPhotoContainer = (props) => {
             Reason : Need to add the label for khallari darsan */}
       <div className={`${godsPhotoContainerStyle.khallariHeading}`}
         // style={{fontWeight:'bold',paddingBottom:'7%',paddingTop:'2%',paddingRight:'15%'}}
-      > खल्लारी दर्शन
+      > {Constants.KHALLARI_DARSHAN_TEXT} :-
       </div>
       {/* End of addition by Om Shrivastava on 11-02-24
             Reason : Need to add the label for khallari darsan */}

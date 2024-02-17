@@ -555,7 +555,13 @@ class TempleTrustee(models.Model):
 # Added by - Om Shrivastava on 12-02-24
 # Reason - To have model for storing Donation type and donation request
 class DonationType(models.Model):
-    donation_type = models.CharField(max_length=255)
+    # Modification and addition by Om Shrivastava on 17-02-24
+    # Reason : Need to decrease the max field 
+    # donation_type = models.CharField(max_length=255)
+    donation_type = models.CharField(max_length=100)
+    # End of modification and addition by Om Shrivastava on 17-02-24
+    # Reason : Need to decrease the max field
+
 
     def __str__(self) -> str:
         return self.donation_type
