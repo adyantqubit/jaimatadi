@@ -118,6 +118,7 @@
   .validationMsgContainer{
     font-size: var(--page-validation-font-size);
     color: red;
+    font-weight: 400;
   }
   /* Added by - Ashlekh on 08-02-2024
   Reason - To decrease width of age input box */
@@ -138,6 +139,13 @@
     padding-left: 1%;
     padding-top: 1%;
    padding: 1% 1% 2% 1%;
+  }
+  .manageWidthForRadioAndDropdown{
+    width: 80%;
+  }
+   .select {
+    padding: 5px 10px;
+    outline: none;
   }
   @media screen and (max-width: 720px) {
     .formContainer {
@@ -222,6 +230,14 @@
       * End of code addition by - Ashlekh on 08-02-2024
       * Reason - To handle age input field in mobile view
       */
+      .manageWidthForRadioAndDropdown{
+        width: 100%;
+      }
+      .select {
+        padding: 5px 10px;
+        outline: none;
+        width: 100%;
+      }
   }
   @media screen and (max-width: 360px) {
     .inputWithError {

@@ -53,7 +53,7 @@ let currentDate = `${day}-${month}-${year}`;
            // Modification and addition by Om Shrivastava on 16-02-24 
           // Reason : Need to change the donation form path
           // src="form_path_mobile_view.png"
-          src="donation_form_path_mobile_view.jpg"
+          src="donation_form_path_mobile_view.png"
          // End of modification and addition by Om Shrivastava on 16-02-24 
           // Reason : Need to change the donation form path
 
