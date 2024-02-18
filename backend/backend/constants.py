@@ -19,7 +19,7 @@ constants = {
     # Reason : Store the message related to post for the email subscription
     # Added by - Ashlekh on 05-02-2024
     # Reason - To store message if jyot receipt not found
-    "JYOT_RECEIPT_HISTORY_NOT_FOUND": "इस मोबाइल नंबर पे रसीद उपलब्ध नहीं है।",
+    "JYOT_RECEIPT_HISTORY_NOT_FOUND": "इस मोबाइल नंबर पर रसीद उपलब्ध नहीं है।",
     # End of code addition by - Ashlekh on 05-02-2024
     # Reason - To store message if jyot receipt not found
     # Addition by Om Shrivastava on 12-02-24 
