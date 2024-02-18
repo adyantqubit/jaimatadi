@@ -544,7 +544,7 @@ class PaymentDetails(models.Model):
 # Added by - Ashlekh on 11-02-2024
 # Reason - To have model for storing 
 class TempleTrustee(models.Model):
-    name = models.CharField(max_length=30, null=True)
+    name = models.CharField(max_length=25, null=True)
     designation = models.CharField(max_length=50, blank=True, null=True)
     image = models.ImageField(upload_to="Images/TempleTrustee/", blank=True, null=True)
     description = RichTextField(blank=True,null=True)

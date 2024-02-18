@@ -743,7 +743,12 @@ def description(self):
 
 @admin.register(TempleTrustee)
 class TempleTrusteeAdmin(admin.ModelAdmin):
-    list_display = ("action", description)
+    # Code changed by - Ashlekh on 17-02-2024
+    # Reason - To display name & designation
+    # list_display = ("action", description)
+    list_display = ("action", "name", "designation")
+    # End of code - Ashlekh on 17-02-2024
+    # Reason - To display name & designation
     # list_display = ("id","action",)
     list_display_links = ("action",)
 

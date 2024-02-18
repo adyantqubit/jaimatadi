@@ -63,19 +63,24 @@ const Header = () => {
 
           <div className={`${style.navigationSubContainer1}`}>
             <Link to="/" className={`${style.navigation} `}>
-              होम
+              {/* होम */}
+              {Constants.homePageTitle}
             </Link>
             <Link to="/jyot" className={`${style.navigation} `}>
-              ज्योत
+              {/* ज्योत */}
+              {Constants.JYOT_TITLE_TEXT}
             </Link>
             <Link to="/gallery" className={`${style.navigation} `}>
-              गैलरी
+              {/* गैलरी */}
+              {Constants.galleryTitleText}
             </Link>
             <Link to="/about_us" className={`${style.navigation} `}>
-              {Constants.aboutUsTitleText}
+            {Constants.aboutUsTitleText}
+
             </Link>
             <Link to="/contact_us" className={`${style.navigation} `}>
-              संपर्क करें
+              {/* संपर्क करें */}
+              {Constants.contactUsTitleText}
             </Link>
             {/* Addition by Om Shrivastava on 14-02-24
             Reason : Need to add the donation  */}
@@ -99,7 +104,8 @@ const Header = () => {
               वॉलंटियर
             </Link> */}
             <Link to="/temple_trustee" className={`${style.navigation} `}>
-              ट्रस्टी
+              {/* ट्रस्टी */}
+              {Constants.templeTrusteeTitle}
             </Link>
             {/* End of code - Ashlekh on 12-02-2024
             Reason - To remove volunteer and add temple trustee */}
@@ -188,7 +194,8 @@ const Header = () => {
             {/* End of /* Addition by Om Shrivastav on 09-02-24
             Reason : Need to set the image  */}
             <Link onClick={closeDrawer} to="/" className={style.link}>
-              होम
+              {/* होम */}
+              {Constants.homePageTitle}
             </Link>
           </li>
           <hr className={`${style.horizontalLine}`} />
@@ -201,7 +208,8 @@ const Header = () => {
             {/* End of /* Addition by Om Shrivastav on 09-02-24
             Reason : Need to set the image  */}
             <Link onClick={closeDrawer} to="/jyot" className={style.link}>
-              ज्योत
+              {/* ज्योत */}
+              {Constants.JYOT_TITLE_TEXT}
             </Link>
           </li>
           <hr className={`${style.horizontalLine}`} />
@@ -223,7 +231,8 @@ const Header = () => {
             {/* End of /* Addition by Om Shrivastav on 09-02-24
             Reason : Need to set the image  */}
             <Link onClick={closeDrawer} to="/gallery" className={style.link}>
-              गैलरी
+              {/* गैलरी */}
+              {Constants.galleryTitleText}
             </Link>
           </li>
           <hr className={`${style.horizontalLine}`} />
@@ -249,7 +258,8 @@ const Header = () => {
             {/* End of /* Addition by Om Shrivastav on 09-02-24
             Reason : Need to set the image  */}
             <Link onClick={closeDrawer} to="/contact_us" className={style.link}>
-              संपर्क करें
+              {/* संपर्क करें */}
+              {Constants.contactUsTitleText}
             </Link>
           </li>
           <hr className={`${style.horizontalLine}`} />
@@ -291,7 +301,8 @@ const Header = () => {
               to="/temple_trustee"
               className={style.link}
             >
-              ट्रस्टी
+              {/* ट्रस्टी */}
+              {Constants.templeTrusteeTitle}
             </Link>
             {/* End of comment - Ashlekh on 12-02-2024
             Reason - To remove volunteer and temple trustee */}

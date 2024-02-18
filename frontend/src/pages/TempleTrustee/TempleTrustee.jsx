@@ -19,6 +19,11 @@ const TempleTrustee = () => {
   const location = useLocation();
   // End of code - Ashlekh on 14-02-2024
   // Reason - To have context
+  // Added by - Ashlekh on 17-02-2024
+  // Reason - For applying loader
+  const [isLoading, setIsLoading] = useState(true);
+  // End of code - Ashlekh on 17-02-2024
+  // Reason - For applying loader
   useEffect(() => {
     window.scrollTo(0, 0);
     getTempleTrusteeDetails();
@@ -30,10 +35,16 @@ const TempleTrustee = () => {
     // Reason - For storing currentRoute
   }, []);
 
-
   const getTempleTrusteeDetails = async () => {
     const response = await getTempleTrusteeDetailsApi();
-    setTempleTrusteeDetails(response?.temple_trustees);
+    if (response != null) {
+      setTempleTrusteeDetails(response?.temple_trustees);
+    }
+    // Added by - Ashlekh on 17-02-2024
+    // Reason - If response comes from api then loader will not appear
+    setIsLoading(false);
+    // End of code - Ashlekh on 17-02-2024
+    // Reason - If response comes from api then loader will not appear
   };
   // console.log("templeTrusteeDetailssss", templeTrusteeDetails);
 
@@ -45,121 +56,130 @@ const TempleTrustee = () => {
           <div className={`${templeTrusteeStyle.title}`}>
             {Constants.templeTrusteeTitle}
           </div>
-          <div>
-            {templeTrusteeDetails !== null &&
-            templeTrusteeDetails?.length > 0 ? (
-              templeTrusteeDetails?.map((templeTrustee, index) => (
-                <div key={index}>
-                  {window.innerWidth > 720 ? (<div>{index % 2 == 0 ? (
-                    <div className={`${templeTrusteeStyle.mainContainer}`}>
-                      <div className={`${templeTrusteeStyle.imageContainer}`}>
+          {/* Added by - Ashlekh on 17-02-2024
+          Reason - For adding loader */}
+          {isLoading ? (
+            <div
+              className={`${templeTrusteeStyle.content}`}
+              style={{
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+              }}
+            >
+              <img src="adyant_loader.gif" />
+            </div>
+          ) : (
+            // End of code - Ashlekh on 17-02-2024
+            // Reason - For adding loader
+            <div>
+              {templeTrusteeDetails !== null &&
+              templeTrusteeDetails?.length > 0 ? (
+                templeTrusteeDetails?.map((templeTrustee, index) => (
+                  <div key={index}>
+                    {console.log("templeTrustee", templeTrustee)}
+                    {window.innerWidth > 720 ? (
+                      <div className={`${templeTrusteeStyle.mainContainer}`}>
                         <div
-                          className={`${templeTrusteeStyle.imageSubContainer}`}
+                          className={`${templeTrusteeStyle.imageContainer}`}
+                          style={{ order: index % 2 === 0 ? 0 : 1 }}
                         >
-                          <img
-                            className={`${templeTrusteeStyle.image}`}
-                            src={config.baseURL + templeTrustee.image}
-                            alt=""
-                          />
-                          <div className={`${templeTrusteeStyle.templeTrusteeNameAndDesignation}`}>
-                            {templeTrustee?.name}
-                          </div>
-                          <div className={`${templeTrusteeStyle.templeTrusteeNameAndDesignation}`}>
-                            {templeTrustee?.designation}
+                          <div
+                            className={`${templeTrusteeStyle.imageSubContainer}`}
+                          >
+                            <img
+                              className={`${templeTrusteeStyle.image}`}
+                              src={
+                                templeTrustee.image != null &&
+                                templeTrustee.image.trim() != "" &&
+                                templeTrustee?.image?.length > 1
+                                  ? `${config.baseURL}${templeTrustee.image}`
+                                  : `${`default_mandir_member.jpg`}`
+                              }
+                              alt=""
+                            />
+                            <div
+                              className={`${templeTrusteeStyle.templeTrusteeNameAndDesignation} ${templeTrusteeStyle.templeTrusteeName}`}
+                            >
+                              {templeTrustee?.name}
+                            </div>
+                            <div
+                              className={`${templeTrusteeStyle.templeTrusteeNameAndDesignation} ${templeTrusteeStyle.templeTrusteeDesignation}`}
+                            >
+                              {templeTrustee?.designation}
+                            </div>
                           </div>
                         </div>
-                      </div>
-                      <div
-                        className={`${templeTrusteeStyle.descriptionContainer}`}
-                      >
                         <div
-                          className={`${templeTrusteeStyle.descriptionSubContainer}`}
+                          className={`${templeTrusteeStyle.descriptionContainer}`}
+                          style={{ order: index % 2 === 0 ? 1 : 0 }}
                         >
-                          {parse(
-                            templeTrustee?.description != null &&
-                              templeTrustee?.description?.length > 0
-                              ? templeTrustee.description
-                              : ""
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className={`${templeTrusteeStyle.mainContainer}`}>
-                      <div
-                        className={`${templeTrusteeStyle.descriptionContainer}`}
-                      >
-                        <div
-                          className={`${templeTrusteeStyle.descriptionSubContainer}`}
-                        >
-                          {parse(
-                            templeTrustee?.description != null &&
-                              templeTrustee?.description?.length > 0
-                              ? templeTrustee.description
-                              : ""
-                          )}
-                        </div>
-                      </div>
-                      <div className={`${templeTrusteeStyle.imageContainer}`}>
-                        <div
-                          className={`${templeTrusteeStyle.imageSubContainer}`}
-                        >
-                          <img
-                            className={`${templeTrusteeStyle.image}`}
-                            src={config.baseURL + templeTrustee.image}
-                            alt=""
-                          />
-                          <div className={`${templeTrusteeStyle.templeTrusteeNameAndDesignation}`}>
-                            {templeTrustee?.name}
-                          </div>
-                          <div className={`${templeTrusteeStyle.templeTrusteeNameAndDesignation}`}>
-                            {templeTrustee?.designation}
+                          <div
+                            className={`${templeTrusteeStyle.descriptionSubContainer}`}
+                          >
+                            {parse(
+                              templeTrustee?.description != null &&
+                                templeTrustee?.description?.length > 0
+                                ? templeTrustee.description
+                                : ""
+                            )}
                           </div>
                         </div>
                       </div>
-                    </div>
-                  )}</div>) : (<div className={`${templeTrusteeStyle.mainContainer}`}>
-                  <div className={`${templeTrusteeStyle.imageContainer}`}>
-                    <div
-                      className={`${templeTrusteeStyle.imageSubContainer}`}
-                    >
-                      <img
-                        className={`${templeTrusteeStyle.image}`}
-                        src={config.baseURL + templeTrustee.image}
-                        alt=""
-                      />
-                      <div className={`${templeTrusteeStyle.templeTrusteeNameAndDesignation}`}>
-                        {templeTrustee?.name}
+                    ) : (
+                      <div className={`${templeTrusteeStyle.mainContainer}`}>
+                        <div className={`${templeTrusteeStyle.imageContainer}`}>
+                          <div
+                            className={`${templeTrusteeStyle.imageSubContainer}`}
+                          >
+                            <img
+                              className={`${templeTrusteeStyle.image}`}
+                              src={
+                                templeTrustee.image != null &&
+                                templeTrustee.image.trim() != "" &&
+                                templeTrustee?.image?.length > 1
+                                  ? `${config.baseURL}${templeTrustee.image}`
+                                  : `${`default_mandir_member.jpg`}`
+                              }
+                              alt=""
+                            />
+                            <div
+                              className={`${templeTrusteeStyle.templeTrusteeNameAndDesignation} ${templeTrusteeStyle.templeTrusteeName}`}
+                            >
+                              {templeTrustee?.name}
+                            </div>
+                            <div
+                              className={`${templeTrusteeStyle.templeTrusteeNameAndDesignation} ${templeTrusteeStyle.templeTrusteeDesignation}`}
+                            >
+                              {templeTrustee?.designation}
+                            </div>
+                          </div>
+                        </div>
+                        <div
+                          className={`${templeTrusteeStyle.descriptionContainer}`}
+                        >
+                          <div
+                            className={`${templeTrusteeStyle.descriptionSubContainer}`}
+                          >
+                            {parse(
+                              templeTrustee?.description != null &&
+                                templeTrustee?.description?.length > 0
+                                ? templeTrustee.description
+                                : ""
+                            )}
+                          </div>
+                        </div>
                       </div>
-                      <div className={`${templeTrusteeStyle.templeTrusteeNameAndDesignation}`}>
-                        {templeTrustee?.designation}
-                      </div>
-                    </div>
+                    )}
                   </div>
-                  <div
-                    className={`${templeTrusteeStyle.descriptionContainer}`}
-                  >
-                    <div
-                      className={`${templeTrusteeStyle.descriptionSubContainer}`}
-                    >
-                      {parse(
-                        templeTrustee?.description != null &&
-                          templeTrustee?.description?.length > 0
-                          ? templeTrustee.description
-                          : ""
-                      )}
-                    </div>
-                  </div>
-                </div>)}
-                  
+                ))
+              ) : (
+                <div className={`${templeTrusteeStyle.noContentFoundText}`}>
+                  {/* {Constants.dataNotFoundText} */}
                 </div>
-              ))
-            ) : (
-              <div className={`${templeTrusteeStyle.noContentFoundText}`}>
-                {Constants.dataNotFoundText}
-              </div>
-            )}
-          </div>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </div>

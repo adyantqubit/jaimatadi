@@ -140,8 +140,13 @@ const Constants = {
   // Reason - Need to add title of Donation
   // Addition by Om Shrivastava on 17-02-24
   // Reason : Need to add the khalari darsan text in hindi 
-  KHALLARI_DARSHAN_TEXT : "खल्लारी दर्शन"
+  KHALLARI_DARSHAN_TEXT : "खल्लारी दर्शन",
   // End of addition by Om Shrivastava on 17-02-24
   // Reason : Need to add the khalari darsan text in hindi 
+  // Added by - Ashlekh on 18-02-2024
+  // Reason - To have home page text
+  homePageTitle: "होम",
+  // End of code - Ashlekh on 18-02-2024
+  // Reason - To have home page text
 };
 export default Constants;
