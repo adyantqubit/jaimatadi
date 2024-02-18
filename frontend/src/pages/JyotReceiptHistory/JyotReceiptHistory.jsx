@@ -154,7 +154,8 @@ Reason : NEed to set the validation message */}
             <div className={jyotReceiptHistory.inputHolder}>
               <label className={jyotReceiptHistory.label}>
                 <span style={{ color: "red" }}>*</span>
-                {" मोबाइल नंबर : "}
+                {/* {" मोबाइल नंबर : "} */}
+                {" "+Constants.receiptMobileNumber+" : "}
               </label>
               <div className={jyotReceiptHistory.inputWithError}>
                 <input
@@ -193,7 +194,8 @@ Reason : Need to set the validation message */}
                 <span></span>
               </label>
               <button className={`${jyotReceiptHistory.button}`} type="submit">
-                {"सबमिट"}
+                {/* {"सबमिट"} */}
+                {Constants.submitTextReceiptHistory}
               </button>
             </div>
           </form>
@@ -247,7 +249,8 @@ Reason : Need to set the validation message */}
                         fontSize: "18px",
                       }}
                     >
-                      रसीद देखें
+                      {/* रसीद देखें */}
+                      {Constants.viewTextReceiptHistory}
                     </th>
                     <th
                       style={{
@@ -258,7 +261,8 @@ Reason : Need to set the validation message */}
                         fontSize: "18px",
                       }}
                     >
-                      रसीद नंबर
+                      {/* रसीद नंबर */}
+                      {Constants.receiptNumberTextReceiptHistory}
                     </th>
                     <th
                       style={{
@@ -269,7 +273,8 @@ Reason : Need to set the validation message */}
                         fontSize: "18px",
                       }}
                     >
-                      नाम
+                      {/* नाम */}
+                      {Constants.nameTextReceiptHistory}
                     </th>
 
                     <th
@@ -281,7 +286,8 @@ Reason : Need to set the validation message */}
                         fontSize: "18px",
                       }}
                     >
-                      पेमेंट स्टेटस
+                      {/* पेमेंट स्टेटस */}
+                      {Constants.paymentStatusTextReceiptHistory}
                     </th>
 
                     <th
@@ -317,7 +323,8 @@ Reason : Need to set the validation message */}
                           state={item}
                           className={`${jyotReceiptHistory.tableButton}`}
                         >
-                          रसीद देखें
+                          {/* रसीद देखें */}
+                          {Constants.viewTextReceiptHistory}
                         </Link>
                       </td>
                       <td

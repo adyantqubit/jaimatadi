@@ -85,7 +85,7 @@ const TempleTrustee = () => {
                           style={{ order: index % 2 === 0 ? 0 : 1 }}
                         >
                           <div
-                            className={`${templeTrusteeStyle.imageSubContainer}`}
+                            className={`${templeTrusteeStyle.imageSubContainer} ${index % 2 === 0 ? templeTrusteeStyle.even : templeTrusteeStyle.odd}`}
                           >
                             <img
                               className={`${templeTrusteeStyle.image}`}
@@ -130,7 +130,7 @@ const TempleTrustee = () => {
                       <div className={`${templeTrusteeStyle.mainContainer}`}>
                         <div className={`${templeTrusteeStyle.imageContainer}`}>
                           <div
-                            className={`${templeTrusteeStyle.imageSubContainer}`}
+                            className={`${templeTrusteeStyle.imageSubContainer} ${index % 2 === 0 ? templeTrusteeStyle.even : templeTrusteeStyle.odd}`}
                           >
                             <img
                               className={`${templeTrusteeStyle.image}`}

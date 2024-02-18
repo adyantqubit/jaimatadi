@@ -146,6 +146,11 @@ const Constants = {
   // Added by - Ashlekh on 18-02-2024
   // Reason - To have home page text
   homePageTitle: "होम",
+  submitTextReceiptHistory: "सबमिट",
+  viewTextReceiptHistory: "रसीद देखें",
+  receiptNumberTextReceiptHistory: "रसीद नंबर",
+  nameTextReceiptHistory: "नाम",
+  paymentStatusTextReceiptHistory: "पेमेंट स्टेटस",
   // End of code - Ashlekh on 18-02-2024
   // Reason - To have home page text
 };
