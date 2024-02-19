@@ -119,6 +119,13 @@ Reason : NEed to set the validation message */}
   }
 
   function viewJyotReceipt() {}
+  // Added by - Ashlekh on 19-02-2024
+  // Reason - To clear validation message when user enters registered no
+  function handleChange(e){
+    setValidationMsg("");
+  }
+  // End of code - Ashlekh on 19-02-2024
+  // Reason - To clear validation message when user enters registered no
   return (
     /**
      * Added by - Ashish Dewangan on 01-02-2024
@@ -150,7 +157,13 @@ Reason : NEed to set the validation message */}
       <div className={`${jyotReceiptHistory.submitButton}`}>
         <button >Submit</button>
       </div> */}
-          <form id="form" onSubmit={formik.handleSubmit} noValidate={true}>
+          <form id="form" onSubmit={formik.handleSubmit} noValidate={true} 
+          // Added by - Ashlekh on 19-02-2024
+          // Reason - To clear validation message when user enters registered no
+          onChange={(e) => handleChange(e)}
+          // End of code - Ashlekh on 19-02-2024
+          // Reason - To clear validation message when user enters registered no
+          >
             <div className={jyotReceiptHistory.inputHolder}>
               <label className={jyotReceiptHistory.label}>
                 <span style={{ color: "red" }}>*</span>
