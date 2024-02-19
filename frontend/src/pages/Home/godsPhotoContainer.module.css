@@ -79,7 +79,7 @@ Reason : Need to add the heading of khallari darsan */
 @media screen and (max-width: 720px) {
   .khallariHeading{
     font-weight: bold;
-    padding: 2% 8% 7% 0%;
+    padding: 2% 8% 0% 0%;
   }
 }
 /* End of addition by Om Shrivastava on 11-02-24

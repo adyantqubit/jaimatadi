@@ -73,10 +73,7 @@
     display: flex;
     flex-direction: column;
   }
-  .inputBox {
-    padding: 5px 10px;
-    outline: none;
-  }
+  
   .textArea {
     resize: none;
   }
@@ -143,10 +140,37 @@
   .manageWidthForRadioAndDropdown{
     width: 80%;
   }
-   .select {
+   .selectBox {
     padding: 5px 10px;
     outline: none;
+    width: 66%;
   }
+  .textArea{
+    padding: 5px 10px;
+    outline: none;
+    width: 90%;
+  }
+  .inputBox {
+    padding: 5px 10px;
+    outline: none;
+    width: 45%;
+  }
+  .amountInput{
+    padding: 5px 10px;
+    outline: none;
+    width: 22%;
+  }
+  .selectBox option:disabled {
+    color: red;
+}
+
+.selectBox option[selected] {
+  font-size: 56px;
+}
+
+select option:first-of-type {
+  display: none;
+}
   @media screen and (max-width: 720px) {
     .formContainer {
       width: 100%;
@@ -233,10 +257,19 @@
       .manageWidthForRadioAndDropdown{
         width: 100%;
       }
-      .select {
+      .selectBox {
         padding: 5px 10px;
         outline: none;
-        width: 100%;
+        width: 120%;
+      }
+      .textArea{
+        width: 97%;
+      }
+      .inputBox {
+        width: 97%;
+      }
+      .amountInput{
+        width: 42%;
       }
   }
   @media screen and (max-width: 360px) {

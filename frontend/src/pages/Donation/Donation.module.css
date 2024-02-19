@@ -20,8 +20,12 @@
   margin-right: var(--page-margin-right);
   margin-top: var(--page-margin-top);
   margin-bottom: var(--page-margin-bottom);
-  padding-top: var(--page-padding-top);
-  padding-bottom: var(--page-padding-bottom);
+  /* Commented by Om Shrivastava on 19-02-24
+  Reason : Need to comment this code, beacause when donation description data is not added, then scroller is show */
+  /* padding-top: var(--page-padding-top);
+  padding-bottom: var(--page-padding-bottom); */
+  /* End of commented by Om Shrivastava on 19-02-24
+  Reason : Need to comment this code, beacause when donation description data is not added, then scroller is show */
   min-height: var(--page-min-height);
 }
 

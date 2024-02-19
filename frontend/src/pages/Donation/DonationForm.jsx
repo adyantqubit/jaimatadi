@@ -387,9 +387,12 @@ import Constants from "../../constants/Constants";
 import {useState } from "react";
 import { useNavigate } from "react-router-dom";
 import parse from "html-react-parser";
+import { ToWords } from "to-words";
 
 const DonationForm = (props) => {
   const nav = useNavigate();
+
+  const [amountInHindi,setAmountInHindi] = useState("")
 
   const productOptions = props.donationTypeData.map((product, key) => (
     <option value={product.id} key={key.id}>
@@ -412,7 +415,7 @@ const DonationForm = (props) => {
     email: "",
     contact_number: "",
     comment: "",
-    amount: "",
+    amount: amountInHindi,
   };
 
   const validationSchema = Yup.object({
@@ -435,10 +438,10 @@ const DonationForm = (props) => {
     amount: Yup.string().required("कृपया राशि दर्ज करें"),
     // Addiiton by Om Shrivastava on 17-02-24
     // Reason : Need to add the validation for email
-    email: Yup.string().trim().email("कृपया सही फार्मेट में ईमेल दर्ज करें"),
+    email: Yup.string().trim().email("कृपया सही फार्मेट में ई-मेल दर्ज करें"),
     // End of addition by Om Shrivastava on 17-02-24
     // Reason : Need to add the validation for email
-    gender: Yup.string().required("कृपया लिंग चुने"),
+    // gender: Yup.string().required("कृपया लिंग चुने"),
   });
 
   async function submitJyotRequest(values) {
@@ -474,6 +477,46 @@ const DonationForm = (props) => {
     </span>
   );
 
+  var toWords = new ToWords({
+    localeCode: "hi-IN",
+    converterOptions: {
+      currency: true,
+      ignoreDecimal: false,
+      ignoreZeroCurrency: false,
+      doNotAddOnly: false,
+      currencyOptions: {
+        // can be used to override defaults for the selected locale
+        name: "Rupee",
+        plural: "रुपये ",
+        symbol: "₹",
+        fractionalUnit: {
+          name: "Paisa",
+          plural: "पैसे",
+          symbol: "",
+        },
+      },
+    },
+  });
+
+  var amountIynHindi = toWords?.convert(0
+    // selectedJyotOptionData?.amount != undefined
+    //   ? selectedJyotOptionData?.amount
+    //   : 0
+  );
+  // console.log(values.amount)
+
+  const handleFieldChange = (e) => {
+    const { value } = e.target;
+    console.log("Current amount value:", value);
+    setAmountInHindi(value)
+  };
+  var amountConvertInHindi = toWords?.convert(
+    amountInHindi != undefined && amountInHindi != ""
+      ? amountInHindi
+      : 0
+  );
+  console.log(amountInHindi,amountConvertInHindi)
+
   return (
     <div className={`${donationFormStyle.formContainer}`}>
       <Formik
@@ -483,6 +526,7 @@ const DonationForm = (props) => {
           await onSubmit(values);
           resetForm();
         }}
+        // enableReinitialize={true}
       >
         <Form>
           <div className={donationFormStyle.inputHolder}>
@@ -507,9 +551,9 @@ const DonationForm = (props) => {
                 <Field
                   name="donation_type"
                   as="select"
-                  className={donationFormStyle.select}
+                  className={donationFormStyle.selectBox}
                 >
-                  <option value={""}>कृपया दान के प्रकार चुने</option>
+                  <option  disabled value={""}>कृपया दान के प्रकार चुने</option>
                   {productOptions}
                 </Field>
               </div>
@@ -542,9 +586,10 @@ const DonationForm = (props) => {
             role="group"
             aria-labelledby="radio-group"
           >
-            <label className={donationFormStyle.label}>
+            <label className={donationFormStyle.label}
+              style={{ paddingLeft: "1px" }}
+            >
               {Constants.GENDER_TEXT}
-              <span style={{ color: "red" }}> * </span>
             </label>
             <div className={`${donationFormStyle.colon}`}> : </div>
             <div
@@ -567,9 +612,7 @@ const DonationForm = (props) => {
                     name="gender"
                     value={dataa.name}
                     className={donationFormStyle.inputBox}
-                  />
-
-                  {dataa.name}
+                  />&nbsp;{dataa.name}
                 </label>
               ))}
               <div
@@ -582,23 +625,7 @@ const DonationForm = (props) => {
             </div>
           </div>
 
-          <div className={donationFormStyle.inputHolder}>
-            <label
-              className={donationFormStyle.label}
-              style={{ paddingLeft: "1px" }}
-            >
-              {Constants.ADDRESS_TEXT}
-            </label>
-            <div className={`${donationFormStyle.colon}`}> : </div>
-            <div className={donationFormStyle.inputWithError}>
-              <Field
-                component="textarea"
-                id="textareaField"
-                name="address"
-                className={donationFormStyle.inputBox}
-              />
-            </div>
-          </div>
+         
 
           <div className={donationFormStyle.inputHolder}>
             <label className={donationFormStyle.label}>
@@ -634,6 +661,63 @@ const DonationForm = (props) => {
               <ErrorMessage name="email" render={renderError} />
             </div>
           </div>
+
+          <div className={donationFormStyle.inputHolder}>
+            <label className={donationFormStyle.label}>
+              {Constants.RUPEE_TEXT}
+              <span style={{ color: "red" }}> * </span>
+            </label>
+            <div className={`${donationFormStyle.colon}`}> : </div>
+            <div className={donationFormStyle.inputWithError}>
+              <Field
+                name="amount"
+                type="number"
+                className={donationFormStyle.amountInput}
+                // onChange={(e) => handleFieldChange(e)}
+              />
+              <ErrorMessage name="amount" render={renderError} />
+            </div>
+          </div>
+
+          {/* <div
+            className={`${donationFormStyle.inputHolder} ${donationFormStyle.inputHolderamountInWord}`}
+          >
+            <label
+              className={donationFormStyle.label}
+              style={{ paddingLeft: "3px" }}
+            >
+              {Constants.RUPEE_IN_WORD}
+            </label>
+            <div
+              className={`${donationFormStyle.colon}`}
+              style={{ paddingLeft: "2px" }}
+            >
+              :{" "}
+            </div>
+            <div className={donationFormStyle.inputWithError}>
+              ({amountConvertInHindi})
+            </div>
+          </div> */}
+
+          <div className={donationFormStyle.inputHolder}>
+            <label
+              className={donationFormStyle.label}
+              style={{ paddingLeft: "1px" }}
+            >
+              {Constants.ADDRESS_TEXT}
+            </label>
+            <div className={`${donationFormStyle.colon}`}> : </div>
+            <div className={donationFormStyle.inputWithError}>
+              <Field
+                component="textarea"
+                id="textareaField"
+                name="address"
+                // className={donationFormStyle.inputBox}
+                className={`${donationFormStyle.textArea} `}
+              />
+            </div>
+          </div>
+
           <div className={donationFormStyle.inputHolder}>
             <label
               className={donationFormStyle.label}
@@ -647,26 +731,13 @@ const DonationForm = (props) => {
                 component="textarea"
                 id="textareaField"
                 name="comment"
-                className={donationFormStyle.inputBox}
+                className={`${donationFormStyle.textArea} `}
+
               />
             </div>
           </div>
 
-          <div className={donationFormStyle.inputHolder}>
-            <label className={donationFormStyle.label}>
-              {Constants.RUPEE_TEXT}
-              <span style={{ color: "red" }}> * </span>
-            </label>
-            <div className={`${donationFormStyle.colon}`}> : </div>
-            <div className={donationFormStyle.inputWithError}>
-              <Field
-                name="amount"
-                type="number"
-                className={donationFormStyle.inputBox}
-              />
-              <ErrorMessage name="amount" render={renderError} />
-            </div>
-          </div>
+          
 
           <div style={{ display: "flex", justifyContent: "center" }}>
             <div style={{ color: "black", fontWeight: "bold" }}>
