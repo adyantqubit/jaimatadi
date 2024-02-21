@@ -14,6 +14,7 @@ import JyotForm from "./JyotForm";
 import ScannerContainer from "./ScannerContainer";
 import { GlobalContext } from "../../context/Context";
 import { useLocation } from "react-router-dom";
+import JyotFform from "./JyotFform";
 
 const Jyot = () => {
   const [contactUsDetails, setContactUsDetails] = useState({});
@@ -22,9 +23,11 @@ const Jyot = () => {
 
   const [jyotTypeDetails, setJyotTypeDetails] = useState([]);
   const [parvDetails, setParvDetails] = useState("");
+  const [isLoading, setIsLoading] = useState(true);
+
   // Added by - Ashlekh on 14-02-2024
   // Reason - To have context
-  var {globalCurrentRoute, setGlobalCurrentRoute} = useContext(GlobalContext);
+  var { globalCurrentRoute, setGlobalCurrentRoute } = useContext(GlobalContext);
   const location = useLocation();
   // End of code - Ashlekh on 14-02-2024
   // Reason - To have context
@@ -57,7 +60,7 @@ const Jyot = () => {
     setParvDetails(response?.parv);
     // End of Addition by Om Shrivastava on 28-01-24
     // Reason : Need to set the parv and jyot details
-
+    setIsLoading(false);
     // }
   };
 
@@ -89,22 +92,25 @@ const Jyot = () => {
      * Reason - To have background image
      */
     <div className={`${jyotStyle.pageFrame}`}>
-      <div className={`${jyotStyle.coloredBackground}`}>
-        {/* End of code addition by - Ashish Dewangan on 01-02-2024
+      {isLoading == false ? (
+        <div className={`${jyotStyle.coloredBackground}`}>
+          {/* End of code addition by - Ashish Dewangan on 01-02-2024
       Reason - To have background image */}
-        <div className={`${jyotStyle.pageContainer}`}>
-          {" "}
-          <div className={`${jyotStyle.title}`}>
-            <div className={`${jyotStyle.heading}`}>
-              {" "}
-              {Constants.JYOT_TITLE_TEXT}
+          <div className={`${jyotStyle.pageContainer}`}>
+            {" "}
+            <div className={`${jyotStyle.title}`}>
+              <div className={`${jyotStyle.heading}`}>
+                {" "}
+                {Constants.JYOT_TITLE_TEXT}
+              </div>
+              <div className={`${jyotStyle.currentTimeData}`}>
+                {currentDate}
+              </div>
             </div>
-            <div className={`${jyotStyle.currentTimeData}`}>{currentDate}</div>
-          </div>
-          <div className={`${jyotStyle.content} ${jyotStyle.section}`}>
-            <JyotFlowContainer contactUsDetails={contactUsDetails} />
-            <VerticalLine />
-            <JyotForm
+            <div className={`${jyotStyle.content} ${jyotStyle.section}`}>
+              <JyotFlowContainer contactUsDetails={contactUsDetails} />
+              <VerticalLine />
+              <JyotForm
               // Addition by Om Shrivastava on 28-01-24
               // Reason : Need to send the parv and jyot type details
               parvData={parvDetails}
@@ -112,11 +118,13 @@ const Jyot = () => {
               // End of addition by Om Shrivastava on 28-01-24
               // Reason : Need to send the parv and jyot type details
             />
-            <VerticalLine />
-            <ScannerContainer bankDetails={paymentDetails} />
+              
+              <VerticalLine />
+              <ScannerContainer bankDetails={paymentDetails} />
+            </div>
           </div>
         </div>
-      </div>
+      ) : null}
     </div>
   );
 };

@@ -162,7 +162,7 @@ Reason - To decrease width of age input box */
     height: 200px;
   }
   .dateContainer{
-    flex-direction: row;
+    flex-direction: column;
   }
   .radioWidth1{
     width: 21%;

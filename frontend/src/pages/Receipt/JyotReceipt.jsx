@@ -625,8 +625,8 @@ const JyotReceipt = () => {
                       <div
                         className={`${jyotReceiptStyle.receiptThirdColumnData}`}
                       >
-                        {jyotReceipt?.gender != null ? (
-                          <span> {jyotReceipt?.gender}</span>
+                        {jyotReceipt?.gender != null && jyotReceipt.gender != "" ? (
+                          <span> {jyotReceipt.gender}</span>
                         ) : (
                           <span style={{ paddingLeft: "13%" }}>-</span>
                         )}

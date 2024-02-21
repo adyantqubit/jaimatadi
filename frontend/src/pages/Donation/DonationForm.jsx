@@ -56,6 +56,7 @@
 
 //     onSubmit: (values) => {
 //       submitJyotRequest(values);
+
 //     },
 //     validationSchema: yup.object({
 //       name: yup
@@ -415,8 +416,11 @@ const DonationForm = (props) => {
     email: "",
     contact_number: "",
     comment: "",
-    amount: amountInHindi,
+
+    // amount:"amountInHindi",
+    amount: document.getElementById("donationFormAmount")?.value,
   };
+console.log(amountInHindi)
 
   const validationSchema = Yup.object({
     donation_type: Yup.string().required("कृपया दान के प्रकार चुने"),
@@ -459,7 +463,7 @@ const DonationForm = (props) => {
     const response = await postDonationRequestApi(requestData);
     if (response.message) {
       notificationObject.success(response.message);
-      nav("/donation_receipt");
+      // nav("/donation_receipt");
     } else if (response.error) {
       notificationObject.dismissAll();
       notificationObject.error(response.error);
@@ -467,7 +471,7 @@ const DonationForm = (props) => {
   }
 
   const onSubmit = (values) => {
-    // alert(JSON.stringify(values, null, 2));
+    alert(JSON.stringify(values, null, 2));
     submitJyotRequest(values);
   };
 
@@ -510,6 +514,7 @@ const DonationForm = (props) => {
     console.log("Current amount value:", value);
     setAmountInHindi(value)
   };
+
   var amountConvertInHindi = toWords?.convert(
     amountInHindi != undefined && amountInHindi != ""
       ? amountInHindi
@@ -526,7 +531,7 @@ const DonationForm = (props) => {
           await onSubmit(values);
           resetForm();
         }}
-        // enableReinitialize={true}
+         enableReinitialize={true}
       >
         <Form>
           <div className={donationFormStyle.inputHolder}>
@@ -672,14 +677,15 @@ const DonationForm = (props) => {
               <Field
                 name="amount"
                 type="number"
+                id="donationFormAmount"
                 className={donationFormStyle.amountInput}
-                // onChange={(e) => handleFieldChange(e)}
+                onChange={(e) => handleFieldChange(e)}
               />
-              <ErrorMessage name="amount" render={renderError} />
+              {/* <ErrorMessage name="amount" render={renderError} /> */}
             </div>
           </div>
 
-          {/* <div
+          <div
             className={`${donationFormStyle.inputHolder} ${donationFormStyle.inputHolderamountInWord}`}
           >
             <label
@@ -697,7 +703,7 @@ const DonationForm = (props) => {
             <div className={donationFormStyle.inputWithError}>
               ({amountConvertInHindi})
             </div>
-          </div> */}
+          </div>
 
           <div className={donationFormStyle.inputHolder}>
             <label
