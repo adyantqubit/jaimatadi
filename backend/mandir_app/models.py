@@ -54,7 +54,7 @@ class WebsiteContents(models.Model):
     # End of modification and addition by Om Shrivastava on 03-02-24
     # Reason : Need to add the max length for the home content
     # Addition by Om Shrivastava on 14-02-24
-    # Reason : Need to add the donation description data 
+    # Reason : Need to add the donation description data
     donation_description = RichTextField(null=True, blank=True, max_length=1900)
     # End of Addition by Om Shrivastava on 14-02-24
     # Reason : Need to add the donation description data

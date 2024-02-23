@@ -463,7 +463,7 @@ console.log(amountInHindi)
     const response = await postDonationRequestApi(requestData);
     if (response.message) {
       notificationObject.success(response.message);
-      // nav("/donation_receipt");
+      nav("/donation_receipt");
     } else if (response.error) {
       notificationObject.dismissAll();
       notificationObject.error(response.error);
@@ -471,7 +471,7 @@ console.log(amountInHindi)
   }
 
   const onSubmit = (values) => {
-    alert(JSON.stringify(values, null, 2));
+    // alert(JSON.stringify(values, null, 2));
     submitJyotRequest(values);
   };
 
