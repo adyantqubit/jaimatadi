@@ -9,7 +9,12 @@ import liveVideoContainerStyle from "./LiveVideoContainer.module.css";
 import Constants from "../../constants/Constants";
 
 const LiveVideoContainer = (props) => {
-  const [videoWidth, setVideoWidth] = useState(500);
+  // Code modified by - Ashlekh on 22-02-2024
+  // Reason - To increase width
+  // const [videoWidth, setVideoWidth] = useState(500);
+  const [videoWidth, setVideoWidth] = useState(530);
+  // End of code - Ashlekh on 22-02-2024
+  // Reason - To increase width
   const [videoHeight, setVideoHeight] = useState(290);
 
   /**

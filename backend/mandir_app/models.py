@@ -132,7 +132,12 @@ class DetailsOfGods(models.Model):
     # )
     # Code changed by - Ashlekh on 02-02-2024
     # name = models.CharField(max_length=50)
-    name = models.CharField(max_length=35)
+    # Code changed by - Ashlekh on 23-02-2024
+    # Reason - To decrease max length
+    # name = models.CharField(max_length=35)
+    name = models.CharField(max_length=30)
+    # End of code - Ashlekh on 23-02-2024
+    # Reason - To decrease max length
     # End of code changed by - Ashlekh on 02-02-2024
     image = models.ImageField(upload_to="Images/Gods/", max_length=200)
     # End of modification by - Ashish Dewangan on 02-02-2024

@@ -94,7 +94,12 @@ const TempleTrustee = () => {
                                 templeTrustee.image.trim() != "" &&
                                 templeTrustee?.image?.length > 1
                                   ? `${config.baseURL}${templeTrustee.image}`
-                                  : `${`default_mandir_member.jpg`}`
+                                  // Code changed by - Ashlekh on 23-02-2024
+                                  // Reason - To change default image
+                                  // : `${`default_mandir_member.jpg`}`
+                                  : `${`dummy-user.png`}`
+                                  // End of code - Ashlekh on 23-02-2024
+                                  // Reason - To change default image
                               }
                               alt=""
                             />
