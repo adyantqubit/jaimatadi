@@ -15,7 +15,12 @@ import { ToWords } from "to-words";
 
 const JyotForm = (props) => {
   const [isDataLoaded, setIsDataLoaded] = useState(false);
-  const [parvDataId, setParvDataId] = useState("");
+  // Code changed by - Ashlekh on 23-02-2024
+  // Reason - Parv is not used, instead of parv jyot will come
+  // const [parvDataId, setParvDataId] = useState("");
+  const [jyotDataId, setJyotDataId] = useState("");
+  // End of code - Ashlekh on 23-02-2024
+  // Reason - Parv is not used, instead of parv jyot will come
   const nav = useNavigate();
   const [genderDetails, setGenderDetails] = useState([
     { id: 0, name: Constants.MALE_TEXT },
@@ -27,7 +32,20 @@ const JyotForm = (props) => {
   const [selectedJyotTypeOption, setSelectedJyotTypeOption] = useState(
     props.jyotData[0]?.id
   );
-
+  // Added by - Ashlekh on 23-02-2024
+  // Reason - To make useState for radio buttons for jyot and by default 1st will be selected
+  const [selectedJyotOption, setSelectedJyotOption] = useState(
+    props.jyotDetails[0]?.id
+  );
+  // End of code - Ashlekh on 23-02-2024
+  // Reason - To make useState for radio buttons for jyot and by default 1st will be selected
+  // Added by - Ashlekh on 23-02-2024
+  // Reason - Radio button which is selected will set here
+  const handleJyotDetailsChange = (event) => {
+    setSelectedJyotOption(event.target.value);
+  };
+  // End of code - Ashlekh on 23-02-2024
+  // Reason - Radio button which is selected will set here
   const handleJyotOptionChange = (event) => {
     setSelectedJyotTypeOption(event.target.value);
   };
@@ -39,6 +57,13 @@ const JyotForm = (props) => {
   var selectedJyotOptionData = props.jyotData.find(
     (option) => parseInt(option.id) === parseInt(selectedJyotTypeOption)
   );
+  // Added by - Ashlekh on 23-02-2024
+  // Reason - To store details of selected jyot
+  var selectedJyotDetailsOptionData = props.jyotDetails.find(
+    (index) => parseInt(index.id) === parseInt(selectedJyotOption)
+  );
+  // End of code - Ashlekh on 23-02-2024
+  // Reason - To store details of selected jyot
 
   useEffect(() => {
     setSelectedJyotTypeOption(props.jyotData[0]?.id);
@@ -46,9 +71,16 @@ const JyotForm = (props) => {
   useEffect(() => {
     setGenderSelect(genderDetails[0]?.name);
   }, [genderDetails[0]?.name]);
-  useEffect(() => {
-    setParvDataId(props.parvData?.id);
-  }, [props.parvData?.id]);
+  // Code changed by - Ashlekh on 23-02-2024
+  // Reason - parv will not be used, instead jyot will come
+  // useEffect(() => {
+  //   setParvDataId(props.parvData?.id);
+  // }, [props.parvData?.id]);
+  // useEffect(() => {
+  //   setSelectedJyotOption(props?.jyotDetails[0]?.id);
+  // }, [props?.jyotDetails[0]?.id]);
+  // End of code - Ashlekh on 23-02-2024
+  // Reason - parv will not be used, instead jyot will come
 
   useEffect(() => {
     setIsDataLoaded(true);
@@ -73,28 +105,51 @@ const JyotForm = (props) => {
       },
     },
   });
-
+  // Code changed by - Ashlekh on 24-02-2024
+  // Reason - To convert whole amount (jyot & jyot type) in hindi
+  // var amountInHindi = toWords?.convert(
+  //   selectedJyotOptionData?.amount != undefined
+  //     ? selectedJyotOptionData?.amount
+  //     : 0
+  // );
   var amountInHindi = toWords?.convert(
-    selectedJyotOptionData?.amount != undefined
-      ? selectedJyotOptionData?.amount
-      : 0
+    parseFloat(selectedJyotOptionData?.amount ?? 0) +
+      parseFloat(selectedJyotDetailsOptionData?.amount ?? 0)
   );
+  // End of code - Ashlekh on 24-02-2024
+  // Reason - To convert whole amount (jyot & jyot type) in hindi
 
- 
   const formik = useFormik({
     initialValues: {
-      parv: parvDataId,
+      // Code changed by - Ashlekh on 23-02-2024
+      // Reason - Parv will not be used, instead jyot will come
+      // parv: parvDataId,
+      jyot: selectedJyotOption,
+      // End of code - Ashlekh on 23-02-2024
+      // Reason - Parv will not be used, instead jyot will come
       jyot_type: selectedJyotTypeOption,
-      
+
       name: document.getElementById("userName")?.value,
       dob: document.getElementById("userAge")?.value,
-    
+
       gender: genderSelect,
       address: document.getElementById("userAddress")?.value,
       contact_number: document.getElementById("userContact")?.value,
-      amount: selectedJyotOptionData?.amount,
-      fromDate: props.parvData.fromDate,
-      endDate: props.parvData.endDate,
+      // Code changed by - Ashlekh on 23-02-2024
+      // Reason - total amount must be displayed ( jyot & jyotType )
+      // amount: selectedJyotOptionData?.amount,
+      amount:
+        parseFloat(selectedJyotOptionData?.amount ?? 0) +
+        parseFloat(selectedJyotDetailsOptionData?.amount ?? 0),
+      // Code changed by - Ashlekh on 23-02-2024
+      // Reason - total amount must be displayed ( jyot & jyotType )
+      // Reason - parv will not be used, instead jyot will come
+      // fromDate: props.parvData.fromDate,
+      // endDate: props.parvData.endDate,
+      fromDate: document.getElementById("fromDate")?.value ? new Date(document.getElementById("fromDate")?.value).toISOString().split('T')[0] : '',
+      endDate: document.getElementById("endDate")?.value ? new Date(document.getElementById("endDate")?.value).toISOString().split('T')[0] : '',
+      // End of code - Ashlekh on 23-02-2024
+      // Reason - parv will not be used, instead jyot will come
     },
     enableReinitialize: true,
     onSubmit: (values) => {
@@ -124,7 +179,12 @@ const JyotForm = (props) => {
   
   async function submitJyotRequest(values) {
     const requestData = {
-      parv: values.parv,
+      // Code commented by - Ashlekh on 23-02-2024
+      // Reason - Instead of parv, jyot will come
+      // parv: values.parv,
+      jyot: values.jyot,
+      // End of comment - Ashlekh on 23-02-2024
+      // Reason - Instead of parv, jyot will come
       jyot_type: values.jyot_type,
       name: values.name,
       dob: values.dob,
@@ -167,7 +227,9 @@ const JyotForm = (props) => {
         onSubmit={formik.handleSubmit}
         noValidate={true}
       >
-        <div className={jyotFormStyle.inputHolder}>
+        {/* Code changed by - Ashlekh on 23-02-2024
+        Reason - For displaying jyot radio buttons */}
+        {/* <div className={jyotFormStyle.inputHolder}>
           <label className={jyotFormStyle.label} style={{ paddingLeft: "1px" }}>
             {Constants.PARV_TEXT}
           </label>
@@ -186,15 +248,57 @@ const JyotForm = (props) => {
               value={props.parvData.name}
             />
           </div>
+        </div> */}
+        <div className={jyotFormStyle.inputHolder}>
+          <label className={jyotFormStyle.label} style={{ paddingLeft: "1px" }}>
+            {Constants.JYOT_TITLE_TEXT}
+          </label>
+
+          <div className={`${jyotFormStyle.colon}`}> : </div>
+
+          <div
+            className={jyotFormStyle.label}
+            style={{ width: "60%", display: "flex", flexWrap: "wrap" }}
+          >
+            {props?.jyotDetails?.map((index) => (
+              <div
+                key={index.id}
+                style={{
+                  paddingLeft: "2%",
+                  display: "flex",
+                  alignItems: "center",
+                }}
+              >
+                <input
+                  type="radio"
+                  name="jyot"
+                  {...formik.getFieldProps("jyot")}
+                  id={`jyot_${index.id}`}
+                  value={index.id}
+                  checked={parseInt(selectedJyotOption) === index.id}
+                  onChange={handleJyotDetailsChange}
+                />
+                &nbsp;{" "}
+                <label style={{ marginTop: "1%" }} htmlFor={`jyot_${index.id}`}>
+                  {index.name.charAt(0).toUpperCase() + index.name.slice(1)}
+                  {/* &nbsp; &nbsp;
+                  {new Date(index.fromDate).toLocaleDateString()} &nbsp; &nbsp;
+                  {new Date(index.endDate).toLocaleDateString()} */}
+                </label>
+              </div>
+            ))}
+          </div>
         </div>
+        {/* End of code - Ashlekh on 23-02-2024
+        Reason - For displaying jyot radio buttons */}
 
         <div className={jyotFormStyle.inputHolder}>
           <label className={jyotFormStyle.label} style={{ paddingLeft: "1px" }}>
             {Constants.JYOTTYPE_TEXT}
           </label>
-         
+
           <div className={`${jyotFormStyle.colon}`}> : </div>
-          
+
           <div
             className={jyotFormStyle.label}
             style={{ width: "60%", display: "flex", flexWrap: "wrap" }}
@@ -353,8 +457,9 @@ const JyotForm = (props) => {
             ) : null}
           </div>
         </div>
-
-        <div className={jyotFormStyle.inputHolder}>
+        {/* Code commented by - Ashlekh on 23-02-2024
+        Reason - To display date from jyot */}
+        {/* <div className={jyotFormStyle.inputHolder}>
           <label className={jyotFormStyle.label} style={{ paddingLeft: "1px" }}>
             {Constants.DATE_TEXT}
           </label>
@@ -382,7 +487,63 @@ const JyotForm = (props) => {
               />
             </div>
           </div>
+        </div> */}
+        <div className={jyotFormStyle.inputHolder}>
+          <label className={jyotFormStyle.label} style={{ paddingLeft: "1px" }}>
+            {Constants.DATE_TEXT}
+          </label>
+          <div className={`${jyotFormStyle.colon}`}> : </div>
+          <div className={jyotFormStyle.inputWithError}>
+            <div className={jyotFormStyle.dateContainer}>
+              <input
+                name="fromDate"
+                id="fromDate"
+                disabled
+                value={
+                  // selectedJyotOption &&
+                  // props?.jyotDetails &&
+                  props?.jyotDetails?.find((jyot) => {
+                    // console.log("jyottt", jyot);
+                    // console.log("jyotId", jyot.id);
+                    // console.log("selectedJyotOption", selectedJyotOption);
+                    // console.log("checkkk", jyot.id == selectedJyotOption);
+                    return jyot.id == selectedJyotOption;
+                  })
+                    ? new Date(
+                        props?.jyotDetails?.find((jyot) => {
+                          return jyot.id == selectedJyotOption;
+                        }).fromDate
+                      ).toLocaleDateString()
+                    : "bbb"
+                }
+                className={jyotFormStyle.inputBox}
+                style={{ width: "50%" }}
+              />
+              <input
+                name="endDate"
+                id="endDate"
+                disabled
+                value={
+                  selectedJyotOption &&
+                  props.jyotDetails &&
+                  props.jyotDetails.find(
+                    (jyot) => jyot.id == selectedJyotOption
+                  )
+                    ? new Date(
+                        props?.jyotDetails?.find(
+                          (jyot) => jyot.id == selectedJyotOption
+                        ).endDate
+                      ).toLocaleDateString()
+                    : "aaa"
+                }
+                className={jyotFormStyle.inputBox}
+                style={{ width: "50%" }}
+              />
+            </div>
+          </div>
         </div>
+        {/* End of code - Ashlekh on 23-02-2024
+Reason - To display date from jyot */}
 
         <div
           className={`${jyotFormStyle.inputHolder} ${jyotFormStyle.inputHolderamount}`}
@@ -400,9 +561,24 @@ const JyotForm = (props) => {
               {...formik.getFieldProps("amount")}
               maxLength={50}
               className={jyotFormStyle.inputBox}
+              // Code changed by - Ashlekh on 23-02-2024
+              // Reason - both jyot & jyot detail amount will add and display
+              // value={
+              //   selectedJyotOptionData ? selectedJyotOptionData.amount : ""
+              // }
+              // value={
+              //   selectedJyotOptionData && selectedJyotDetailsOptionData
+              //     ? `${parseFloat(selectedJyotOptionData.amount).toFixed(2)} + ${parseFloat(selectedJyotDetailsOptionData.amount).toFixed(2)} = ${(parseFloat(selectedJyotOptionData.amount) + parseFloat(selectedJyotDetailsOptionData.amount)).toFixed(2)}`
+              //     : ""
+              // }
               value={
-                selectedJyotOptionData ? selectedJyotOptionData.amount : ""
+                selectedJyotOptionData && selectedJyotDetailsOptionData
+                  ? parseFloat(selectedJyotOptionData.amount) +
+                    parseFloat(selectedJyotDetailsOptionData.amount)
+                  : ""
               }
+              // End of code - Ashlekh on 23-02-2024
+              // Reason - both jyot & jyot detail amount will add and display
             />
           </div>
         </div>

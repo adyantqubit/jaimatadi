@@ -1,3 +1,4 @@
+from django.conf import Settings
 from django.shortcuts import render
 from rest_framework.views import APIView
 from .models import *
@@ -5,6 +6,8 @@ from .serializers import *
 from rest_framework.response import Response
 from backend.constants import constants
 from datetime import datetime
+from django.shortcuts import render, redirect
+from django.views.generic.base import RedirectView
 
 # Create your views here.
 
@@ -346,8 +349,14 @@ class DetailsOfGodView(APIView):
 class JyotView(APIView):
     def get(self, request):
         try:
-            parv = Parv.objects.filter(is_selected=True).first()
-            parvSerializer = ParvSerializer(parv)
+            # Code changed by - Ashlekh on 22-02-2024
+            # Reason - For serializing jyot
+            # parv = Parv.objects.filter(is_selected=True).first()
+            # parvSerializer = ParvSerializer(parv)
+            jyot = Jyot.objects.all().order_by("id")
+            jyotSerializer = JyotSerializer(jyot, many=True)
+            # End of change - Ashlekh on 22-02-2024
+            # Reason - For serializing jyot
 
             jyotType = JyotType.objects.all().order_by("id")
             jyotTypeSerializer = JyotTypeSerializer(jyotType, many=True)
@@ -357,7 +366,12 @@ class JyotView(APIView):
 
             return Response(
                 {
-                    "parv": parvSerializer.data if parvSerializer.data else None,
+                    # Code changed by - Ashlekh on 22-02-2024
+                    # Reason - For serializing jyot
+                    # "parv": parvSerializer.data if parvSerializer.data else None,
+                    "jyot": jyotSerializer.data if jyotSerializer.data else None,
+                    # End of code - Ashlekh on 22-02-2024
+                    # Reason - For serializing jyot
                     "jyot_type": jyotTypeSerializer.data,
                     "payment_details": paymentDetailsSerializer.data,
                 },
@@ -369,7 +383,12 @@ class JyotView(APIView):
     def post(self, request):
         try:
             data = {}
-            data["parv"] = request.data["parv"]
+            # Code changed by - Ashlekh on 22-02-2024
+            # Reason - To add jyot and remove parv
+            # data["parv"] = request.data["parv"]
+            data["jyot"] = request.data["jyot"]
+            # End of code - Ashlekh on 22-02-2024
+            # Reason - To add jyot and remove parv
             data["jyot_type"] = request.data["jyot_type"]
             data["name"] = request.data["name"]
             data["dob"] = request.data["dob"]
@@ -596,7 +615,7 @@ class DonationTypeView(APIView):
     def get(self, request):
         try:
             donationType = DonationType.objects.all().order_by("-id")
-            donationTyperializer = DonationTypeSerailizer(donationType, many=True)\
+            donationTyperializer = DonationTypeSerailizer(donationType, many=True)
 
             paymentDetails = PaymentDetails.objects.first()
             paymentDetailsSerializer = PaymentDetailsSerializer(paymentDetails)
@@ -626,3 +645,21 @@ class DonationRequestView(APIView):
 
 # End of code addition by - Om Shrivastava on 12-02-24
 # Reason - API to apply crud operation on Doantion request
+
+# Added by - Ashlekh on 19-02-2024
+# Reason - API to reset jyot number       
+class JyotNumberResetAPIView(APIView):
+    def post(self, request, *args, **kwargs):
+        jyot_id = request.POST.get('id')
+        if jyot_id:
+            try:
+                jyot = Jyot.objects.get(id=jyot_id)
+                jyot.jyot_number = 1  
+                jyot.save()
+                return redirect("/admin/")
+            except Exception as e:
+                return Response({"error": "error"}, status=200)
+        else:
+            return Response({"error": "error"}, status=200)
+# End of code - Ashlekh on 19-02-2024
+# Reason - API to reset jyot number

@@ -310,60 +310,82 @@ class SiteConfiguration(models.Model):
 # Reason - To have model for storing configurations of site
 
 
+# Commented by - Ashlekh on 22-02-2024
+# Reason - Instead of parv, jyot will come
 # Added by - Ashish Dewangan on 24-01-2024
 # Reason - To have model for storing parv details
-class Parv(models.Model):
-    name = models.CharField(max_length=50)
-    # Commented by Om Shrivastava on 28-01-24
-    # Reason : As per discussion with Preeti mam no need to add this field
-    # amount = models.DecimalField(max_digits=10, decimal_places=2)
-    # End of Commented by Om Shrivastava on 28-01-24
-    # Reason : As per discussion with Preeti mam no need to add this field
-    # Addition by Om Shrivastava on 28-01-24
-    # Reason : Need to add two date field
-    fromDate = models.DateTimeField(null=True)
-    endDate = models.DateTimeField(null=True)
-    # End of Addition by Om Shrivastava on 28-01-24
-    # Reason : Need to add two date field
-    is_selected = models.BooleanField(default=False)
+# class Parv(models.Model):
+#     name = models.CharField(max_length=50)
+#     # Commented by Om Shrivastava on 28-01-24
+#     # Reason : As per discussion with Preeti mam no need to add this field
+#     # amount = models.DecimalField(max_digits=10, decimal_places=2)
+#     # End of Commented by Om Shrivastava on 28-01-24
+#     # Reason : As per discussion with Preeti mam no need to add this field
+#     # Addition by Om Shrivastava on 28-01-24
+#     # Reason : Need to add two date field
+#     fromDate = models.DateTimeField(null=True)
+#     endDate = models.DateTimeField(null=True)
+#     # End of Addition by Om Shrivastava on 28-01-24
+#     # Reason : Need to add two date field
+#     is_selected = models.BooleanField(default=False)
 
-    def __str__(self) -> str:
-        return self.name
+#     def __str__(self) -> str:
+#         return self.name
 
-    # Added by - Ashish Dewangan on 25-01-2024
-    # Reason - To send old value to save method
-    def __init__(self, *args, **kwargs):
-        super(Parv, self).__init__(*args, **kwargs)
-        self.old_is_selected = self.is_selected
+#     # Added by - Ashish Dewangan on 25-01-2024
+#     # Reason - To send old value to save method
+#     def __init__(self, *args, **kwargs):
+#         super(Parv, self).__init__(*args, **kwargs)
+#         self.old_is_selected = self.is_selected
 
-    # End of code addition by - Ashish Dewangan on 25-01-2024
-    # Reason - To send old value to save method
+#     # End of code addition by - Ashish Dewangan on 25-01-2024
+#     # Reason - To send old value to save method
 
-    # Added by - Ashish Dewangan on 25-01-2024
-    # Reason - To make only one parv selectable and when a new parv is selected then reset jyot number counter
-    def save(self, *args, **kwargs):
-        if self.is_selected == True and self.old_is_selected == False:
-            Parv.objects.filter(is_selected=True and ~Q(id=self.id)).update(
-                is_selected=False
-            )
+#     # Added by - Ashish Dewangan on 25-01-2024
+#     # Reason - To make only one parv selectable and when a new parv is selected then reset jyot number counter
+#     def save(self, *args, **kwargs):
+#         if self.is_selected == True and self.old_is_selected == False:
+#             Parv.objects.filter(is_selected=True and ~Q(id=self.id)).update(
+#                 is_selected=False
+#             )
 
-            siteConfiguration = SiteConfiguration.objects.first()
-            if siteConfiguration:
-                siteConfiguration.jyot_number = 1
-                siteConfiguration.save()
-            else:
-                siteConfiguration = SiteConfiguration.objects.create(
-                    jyot_number=1,
-                )
+#             siteConfiguration = SiteConfiguration.objects.first()
+#             if siteConfiguration:
+#                 siteConfiguration.jyot_number = 1
+#                 siteConfiguration.save()
+#             else:
+#                 siteConfiguration = SiteConfiguration.objects.create(
+#                     jyot_number=1,
+#                 )
 
-        super(Parv, self).save(*args, **kwargs)
+#         super(Parv, self).save(*args, **kwargs)
 
-    # End of code addition by - Ashish Dewangan on 25-01-2024
-    # Reason - To make only one parv selectable and when a new parv is selected then reset jyot number counter
+# End of code addition by - Ashish Dewangan on 25-01-2024
+# Reason - To make only one parv selectable and when a new parv is selected then reset jyot number counter
+# End of comment by - Ashlekh on 22-02-2024
+# Reason - Instead of parv, jyot will come
 
 
 # End of code addition by - Ashish Dewangan on 24-01-2024
 # Reason - To have model for storing parv details
+# Added by - Ashlekh on 17-02-2024
+# Reason - To have Jyot Models
+class Jyot(models.Model):
+    name = models.CharField(max_length=50)
+    amount = models.DecimalField(max_digits=10, decimal_places=2)
+    display_year = models.DateTimeField(null=True)
+    fromDate = models.DateTimeField(null=True)
+    endDate = models.DateTimeField(null=True)
+    jyot_number = models.IntegerField(default=1)
+    last_date = models.DateTimeField(null=True)
+
+
+# def __str__(self) -> str:
+#     return f"Jyot {self.jyot_number}: {self.name}"
+
+
+# End of code - Ashlekh on 17-02-2024
+# Reason - To have Jyot Models
 
 
 # Added by - Ashish Dewangan on 24-01-2024
@@ -408,7 +430,11 @@ PAYMENT_STATUS = (
 class JyotRequest(models.Model):
     jyot_number = models.IntegerField(null=True, blank=True, default=None)
     receipt_number = models.CharField(max_length=50, null=True, blank=True)
-    parv = models.ForeignKey(to=Parv, null=True, on_delete=models.SET_NULL)
+    # Commented by - Ashlekh on 22-02-2024
+    # Reason - Instead of parv, jyot will come
+    # parv = models.ForeignKey(to=Parv, null=True, on_delete=models.SET_NULL)
+    # End of comment by - Ashlekh on 22-02-2024
+    # Reason - Instead of parv, jyot will come
     jyot_type = models.ForeignKey(to=JyotType, null=True, on_delete=models.SET_NULL)
     name = models.CharField(max_length=50)
     # Modification and addition by Om Shrivastava on 28-01-24
@@ -465,33 +491,57 @@ class JyotRequest(models.Model):
         choices=PAYMENT_STATUS,
         default="पेंडिंग",
     )
+    # Added by - Ashlekh on 21-02-2024
+    # Reason - To add payment mode
+    jyot = models.ForeignKey(to=Jyot, null=True, on_delete=models.SET_NULL)
+    # payment_mode = models.CharField(max_length=20, choices=PAYMENT_MODE_CHOICES, default='cash')
+    # End of code - Ashlekh on 21-02-2024
+    # Reason - To add payment mode
 
     def save(self, *args, **kwargs):
         # Added by - Ashish Dewangan on 31-01-2024
         # Reason - To save amount of jyot type and dates of parv automatically
-        self.amount = self.jyot_type.amount
-        self.fromDate = self.parv.fromDate
-        self.endDate = self.parv.endDate
+        # Code changed by - Ashlekh on 22-02-2024
+        # Reason - Amount fromDate EndDate Now will come from Jyot (not parv)
+        # self.amount = self.jyot_type.amount
+        # self.fromDate = self.parv.fromDate
+        # self.endDate = self.parv.endDate
+        self.amount = self.jyot_type.amount + self.jyot.amount
+        self.fromDate = self.jyot.fromDate
+        self.endDate = self.jyot.endDate
+        # End of code - Ashlekh on 22-02-2024
+        # Reason - Amount fromDate EndDate Now will come from Jyot (not parv)
         # End of addition by - Ashish Dewangan on 31-01-2024
         # Reason - To save amount of jyot type and dates of parv automatically
         # Addition by Om Shrivastava 04-02-24
         # Reason : Need to change the complete word english to hindi
         # if self.payment_status == "Completed" and self.jyot_number == None:
-        if self.payment_status == "कंप्लीटेड" and self.jyot_number == None:
-            # End of addition by Om Shrivastava 04-02-24
-            # Reason : Need to change the complete word english to hindi
+        # Code changed by - Ashlekh on 22-02-2024
+        # Reason - To change flow of jyot ()
+        # if self.payment_status == "कंप्लीटेड" and self.jyot_number == None:
+        #     # End of addition by Om Shrivastava 04-02-24
+        #     # Reason : Need to change the complete word english to hindi
 
-            siteConfiguration = SiteConfiguration.objects.first()
-            if siteConfiguration:
-                self.jyot_number = siteConfiguration.jyot_number
-                siteConfiguration.jyot_number = siteConfiguration.jyot_number + 1
-                siteConfiguration.save()
-            else:
-                self.jyot_number = 1
-                siteConfiguration = SiteConfiguration.objects.create(
-                    jyot_number=2,
-                )
+        #     siteConfiguration = SiteConfiguration.objects.first()
+        #     if siteConfiguration:
+        #         self.jyot_number = siteConfiguration.jyot_number
+        #         siteConfiguration.jyot_number = siteConfiguration.jyot_number + 1
+        #         siteConfiguration.save()
+        #     else:
+        #         self.jyot_number = 1
+        #         siteConfiguration = SiteConfiguration.objects.create(
+        #             jyot_number=2,
+        #         )
+        if self.payment_status == "कंप्लीटेड" and self.jyot.id is not None:
+            jyot = Jyot.objects.get(id=self.jyot_id)
+            # jyot = Jyot.objects.get(id=self.jyot_id).first()
+            if self.jyot_number is None:
+                self.jyot_number = jyot.jyot_number
+                jyot.jyot_number += 1
+                jyot.save()
 
+        # End of code - Ashlekh on 22-02-2024
+        # Reason - To change flow of jyot
         # Added by - Ashish Dewangan on 27-01-2024
         # Reason - To generate recipt number if it is not generated
         if self.receipt_number == None:

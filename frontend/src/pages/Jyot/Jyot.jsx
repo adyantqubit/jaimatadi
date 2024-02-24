@@ -22,7 +22,12 @@ const Jyot = () => {
   const [paymentDetails, setPaymentDetails] = useState("");
 
   const [jyotTypeDetails, setJyotTypeDetails] = useState([]);
-  const [parvDetails, setParvDetails] = useState("");
+  // Code changed by - Ashlekh on 23-02-2024
+  // Reason - Parv will not be used, Instead of parv jyot will come
+  // const [parvDetails, setParvDetails] = useState("");
+  const [jyotDetails, setJyotDetails] = useState("");
+  // End of code - Ashlekh on 23-02-2024
+  // Reason - Parv will not be used, Instead of parv jyot will come
   const [isLoading, setIsLoading] = useState(true);
 
   // Added by - Ashlekh on 14-02-2024
@@ -57,7 +62,12 @@ const Jyot = () => {
     // Addition by Om Shrivastava on 28-01-24
     // Reason : Need to set the parv and jyot details
     setJyotTypeDetails(response?.jyot_type);
-    setParvDetails(response?.parv);
+    // Code changed by - Ashlekh on 23-02-2024
+    // Reason - Parv will not be used, Instead of parv jyot will come
+    // setParvDetails(response?.parv);
+    setJyotDetails(response?.jyot);
+    // End of code - Ashlekh on 23-02-2024
+    // Reason - Parv will not be used, Instead of parv jyot will come
     // End of Addition by Om Shrivastava on 28-01-24
     // Reason : Need to set the parv and jyot details
     setIsLoading(false);
@@ -113,8 +123,13 @@ const Jyot = () => {
               <JyotForm
               // Addition by Om Shrivastava on 28-01-24
               // Reason : Need to send the parv and jyot type details
-              parvData={parvDetails}
+              // Code changed by - Ashlekh on 23-02-2024
+              // Reason - Not required to send parv, instead jyot will be sent
+              // parvData={parvDetails}
+              jyotDetails={jyotDetails}
               jyotData={jyotTypeDetails}
+              // End of code - Ashlekh on 23-02-2024
+              // Reason - Not required to send parv, instead jyot will be sent
               // End of addition by Om Shrivastava on 28-01-24
               // Reason : Need to send the parv and jyot type details
             />

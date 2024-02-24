@@ -5,6 +5,7 @@ from django.template.defaultfilters import truncatechars
 from django.utils.html import strip_tags, format_html
 from django.utils.safestring import mark_safe
 from django.conf import settings
+from django.contrib.admin import AdminSite
 
 
 # Added by - Ashish Dewangan on 11-01-2024
@@ -439,50 +440,54 @@ class ContactUsRequestAdmin(admin.ModelAdmin):
 def name(self):
     return truncatechars(mark_safe(strip_tags(value=self.name)), 30)
 
+# Commented by - Ashlekh on 22-02-2024
+# Reason - Instead of parv, jyot will come
+# @admin.register(Parv)
+# class ParvAdmin(admin.ModelAdmin):
+#     list_display = (
+#         "action",
+#         name,
+#         # Commented by Om Shrivastava on 28-01-24
+#         # Reason : Do not show this field
+#         # "amount",
+#         # End of Commented by Om Shrivastava on 28-01-24
+#         # Reason : Do not show this field
+#         # Addition by Om Shrivastava on 28-01-24
+#         # Reason : Need to display this field
+#         "fromDate",
+#         "endDate",
+#         # End of Addition by Om Shrivastava on 28-01-24
+#         # Reason : Need to display this field
+#         "is_selected",
+#     )
+#     list_display_links = ("action",)
 
-@admin.register(Parv)
-class ParvAdmin(admin.ModelAdmin):
-    list_display = (
-        "action",
-        name,
-        # Commented by Om Shrivastava on 28-01-24
-        # Reason : Do not show this field
-        # "amount",
-        # End of Commented by Om Shrivastava on 28-01-24
-        # Reason : Do not show this field
-        # Addition by Om Shrivastava on 28-01-24
-        # Reason : Need to display this field
-        "fromDate",
-        "endDate",
-        # End of Addition by Om Shrivastava on 28-01-24
-        # Reason : Need to display this field
-        "is_selected",
-    )
-    list_display_links = ("action",)
+#     def __init__(self, model, admin_site):
+#         self.request = None
+#         super().__init__(model, admin_site)
 
-    def __init__(self, model, admin_site):
-        self.request = None
-        super().__init__(model, admin_site)
+#     def get_queryset(self, request):
+#         self.request = request
+#         return super().get_queryset(request)
 
-    def get_queryset(self, request):
-        self.request = request
-        return super().get_queryset(request)
+#     def action(self, obj):
+#         return format_html(
+#             "<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='"
+#             + settings.HTTP_METHOD
+#             + self.request.get_host()
+#             + "/admin/mandir_app/parv/"
+#             + str(obj.id)
+#             + "/change/'>View Details</a>"
+#         )
 
-    def action(self, obj):
-        return format_html(
-            "<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='"
-            + settings.HTTP_METHOD
-            + self.request.get_host()
-            + "/admin/mandir_app/parv/"
-            + str(obj.id)
-            + "/change/'>View Details</a>"
-        )
-
-    action.allow_tags = True
+#     action.allow_tags = True
 
 
 # End of code addition by - Ashish Dewangan on 24-01-2024
 # Reason - To register and design admin page for parv
+
+# End of comment - Ashlekh on 22-02-2024
+# Reason - Instead of parv, jyot will come
 
 
 # Added by - Ashish Dewangan on 24-01-2024
@@ -534,9 +539,14 @@ class JyotTypeAdmin(admin.ModelAdmin):
 def name(self):
     return truncatechars(mark_safe(strip_tags(value=self.name)), 20)
 
-
-def parv(self):
-    return truncatechars(mark_safe(strip_tags(value=self.parv)), 20)
+# Commented by - Ashlekh on 22-02-2024
+# Reason - Instead of parv, jyot will come
+# def parv(self):
+#     return truncatechars(mark_safe(strip_tags(value=self.parv)), 20)
+def jyot(self):
+     return truncatechars(mark_safe(strip_tags(value=self.jyot.name)), 20)
+# End of comment - Ashlekh on 22-02-2024
+# Reason - Instead of parv, jyot will come
 
 
 def jyot_type(self):
@@ -546,11 +556,19 @@ def jyot_type(self):
 @admin.register(JyotRequest)
 class JyotRequestAdmin(admin.ModelAdmin):
     list_display = (
+        # Added by - Ashlekh on 14-02-2024
+        "get_serial_number",
+        # End of code - Ashlekh on 14-02-2024
         "action",
         "receipt_number",
         "jyot_number",
         name,
-        parv,
+        # Code commented by - Ashlekh on 22-02-2024
+        # Reason - Instead of parv, jyot will come
+        # parv,
+        jyot,
+        # End of comment - Ashlekh on 22-02-2024
+        # Reason - Instead of parv, jyot will come
         jyot_type,
         "contact_number",
         "amount",
@@ -614,7 +632,20 @@ class JyotRequestAdmin(admin.ModelAdmin):
 
     def has_delete_permission(self, request: HttpRequest, obj: None = ...) -> bool:
         return False
+    
+    # Added by - Ashlekh on 14-02-2024
+    # Reason - To get serial number
+    def get_serial_number(self, obj):
+        page_number = int(self.request.GET.get('page', 1))
+        queryset = self.get_queryset(self.request).order_by('-id')
+        index = list(queryset).index(obj) + 1
+        items_per_page = self.list_per_page
+        new_index = (page_number - 1) * items_per_page + index
+        return new_index
 
+    get_serial_number.short_description = "Serial Number"
+    # End of code - Ashlekh on 14-02-2024
+    # Reason - To get serial number
 
 # End of code addition by - Ashish Dewangan on 24-01-2024
 # Reason - To register and design admin page - jyot request
@@ -832,3 +863,55 @@ class DonationRequestAdmin(admin.ModelAdmin):
 
 # End of addition by - Om Shrivastava on 12-02-24
 # Reason :To register and design admin page for Jyot request
+
+# Added by - Ashlekh on 17-02-2024
+# Reason - For designing & registering admin page for jyot table
+@admin.register(Jyot)
+class JyotAdmin(admin.ModelAdmin):
+    list_display = (
+        "action",
+        "name",
+        "amount",
+        "display_year",
+        "fromDate",
+        "endDate",
+        "jyot_number",
+        "last_date",
+    )
+    list_display_links = ("action",)
+    readonly_fields = ("jyot_number",)
+
+    def __init__(self, model, admin_site):
+        self.request = None
+        super().__init__(model, admin_site)
+
+    def get_queryset(self, request):
+        self.request = request
+        return super().get_queryset(request)
+
+    def action(self, obj):
+        return format_html(
+            "<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='"
+            + settings.HTTP_METHOD
+            + self.request.get_host()
+            + "/admin/mandir_app/jyot/"
+            + str(obj.id)
+            + "/change/'>View Details</a>"
+        )
+
+    action.allow_tags = True
+# End of code - Ashlekh on 17-02-2024
+# Reason - For designing & registering admin page for jyot table
+    
+# Added by - Ashlekh 
+# class MyAdminSite(AdminSite):
+#     def index(self, request, extra_context=None):
+#         extra_context = extra_context or {}
+#         extra_context['my_custom_link'] = '/my_custom_page/'  # Add your custom link
+#         return super().index(request, extra_context)
+
+# admin_site = MyAdminSite(name='myadmin')
+
+# # Register your models with the custom admin site
+# admin_site.register()
+# End of code - Ashlekh 

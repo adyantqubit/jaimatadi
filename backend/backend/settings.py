@@ -49,7 +49,12 @@ ROOT_URLCONF = "backend.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [],
+        # Code changed by - Ashlekh on 24-02-2024
+        # Reason - To have templates
+        # "DIRS": [],
+        "DIRS": ['mandir_app/templates',],
+        # End of code - Ashlekh on 24-02-2024
+        # Reason - To have templates
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [

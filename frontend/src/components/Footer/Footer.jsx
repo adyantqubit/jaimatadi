@@ -43,8 +43,11 @@ const Footer = () => {
       submitEmailRequest(values);
     },
     validationSchema: yup.object({
-      email: 
-      yup.string().trim().email("कृपया सही फार्मेट में ईमेल दर्ज करें").required("कृपया ई-मेल दर्ज़ करे"),
+      email: yup
+        .string()
+        .trim()
+        .email("कृपया सही फार्मेट में ईमेल दर्ज करें")
+        .required("कृपया ई-मेल दर्ज करें"),
     }),
   });
 /**

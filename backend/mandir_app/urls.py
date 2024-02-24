@@ -81,6 +81,11 @@ urlpatterns = [
     path("donation_request/", DonationRequestView.as_view()),
     # End of code addition by - Om Shrivastava on 12-02-2024
     # Reason - For donation request details
+    # Added by - Ashlekh on 19-02-2024
+    # Reason - To reset jyot number
+    path("jyot_reset/", JyotNumberResetAPIView.as_view()),
+    # End of code - Ashlekh on 19-02-2024
+    # Reason - To reset jyot number
 ]
 # End of code addition by - Ashish Dewangan on 11-01-2024
 # Reason - To specify url for api
