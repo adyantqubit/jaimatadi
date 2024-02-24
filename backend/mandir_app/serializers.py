@@ -145,13 +145,16 @@ class ContactUsRequestSerializer(serializers.ModelSerializer):
 # End of code addition by - Ashish Dewangan on 15-01-2024
 # Reason - To serialize contact us request
 
-
+# Commented by - Ashlekh on 22-02-2024
+# Reason - Instead of parv jyot will come
 # Added by - Ashish Dewangan on 25-01-2024
 # Reason - To serialize Parv
-class ParvSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Parv
-        fields = "__all__"
+# class ParvSerializer(serializers.ModelSerializer):
+#     class Meta:
+#         model = Parv
+#         fields = "__all__"
+# End of comment - Ashlekh on 22-02-2024
+# Reason - Instead of parv jyot will come
 
 
 # End of code addition by - Ashish Dewangan on 25-01-2024
@@ -175,7 +178,12 @@ class JyotTypeSerializer(serializers.ModelSerializer):
 class JyotRequestSerializer(serializers.ModelSerializer):
     # Addition by Om Shrivastava on 30-01-24
     # Reason : get the parv and kalash type name
-    parv_name = serializers.CharField(source='parv.name',allow_null=True,required=False)
+    # Code changed by - Ashlekh on 22-02-2024
+    # Reason - to get jyot instead of parv
+    # parv_name = serializers.CharField(source='parv.name',allow_null=True,required=False)
+    jyot_name = serializers.CharField(source='jyot.name',allow_null=True,required=False)
+    # End of code - Ashlekh on 22-02-2024
+    # Reason - To get jyot instead of parv
     jyot_kalash_type = serializers.CharField(source='jyot_type.name',allow_null=True,required=False)
     # End of addition by Om Shrivastava on 30-01-24
     # Reason : get the parv and kalash type name
@@ -203,7 +211,12 @@ class PaymentDetailsSerializer(serializers.ModelSerializer):
 # Added by - Ashish Dewangan on 27-01-2024
 # Reason - To serialize Jyot receipt
 class JyotReceiptSerializer(serializers.ModelSerializer):
-    parv_value = serializers.CharField(source="parv")
+    # Code changed by - Ashlekh on 22-02-2024
+    # Reason - For using jyot instead of parv
+    # parv_value = serializers.CharField(source="parv")
+    jyot_value = serializers.CharField(source="jyot")
+    # End of code - Ashlekh on 22-02-2024
+    # Reason - For using jyot instead of parv
     jyot_type_value = serializers.CharField(source="jyot_type")
 
     class Meta:
@@ -214,8 +227,14 @@ class JyotReceiptSerializer(serializers.ModelSerializer):
             # End of code addition by - Ashlekh on 30-01-2024
             "jyot_number",
             "receipt_number",
-            "parv",
-            "parv_value",
+            # Code changed - Ashlekh on 22-02-2024
+            # Reason - To use jyot, instead of parv
+            # "parv",
+            # "parv_value",
+            "jyot",
+            "jyot_value",
+            # End of code - Ashlekh on 22-02-2024
+            # Reason - To use jyot, instead of parv
             "jyot_type",
             "jyot_type_value",
             "name",
@@ -257,3 +276,13 @@ class DonationRequestSerailizer(serializers.ModelSerializer):
 
 # End of code addition by - Om Shrivastava on 12-02-24
 # Reason - To serialize Donation type and donation serailizer
+        
+# Added by - Ashlekh on 22-02-2024
+# Reason - To serialize Jyot
+class JyotSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Jyot
+        # fields = "__all__"
+        fields = ["id", "name", "amount", "display_year", "fromDate", "endDate", "jyot_number", "last_date" ]      
+# End of code - Ashlekh on 22-02-2024
+# Reason - To serialize Jyot
