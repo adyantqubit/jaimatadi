@@ -903,15 +903,3 @@ class JyotAdmin(admin.ModelAdmin):
 # End of code - Ashlekh on 17-02-2024
 # Reason - For designing & registering admin page for jyot table
     
-# Added by - Ashlekh 
-# class MyAdminSite(AdminSite):
-#     def index(self, request, extra_context=None):
-#         extra_context = extra_context or {}
-#         extra_context['my_custom_link'] = '/my_custom_page/'  # Add your custom link
-#         return super().index(request, extra_context)
-
-# admin_site = MyAdminSite(name='myadmin')
-
-# # Register your models with the custom admin site
-# admin_site.register()
-# End of code - Ashlekh 
