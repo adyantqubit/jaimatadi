@@ -635,7 +635,12 @@ class DonationRequestView(APIView):
                     {
                         "message": constants.get(
                             "DONATION_REQUEST_SAVED_SUCCESSFULLY_TEXT"
-                        )
+                        ),
+                        # Addition by Om Shrivastava on 24-02-24
+                        # Reason : Need to get the donation data, after saving data 
+                         "donation_request_details": donationRequestSerailizer.data,
+                        #  End of Addition by Om Shrivastava on 24-02-24
+                        # Reason : Need to get the donation data, after saving data 
                     },
                     status=200,
                 )

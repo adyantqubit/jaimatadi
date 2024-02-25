@@ -85,10 +85,10 @@ CORS_ORIGIN_ALLOW_ALL = True
 
 CORS_ALLOW_CREDENTIALS = True
 
-CORS_ORIGIN_WHITELIST = [
-    "http://localhost:3000",
-    "http://192.168.1.14:3000",
-]
+# CORS_ORIGIN_WHITELIST = [
+#     "http://localhost:3000",
+#     "http://192.168.1.10:3000",
+# ]
 # End of code addition by - Ashlekh on 10-01-2023
 
 
@@ -140,7 +140,7 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 # Added by - Ashlekh on 10-01-2023
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
-    "http://192.168.1.14:3000",
+    # "http://192.168.1.10:3000",
 ]
 
 REST_FRAMEWORK = {
@@ -303,3 +303,15 @@ CKEDITOR_CONFIGS = {
 HTTP_METHOD = "http://"
 # End of code addition by - Ashish Dewangan on 11-01-2024
 # Reason - Specified http method
+
+# Addition by Om Shrivastava on 22-02-24
+# Reason : Need to add the Razorpay key id and key secret
+RAZORPAY_KEY_ID = os.environ.get("RAZORPAY_KEY_ID")
+RAZORPAY_KEY_SECRET = os.environ.get("RAZORPAY_KEY_SECRET")
+
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:3000",
+]
+# End of addition by Om Shrivastava on 22-02-24
+# Reason : Need to add the Razorpay key id and key secret
+

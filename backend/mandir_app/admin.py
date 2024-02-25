@@ -480,7 +480,45 @@ def name(self):
 #             + "/change/'>View Details</a>"
 #         )
 
-#     action.allow_tags = True
+@admin.register(Parv)
+class ParvAdmin(admin.ModelAdmin):
+    list_display = (
+        "action",
+        name,
+        # Commented by Om Shrivastava on 28-01-24
+        # Reason : Do not show this field
+        # "amount",
+        # End of Commented by Om Shrivastava on 28-01-24
+        # Reason : Do not show this field
+        # Addition by Om Shrivastava on 28-01-24
+        # Reason : Need to display this field
+        "fromDate",
+        "endDate",
+        # End of Addition by Om Shrivastava on 28-01-24
+        # Reason : Need to display this field
+        "is_selected",
+    )
+    list_display_links = ("action",)
+
+    def __init__(self, model, admin_site):
+        self.request = None
+        super().__init__(model, admin_site)
+
+    def get_queryset(self, request):
+        self.request = request
+        return super().get_queryset(request)
+
+    def action(self, obj):
+        return format_html(
+            "<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='"
+            + settings.HTTP_METHOD
+            + self.request.get_host()
+            + "/admin/mandir_app/parv/"
+            + str(obj.id)
+            + "/change/'>View Details</a>"
+        )
+
+    action.allow_tags = True
 
 
 # End of code addition by - Ashish Dewangan on 24-01-2024

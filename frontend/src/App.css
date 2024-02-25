@@ -130,6 +130,17 @@ REason : Need to set the error font size globally  */
   font-size: 15px;
   font-weight: bold;
 }
+/* Addition by Om Shrivastava on 24-02-24
+Reason : Need to remove the arrow increasing, decreasing icon */
+input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button { 
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    margin: 0; 
+}
+/* End of addition by Om Shrivastava on 24-02-24
+Reason : Need to remove the arrow increasing, decreasing icon */
 
 @media screen and (max-width: 720px) {
   :root {

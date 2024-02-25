@@ -1,5 +1,6 @@
 from django.urls import path, include
 from .views import *
+from .api.api_razorpay import TransactionAPIView,RazorpayOrderAPIView, payment_callback
 
 # Added by - Ashish Dewangan on 11-01-2024
 # Reason - To specify url for api
@@ -86,6 +87,20 @@ urlpatterns = [
     path("jyot_reset/", JyotNumberResetAPIView.as_view()),
     # End of code - Ashlekh on 19-02-2024
     # Reason - To reset jyot number
+
+    # Addition by Om Shrivastava on 23-02-24
+    # Reason : Need to add the url for the donation 
+    path("order/create/", 
+        RazorpayOrderAPIView.as_view(), 
+        name="razorpay-create-order-api"
+    ),
+    path("order/complete/", 
+        # TransactionAPIView.as_view(), 
+        payment_callback,
+        name="razorpay-complete-order-api"
+    ),
+    # End of addition by Om Shrivastava on 23-02-24
+    # Reason : Need to add the url for the donation 
 ]
 # End of code addition by - Ashish Dewangan on 11-01-2024
 # Reason - To specify url for api

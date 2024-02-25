@@ -79,7 +79,7 @@
 //         .max(9999999999, "कृपया 10 अंको का मोबाइल नंबर दर्ज करें"),
 
 //       amount: yup.string().required("कृपया राशि दर्ज करें"),
-     
+
 //       email: yup
 //         .string()
 //         .trim()
@@ -283,13 +283,13 @@
 //               maxLength={50}
 //               className={donationFormStyle.inputBox}
 //             />
-           
+
 //             {formik.touched.email && formik.errors.email ? (
 //               <span className={`${donationFormStyle.validationMsgContainer}`}>
 //                 {formik.errors.email}
 //               </span>
 //             ) : null}
-          
+
 //           </div>
 //         </div>
 
@@ -356,9 +356,9 @@
 //         </div>
 
 //         <div
-       
+
 //           className={donationFormStyle.descriptionContainer}
-        
+
 //         >
 //           {parse(
 //             props.donationDescription != null &&
@@ -374,26 +374,33 @@
 
 // export default JyotForm;
 
-
 /**
  * Created by - Om Shrivastava on 17-02-24
  * Reason - To have donation form
  */
 import donationFormStyle from "./DonationForm.module.css";
-import { postDonationRequestApi } from "../../Api/services";
+import {
+  checkTransactionApi,
+  postDonationRequestApi,
+  postRazorPayRequriedApi,
+} from "../../Api/services";
 import notificationObject from "../../components/Widgets/Notification/Notification";
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
 import Constants from "../../constants/Constants";
-import {useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import parse from "html-react-parser";
 import { ToWords } from "to-words";
+import useRazorpay from "react-razorpay";
+import axios from "axios";
 
 const DonationForm = (props) => {
   const nav = useNavigate();
 
-  const [amountInHindi,setAmountInHindi] = useState("")
+  const [Razorpay] = useRazorpay();
+
+  const [amountInHindi, setAmountInHindi] = useState("");
 
   const productOptions = props.donationTypeData.map((product, key) => (
     <option value={product.id} key={key.id}>
@@ -417,10 +424,11 @@ const DonationForm = (props) => {
     contact_number: "",
     comment: "",
 
-    // amount:"amountInHindi",
+    // amount:"",
     amount: document.getElementById("donationFormAmount")?.value,
+    currency: "INR",
   };
-console.log(amountInHindi)
+  console.log(amountInHindi);
 
   const validationSchema = Yup.object({
     donation_type: Yup.string().required("कृपया दान के प्रकार चुने"),
@@ -447,6 +455,97 @@ console.log(amountInHindi)
     // Reason : Need to add the validation for email
     // gender: Yup.string().required("कृपया लिंग चुने"),
   });
+  const currency = "INR";
+
+  // const complete_order = (paymentID, orderID, signature, amount) => {
+  //   axios({
+  //     method: "post",
+  //     url: "http://192.168.1.10:8000/api/order/complete/",
+  //     data: {
+  //       payment_id: paymentID,
+  //       order_id: orderID,
+  //       signature: signature,
+  //       amount: amount,
+  //     },
+  //   })
+  //     .then((response) => {
+  //       console.log(response.data);
+  //     })
+  //     .catch((error) => {
+  //       console.log(error.response.data);
+  //     });
+  // };
+
+  async function razorpay_data(amount) {
+    const requestData = {
+      amount: parseFloat(amount),
+      currency: "INR",
+    };
+    const response = await postRazorPayRequriedApi(requestData);
+    if (response) {
+      console.log(response.data);
+      var order_id = response.data.id;
+      var amount = response.data.amount;
+      console.log(amount);
+
+      const options = {
+        key: "rzp_test_H0DUa7BEfkphJ3", // Enter the Key ID generated from the Dashboard
+        description: "Test Transaction",
+        image: "https://example.com/your_logo",
+        order_id: order_id, //This is a sample Order ID. Pass the `id` obtained in the response of createOrder().
+        handler: function (response) {
+          // alert(response.razorpay_payment_id);
+          // alert(response.razorpay_order_id);
+          // alert(response.razorpay_signature);
+          complete_order(
+            response.razorpay_payment_id,
+            response.razorpay_order_id,
+            response.razorpay_signature,
+            amount
+          );
+        },
+
+        prefill: {
+          name: "Piyush Garg",
+          email: "youremail@example.com",
+          contact: "9999999999",
+        },
+        notes: {
+          address: "Razorpay Corporate Office",
+        },
+        theme: {
+          color: "#3399cc",
+        },
+      };
+
+      const rzp1 = new Razorpay(options);
+
+      rzp1.on("payment.failed", function (response) {
+        alert(response.error.code);
+        alert(response.error.description);
+        alert(response.error.source);
+        alert(response.error.step);
+        alert(response.error.reason);
+        alert(response.error.metadata.order_id);
+        alert(response.error.metadata.payment_id);
+      });
+
+      rzp1.open();
+    }
+  }
+
+  async function complete_order(paymentID, orderID, signature, amount) {
+    const requestData = {
+      payment_id: paymentID,
+      order_id: orderID,
+      signature: signature,
+      amount: amount,
+    };
+    const response = await checkTransactionApi(requestData);
+    if (response) {
+      console.log(response);
+    }
+  }
 
   async function submitJyotRequest(values) {
     const requestData = {
@@ -458,12 +557,21 @@ console.log(amountInHindi)
       contact_number: values.contact_number,
       amount: values.amount,
       comment: values.comment,
+
+      // amount: parseFloat(values.amount),
+      // comment: values.comment,
+
+      // currency: currency.toString(),
     };
 
     const response = await postDonationRequestApi(requestData);
     if (response.message) {
       notificationObject.success(response.message);
-      nav("/donation_receipt");
+      // nav("/donation_receipt");
+      console.log(response.donation_request_details);
+      var amount = response.donation_request_details.amount;
+      console.log(amount);
+      razorpay_data(amount);
     } else if (response.error) {
       notificationObject.dismissAll();
       notificationObject.error(response.error);
@@ -471,7 +579,7 @@ console.log(amountInHindi)
   }
 
   const onSubmit = (values) => {
-    // alert(JSON.stringify(values, null, 2));
+    console.log(JSON.stringify(values));
     submitJyotRequest(values);
   };
 
@@ -502,7 +610,8 @@ console.log(amountInHindi)
     },
   });
 
-  var amountIynHindi = toWords?.convert(0
+  var amountIynHindi = toWords?.convert(
+    0
     // selectedJyotOptionData?.amount != undefined
     //   ? selectedJyotOptionData?.amount
     //   : 0
@@ -510,17 +619,16 @@ console.log(amountInHindi)
   // console.log(values.amount)
 
   const handleFieldChange = (e) => {
+    // e.stopPropagation()
     const { value } = e.target;
     console.log("Current amount value:", value);
-    setAmountInHindi(value)
+    setAmountInHindi(value);
   };
 
   var amountConvertInHindi = toWords?.convert(
-    amountInHindi != undefined && amountInHindi != ""
-      ? amountInHindi
-      : 0
+    amountInHindi != undefined && amountInHindi != "" ? amountInHindi : 0
   );
-  console.log(amountInHindi,amountConvertInHindi)
+  console.log(amountInHindi, amountConvertInHindi);
 
   return (
     <div className={`${donationFormStyle.formContainer}`}>
@@ -531,7 +639,7 @@ console.log(amountInHindi)
           await onSubmit(values);
           resetForm();
         }}
-         enableReinitialize={true}
+        enableReinitialize={true}
       >
         <Form>
           <div className={donationFormStyle.inputHolder}>
@@ -558,7 +666,9 @@ console.log(amountInHindi)
                   as="select"
                   className={donationFormStyle.selectBox}
                 >
-                  <option  disabled value={""}>कृपया दान के प्रकार चुने</option>
+                  <option disabled value={""}>
+                    कृपया दान के प्रकार चुने
+                  </option>
                   {productOptions}
                 </Field>
               </div>
@@ -591,7 +701,8 @@ console.log(amountInHindi)
             role="group"
             aria-labelledby="radio-group"
           >
-            <label className={donationFormStyle.label}
+            <label
+              className={donationFormStyle.label}
               style={{ paddingLeft: "1px" }}
             >
               {Constants.GENDER_TEXT}
@@ -617,7 +728,8 @@ console.log(amountInHindi)
                     name="gender"
                     value={dataa.name}
                     className={donationFormStyle.inputBox}
-                  />&nbsp;{dataa.name}
+                  />
+                  &nbsp;{dataa.name}
                 </label>
               ))}
               <div
@@ -629,8 +741,6 @@ console.log(amountInHindi)
               </div>
             </div>
           </div>
-
-         
 
           <div className={donationFormStyle.inputHolder}>
             <label className={donationFormStyle.label}>
@@ -680,6 +790,7 @@ console.log(amountInHindi)
                 id="donationFormAmount"
                 className={donationFormStyle.amountInput}
                 onChange={(e) => handleFieldChange(e)}
+                onClick={(e) => e.stopPropagation()}
               />
               {/* <ErrorMessage name="amount" render={renderError} /> */}
             </div>
@@ -738,12 +849,9 @@ console.log(amountInHindi)
                 id="textareaField"
                 name="comment"
                 className={`${donationFormStyle.textArea} `}
-
               />
             </div>
           </div>
-
-          
 
           <div style={{ display: "flex", justifyContent: "center" }}>
             <div style={{ color: "black", fontWeight: "bold" }}>
@@ -780,4 +888,3 @@ export default DonationForm;
 
 // End of modification and Commented by Om Shrivastava on 17-02-24
 // Reason : Need to use formik in this donation form
-

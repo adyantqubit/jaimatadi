@@ -305,6 +305,37 @@ export const postDonationRequestApi = async (contactUsRequestData) => {
   ).catch((err) => console.log(err));
   return response ? response.data : {};
 };
+
+// Addition by Om Shrivastava on 24-02-24
+// Reasonb : Need to add the razorpay post and verify payment API
+export const postRazorPayRequriedApi = async (contactUsRequestData) => {
+  const response = await API.post(
+    `/order/create/`,
+    contactUsRequestData,
+    {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    }
+  ).catch((err) => console.log(err));
+  return response ? response.data : {};
+};
+
+export const checkTransactionApi = async (contactUsRequestData) => {
+  const response = await API.post(
+    `/order/complete/`,
+    contactUsRequestData,
+    {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    }
+  ).catch((err) => console.log(err));
+  return response ? response.data : {};
+};
+// End of addition by Om Shrivastava on 24-02-24
+// Reasonb : Need to add the razorpay post and verify payment API
+
 /**
  * End of code addition by - Om Shrivastava on 14-02-24
  * Reason - To post donation details to backend

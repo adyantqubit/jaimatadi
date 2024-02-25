@@ -627,6 +627,20 @@ class DonationType(models.Model):
         return self.donation_type
 
 
+# Added by - Om Shrivastava on 21-02-2024
+# Reason - Crete payment mode and payment status for donation request
+PAYMENT_MODE_CHOICES = (
+    ("Cash", "Cash"),
+    ("Online", "Online"),
+)
+PAYMENT_STATUS = (
+    ("पेंडिंग", "पेंडिंग"),
+    ("कंप्लीटेड", "कंप्लीटेड"),
+)
+# End of addition by - Om Shrivastava on 21-02-2024
+# Reason - Crete payment mode and payment status for donation request
+
+
 class DonationRequest(models.Model):
     name = models.CharField(max_length=50)
     donation_type = models.ForeignKey(
@@ -640,10 +654,47 @@ class DonationRequest(models.Model):
     contact_number = models.CharField(max_length=10)
     email = models.EmailField(max_length=320, null=True, blank=True)
     address = models.TextField(null=True, blank=True)
-    amount = models.DecimalField(max_digits=12, decimal_places=2)
+
+    # amount = models.DecimalField(max_digits=12, decimal_places=2)
+    amount = models.IntegerField(max_length=255)
+
     comment = models.TextField(null=True, blank=True)
+    # Addition by Om Shrivastava on 21-02-24
+    # Reason : Add payment id, transaction id details
+    payment_id = models.CharField(max_length=255, null=True,blank = True)
+    transaction_id = models.CharField(max_length=255, null=True,blank = True)
+    order_id = models.CharField(max_length=255, null=True,blank = True)
+    payment_mode = models.CharField(
+        max_length=10,
+        choices=PAYMENT_MODE_CHOICES,
+        default="Online",
+    )
+    payment_status = models.CharField(
+        max_length=10,
+        choices=PAYMENT_STATUS,
+        default="पेंडिंग",
+    )
+    # End of addition by Om Shrivastava on 21-02-24
+    # Reason : Add payment id, transaction id details
 
     def __str__(self) -> str:
         return self.name
 # End of code addition by - Om Shrivastava on 12-02-24
 # Reason - To have model for storing Donation type
+
+class Transaction(models.Model):
+    payment_id = models.CharField(max_length=200, verbose_name="Payment ID")
+    order_id = models.CharField(max_length=200, verbose_name="Order ID")
+    signature = models.CharField(max_length=500, verbose_name="Signature", blank=True, null=True)
+    amount = models.IntegerField(verbose_name="Amount")
+    payment_status = models.CharField(
+        max_length=10,
+        choices=PAYMENT_STATUS,
+        default="पेंडिंग",
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return str(self.id)
+
