@@ -398,7 +398,9 @@ const JyotForm = (props) => {
                 marginTop: "1%",
               }}
             >
-              <input
+              {/* Code changed by - Ashlekh on 24-02-2024
+              Reason - Radio button is not selecting when we click on gender text  */}
+              {/* <input
                 type="radio"
                 name="gender"
                 {...formik.getFieldProps("gender")}
@@ -407,10 +409,25 @@ const JyotForm = (props) => {
                 checked={genderSelect === option.name}
                 onChange={handleGenderValueChange}
               />
-              &nbsp;
               <label htmlFor="html" style={{ fontWeight: "bold" }}>
+              &nbsp;
+                {option.name.charAt(0).toUpperCase() + option.name.slice(1)}
+              </label> */}
+              <label htmlFor={`gender-${option.id}`} style={{ fontWeight: "bold" }}>
+                <input
+                  type="radio"
+                  name="gender"
+                  {...formik.getFieldProps("gender")}
+                  id={`gender-${option.id}`}
+                  value={option.name}
+                  checked={genderSelect === option.name}
+                  onChange={handleGenderValueChange}
+                />
+                &nbsp;
                 {option.name.charAt(0).toUpperCase() + option.name.slice(1)}
               </label>
+              {/* End of code - Ashlekh on 24-02-2024
+              Reason - Radio button is not selecting when we click on gender text */}
             </div>
           ))}
         </div>

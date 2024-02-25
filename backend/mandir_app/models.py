@@ -379,9 +379,14 @@ class Jyot(models.Model):
     jyot_number = models.IntegerField(default=1)
     last_date = models.DateTimeField(null=True)
 
-
+# Added by - Ashlekh on 24-02-2024
+# Reason - In Jyot Request when we are selecting jyot then Jyot Object() was coming
 # def __str__(self) -> str:
 #     return f"Jyot {self.jyot_number}: {self.name}"
+    def __str__(self) -> str:
+        return self.name
+# End of code - Ashlekh on 24-02-2024
+# Reason - In Jyot Request when we are selecting jyot then Jyot Object() was coming
 
 
 # End of code - Ashlekh on 17-02-2024
