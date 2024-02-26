@@ -795,26 +795,27 @@ const DonationForm = (props) => {
               {/* <ErrorMessage name="amount" render={renderError} /> */}
             </div>
           </div>
-
-          <div
-            className={`${donationFormStyle.inputHolder} ${donationFormStyle.inputHolderamountInWord}`}
-          >
-            <label
-              className={donationFormStyle.label}
-              style={{ paddingLeft: "3px" }}
-            >
-              {Constants.RUPEE_IN_WORD}
-            </label>
+          {amountInHindi != 0 ? (
             <div
-              className={`${donationFormStyle.colon}`}
-              style={{ paddingLeft: "2px" }}
+              className={`${donationFormStyle.inputHolder} ${donationFormStyle.inputHolderamountInWord}`}
             >
-              :{" "}
+              <label
+                className={donationFormStyle.label}
+                style={{ paddingLeft: "3px" }}
+              >
+                {Constants.RUPEE_IN_WORD}
+              </label>
+              <div
+                className={`${donationFormStyle.colon}`}
+                style={{ paddingLeft: "2px" }}
+              >
+                :{" "}
+              </div>
+              <div className={donationFormStyle.inputWithError}>
+                ({amountConvertInHindi})
+              </div>
             </div>
-            <div className={donationFormStyle.inputWithError}>
-              ({amountConvertInHindi})
-            </div>
-          </div>
+          ) : null}
 
           <div className={donationFormStyle.inputHolder}>
             <label
