@@ -14,7 +14,7 @@ import JyotForm from "./JyotForm";
 import ScannerContainer from "./ScannerContainer";
 import { GlobalContext } from "../../context/Context";
 import { useLocation } from "react-router-dom";
-import JyotFform from "./JyotFform";
+// import JyotFform from "./JyotFform";
 
 const Jyot = () => {
   const [contactUsDetails, setContactUsDetails] = useState({});
