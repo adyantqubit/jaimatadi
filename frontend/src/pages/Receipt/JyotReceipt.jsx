@@ -474,6 +474,27 @@ const JyotReceipt = () => {
                       </div>
                     </div>
                   </div>
+                  {/* Added by - Ashlekh on 26-02-2024
+                  Reason - For having jyot section */}
+                  <div className={`${jyotReceiptStyle.receiptDataContainer}`} style={{paddingTop: "1%"}}>
+                    <div className={`${jyotReceiptStyle.receiptFirstColumnDataContainer}`}>
+                      <div className={`${jyotReceiptStyle.receiptAddressFirstColumnData}`}>
+                        {Constants.JYOT_TITLE_TEXT}
+                      </div>
+                      <div className={`${jyotReceiptStyle.receiptAddressSecondColumnData}`}> : </div>
+                      <div
+                        className={`${jyotReceiptStyle.receiptAddressThirdColumnData}`}
+                      >
+                        {jyotReceipt?.jyot_value != "" ? (
+                          <span> {jyotReceipt?.jyot_value}</span>
+                        ) : (
+                          <span style={{ paddingLeft: "5.6%" }}>-</span>
+                        )}
+                      </div>  
+                    </div>
+                  </div>
+                  {/* End of code - Ashlekh on 26-02-2024
+                  Reason - For have jyot section */}
                   <div
                     className={`${jyotReceiptStyle.receiptDataContainer}`}
                     // style={{
@@ -490,7 +511,8 @@ const JyotReceipt = () => {
                         // className={`${jyotReceiptStyle.receiptFirstColumnData}`}
                         className={`${jyotReceiptStyle.receiptAddressFirstColumnData}`}
                       >
-                        {Constants.JYOT_TITLE_TEXT}{" "}
+                        {/* {Constants.JYOT_TITLE_TEXT}{" "} */}
+                        {Constants.JYOTTYPE_TEXT}{" "}
                       </div>
                       <div
                         // className={`${jyotReceiptStyle.receiptSecondColumnData}`}

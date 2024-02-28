@@ -373,11 +373,21 @@ class SiteConfiguration(models.Model):
 class Jyot(models.Model):
     name = models.CharField(max_length=50)
     amount = models.DecimalField(max_digits=10, decimal_places=2)
-    display_year = models.DateTimeField(null=True)
+    # Code changed by - Ashlekh on 26-02-2024
+    # Reason - To remove mandatory from display year
+    # display_year = models.DateTimeField(null=True)
+    display_year = models.DateTimeField(blank=True,null=True)
+    # End of code - Ashlekh on 26-02-2024
+    # Reason - To remove mandatory from display year
     fromDate = models.DateTimeField(null=True)
     endDate = models.DateTimeField(null=True)
     jyot_number = models.IntegerField(default=1)
-    last_date = models.DateTimeField(null=True)
+    # Code changed by - Ashlekh on 26-02-2024
+    # Reason - To remove mandatory from last_date
+    # last_date = models.DateTimeField(null=True)
+    last_date = models.DateTimeField(blank=True,null=True)
+    # End of code - Ashlekh on 26-02-2024
+    # Reason - To remove mandatory from last_date
 
 # Added by - Ashlekh on 24-02-2024
 # Reason - In Jyot Request when we are selecting jyot then Jyot Object() was coming

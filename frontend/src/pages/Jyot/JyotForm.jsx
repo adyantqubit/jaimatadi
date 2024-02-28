@@ -221,15 +221,23 @@ const JyotForm = (props) => {
 
   return (
     <div className={`${jyotFormStyle.formContainer}`}>
-      <form
-        className={jyotFormStyle.form}
-        id="form"
-        onSubmit={formik.handleSubmit}
-        noValidate={true}
-      >
-        {/* Code changed by - Ashlekh on 23-02-2024
+      {/* Added by - Ashlekh on 26-02-2024
+      Reason - If jyot and jyot type is not added from backend then form will not display */}
+      {props?.jyotDetails != null &&
+      props?.jyotDetails.length > 0 &&
+      props?.jyotData != [] > 0 ? (
+        // End of code - Ashlekh on 26-02-2024
+        // Reason - If jyot and jyot type is not added then form will not display
+        <div>
+          <form
+            className={jyotFormStyle.form}
+            id="form"
+            onSubmit={formik.handleSubmit}
+            noValidate={true}
+          >
+            {/* Code changed by - Ashlekh on 23-02-2024
         Reason - For displaying jyot radio buttons */}
-        {/* <div className={jyotFormStyle.inputHolder}>
+            {/* <div className={jyotFormStyle.inputHolder}>
           <label className={jyotFormStyle.label} style={{ paddingLeft: "1px" }}>
             {Constants.PARV_TEXT}
           </label>
@@ -697,7 +705,8 @@ Reason - To display date from jyot */}
         </div>
 
       </form>
-     
+     </div>
+    ) : null}
     </div>
   );
 };

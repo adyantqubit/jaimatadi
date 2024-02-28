@@ -875,11 +875,19 @@ class JyotAdmin(admin.ModelAdmin):
         "display_year",
         "fromDate",
         "endDate",
-        "jyot_number",
+        # Commented by - Ashlekh on 26-02-2024
+        # Reason - No need to display jyot number
+        # "jyot_number",
+        # End of comment - Ashlekh on 26-02-2024
+        # Reason - No need to display jyot number
         "last_date",
     )
     list_display_links = ("action",)
-    readonly_fields = ("jyot_number",)
+    # Commented by - Ashlekh on 26-02-2024
+    # Reason - No need to display jyot number
+    # readonly_fields = ("jyot_number",)
+    # End of comment - Ashlekh on 26-02-2024
+    # Reason - No need to display jyot number
 
     def __init__(self, model, admin_site):
         self.request = None
