@@ -146,8 +146,18 @@ const JyotForm = (props) => {
       // Reason - parv will not be used, instead jyot will come
       // fromDate: props.parvData.fromDate,
       // endDate: props.parvData.endDate,
-      fromDate: document.getElementById("fromDate")?.value ? new Date(document.getElementById("fromDate")?.value).toISOString().split('T')[0] : '',
-      endDate: document.getElementById("endDate")?.value ? new Date(document.getElementById("endDate")?.value).toISOString().split('T')[0] : '',
+      // fromDate: document.getElementById("fromDate")?.value
+      //   ? new Date(document.getElementById("fromDate")?.value)
+      //       .toISOString()
+      //       .split("T")[0]
+      //   : "",
+      // endDate: document.getElementById("endDate")?.value
+      //   ? new Date(document.getElementById("endDate")?.value)
+      //       .toISOString()
+      //       .split("T")[0]
+      //   : "",
+      // fromDate: document.getElementById("fromDate")?.value,
+      // endDate: document.getElementById("endDate")?.value,
       // End of code - Ashlekh on 23-02-2024
       // Reason - parv will not be used, instead jyot will come
     },
@@ -192,8 +202,12 @@ const JyotForm = (props) => {
       address: values.address,
       contact_number: values.contact_number,
       amount: values.amount,
-      fromDate: values.fromDate,
-      endDate: values.endDate,
+      // Commented by - Ashlekh on 28-02-2024
+      // Reason - No need to save dates from frontend
+      // fromDate: values.fromDate,
+      // endDate: values.endDate,
+      // End of comment - Ashlekh on 28-02-2024
+      // Reason - No need to save dates from frontend
     };
 
     const response = await postJyotRequestApi(requestData);
@@ -219,6 +233,14 @@ const JyotForm = (props) => {
     return { date, time };
   }
 
+  // Added by - Ashlekh on 28-02-2024
+  // Reason - To format date
+  function formateDate(dateString) {
+    const parts = dateString.split("T")[0].split("-");
+    return `${parts[2]}/${parts[1]}/${parts[0]}`;
+  }
+  // End of code - Ashlekh on 28-02-2024
+  // Reason - To format date
   return (
     <div className={`${jyotFormStyle.formContainer}`}>
       {/* Added by - Ashlekh on 26-02-2024
@@ -513,61 +535,108 @@ const JyotForm = (props) => {
             </div>
           </div>
         </div> */}
-        <div className={jyotFormStyle.inputHolder}>
-          <label className={jyotFormStyle.label} style={{ paddingLeft: "1px" }}>
-            {Constants.DATE_TEXT}
-          </label>
-          <div className={`${jyotFormStyle.colon}`}> : </div>
-          <div className={jyotFormStyle.inputWithError}>
-            <div className={jyotFormStyle.dateContainer}>
-              <input
-                name="fromDate"
-                id="fromDate"
-                disabled
-                value={
-                  // selectedJyotOption &&
-                  // props?.jyotDetails &&
-                  props?.jyotDetails?.find((jyot) => {
-                    // console.log("jyottt", jyot);
-                    // console.log("jyotId", jyot.id);
-                    // console.log("selectedJyotOption", selectedJyotOption);
-                    // console.log("checkkk", jyot.id == selectedJyotOption);
-                    return jyot.id == selectedJyotOption;
-                  })
-                    ? new Date(
+            <div className={jyotFormStyle.inputHolder}>
+              <label
+                className={jyotFormStyle.label}
+                style={{ paddingLeft: "1px" }}
+              >
+                {Constants.DATE_TEXT}
+              </label>
+              <div className={`${jyotFormStyle.colon}`}> : </div>
+              <div className={jyotFormStyle.inputWithError}>
+                <div className={jyotFormStyle.dateContainer}>
+                  {/* <input
+                    name="fromDate"
+                    id="fromDate"
+                    disabled
+                    value={
+                      // selectedJyotOption &&
+                      // props?.jyotDetails &&
+                      props?.jyotDetails?.find((jyot) => {
+                        // console.log("jyottt", jyot);
+                        // console.log("jyotId", jyot.id);
+                        // console.log("selectedJyotOption", selectedJyotOption);
+                        // console.log("checkkk", jyot.id == selectedJyotOption);
+                        return jyot.id == selectedJyotOption;
+                      })
+                        ? new Date(
+                            props?.jyotDetails?.find((jyot) => {
+                              return jyot.id == selectedJyotOption;
+                            }).fromDate
+                          ).toLocaleDateString()
+                        : "bbb"
+                    }
+                    className={jyotFormStyle.inputBox}
+                    style={{ width: "50%" }}
+                  />
+                  <input
+                    name="endDate"
+                    id="endDate"
+                    disabled
+                    value={
+                      selectedJyotOption &&
+                      props.jyotDetails &&
+                      props.jyotDetails.find(
+                        (jyot) => jyot.id == selectedJyotOption
+                      )
+                        ? new Date(
+                            props?.jyotDetails?.find(
+                              (jyot) => jyot.id == selectedJyotOption
+                            ).endDate
+                          ).toLocaleDateString()
+                        : "aaa"
+                    }
+                    className={jyotFormStyle.inputBox}
+                    style={{ width: "50%" }}
+                  /> */}
+                    <input
+                      name="fromDate"
+                      id="fromDate"
+                      disabled
+                      value={
+                        // selectedJyotOption &&
+                        // props?.jyotDetails &&
                         props?.jyotDetails?.find((jyot) => {
+                          // console.log("jyottt", jyot);
+                          // console.log("jyotId", jyot.id);
+                          // console.log("selectedJyotOption", selectedJyotOption);
+                          // console.log("checkkk", jyot.id == selectedJyotOption);
                           return jyot.id == selectedJyotOption;
-                        }).fromDate
-                      ).toLocaleDateString()
-                    : "bbb"
-                }
-                className={jyotFormStyle.inputBox}
-                style={{ width: "50%" }}
-              />
-              <input
-                name="endDate"
-                id="endDate"
-                disabled
-                value={
-                  selectedJyotOption &&
-                  props.jyotDetails &&
-                  props.jyotDetails.find(
-                    (jyot) => jyot.id == selectedJyotOption
-                  )
-                    ? new Date(
-                        props?.jyotDetails?.find(
+                        })
+                          ? formateDate(
+                              props?.jyotDetails?.find((jyot) => {
+                                return jyot.id == selectedJyotOption;
+                              }).fromDate
+                            )
+                          : "bbb"
+                      }
+                      className={jyotFormStyle.inputBox}
+                      style={{ width: "50%" }}
+                    />
+                    <input
+                      name="endDate"
+                      id="endDate"
+                      disabled
+                      value={
+                        selectedJyotOption &&
+                        props.jyotDetails &&
+                        props.jyotDetails.find(
                           (jyot) => jyot.id == selectedJyotOption
-                        ).endDate
-                      ).toLocaleDateString()
-                    : "aaa"
-                }
-                className={jyotFormStyle.inputBox}
-                style={{ width: "50%" }}
-              />
+                        )
+                          ? formateDate(
+                              props?.jyotDetails?.find(
+                                (jyot) => jyot.id == selectedJyotOption
+                              ).endDate
+                            )
+                          : "aaa"
+                      }
+                      className={jyotFormStyle.inputBox}
+                      style={{ width: "50%" }}
+                    />
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-        {/* End of code - Ashlekh on 23-02-2024
+            {/* End of code - Ashlekh on 23-02-2024
 Reason - To display date from jyot */}
 
         <div

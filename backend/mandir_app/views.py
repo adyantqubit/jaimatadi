@@ -381,6 +381,16 @@ class JyotView(APIView):
             return Response({"error": constants.get("TRY_AGAIN_TEXT")}, status=200)
 
     def post(self, request):
+    
+        # Added by - Ashlekh on 29-02-2024
+        # Reason - To store jyotId and to store its fromDate & endDate
+        jyotId = request.data["jyot"]
+        jyot = Jyot.objects.get(id=jyotId)
+        fromDate = jyot.fromDate
+        endDate = jyot.endDate
+        # End of code - Ashlekh on 29-02-2024
+        # Reason - To store jyotId and to store its fromDate & endDate
+
         try:
             data = {}
             # Code changed by - Ashlekh on 22-02-2024
@@ -408,8 +418,14 @@ class JyotView(APIView):
             # Reason : No need to show this field
             # Addition by Om Shrivastava on 30-01-24
             # Reason : Need to set from date and to date for the save jyot data
-            data["fromDate"] = request.data["fromDate"] 
-            data["endDate"] = request.data["endDate"]
+            # Code changed by - Ashlekh on 28-02-2024
+            # Reason - To store dates using jyotId
+            # data["fromDate"] = request.data["fromDate"] 
+            # data["endDate"] = request.data["endDate"]
+            data["fromDate"] = fromDate
+            data["endDate"] = endDate
+            # End of code - Ashlekh on 28-02-2024
+            # Reason - To store dates using jyotId
             # End of Addition by Om Shrivastava on 30-01-24
             # Reason : Need to set from date and to date for the save jyot data
             lastJyotRequest = JyotRequest.objects.last()
