@@ -652,8 +652,13 @@ PAYMENT_STATUS = (
 
 
 class DonationRequest(models.Model):
-    name = models.CharField(max_length=50)
-    donation_type = models.ForeignKey(
+    # Modification and addition by Om Shrivastava on 29-02-24
+    # Reason : Need to increase maxlength 
+    # name = models.CharField(max_length=50)
+    name = models.CharField(max_length=255)
+    # End of modification and addition by Om Shrivastava on 29-02-24
+    # Reason : Need to increase maxlength 
+    donation_type = models.ForeignKey( 
         to=DonationType, null=True, blank=True, on_delete=models.SET_NULL
     )
     gender = models.CharField(
@@ -684,11 +689,40 @@ class DonationRequest(models.Model):
         choices=PAYMENT_STATUS,
         default="पेंडिंग",
     )
+
+    # Addition by Om Shrivastava on 25-02-24
+    # Reason : Need to generate the receipt number 
+    receipt_number = models.CharField(max_length=50, null=True, blank=True)
+    # End of Addition by Om Shrivastava on 25-02-24
+    # Reason : Need to generate the receipt number 
+
     # End of addition by Om Shrivastava on 21-02-24
     # Reason : Add payment id, transaction id details
 
     def __str__(self) -> str:
         return self.name
+    
+    def save(self, *args, **kwargs):
+        if self.receipt_number == None:
+            lastDonationRequest = DonationRequest.objects.last()
+
+            number = 1
+
+            if lastDonationRequest != None:
+                lastReceiptNumber = lastDonationRequest.receipt_number
+                number = int(lastReceiptNumber[6:])
+                number = number + 1
+
+            self.receipt_number = (
+                str("D{:02d}".format(datetime.now().month))
+                + str(datetime.now().year)
+                + str(number)
+            )
+        # End of code addition by - Ashish Dewangan on 27-01-2024
+        # Reason - To generate recipt number if it is not generated
+
+        super(DonationRequest, self).save(*args, **kwargs)
+
 # End of code addition by - Om Shrivastava on 12-02-24
 # Reason - To have model for storing Donation type
 
