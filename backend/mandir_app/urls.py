@@ -101,6 +101,15 @@ urlpatterns = [
     ),
     # End of addition by Om Shrivastava on 23-02-24
     # Reason : Need to add the url for the donation 
+    # Added by - Om Shrivastava on 29-02-24
+    # Reason - Added url to get all jyotdata and also filtered jyot request details 
+    path("get_jyot/", JyotDetailsView.as_view()),
+    path("get_filtered_jyot_details/<jyotId>", FilteredJyotRequestView.as_view()),
+
+    path("post_filtered_jyot_details/", FilteredJyotRequestView.as_view()),
+
+    # End of code addition by - Om Shrivastava on 29-02-24
+    # Reason - Added url to get filtered jyot request details
 ]
 # End of code addition by - Ashish Dewangan on 11-01-2024
 # Reason - To specify url for api

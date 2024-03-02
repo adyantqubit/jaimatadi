@@ -8,7 +8,9 @@ from backend.constants import constants
 from datetime import datetime
 from django.shortcuts import render, redirect
 from django.views.generic.base import RedirectView
-
+from django.utils.timezone import timedelta
+from django.utils.timezone import datetime
+from django.db.models import Sum
 # Create your views here.
 
 
@@ -330,7 +332,7 @@ class TermsAndConditionsView(APIView):
 # Reason - Added API class for about god
 class DetailsOfGodView(APIView):
     def get(self, request, detailId):
-        detailsOfGod = DetailsOfGods.objects.get(id=detailId)
+        detailsOfGod = DetailsOfGods.objects.get(id=detailId) 
         detailsOfGodSerializer = DetailsOfGodsSerializer(detailsOfGod)
         return Response(
             {
@@ -684,3 +686,189 @@ class JyotNumberResetAPIView(APIView):
             return Response({"error": "error"}, status=200)
 # End of code - Ashlekh on 19-02-2024
 # Reason - API to reset jyot number
+        
+# Addition by Om Shrivastava on 29-02-24
+# Reason : According to jyot data show jyot request 
+class JyotDetailsView(APIView):
+    def get(self, request):
+        try:
+            jyot = Jyot.objects.all().order_by("id")
+            jyotSerializer = JyotSerializer(jyot, many=True)
+
+            return Response(
+                {
+                    "jyot": jyotSerializer.data if jyotSerializer.data else None,
+                },
+                status=200,
+            )
+        except Exception as ee:
+            return Response({"error": constants.get("TRY_AGAIN_TEXT")}, status=200)
+        
+import datetime
+from django.utils.timezone import datetime
+class FilteredJyotRequestView(APIView):
+    def get(self, request,jyotId):
+            try:
+                jyotFilteredData = JyotRequest.objects.filter(jyot=jyotId)
+                jyotFilteredDataSerializer = JyotRequestSerializer(jyotFilteredData, many=True)
+
+                return Response(
+                    {
+                        'jyot_filtered_request':jyotFilteredDataSerializer.data
+                    },
+                    status=200,
+                )
+            except Exception as ee:
+                return Response({"error": constants.get("TRY_AGAIN_TEXT")}, status=200)
+
+    def post(self, request):
+        # paginationDetails=request.data['paginationDetails']
+        # columnToSort=request.data['columnToSort']
+        # columnSortingOrder=request.data['columnSortingOrder']
+        # currentPage=paginationDetails['currentPage']
+        # listPerPage=paginationDetails['listPerPage']
+        paymentStatus=request.data['paymentStatus'] 
+        # orderStatus=request.data['orderStatus'] 
+        quickSelect = request.data['quickSelect']
+        jyotList = JyotRequest.objects.none().filter()
+        print("---------------------",request.data)
+
+        # if columnToSort == "":
+        #     jyotList = Order.objects.all()  
+
+        if quickSelect['today'] == True :
+            todayDate = datetime.today().date()
+            print("todayDate",todayDate)
+            jyotList = JyotRequest.objects.filter(date__gte=todayDate)
+            print("jyotList today", jyotList)
+
+        if quickSelect['week'] == True :
+            today=datetime.today().date()
+            weekDay=today.weekday()
+            startOfTheWeek=today - timedelta(days=weekDay)
+            jyotList = JyotRequest.objects.filter(date__gte=startOfTheWeek)
+
+        if quickSelect['month'] == True :
+            # print("===============================", datetime.date.today().month)
+            jyotList = JyotRequest.objects.filter(date__month=datetime.now().month) 
+        if quickSelect['year'] == True :
+            # # print("===============================",datetime.date.today().year)
+            # Order.objects.filter(created_at__year=today.year)
+            jyotList = JyotRequest.objects.filter(date__year=datetime.now().year)
+            # print("try''''''''''''''''''''''''''''' ",jyotList)    
+
+        # print(request.data['startDate'], request.data['endDate'])
+
+        # if request.data['startDate'] :
+        #     jyotList = JyotRequest.objects.filter(date__gte=request.data['startDate'],date__lt=request.data['endDate'])
+        # else :
+        #     jyotList = Order.objects.all()
+        # print("====================",jyotList)
+
+        # if columnToSort == "order_id" and columnSortingOrder=="ascending":
+        #     jyotList = jyotList.order_by('order_id')
+        # elif columnToSort == "order_id" and columnSortingOrder=="descending":
+        #     jyotList = jyotList.order_by('-order_id')
+        # elif columnToSort == "table_number" and columnSortingOrder=="ascending":
+        #     jyotList = jyotList.order_by('table_number')    
+        # elif columnToSort == "table_number" and columnSortingOrder=="descending":
+        #     jyotList = jyotList.order_by('-table_number')   
+        # elif columnToSort == "date" and columnSortingOrder=="ascending":
+        #     jyotList = jyotList.order_by('date')    
+        # elif columnToSort == "date" and columnSortingOrder=="descending":
+        #     jyotList = jyotList.order_by('-date')  
+        # elif columnToSort == "subtotal" and columnSortingOrder=="ascending":
+        #     jyotList = jyotList.order_by('sub_total')    
+        # elif columnToSort == "subtotal" and columnSortingOrder=="descending":
+        #     jyotList = jyotList.order_by('-sub_total')    
+        # elif columnToSort == "discount" and columnSortingOrder=="ascending":
+        #     jyotList = jyotList.order_by('discount_rupees')    
+        # elif columnToSort == "discount" and columnSortingOrder=="descending":
+        #     jyotList = jyotList.order_by('-discount_rupees')
+        # elif columnToSort == "loyalty" and columnSortingOrder=="ascending":
+        #     jyotList = jyotList.order_by('loyality_point_price')    
+        # elif columnToSort == "loyalty" and columnSortingOrder=="descending":
+        #     jyotList = jyotList.order_by('-loyality_point_price')     
+        # elif columnToSort == "total" and columnSortingOrder=="ascending":
+        #     jyotList = jyotList.order_by('total')    
+        # elif columnToSort == "total" and columnSortingOrder=="descending":
+        #     jyotList = jyotList.order_by('-total')      
+        # elif columnToSort == "cgst" and columnSortingOrder=="ascending":
+        #     jyotList = jyotList.order_by('cgst')    
+        # elif columnToSort == "cgst" and columnSortingOrder=="descending":
+        #     jyotList = jyotList.order_by('-cgst')      
+        # elif columnToSort == "sgst" and columnSortingOrder=="ascending":
+        #     jyotList = jyotList.order_by('sgst')    
+        # elif columnToSort == "sgst" and columnSortingOrder=="descending":
+        #     jyotList = jyotList.order_by('-sgst') 
+        # elif columnToSort == "final_amount" and columnSortingOrder=="ascending":
+        #     jyotList = jyotList.order_by('final_amount')    
+        # elif columnToSort == "final_amount" and columnSortingOrder=="descending":
+        #     jyotList = jyotList.order_by('-final_amount')                        
+
+        # placedOrder = []
+        # confirmOrder = []
+        # cookedOrder = []
+        # servedOrder = []
+        # cancelledOrder = []
+
+        jyotPaymentList=[]
+
+        # print("------------declaration",jyotList) 
+       
+        if paymentStatus['pending'] == False and paymentStatus['completed'] == True :
+           jyotPaymentList= jyotList.filter(payment_status = "कंप्लीटेड")
+        elif paymentStatus['pending'] == True and paymentStatus['completed'] == False :
+            jyotPaymentList = jyotList.filter(payment_status = "पेंडिंग")
+        else :
+            jyotPaymentList = jyotList
+     
+        # if orderStatus['placed'] == True :
+        #     placedOrder = jyotPaymentList.filter(order_status = "Placed")
+           
+        # if orderStatus['confirm'] == True :
+        #     confirmOrder = jyotPaymentList.filter(order_status = "Confirm")
+
+        # if orderStatus['cooked'] == True :
+        #     cookedOrder = jyotPaymentList.filter(order_status = "Cooked")
+
+        # if orderStatus['served'] == True :
+        #     servedOrder = jyotPaymentList.filter(order_status = "Served")
+
+        # if orderStatus['cancelled'] == True :
+        #     cancelledOrder = jyotPaymentList.filter(order_status = "Cancelled")
+      
+        # orderStatusList=Order.objects.none()
+
+        # if len(placedOrder):
+        #     orderStatusList=orderStatusList | placedOrder
+        # if len(confirmOrder):
+        #     orderStatusList=orderStatusList | confirmOrder    
+        # if len(cookedOrder):
+        #     orderStatusList=orderStatusList | cookedOrder    
+        # if len(servedOrder):
+        #     orderStatusList=orderStatusList | servedOrder
+        # if len(cancelledOrder):
+        #     orderStatusList=orderStatusList | cancelledOrder
+
+        # if  (orderStatus['placed'] | orderStatus['confirm'] 
+        #                                 | orderStatus['cooked'] | orderStatus['served'] 
+        #                                 | orderStatus['cancelled']):
+        #    pass
+        # else:
+        #    orderStatusList=jyotPaymentList
+        jyotFilteredData=jyotPaymentList
+        print(jyotFilteredData,'checkljjjjdsf')
+        # orderListSerializer = OrderSerializer(filteredOrderList, many=True) 
+        filteredJyotData= JyotRequestSerializer(jyotFilteredData, many=True)
+        
+        return Response({
+            "msg":"success",
+            # "orderList":orderListSerializer.data,
+            # "orderListCount":orderListCount,
+            "filteredJyotData":filteredJyotData.data
+        })
+            
+
+# End of addition by Om Shrivastava on 29-02-24
+# Reason : According to jyot data show jyot request 

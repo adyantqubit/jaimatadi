@@ -512,6 +512,11 @@ class JyotRequest(models.Model):
     # payment_mode = models.CharField(max_length=20, choices=PAYMENT_MODE_CHOICES, default='cash')
     # End of code - Ashlekh on 21-02-2024
     # Reason - To add payment mode
+    # Addition by Om Shrivastava on 01-03-24
+    # Reason : Need to add the date field
+    date = models.DateTimeField(auto_now_add=True,verbose_name='Date & Time')
+    # End of Addition by Om Shrivastava on 01-03-24
+    # Reason : Need to add the date field
 
     def save(self, *args, **kwargs):
         # Added by - Ashish Dewangan on 31-01-2024

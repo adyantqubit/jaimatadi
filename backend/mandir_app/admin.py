@@ -562,6 +562,7 @@ class JyotRequestAdmin(admin.ModelAdmin):
         "action",
         "receipt_number",
         "jyot_number",
+        "jyot",
         name,
         # Code commented by - Ashlekh on 22-02-2024
         # Reason - Instead of parv, jyot will come
@@ -588,6 +589,7 @@ class JyotRequestAdmin(admin.ModelAdmin):
         "amount",
         "fromDate",
         "endDate",
+        "date"
         # End of addition by - Ashish Dewangan on 31-01-2024
         # Reason - To make these fields read only
     )
