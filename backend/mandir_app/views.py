@@ -523,7 +523,6 @@ class JyotReceiptHistoryView(APIView):
             # End of comment and addition by - Ashlekh on 05-02-2024
             # Reason - To send not found message
         except Exception as e:
-            print("error", e)
             return Response(
                 {
                     "error": "Not Found",
@@ -607,7 +606,6 @@ class WhatsAppDetailsView(APIView):
             return Response(response_data, status=200)
 
         except Exception as e:
-            print("error", e)
             return Response({"error": "Not Found"}, status=200) 
 # End of code addition by - Ashlekh on 01-02-2024
 # Reason - For getting whatsapp number
@@ -721,7 +719,7 @@ class FilteredJyotRequestView(APIView):
             except Exception as ee:
                 return Response({"error": constants.get("TRY_AGAIN_TEXT")}, status=200)
 
-    def post(self, request):
+    def post(self, request):       
         # paginationDetails=request.data['paginationDetails']
         # columnToSort=request.data['columnToSort']
         # columnSortingOrder=request.data['columnSortingOrder']
@@ -730,31 +728,31 @@ class FilteredJyotRequestView(APIView):
         paymentStatus=request.data['paymentStatus'] 
         # orderStatus=request.data['orderStatus'] 
         quickSelect = request.data['quickSelect']
-        jyotList = JyotRequest.objects.none().filter()
-        print("---------------------",request.data)
+        jyotId = request.data['jyotId']
+
+        jyotList=JyotRequest.objects.filter(jyot=jyotId)
+        # jyotList = JyotRequest.objects.none().filter()
 
         # if columnToSort == "":
         #     jyotList = Order.objects.all()  
 
         if quickSelect['today'] == True :
             todayDate = datetime.today().date()
-            print("todayDate",todayDate)
-            jyotList = JyotRequest.objects.filter(date__gte=todayDate)
-            print("jyotList today", jyotList)
+            jyotList = jyotList.filter(date__gte=todayDate)
 
         if quickSelect['week'] == True :
             today=datetime.today().date()
             weekDay=today.weekday()
             startOfTheWeek=today - timedelta(days=weekDay)
-            jyotList = JyotRequest.objects.filter(date__gte=startOfTheWeek)
+            jyotList = jyotList.filter(date__gte=startOfTheWeek)
 
         if quickSelect['month'] == True :
             # print("===============================", datetime.date.today().month)
-            jyotList = JyotRequest.objects.filter(date__month=datetime.now().month) 
+            jyotList = jyotList.filter(date__month=datetime.now().month) 
         if quickSelect['year'] == True :
             # # print("===============================",datetime.date.today().year)
             # Order.objects.filter(created_at__year=today.year)
-            jyotList = JyotRequest.objects.filter(date__year=datetime.now().year)
+            jyotList = jyotList.filter(date__year=datetime.now().year)
             # print("try''''''''''''''''''''''''''''' ",jyotList)    
 
         # print(request.data['startDate'], request.data['endDate'])
@@ -857,8 +855,8 @@ class FilteredJyotRequestView(APIView):
         #    pass
         # else:
         #    orderStatusList=jyotPaymentList
+        
         jyotFilteredData=jyotPaymentList
-        print(jyotFilteredData,'checkljjjjdsf')
         # orderListSerializer = OrderSerializer(filteredOrderList, many=True) 
         filteredJyotData= JyotRequestSerializer(jyotFilteredData, many=True)
         
