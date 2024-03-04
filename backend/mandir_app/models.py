@@ -388,6 +388,8 @@ class Jyot(models.Model):
     last_date = models.DateTimeField(blank=True,null=True)
     # End of code - Ashlekh on 26-02-2024
     # Reason - To remove mandatory from last_date
+    is_active=models.BooleanField(default=False)
+
 
 # Added by - Ashlekh on 24-02-2024
 # Reason - In Jyot Request when we are selecting jyot then Jyot Object() was coming
