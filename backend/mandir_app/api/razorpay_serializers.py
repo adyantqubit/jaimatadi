@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from ..models import Transaction,DonationRequest
+from ..models import DonationTransaction,DonationRequest
 
 
 # class RazorpayOrderSerializer(serializers.Serializer):
@@ -18,5 +18,10 @@ class RazorpayOrderSerializer(serializers.Serializer):
 class TranscationModelSerializer(serializers.ModelSerializer):
 
     class Meta:
-        model = Transaction
+        # Code changed by - Ashlekh on 03-03-2024
+        # Reason - To change name from Transaction to DonationTransaction
+        # model = Transaction
+        model = DonationTransaction
+        # End of code - Ashlekh on 03-03-2024
+        # Reason - To change name from Transaction to DonationTransaction
         fields = ["payment_id", "order_id", "signature", "amount"]
