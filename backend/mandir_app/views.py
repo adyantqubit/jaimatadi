@@ -691,7 +691,8 @@ class JyotDetailsView(APIView):
     def get(self, request):
         try:
             jyot = Jyot.objects.all().order_by("id")
-            jyotSerializer = JyotSerializer(jyot, many=True)
+            jyot_name = jyot.filter(is_active = True)
+            jyotSerializer = JyotSerializer(jyot_name, many=True)
 
             return Response(
                 {
@@ -729,16 +730,21 @@ class FilteredJyotRequestView(APIView):
         # orderStatus=request.data['orderStatus'] 
         quickSelect = request.data['quickSelect']
         jyotId = request.data['jyotId']
+        print(jyotId,'checkkkkkkkkkkkkkkkkkkkkkkkkkk iddddddddddddddddddddddddddddd')
 
-        jyotList=JyotRequest.objects.filter(jyot=jyotId)
+        jyotList=JyotRequest.objects.filter(jyot=jyotId).order_by("-id")
+        print(jyotList,'check filter dataaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')
         # jyotList = JyotRequest.objects.none().filter()
+        print("---------------------",request.data)
 
         # if columnToSort == "":
         #     jyotList = Order.objects.all()  
 
         if quickSelect['today'] == True :
             todayDate = datetime.today().date()
+            print("todayDate",todayDate)
             jyotList = jyotList.filter(date__gte=todayDate)
+            print("jyotList today", jyotList)
 
         if quickSelect['week'] == True :
             today=datetime.today().date()
@@ -857,6 +863,7 @@ class FilteredJyotRequestView(APIView):
         #    orderStatusList=jyotPaymentList
         
         jyotFilteredData=jyotPaymentList
+        print(jyotFilteredData,'checkljjjjdsf')
         # orderListSerializer = OrderSerializer(filteredOrderList, many=True) 
         filteredJyotData= JyotRequestSerializer(jyotFilteredData, many=True)
         
