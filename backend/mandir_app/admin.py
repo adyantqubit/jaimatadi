@@ -839,7 +839,7 @@ class DonationTypeAdmin(admin.ModelAdmin):
 
 @admin.register(DonationRequest)
 class DonationRequestAdmin(admin.ModelAdmin):
-    list_display = ("name","donation_type","gender","contact_number","email","address","amount","comment",)
+    list_display = ("name","donation_type","gender","contact_number","email","address","amount","comment", "payment_status")
     list_display_links = ("name",)
 
     def __init__(self, model, admin_site):
@@ -874,7 +874,11 @@ class JyotAdmin(admin.ModelAdmin):
         "action",
         "name",
         "amount",
-        "display_year",
+        # Code commented by - Ashlekh on 04-03-2024
+        # Reason - No need to display display_year
+        # "display_year",
+        # End of comment - Ashlekh on 04-03-2024
+        # Reason - No need to display display_year
         "fromDate",
         "endDate",
         # Commented by - Ashlekh on 26-02-2024
@@ -882,7 +886,11 @@ class JyotAdmin(admin.ModelAdmin):
         # "jyot_number",
         # End of comment - Ashlekh on 26-02-2024
         # Reason - No need to display jyot number
-        "last_date",
+        # Code commented - Ashlekh on 04-03-2024
+        # Reason - No need to display last_date
+        # "last_date",
+        # End of comment - Ashlekh on 04-03-2024
+        # Reason - No need to display last_date
     )
     list_display_links = ("action",)
     # Commented by - Ashlekh on 26-02-2024

@@ -25,7 +25,7 @@ const Jyot = () => {
   // Code changed by - Ashlekh on 23-02-2024
   // Reason - Parv will not be used, Instead of parv jyot will come
   // const [parvDetails, setParvDetails] = useState("");
-  const [jyotDetails, setJyotDetails] = useState("");
+  const [jyotDetails, setJyotDetails] = useState([]);
   // End of code - Ashlekh on 23-02-2024
   // Reason - Parv will not be used, Instead of parv jyot will come
   const [isLoading, setIsLoading] = useState(true);
@@ -65,7 +65,7 @@ const Jyot = () => {
     // Code changed by - Ashlekh on 23-02-2024
     // Reason - Parv will not be used, Instead of parv jyot will come
     // setParvDetails(response?.parv);
-    setJyotDetails(response?.jyot);
+    if (response?.jyot != null) setJyotDetails(response?.jyot);
     // End of code - Ashlekh on 23-02-2024
     // Reason - Parv will not be used, Instead of parv jyot will come
     // End of Addition by Om Shrivastava on 28-01-24
@@ -102,7 +102,7 @@ const Jyot = () => {
      * Reason - To have background image
      */
     <div className={`${jyotStyle.pageFrame}`}>
-      {isLoading == false ? (
+      {/* {isLoading == false ? ( */}
         <div className={`${jyotStyle.coloredBackground}`}>
           {/* End of code addition by - Ashish Dewangan on 01-02-2024
       Reason - To have background image */}
@@ -117,29 +117,46 @@ const Jyot = () => {
                 {currentDate}
               </div>
             </div>
-            <div className={`${jyotStyle.content} ${jyotStyle.section}`}>
-              <JyotFlowContainer contactUsDetails={contactUsDetails} />
-              <VerticalLine />
-              <JyotForm
-              // Addition by Om Shrivastava on 28-01-24
-              // Reason : Need to send the parv and jyot type details
-              // Code changed by - Ashlekh on 23-02-2024
-              // Reason - Not required to send parv, instead jyot will be sent
-              // parvData={parvDetails}
-              jyotDetails={jyotDetails}
-              jyotData={jyotTypeDetails}
-              // End of code - Ashlekh on 23-02-2024
-              // Reason - Not required to send parv, instead jyot will be sent
-              // End of addition by Om Shrivastava on 28-01-24
-              // Reason : Need to send the parv and jyot type details
-            />
-              
-              <VerticalLine />
-              <ScannerContainer bankDetails={paymentDetails} />
-            </div>
+            {/* Added by - Ashlekh on 04-03-2024
+            Reason - To add loader in jyot form */}
+            {isLoading ? (
+              <div
+                className={`${jyotStyle.content}`}
+                style={{
+                  display: "flex",
+                  justifyContent: "center",
+                  alignItems: "center",
+                }}
+              >
+                <img src="adyant_loader.gif" />
+              </div>
+            ) : (
+            // End of code - Ashlekh on 04-03-2024
+            // Reason - To add loader in jyot form
+              <div className={`${jyotStyle.content} ${jyotStyle.section}`}>
+                <JyotFlowContainer contactUsDetails={contactUsDetails} />
+                <VerticalLine />
+                <JyotForm
+                  // Addition by Om Shrivastava on 28-01-24
+                  // Reason : Need to send the parv and jyot type details
+                  // Code changed by - Ashlekh on 23-02-2024
+                  // Reason - Not required to send parv, instead jyot will be sent
+                  // parvData={parvDetails}
+                  jyotDetails={jyotDetails}
+                  jyotData={jyotTypeDetails}
+                  // End of code - Ashlekh on 23-02-2024
+                  // Reason - Not required to send parv, instead jyot will be sent
+                  // End of addition by Om Shrivastava on 28-01-24
+                  // Reason : Need to send the parv and jyot type details
+                />
+
+                <VerticalLine />
+                <ScannerContainer bankDetails={paymentDetails} />
+              </div>
+            )}
           </div>
         </div>
-      ) : null}
+      {/* ) : null} */}
     </div>
   );
 };

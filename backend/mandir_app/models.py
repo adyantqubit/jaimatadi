@@ -733,7 +733,12 @@ class DonationRequest(models.Model):
 # End of code addition by - Om Shrivastava on 12-02-24
 # Reason - To have model for storing Donation type
 
-class Transaction(models.Model):
+# Code changed by - Ashlekh on 03-03-2024
+# Reason - To change name from Transaction to DonationTransaction
+# class Transaction(models.Model):
+class DonationTransaction(models.Model):
+# End of code - Ashlekh on 03-03-2024
+# Reason - To change name from Transaction to DonationTransaction
     payment_id = models.CharField(max_length=200, verbose_name="Payment ID")
     order_id = models.CharField(max_length=200, verbose_name="Order ID")
     signature = models.CharField(max_length=500, verbose_name="Signature", blank=True, null=True)
@@ -743,9 +748,42 @@ class Transaction(models.Model):
         choices=PAYMENT_STATUS,
         default="पेंडिंग",
     )
-
     created_at = models.DateTimeField(auto_now_add=True)
+    # Added by - Ashlekh on 03-03-2024
+    # Reason - For storing id of donation request
+    donation_request_id = models.ForeignKey(to=DonationRequest, null=True, blank=True, on_delete=models.SET_NULL)
 
     def __str__(self):
         return str(self.id)
 
+    def save(self, *args, **kwargs):
+        if not self.pk and self.order_id:
+            donation_request = DonationRequest.objects.get(order_id=self.order_id)
+            if donation_request:
+                self.donation_request_id = donation_request
+        super().save(*args, **kwargs)
+    # End of code - Ashlekh on 03-03-2024
+    # Reason - For storing id of donation request
+
+# Added by - Ashlekh on 03-03-2024
+# Reason - To have model for JyotTransaction details 
+class JyotTransaction(models.Model):
+    payment_id = models.CharField(max_length=200, verbose_name="Payment ID")
+    order_id = models.CharField(max_length=200, verbose_name="Order ID")
+    signature = models.CharField(max_length=500, verbose_name="Signature", blank=True, null=True)
+    amount = models.IntegerField(verbose_name="Amount")
+    payment_status = models.CharField(max_length=10, choices=PAYMENT_STATUS, default="पेंडिंग")
+    created_at = models.DateTimeField(auto_now_add=True)
+    jyot_request_id = models.ForeignKey(to=JyotRequest, null=True, blank=True, on_delete=models.SET_NULL)
+
+    def __str__(self):
+        return str(self.id)
+
+    def save(self, *args, **kwargs):
+        if not self.pk and self.order_id:
+            jyot_request = JyotRequest.objects.get(order_id=self.order_id)
+            if jyot_request:
+                self.jyot_request_id = jyot_request
+        super().save(*args, **kwargs)        
+# End of code - Ashlekh on 03-03-2024
+# Reason - To have model for JyotTransaction details

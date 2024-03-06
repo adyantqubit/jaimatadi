@@ -45,7 +45,10 @@
 .mainContainer {
   margin-bottom: var(--bottom-margin-between-contents);
   display: flex;
-  width: 62%;
+  /* Code changed by - Ashlekh on 04-03-2024 */
+  /* width: 62%; */
+  width: 82%;
+  /* End of code - Ashlekh on 04-03-2024 */
   margin-left: auto;
   margin-right: auto;
 }
@@ -87,7 +90,10 @@
   margin-right: auto;
 }
 .descriptionContainer {
-  width: 70%;
+  /* Code changed by - Ashlekh on 04-03-2024 */
+  /* width: 70%; */
+  width: 77%;
+  /* End of code - Ashlekh on 04-03-2024 */
   margin-left: auto;
   margin-right: auto;
   /* border: 1px solid red; */
