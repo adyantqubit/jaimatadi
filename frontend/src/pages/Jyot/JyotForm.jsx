@@ -27,7 +27,7 @@ const JyotForm = (props) => {
     { id: 1, name: Constants.FEMALE_TEXT },
     { id: 2, name: Constants.OTHER_TEXT },
   ]);
-  const [genderSelect, setGenderSelect] = useState(genderDetails[0]?.name);
+  const [genderSelect, setGenderSelect] = useState();
 
   const [selectedJyotTypeOption, setSelectedJyotTypeOption] = useState(
     props.jyotData[0]?.id
@@ -68,9 +68,9 @@ const JyotForm = (props) => {
   useEffect(() => {
     setSelectedJyotTypeOption(props.jyotData[0]?.id);
   }, [props.jyotData[0]?.id]);
-  useEffect(() => {
-    setGenderSelect(genderDetails[0]?.name);
-  }, [genderDetails[0]?.name]);
+  // useEffect(() => {
+  //   setGenderSelect(genderDetails[0]?.name);
+  // }, [genderDetails[0]?.name]);
   // Code changed by - Ashlekh on 23-02-2024
   // Reason - parv will not be used, instead jyot will come
   // useEffect(() => {
@@ -132,7 +132,8 @@ const JyotForm = (props) => {
       name: document.getElementById("userName")?.value,
       dob: document.getElementById("userAge")?.value,
 
-      gender: genderSelect,
+      gender: genderSelect?genderSelect:"",
+      
       address: document.getElementById("userAddress")?.value,
       contact_number: document.getElementById("userContact")?.value,
       // Code changed by - Ashlekh on 23-02-2024
