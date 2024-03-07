@@ -633,6 +633,7 @@ const JyotReport = (props) => {
                 </div>
               </div>
               <div className={`${style.title}`}>
+                {filteredJyotRequestData.length>0?
                 <div className={style.buttonContainer}>
                   <ReactToPrint
                   documentTitle="Jyot Report"
@@ -666,6 +667,7 @@ const JyotReport = (props) => {
                   />
                   {/* </div> */}
                 </div>
+                :null}
               </div>
             </div>
           </div>
