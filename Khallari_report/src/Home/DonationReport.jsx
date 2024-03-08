@@ -23,48 +23,43 @@ export const ExportToExcel = ({ apiData, fileName }) => {
   const fileExtension = ".xlsx";
 
   const exportToCSV = (apiData, fileName) => {
-    // var filteredData = apiData.map((e) => {
-    //   delete e["address"];
-    //   delete e["jyot_type"];
-    //   delete e["jyot"];
-    //   delete e["id"];
-    //   delete e["jyot_number"];
-    //   delete e["date"];
-    //   delete e["dob"];
-    //   delete e["gender"];
+    var filteredData = apiData.map((e) => {
+      delete e["address"];
+      delete e["donation_type"];
+      delete e["email"];
+      delete e["id"];
+      delete e["receipt_number"];
+      delete e["transaction_id"];
+      delete e["comment"];
+      delete e["gender"];
+      delete e["payment_id"];
+      delete e["order_id"];
+      delete e["created_at"];
 
-    //   delete Object.assign(e, { "Jyot name": e["jyot_name"] })["jyot_name"];
-    //   delete Object.assign(e, {
-    //     "Jyot type": e["jyot_kalash_type"],
-    //   })["jyot_kalash_type"];
-    //   delete Object.assign(e, { "From date": e["fromDate"] })["fromDate"];
-    //   delete Object.assign(e, { "End date": e["endDate"] })["endDate"];
-    //   delete Object.assign(e, { "Receipt number": e["receipt_number"] })[
-    //     "receipt_number"
-    //   ];
+      delete Object.assign(e, { "Donation name": e["donation_type_name"] })["donation_type_name"];
+     
+      delete Object.assign(e, { "User name": e["name"] })["name"];
+      delete Object.assign(e, { Amount: e["amount"] })["amount"];
+      delete Object.assign(e, { "Contact number": e["contact_number"] })[
+        "contact_number"
+      ];
+      delete Object.assign(e, { "Payment status": e["payment_status"] })[
+        "payment_status"
+      ];
+      return e;
+    });
+    console.log(filteredData, "checkkkkkkkk");
+    console.log(apiData, "checkkkkkkkk");
 
-    //   delete Object.assign(e, { "User name": e["name"] })["name"];
-    //   delete Object.assign(e, { Amount: e["amount"] })["amount"];
-    //   delete Object.assign(e, { "Contact number": e["contact_number"] })[
-    //     "contact_number"
-    //   ];
-    //   delete Object.assign(e, { "Payment status": e["payment_status"] })[
-    //     "payment_status"
-    //   ];
-    //   return e;
-    // });
-    // console.log(filteredData, "checkkkkkkkk");
-    // console.log(apiData, "checkkkkkkkk");
-
-    // if (filteredData.length) {
-    //   const ws = XLSX.utils.json_to_sheet(filteredData);
-    //   const wb = { Sheets: { data: ws }, SheetNames: ["data"] };
-    //   const excelBuffer = XLSX.write(wb, { bookType: "xlsx", type: "array" });
-    //   const data = new Blob([excelBuffer], { type: fileType });
-    //   FileSaver.saveAs(data, fileName + fileExtension);
-    // } else {
-    //   Message("No Data is Found", "warning");
-    // }
+    if (filteredData.length) {
+      const ws = XLSX.utils.json_to_sheet(filteredData);
+      const wb = { Sheets: { data: ws }, SheetNames: ["data"] };
+      const excelBuffer = XLSX.write(wb, { bookType: "xlsx", type: "array" });
+      const data = new Blob([excelBuffer], { type: fileType });
+      FileSaver.saveAs(data, fileName + fileExtension);
+    } else {
+      Message("No Data is Found", "warning");
+    }
   };
   return (
     <button
