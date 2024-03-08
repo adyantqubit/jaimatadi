@@ -839,8 +839,11 @@ class DonationTypeAdmin(admin.ModelAdmin):
 
 @admin.register(DonationRequest)
 class DonationRequestAdmin(admin.ModelAdmin):
-    list_display = ("name","donation_type","gender","contact_number","email","address","amount","comment", "payment_status")
+    list_display = ("name","donation_type","gender","contact_number","email","address","amount","comment",)
     list_display_links = ("name",)
+    readonly_fields = (
+        "created_at",
+    )
 
     def __init__(self, model, admin_site):
         self.request = None

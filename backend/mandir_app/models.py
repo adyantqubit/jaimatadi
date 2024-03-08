@@ -638,7 +638,11 @@ class DonationType(models.Model):
     donation_type = models.CharField(max_length=100)
     # End of modification and addition by Om Shrivastava on 17-02-24
     # Reason : Need to decrease the max field
-
+    # Addition by Om Shrivastava on 07-03-24
+    # Reason : Need to add the is active functionality
+    is_active=models.BooleanField(default=True)
+    # End of Addition by Om Shrivastava on 07-03-24
+    # Reason : Need to add the is active functionality
 
     def __str__(self) -> str:
         return self.donation_type
@@ -702,6 +706,12 @@ class DonationRequest(models.Model):
     receipt_number = models.CharField(max_length=50, null=True, blank=True)
     # End of Addition by Om Shrivastava on 25-02-24
     # Reason : Need to generate the receipt number 
+    
+    # Addition by Om Shrivastava on 07-03-24
+    # Reason : Need to add the date field
+    created_at = models.DateTimeField(auto_now_add=True,verbose_name='Date & Time',null=True,blank=True)
+    # End of Addition by Om Shrivastava on 07-03-24
+    # Reason : Need to add the date field
 
     # End of addition by Om Shrivastava on 21-02-24
     # Reason : Add payment id, transaction id details

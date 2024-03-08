@@ -1,0 +1,533 @@
+.pageFrame {
+    background-image: var(--page-background-image);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+  }
+  
+  .coloredBackground {
+    background-color: var(--page-background-color);
+  }
+  
+  .pageContainer {
+    margin-left: var(--page-margin-left);
+    margin-right: var(--page-margin-right);
+    margin-top: var(--page-margin-top);
+    margin-bottom: var(--page-margin-bottom);
+    padding-top: var(--page-padding-top);
+    padding-bottom: var(--page-padding-bottom);
+    min-height: var(--page-min-height);
+  }
+  
+  .title {
+    font-size: var(--page-title-font-size);
+    color: var(--page-title-font-color);
+    font-weight: var(--page-title-font-weight);
+    text-align: var(--page-title-text-align);
+    margin-bottom: var(--page-title-margin-bottom);
+  }
+  .buttonContainer {
+    display: flex;
+    padding-top: 1%;
+    justify-content: center;
+    column-gap: 6%;
+  }
+  .button {
+    padding: 5px 10px;
+    background-color: rgb(88, 146, 88);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+  }
+  .content {
+    font-size: var(--page-content-font-size);
+    color: var(--page-content-font-color);
+    font-weight: var(--page-content-font-weight);
+    text-align: center;
+    margin-left: var(--page-content-margin-left);
+    margin-right: var(--page-content-margin-right);
+  }
+  
+  .subTitle {
+    text-align: center;
+    padding-bottom: 10px;
+    font-size: var(--page-content-font-size);
+  }
+  .tabContainer {
+    width: 100%;
+    /* padding: 10px 10px 0 10px; */
+    padding: 0px;
+    /* margin: 2px 2px 2px 2px; */
+
+    height: auto;
+    display: flex;
+    /* justify-content: center;
+    align-items: center; */
+    /* border: 1px solid; */
+  }
+  .radioButton {
+    /* display: none; */
+  }
+  .tabLabel {
+    /* display: flex;   */
+    text-align: center;
+    width: 33%;
+    padding: 10px 4px;
+    border-bottom: 1px solid #272c47;
+    letter-spacing: 1.2px;
+    font-weight: 500;
+  }
+  .container {
+    width: 98%;
+    min-height: auto;
+    background-color: transparent;
+    margin: 0 10px;
+    padding: 10px 0% 2% 0%;
+  }
+  
+  .checkbox {
+    margin-right: 10px;
+    align-self: flex-start;
+  }
+  .filterContainer {
+    /* width: 98%; */
+    width: 80%;
+    margin: 0% 8% 0% 8%;
+    /* margin: 10px 20px; */
+    min-height: 80px;
+    padding: 0 12px;
+    border-radius: 10px;
+    background-color: #1677ff14;
+    display: flex;
+    justify-content: space-evenly;
+    /* flex-wrap: wrap; */
+    row-gap: 10px;
+  }
+  .quickSelectConatiner1 {
+    display: block;
+  }
+  .quickHeading {
+    width: 100%;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+  
+    margin-bottom: 15px;
+    letter-spacing: 0.5px;
+    text-decoration: underline;
+    font-family: "myfont";
+    padding-top: 2%;
+  }
+  .quickOptions {
+    display: flex;
+  }
+  .quickOptions1 {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-left: 0px;
+  }
+  .new {
+    display: flex;
+    flex-direction: row;
+  }
+  .parentSelectContainer {
+    display: flex;
+    flex-direction: row;
+    height: 50%;
+    row-gap: -2px;
+    position: relative;
+    top: -8px;
+    justify-content: space-between;
+    margin-right: 20px;
+  }
+  .parentSelectContainer1 {
+    display: flex;
+    flex-direction: column;
+    height: 50%;
+    row-gap: -2px;
+    position: relative;
+    top: -8px;
+    justify-content: space-between;
+    margin-right: 20px;
+  }
+  .BtnContainer {
+    padding: 5px;
+  }
+  
+  .GenerateBtn {
+    padding: 5px 10px;
+    background-color: rgb(88, 146, 88);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+  }
+  
+  .selectContainer {
+    display: flex;
+    width: 120px;
+    justify-content: flex-start;
+    gap: 10px;
+    /* border: 1px solid red; */
+  }
+  .selectContainerThisMnth {
+   margin-left: 15%;
+   /* border: 1px solid red; */
+  }
+  .label {
+    /* min-width: 100px; */
+    min-width: 20px;
+  
+    font-family: var(--font-faimly);
+    font-family: "font";
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .buttonSelectConatiner {
+    display: flex;
+    align-items: center;
+  }
+  
+  .row {
+    min-height: 40px;
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    gap: 2%;
+    border-bottom: 1px solid #f2f2f2;
+  }
+  input[type="radio"]:checked + .tabLabel {
+    color: #272c47;
+    background-color: #f8fafd;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    font-weight: bold;
+    border: 1px solid #272c47;
+    border-bottom: none;
+  }
+  
+  .tableContainer {
+    min-width: 85%;
+    width: max-content;
+    padding: 4px;
+    background-color: #efefef;
+    margin: auto;
+  }
+  
+  .tableHeadingContainer {
+    background-color: white;
+    height: auto;
+    /* width: 100%; */
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #cad0d0;
+    font-family: "MyFont";
+    padding: 3px;
+    font-weight: bolder;
+  }
+  
+  .tableDataContainer {
+    /* width: 100%; */
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    background-color: white;
+    border-bottom: 1px solid #f2f2f2;
+    padding: 3px;
+  }
+  
+  .tableData {
+    /* background-color: white; */
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    align-items: center;
+    box-shadow: var(--ds-shadow-raised, 0 1px 2px 0 rgba(9, 30, 66, 0.25));
+  }
+  .sNoColumn {
+    min-width: 40px;
+    text-align: center;
+    font-size: 14px;
+    padding: 4px 0;
+  }
+  
+  .actionColumn {
+    min-width: 80px;
+    text-align: center;
+    font-size: 14px;
+    display: flex;
+    justify-content: center;
+    padding: 4px 0;
+    width: 70px;
+  }
+  
+  .OrderIdColumn {
+    min-width: 100px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    font-size: 14px;
+    padding: 4px 0;
+    width: 70px;
+  }
+  
+  .tableNoColumn {
+    min-width: 70px;
+  
+    width: 80px;
+  
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    font-size: 14px;
+    padding: 4px 0;
+  }
+  
+  .dateColumn {
+    min-width: 100px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    font-size: 14px;
+    padding: 4px 0;
+    width: 70px;
+  }
+  
+  .orderStatusColumn {
+    min-width: 100px;
+    width: 70px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    font-size: 14px;
+    padding: 4px 0;
+    width: 70px;
+  }
+  
+  .paymentStatusColumn {
+    min-width: 100px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    font-size: 14px;
+    padding: 4px 0;
+    width: 70px;
+  }
+  
+  .subtotalColumn {
+    min-width: 100px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    font-size: 14px;
+    padding: 4px 0;
+    width: 70px;
+  }
+  
+  .discountColumn {
+    min-width: 70px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    font-size: 14px;
+    padding: 4px 0;
+    width: 70px;
+  }
+  
+  .totalColumn {
+    min-width: 100px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    font-size: 14px;
+    padding: 4px 0;
+    width: 70px;
+  }
+  
+  .cgstColumn {
+    min-width: 100px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    font-size: 14px;
+    padding: 4px 0;
+    width: 70px;
+  }
+  
+  .sgstColumn {
+    min-width: 50px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    font-size: 14px;
+    padding: 4px 0;
+    width: 70px;
+  }
+  
+  .finalRupees {
+    min-width: 90px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    font-size: 14px;
+    padding: 4px 0;
+    width: 70px;
+  }
+  .commonColumnData {
+    font-weight: 600;
+    font-size: 12px !important;
+    text-align: center;
+  }
+  .quickSelectConatiner {
+    margin-top: 5px;
+  }
+  .itemListSection {
+    min-height: auto;
+    margin: auto 10px;
+    margin-top: 10px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    overflow: auto;
+  }
+  .filterRadiobtnContainer {
+    display: flex;
+    margin-top: -0.5%;
+    /* border: 1px solid red; */
+  }
+  @media screen and (max-width: 1120px) {
+  }
+  @media screen and (max-width: 900px) {
+  }
+  
+  @media screen and (max-width: 770px) {
+  }
+  @media screen and (max-width: 720px) {
+    .tableDataContainer {
+      justify-content: space-around;
+    }
+  
+    .row {
+      justify-content: space-between;
+    }
+  }
+  @media screen and (max-width: 720px) {
+  }
+  
+  @media screen and (max-width: 500px) {
+    
+    .tabContainer {
+      width: 97%;
+      font-size: 12px;
+      height: auto;
+      display: flex;
+      align-items: center;
+      overflow-x: auto;
+      gap: 12px;
+      height: 10%;
+    }
+    .tabLabel {
+      background-color: #c2fbd7;
+      background-color: #f1ede7;
+  color: black;
+      border-radius: 100px;
+      /* color: rgb(0, 124, 128); */
+      cursor: pointer;
+      display: inline-block;
+      font-family: CerebriSans-Regular, -apple-system, system-ui, Roboto,
+        sans-serif;
+      padding: 10px 12px;
+      text-align: center;
+      border: 0;
+      font-size: 12px;
+    }
+    .tabLabel:hover {
+      /* box-shadow: rgba(44, 187, 99, 0.35) 0 -25px 18px -14px inset,
+      rgba(44, 187, 99, 0.25) 0 1px 2px, rgba(44, 187, 99, 0.25) 0 2px 4px,
+      rgba(44, 187, 99, 0.25) 0 4px 8px, rgba(44, 187, 99, 0.25) 0 8px 16px,
+      rgba(44, 187, 99, 0.25) 0 16px 32px; */
+      box-shadow: #b7a286 0 -25px 18px -14px inset,
+      rgb(183, 162, 134, 0.25) 0 1px 2px, rgb(183, 162, 134, 0.25) 0 2px 4px,
+        rgb(183, 162, 134, 0.25) 0 4px 8px, rgb(183, 162, 134, 0.25) 0 8px 16px,
+        rgb(183, 162, 134, 0.25) 0 16px 32px;
+    }
+  }
+  @media screen and (max-width: 414px) {
+    .filterContainer {
+      width: 87%;
+      margin: 5px -6px;
+      min-height: 80px;
+      padding: 0 20px;
+      border-radius: 10px;
+      background-color: #1677ff14;
+      display: flex;
+      flex-wrap: wrap;
+      row-gap: 10px;
+      justify-content: flex-start;
+    }
+    .quickSelectConatiner {
+      width: 100%;
+      justify-content: center;
+      margin-top: -7px;
+    }
+    .quickSelectConatiner1 {
+      width: 100%;
+      justify-content: center;
+      margin-bottom: 0px;
+    }
+    .new {
+      display: flex;
+      flex-direction: column;
+    }
+    .quickOptions {
+      display: block;
+      width: 100%;
+      /* margin-left: -13%; */
+    }
+    .quickOptions1 {
+      display: flex;
+      /* width: 52.5%;
+      margin-left: -7%; */
+    }
+    .parentSelectContainer {
+      width: 85%;
+      /* min-width: 75%; */
+  
+      margin: 0 auto;
+      display: flex;
+      flex-direction: row;
+    }
+    .parentSelectContainer1 {
+      /* width: 72%;
+      min-width: 75%; */
+      margin: 0 auto;
+      display: flex;
+      flex-direction: row;
+    }
+    .selectContainer {
+      display: flex;
+      /* width: 10px; */
+      justify-content: flex-start;
+      gap: 10px;
+      width: unset;
+    }
+    .label {
+      min-width: 70px;
+      font-family: var(--font-faimly);
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .filterRadiobtnContainer {
+      justify-content: space-around;
+      width: 67vw;
+    }
+   
+    .GenerateBtn{
+      margin-left: 60%;
+      width: 35vw;
+    }
+  }
+  

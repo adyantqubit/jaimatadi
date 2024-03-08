@@ -877,3 +877,93 @@ class FilteredJyotRequestView(APIView):
 
 # End of addition by Om Shrivastava on 29-02-24
 # Reason : According to jyot data show jyot request 
+
+# Addition by Om Shrivastava on 07-03-24
+# Reason : Need to create filter API for Donation Request 
+class DonationTypeAllView(APIView):
+    def get(self, request):
+        try:
+            donation_type = DonationType.objects.all().order_by("id")
+            donation_type_name = donation_type.filter(is_active = True)
+            donationTypeSerailizer = DonationTypeSerailizer(donation_type_name, many=True)
+
+            return Response(
+                {
+                    "donation_type": donationTypeSerailizer.data if donationTypeSerailizer.data else None,
+                },
+                status=200,
+            )
+        except Exception as ee:
+            return Response({"error": constants.get("TRY_AGAIN_TEXT")}, status=200)
+
+
+class FilteredDonationRequestView(APIView):
+    def get(self, request):
+        try:
+            donation_type = DonationType.objects.all().order_by("id")
+            donation_type_name = donation_type.filter(is_active = True)
+            donationTypeSerailizer = DonationTypeSerailizer(donation_type_name, many=True)
+
+            return Response(
+                {
+                    "donation_type": donationTypeSerailizer.data if donationTypeSerailizer.data else None,
+                },
+                status=200,
+            )
+        except Exception as ee:
+            return Response({"error": constants.get("TRY_AGAIN_TEXT")}, status=200)
+
+
+    def post(self, request):       
+        paymentStatus=request.data['paymentStatus'] 
+        quickSelect = request.data['quickSelect']
+        donationId = request.data['donationId']
+        print(donationId,'checkkkkkkkkkkkkkkkkkkkkkkkkkk iddddddddddddddddddddddddddddd')
+
+        donationList=DonationRequest.objects.filter(donation_type=donationId).order_by("-id")
+        print(donationList,'check filter dataaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')
+        print("---------------------",request.data)
+
+        if quickSelect['today'] == True :
+            todayDate = datetime.today().date()
+            print("todayDate",todayDate)
+            donationList = donationList.filter(created_at__gte=todayDate)
+            print("donationList today", donationList)
+
+        if quickSelect['week'] == True :
+            today=datetime.today().date()
+            weekDay=today.weekday()
+            startOfTheWeek=today - timedelta(days=weekDay)
+            donationList = donationList.filter(created_at__gte=startOfTheWeek)
+            print("donationList week", donationList)
+
+
+        if quickSelect['month'] == True :
+            donationList = donationList.filter(created_at__month=datetime.now().month) 
+            print("donationList month", donationList)
+
+        if quickSelect['year'] == True :
+            donationList = donationList.filter(created_at__year=datetime.now().year)
+            print("donationList year", donationList)
+
+
+        donationPaymentList=[]
+
+        if paymentStatus['pending'] == False and paymentStatus['completed'] == True :
+           donationPaymentList= donationList.filter(payment_status = "कंप्लीटेड")
+        elif paymentStatus['pending'] == True and paymentStatus['completed'] == False :
+            donationPaymentList = donationList.filter(payment_status = "पेंडिंग")
+        else :
+            donationPaymentList = donationList
+     
+        donationFilteredData=donationPaymentList
+        print(donationFilteredData,'checkljjjjdsf')
+        filteredJyotData= DonationRequestSerailizer(donationFilteredData, many=True)
+        
+        return Response({
+            "msg":"success",
+            "filteredDonationData":filteredJyotData.data
+        })
+    
+# End of addition by Om Shrivastava on 07-03-24
+# Reason : Need to create filter API for Donation Request

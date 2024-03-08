@@ -1,4 +1,4 @@
-const baseURL = "http://192.168.25.45:8000";
+const baseURL = "http://192.168.1.35:8000";
 
 const config = {
   baseURL : baseURL,

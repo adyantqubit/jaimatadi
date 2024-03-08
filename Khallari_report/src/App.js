@@ -2,6 +2,7 @@ import "./App.css";
 import { Route, Routes } from "react-router-dom";
 import JyotReport from "./Home/JyotReport";
 import { useState } from "react";
+import DonationReport from "./Home/DonationReport";
 
 var Message=0;
 
@@ -23,7 +24,9 @@ function App() {
     <div>
       {/* <Header /> */}
       <Routes>
-        <Route path="/" element={<JyotReport />} />
+        {/* <Route path="/" element={<JyotReport />} /> */}
+        <Route path="/" element={<DonationReport />} />
+
       </Routes>
       {/* <Footer /> */}
     </div>

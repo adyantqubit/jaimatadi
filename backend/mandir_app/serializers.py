@@ -270,6 +270,8 @@ class DonationTypeSerailizer(serializers.ModelSerializer):
         fields = "__all__"
 
 class DonationRequestSerailizer(serializers.ModelSerializer):
+    donation_type_name = serializers.CharField(source='donation_type.donation_type',allow_null=True,required=False)
+
     class Meta:
         model = DonationRequest
         fields = "__all__"
