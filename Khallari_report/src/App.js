@@ -24,8 +24,8 @@ function App() {
     <div>
       {/* <Header /> */}
       <Routes>
-        <Route path="/jyot_report" element={<JyotReport />} />
-        <Route path="/donation_report" element={<DonationReport />} />
+        <Route path="/report/jyot" element={<JyotReport />} />
+        <Route path="/report/donation" element={<DonationReport />} />
 
       </Routes>
       {/* <Footer /> */}
