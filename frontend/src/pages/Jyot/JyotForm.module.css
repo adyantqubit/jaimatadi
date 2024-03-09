@@ -116,6 +116,8 @@ Reason : Need to add classname for the rupee and rupee in word section */
 }
 .validationMsgContainer{
   font-size: var(--page-validation-font-size);
+  padding-left: var(--page-validation-padding-left);
+
   color: red;
 }
 /* Added by - Ashlekh on 08-02-2024

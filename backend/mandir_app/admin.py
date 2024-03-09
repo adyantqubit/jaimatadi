@@ -839,7 +839,10 @@ class DonationTypeAdmin(admin.ModelAdmin):
 
 @admin.register(DonationRequest)
 class DonationRequestAdmin(admin.ModelAdmin):
-    list_display = ("name","donation_type","gender","contact_number","email","address","amount","comment", "payment_status")
+    list_display = (
+        "get_serial_number",
+        "name",
+                    "donation_type","contact_number","email","address","amount","payment_status",)
     list_display_links = ("name",)
     readonly_fields = (
         "created_at",
@@ -852,6 +855,16 @@ class DonationRequestAdmin(admin.ModelAdmin):
     def get_queryset(self, request):
         self.request = request
         return super().get_queryset(request)
+    
+    def get_serial_number(self, obj):
+        page_number = int(self.request.GET.get('page', 1))
+        queryset = self.get_queryset(self.request).order_by('-id')
+        index = list(queryset).index(obj) + 1
+        items_per_page = self.list_per_page
+        new_index = (page_number - 1) * items_per_page + index
+        return new_index
+
+    get_serial_number.short_description = "Serial Number"
 
     def action(self, obj):
         return format_html(

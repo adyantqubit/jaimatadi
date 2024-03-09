@@ -168,6 +168,9 @@
 }
 .validationMsgContainer{
   font-size: var(--page-validation-font-size);
+  padding-left: var(--page-validation-padding-left);
+
+
   color: red;
 }
 

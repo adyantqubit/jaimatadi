@@ -808,14 +808,32 @@ class FilteredJyotRequestView(APIView):
 
         jyotPaymentList=[]
 
-       
-        if paymentStatus['pending'] == False and paymentStatus['completed'] == True :
-           jyotPaymentList= jyotList.filter(payment_status = "कंप्लीटेड")
-        elif paymentStatus['pending'] == True and paymentStatus['completed'] == False :
-            jyotPaymentList = jyotList.filter(payment_status = "पेंडिंग")
-        else :
-            jyotPaymentList = jyotList
+        pendingData = []
+        completedData = []
+        cancelledData = []
+
+        # if paymentStatus['pending'] == False and paymentStatus['completed'] == True :
+        #    jyotPaymentList= jyotList.filter(payment_status = "कंप्लीटेड")
+        # elif paymentStatus['pending'] == True and paymentStatus['completed'] == False :
+        #     jyotPaymentList = jyotList.filter(payment_status = "पेंडिंग")
+        # else :
+        #     jyotPaymentList = jyotList
      
+        if paymentStatus['pending'] == True:
+            pendingData = jyotList.filter(payment_status = "पेंडिंग")
+        
+        if paymentStatus['completed'] == True:
+            completedData = jyotList.filter(payment_status = "कंप्लीटेड")
+
+        if paymentStatus['cancelled'] == True:
+            cancelledData = jyotList.filter(payment_status = "कैंसल्ड")
+        
+        # jyotPaymentList = pendingData + completedData + cancelledData
+        from itertools import chain
+
+        jyotPaymentList = list(chain(pendingData, completedData,cancelledData))
+        
+       
         # if orderStatus['placed'] == True :
         #     placedOrder = jyotPaymentList.filter(order_status = "Placed")
            

@@ -116,6 +116,8 @@
   font-size: var(--page-validation-font-size);
   color: red;
   font-weight: 400;
+  padding-left: var(--page-validation-padding-left);
+
 }
 /* Added by - Ashlekh on 08-02-2024
   Reason - To decrease width of age input box */

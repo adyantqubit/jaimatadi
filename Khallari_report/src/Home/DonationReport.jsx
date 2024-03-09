@@ -50,8 +50,6 @@ export const ExportToExcel = ({ apiData, fileName }) => {
       ];
       return e;
     });
-    console.log(filteredData, "checkkkkkkkk");
-    console.log(apiData, "checkkkkkkkk");
 
     if (filteredData.length) {
       const ws = XLSX.utils.json_to_sheet(filteredData);
@@ -100,7 +98,6 @@ const DonationReport = (props) => {
 
   function handleClick() {
     setShowDiv(true); // This will hide the div when clicked
-    console.log("fff");
   }
 
   useEffect(() => {
@@ -111,9 +108,6 @@ const DonationReport = (props) => {
     }
   }, [donationTypeName[0]?.id]);
 
-  console.log(donationSelectedID, "check jyot first selcted id");
-  console.log(donationTypeName, "all jyot name");
-  console.log(filteredDonationRequestData, "uuuuuuuu");
 
 
   function donationClick(donationId) {
@@ -225,7 +219,6 @@ const DonationReport = (props) => {
 
     return { date, time };
   }
-console.log(donationTypeName)
   return (
     <div className={`${style.pageFrame}`}>
       <div className={`${style.coloredBackground}`}>
@@ -409,7 +402,8 @@ console.log(donationTypeName)
                 <div className={style.buttonSelectConatiner}>
                   <div className={style.BtnContainer}>
                     <button
-                      className={style.GenerateBtn}
+                      className={donationTypeName.length>0? `${style.GenerateBtn}`:`${style.disabledGenerateBtn}`}
+                      disabled={donationTypeName.length>0 ?false:true}
                       onClick={(e) => {
                         postDonationFilteredQuery(donationSelectedID);
                       }}

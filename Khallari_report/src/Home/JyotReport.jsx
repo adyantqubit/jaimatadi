@@ -90,6 +90,8 @@ const JyotReport = (props) => {
   var [paymentStatus, setPaymentStatus] = useState({
     pending: false,
     completed: true,
+    cancelled: false,
+
   });
 
   const [showDiv, setShowDiv] = useState(false);
@@ -218,6 +220,19 @@ const JyotReport = (props) => {
       } else {
         setPaymentStatus((paymentStatus) => {
           paymentStatus.pending = false;
+          return { ...paymentStatus };
+        });
+      }
+    }
+    if (e == "कैंसल्ड") {
+      if (document.getElementById("cancelled").checked == true) {
+        setPaymentStatus((paymentStatus) => {
+          paymentStatus.cancelled = true;
+          return { ...paymentStatus };
+        });
+      } else {
+        setPaymentStatus((paymentStatus) => {
+          paymentStatus.cancelled = false;
           return { ...paymentStatus };
         });
       }
@@ -446,13 +461,13 @@ const JyotReport = (props) => {
                         </div>
                         <div className={style.label}>Completed</div>
                       </div>
-                      {/* <div className={style.selectContainer}>
+                      <div className={style.selectContainer}>
                         <div>
                           <input
                             type="checkbox"
                             id="cancelled"
-                            checked={paymentStatus.completed}
-                            value="कंप्लीटेड"
+                            checked={paymentStatus.cancelled}
+                            value="कैंसल्ड"
                             onChange={(e) =>
                               handlePaymentStatus(e.target.value)
                             }
@@ -461,14 +476,15 @@ const JyotReport = (props) => {
                           />
                         </div>
                         <div className={style.label}>Cancelled</div>
-                      </div> */}
+                      </div>
                     </div>
                   </div>
                 </div>
                 <div className={style.buttonSelectConatiner}>
                   <div className={style.BtnContainer}>
                     <button
-                      className={style.GenerateBtn}
+                      className={jyotName.length>0? `${style.GenerateBtn}`:`${style.disabledGenerateBtn}`}
+                      disabled={jyotName.length>0 ?false:true}
                       onClick={(e) => {
                         postJyotFilteredQuery(jyotSelectedID);
                       }}

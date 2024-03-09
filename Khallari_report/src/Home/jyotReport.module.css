@@ -412,6 +412,16 @@ input[type="radio"]:checked + .tabLabel {
   margin-top: -0.5%;
   /* border: 1px solid red; */
 }
+.disabledGenerateBtn {
+  background-color: #d4cccc;
+  padding: 5px 10px;
+  background-color: rgba(147, 201, 147, 0.904);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  cursor: not-allowed;
+}
 @media screen and (max-width: 1120px) {
 }
 @media screen and (max-width: 900px) {
