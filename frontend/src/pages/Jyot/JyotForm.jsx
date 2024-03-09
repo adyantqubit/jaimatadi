@@ -21,7 +21,7 @@ import { ToWords } from "to-words";
 import useRazorpay from "react-razorpay";
 
 const JyotForm = (props) => {
-var [jyotRequestId,setJyotRequestId]=useState(0);
+  var [jyotRequestId, setJyotRequestId] = useState(0);
   // console.log("props@JyotForm", props);
   const [isDataLoaded, setIsDataLoaded] = useState(false);
   // Code changed by - Ashlekh on 23-02-2024
@@ -222,11 +222,11 @@ var [jyotRequestId,setJyotRequestId]=useState(0);
       var order_id = response?.data?.id;
       var amount = response?.data?.amount;
       var objectid = response?.details?.id;
-      setJyotRequestId( response?.details?.id)
+      setJyotRequestId(response?.details?.id);
       // console.log("amounttt", amount);
 
       const options = {
-        key: "rzp_test_fsfn3I4qO69IAC", // Enter the Key ID generated from the Dashboard
+        key: "rzp_test_qM5hs5Hh3KoxYn", // Enter the Key ID generated from the Dashboard
         description: "Test Transaction",
         image: "https://example.com/your_logo",
         order_id: order_id, //This is a sample Order ID. Pass the `id` obtained in the response of createOrder().
@@ -406,151 +406,152 @@ var [jyotRequestId,setJyotRequestId]=useState(0);
 
           <div className={`${jyotFormStyle.colon}`}> : </div>
 
-          <div
-            className={jyotFormStyle.label}
-            style={{ width: "60%", display: "flex", flexWrap: "wrap" }}
-          >
-            {props?.jyotDetails?.map((index) => (
               <div
-                key={index.id}
-                style={{
-                  paddingLeft: "2%",
-                  display: "flex",
-                  alignItems: "center",
-                }}
+                className={jyotFormStyle.label}
+                style={{ width: "60%", display: "flex", flexWrap: "wrap" }}
               >
-                <input
-                  type="radio"
-                  name="jyot"
-                  {...formik.getFieldProps("jyot")}
-                  id={`jyot_${index.id}`}
-                  value={index.id}
-                  checked={parseInt(selectedJyotOption) === index.id}
-                  onChange={handleJyotDetailsChange}
-                />
-                &nbsp;{" "}
-                <label style={{ marginTop: "1%" }} htmlFor={`jyot_${index.id}`}>
-                  {index.name.charAt(0).toUpperCase() + index.name.slice(1)}
-                  {/* &nbsp; &nbsp;
+                {props?.jyotDetails?.map((index) => (
+                  <div
+                    key={index.id}
+                    style={{
+                      paddingLeft: "2%",
+                      display: "flex",
+                      alignItems: "center",
+                    }}
+                  >
+                    <input
+                      type="radio"
+                      name="jyot"
+                      {...formik.getFieldProps("jyot")}
+                      id="html"
+                      value={index.id}
+                      checked={parseInt(selectedJyotOption) === index.id}
+                      onChange={handleJyotDetailsChange}
+                    />
+                    &nbsp;{" "}
+                    <label style={{ marginTop: "1%" }} htmlFor="html">
+                      {index.name.charAt(0).toUpperCase() + index.name.slice(1)}
+                      {/* &nbsp; &nbsp;
                   {new Date(index.fromDate).toLocaleDateString()} &nbsp; &nbsp;
                   {new Date(index.endDate).toLocaleDateString()} */}
-                </label>
+                    </label>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-        </div>
-        {/* End of code - Ashlekh on 23-02-2024
+            </div>
+            {/* End of code - Ashlekh on 23-02-2024
         Reason - For displaying jyot radio buttons */}
 
-        <div className={jyotFormStyle.inputHolder}>
-          <label className={jyotFormStyle.label} style={{ paddingLeft: "1px" }}>
-            {Constants.JYOTTYPE_TEXT}
-          </label>
+            <div className={jyotFormStyle.inputHolder}>
+              <label
+                className={jyotFormStyle.label}
+                style={{ paddingLeft: "1px" }}
+              >
+                {Constants.JYOTTYPE_TEXT}
+              </label>
 
-          <div className={`${jyotFormStyle.colon}`}> : </div>
+              <div className={`${jyotFormStyle.colon}`}> : </div>
 
-          <div
-            className={jyotFormStyle.label}
-            style={{ width: "60%", display: "flex", flexWrap: "wrap" }}
-          >
-            {props.jyotData.map((option) => (
               <div
-                key={option.id}
-                style={{
-                  paddingLeft: "2%",
-                  display: "flex",
-                  alignItems: "center",
-                }}
+                className={jyotFormStyle.label}
+                style={{ width: "60%", display: "flex", flexWrap: "wrap" }}
               >
-                <input
-                  type="radio"
-                  name="jyot_type"
-                  {...formik.getFieldProps("jyot_type")}
-                  id="jyot_type"
-                  value={option.id}
-                  checked={parseInt(selectedJyotTypeOption) === option.id}
-                  onChange={handleJyotOptionChange}
-                />
-                &nbsp;{" "}
-                <label style={{ marginTop: "1%" }} htmlFor="html">
-                  {option.name.charAt(0).toUpperCase() + option.name.slice(1)}
-                </label>
+                {props.jyotData.map((option) => (
+                  <div
+                    key={option.id}
+                    style={{
+                      paddingLeft: "2%",
+                      display: "flex",
+                      alignItems: "center",
+                    }}
+                  >
+                    <input
+                      type="radio"
+                      name="jyot_type"
+                      {...formik.getFieldProps("jyot_type")}
+                      id="jyot_type"
+                      value={option.id}
+                      checked={parseInt(selectedJyotTypeOption) === option.id}
+                      onChange={handleJyotOptionChange}
+                    />
+                    &nbsp;{" "}
+                    <label style={{ marginTop: "1%" }} htmlFor="html">
+                      {option.name.charAt(0).toUpperCase() +
+                        option.name.slice(1)}
+                    </label>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-        </div>
+            </div>
 
-        <div className={jyotFormStyle.inputHolder}>
-          <label className={jyotFormStyle.label}>
-           
-            {Constants.NAME_TEXT}
-            <span style={{ color: "red" }}> * </span>
-           
-          </label>
-         
-          <div className={`${jyotFormStyle.colon}`}> : </div>
-          <div className={jyotFormStyle.inputWithError}>
-            <input
-              type="text"
-              name="name"
-              id="userName"
-              {...formik.getFieldProps("name")}
-              maxLength={50}
-              className={jyotFormStyle.inputBox}
-            />
-            {formik.touched.name && formik.errors.name ? (
-              <span
-                
-                className={`${jyotFormStyle.validationMsgContainer}`}
-              
+            <div className={jyotFormStyle.inputHolder}>
+              <label className={jyotFormStyle.label}>
+                {Constants.NAME_TEXT}
+                <span style={{ color: "red" }}> * </span>
+              </label>
+
+              <div className={`${jyotFormStyle.colon}`}> : </div>
+              <div className={jyotFormStyle.inputWithError}>
+                <input
+                  type="text"
+                  name="name"
+                  id="userName"
+                  {...formik.getFieldProps("name")}
+                  maxLength={50}
+                  className={jyotFormStyle.inputBox}
+                />
+                {formik.touched.name && formik.errors.name ? (
+                  <span className={`${jyotFormStyle.validationMsgContainer}`}>
+                    {formik.errors.name}
+                  </span>
+                ) : null}
+              </div>
+            </div>
+
+            <div className={jyotFormStyle.inputHolder}>
+              <label
+                className={jyotFormStyle.label}
+                style={{ paddingLeft: "1px" }}
               >
-                {formik.errors.name}
-              </span>
-            ) : null}
-          </div>
-        </div>
+                {Constants.AGE_TEXT}
+              </label>
 
-        <div className={jyotFormStyle.inputHolder}>
-          <label className={jyotFormStyle.label} style={{ paddingLeft: "1px" }}>
-            {Constants.AGE_TEXT}
-          </label>
-         
-          <div className={`${jyotFormStyle.colon}`}> : </div>
-      
-          <div className={jyotFormStyle.inputWithError}>
-            <input
-              type="number"
-              name="dob"
-             
-              id="userAge"
-              {...formik.getFieldProps("dob")}
-              maxLength={50}
-            
-              className={jyotFormStyle.ageInputBox}
-            
-            />
-          </div>
-        </div>
+              <div className={`${jyotFormStyle.colon}`}> : </div>
 
-        <div className={jyotFormStyle.inputHolder}>
-          <label className={jyotFormStyle.label} style={{ paddingLeft: "1px" }}>
-            {Constants.GENDER_TEXT}
-          </label>
-         
-          <div className={`${jyotFormStyle.colon}`}> : </div>
-          {genderDetails.map((option) => (
-            <div
-              key={option.id}
-              style={{
-                paddingLeft: "1%",
-                display: "flex",
-                alignItems: "center",
-                marginTop: "1%",
-              }}
-            >
-              {/* Code changed by - Ashlekh on 24-02-2024
+              <div className={jyotFormStyle.inputWithError}>
+                <input
+                  type="number"
+                  name="dob"
+                  id="userAge"
+                  {...formik.getFieldProps("dob")}
+                  maxLength={50}
+                  className={jyotFormStyle.ageInputBox}
+                />
+              </div>
+            </div>
+
+            <div className={jyotFormStyle.inputHolder}>
+              <label
+                className={jyotFormStyle.label}
+                style={{ paddingLeft: "1px" }}
+              >
+                {Constants.GENDER_TEXT}
+              </label>
+
+              <div className={`${jyotFormStyle.colon}`}> : </div>
+              {genderDetails.map((option) => (
+                <div
+                  key={option.id}
+                  style={{
+                    paddingLeft: "1%",
+                    display: "flex",
+                    alignItems: "center",
+                    marginTop: "1%",
+                  }}
+                >
+                  {/* Code changed by - Ashlekh on 24-02-2024
               Reason - Radio button is not selecting when we click on gender text  */}
-              {/* <input
+                  {/* <input
                 type="radio"
                 name="gender"
                 {...formik.getFieldProps("gender")}
@@ -563,70 +564,74 @@ var [jyotRequestId,setJyotRequestId]=useState(0);
               &nbsp;
                 {option.name.charAt(0).toUpperCase() + option.name.slice(1)}
               </label> */}
-              <label htmlFor={`gender-${option.id}`} style={{ fontWeight: "bold" }}>
-                <input
-                  type="radio"
-                  name="gender"
-                  {...formik.getFieldProps("gender")}
-                  id={`gender-${option.id}`}
-                  value={option.name}
-                  checked={genderSelect === option.name}
-                  onChange={handleGenderValueChange}
-                />
-                &nbsp;
-                {option.name.charAt(0).toUpperCase() + option.name.slice(1)}
-              </label>
-              {/* End of code - Ashlekh on 24-02-2024
+                  <label
+                    htmlFor={`gender-${option.id}`}
+                    style={{ fontWeight: "bold" }}
+                  >
+                    <input
+                      type="radio"
+                      name="gender"
+                      {...formik.getFieldProps("gender")}
+                      id={`gender-${option.id}`}
+                      value={option.name}
+                      checked={genderSelect === option.name}
+                      onChange={handleGenderValueChange}
+                    />
+                    &nbsp;
+                    {option.name.charAt(0).toUpperCase() + option.name.slice(1)}
+                  </label>
+                  {/* End of code - Ashlekh on 24-02-2024
               Reason - Radio button is not selecting when we click on gender text */}
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
-       
-        <div className={jyotFormStyle.inputHolder}>
-          <label className={jyotFormStyle.label} style={{ paddingLeft: "1px" }}>
-            {Constants.ADDRESS_TEXT}
-          </label>
-        
-          <div className={`${jyotFormStyle.colon}`}> : </div>
-          
-          <div className={jyotFormStyle.inputWithError}>
-            <textarea
-              type="text"
-              name="address"
-              id="userAddress"
-              {...formik.getFieldProps("address")}
-              className={`${jyotFormStyle.inputBox} ${jyotFormStyle.textArea}`}
-            />
-          </div>
-        </div>
 
-        <div className={jyotFormStyle.inputHolder}>
-          <label className={jyotFormStyle.label}>
-           
-            {Constants.CONTACT_TEXT}
-            <span style={{ color: "red" }}> * </span>
-          </label>
-          <div className={`${jyotFormStyle.colon}`}> : </div>
-          <div className={jyotFormStyle.inputWithError}>
-            <input
-              name="contact_number"
-              id="userContact"
-              pattern="[1-9]{1}[0-9]{9}"
-              {...formik.getFieldProps("contact_number")}
-              className={jyotFormStyle.inputBox}
-            />
-            {formik.touched.contact_number && formik.errors.contact_number ? (
-              <span
-                className={`${jyotFormStyle.validationMsgContainer}`}
+            <div className={jyotFormStyle.inputHolder}>
+              <label
+                className={jyotFormStyle.label}
+                style={{ paddingLeft: "1px" }}
               >
-                {formik.errors.contact_number}
-              </span>
-            ) : null}
-          </div>
-        </div>
-        {/* Code commented by - Ashlekh on 23-02-2024
+                {Constants.ADDRESS_TEXT}
+              </label>
+
+              <div className={`${jyotFormStyle.colon}`}> : </div>
+
+              <div className={jyotFormStyle.inputWithError}>
+                <textarea
+                  type="text"
+                  name="address"
+                  id="userAddress"
+                  {...formik.getFieldProps("address")}
+                  className={`${jyotFormStyle.inputBox} ${jyotFormStyle.textArea}`}
+                />
+              </div>
+            </div>
+
+            <div className={jyotFormStyle.inputHolder}>
+              <label className={jyotFormStyle.label}>
+                {Constants.CONTACT_TEXT}
+                <span style={{ color: "red" }}> * </span>
+              </label>
+              <div className={`${jyotFormStyle.colon}`}> : </div>
+              <div className={jyotFormStyle.inputWithError}>
+                <input
+                  name="contact_number"
+                  id="userContact"
+                  pattern="[1-9]{1}[0-9]{9}"
+                  {...formik.getFieldProps("contact_number")}
+                  className={jyotFormStyle.inputBox}
+                />
+                {formik.touched.contact_number &&
+                formik.errors.contact_number ? (
+                  <span className={`${jyotFormStyle.validationMsgContainer}`}>
+                    {formik.errors.contact_number}
+                  </span>
+                ) : null}
+              </div>
+            </div>
+            {/* Code commented by - Ashlekh on 23-02-2024
         Reason - To display date from jyot */}
-        {/* <div className={jyotFormStyle.inputHolder}>
+            {/* <div className={jyotFormStyle.inputHolder}>
           <label className={jyotFormStyle.label} style={{ paddingLeft: "1px" }}>
             {Constants.DATE_TEXT}
           </label>
@@ -709,193 +714,205 @@ var [jyotRequestId,setJyotRequestId]=useState(0);
                     className={jyotFormStyle.inputBox}
                     style={{ width: "50%" }}
                   /> */}
-                    <input
-                      name="fromDate"
-                      id="fromDate"
-                      disabled
-                      value={
-                        // selectedJyotOption &&
-                        // props?.jyotDetails &&
-                        props?.jyotDetails?.find((jyot) => {
-                          // console.log("jyottt", jyot);
-                          // console.log("jyotId", jyot.id);
-                          // console.log("selectedJyotOption", selectedJyotOption);
-                          // console.log("checkkk", jyot.id == selectedJyotOption);
-                          return jyot.id == selectedJyotOption;
-                        })
-                          ? formateDate(
-                              props?.jyotDetails?.find((jyot) => {
-                                return jyot.id == selectedJyotOption;
-                              }).fromDate
-                            )
-                          : "bbb"
-                      }
-                      className={jyotFormStyle.inputBox}
-                      style={{ width: "50%" }}
-                    />
-                    <input
-                      name="endDate"
-                      id="endDate"
-                      disabled
-                      value={
-                        selectedJyotOption &&
-                        props.jyotDetails &&
-                        props.jyotDetails.find(
-                          (jyot) => jyot.id == selectedJyotOption
-                        )
-                          ? formateDate(
-                              props?.jyotDetails?.find(
-                                (jyot) => jyot.id == selectedJyotOption
-                              ).endDate
-                            )
-                          : "aaa"
-                      }
-                      className={jyotFormStyle.inputBox}
-                      style={{ width: "50%" }}
-                    />
+                  <input
+                    name="fromDate"
+                    id="fromDate"
+                    disabled
+                    value={
+                      // selectedJyotOption &&
+                      // props?.jyotDetails &&
+                      props?.jyotDetails?.find((jyot) => {
+                        // console.log("jyottt", jyot);
+                        // console.log("jyotId", jyot.id);
+                        // console.log("selectedJyotOption", selectedJyotOption);
+                        // console.log("checkkk", jyot.id == selectedJyotOption);
+                        return jyot.id == selectedJyotOption;
+                      })
+                        ? formateDate(
+                            props?.jyotDetails?.find((jyot) => {
+                              return jyot.id == selectedJyotOption;
+                            }).fromDate
+                          )
+                        : "bbb"
+                    }
+                    className={jyotFormStyle.inputBox}
+                    style={{ width: "50%" }}
+                  />
+                  <input
+                    name="endDate"
+                    id="endDate"
+                    disabled
+                    value={
+                      selectedJyotOption &&
+                      props.jyotDetails &&
+                      props.jyotDetails.find(
+                        (jyot) => jyot.id == selectedJyotOption
+                      )
+                        ? formateDate(
+                            props?.jyotDetails?.find(
+                              (jyot) => jyot.id == selectedJyotOption
+                            ).endDate
+                          )
+                        : "aaa"
+                    }
+                    className={jyotFormStyle.inputBox}
+                    style={{ width: "50%" }}
+                  />
                 </div>
               </div>
             </div>
             {/* End of code - Ashlekh on 23-02-2024
 Reason - To display date from jyot */}
 
-        <div
-          className={`${jyotFormStyle.inputHolder} ${jyotFormStyle.inputHolderamount}`}
-        >
-          <label className={jyotFormStyle.label} style={{ paddingLeft: "3px" }}>
-            {Constants.RUPEE_TEXT}
-          </label>
-          <div className={`${jyotFormStyle.colon}`} style={{paddingLeft: "2px"}}> : </div>
-          <div className={jyotFormStyle.inputWithError} style={{paddingLeft: "1px"}}>
-            <input
-              type="text"
-              name="amount"
-              style={{ width: "50%" }}
-              disabled
-              {...formik.getFieldProps("amount")}
-              maxLength={50}
-              className={jyotFormStyle.inputBox}
-              // Code changed by - Ashlekh on 23-02-2024
-              // Reason - both jyot & jyot detail amount will add and display
-              // value={
-              //   selectedJyotOptionData ? selectedJyotOptionData.amount : ""
-              // }
-              // value={
-              //   selectedJyotOptionData && selectedJyotDetailsOptionData
-              //     ? `${parseFloat(selectedJyotOptionData.amount).toFixed(2)} + ${parseFloat(selectedJyotDetailsOptionData.amount).toFixed(2)} = ${(parseFloat(selectedJyotOptionData.amount) + parseFloat(selectedJyotDetailsOptionData.amount)).toFixed(2)}`
-              //     : ""
-              // }
-              value={
-                selectedJyotOptionData && selectedJyotDetailsOptionData
-                  ? parseFloat(selectedJyotOptionData.amount) +
-                    parseFloat(selectedJyotDetailsOptionData.amount)
-                  : ""
-              }
-              // End of code - Ashlekh on 23-02-2024
-              // Reason - both jyot & jyot detail amount will add and display
-            />
-          </div>
-        </div>
-        
-        <div
-          className={`${jyotFormStyle.inputHolder} ${jyotFormStyle.inputHolderamountInWord}`}
-        >
-          <label className={jyotFormStyle.label} style={{ paddingLeft: "3px" }}>
-            {Constants.RUPEE_IN_WORD}
-          </label>
-          <div className={`${jyotFormStyle.colon}`} style={{paddingLeft: "2px"}}> : </div>
-          <div className={jyotFormStyle.inputWithError}>
-           
-            ( {amountInHindi})
-          </div>
-        </div>
+            <div
+              className={`${jyotFormStyle.inputHolder} ${jyotFormStyle.inputHolderamount}`}
+            >
+              <label
+                className={jyotFormStyle.label}
+                style={{ paddingLeft: "3px" }}
+              >
+                {Constants.RUPEE_TEXT}
+              </label>
+              <div
+                className={`${jyotFormStyle.colon}`}
+                style={{ paddingLeft: "2px" }}
+              >
+                {" "}
+                :{" "}
+              </div>
+              <div
+                className={jyotFormStyle.inputWithError}
+                style={{ paddingLeft: "1px" }}
+              >
+                <input
+                  type="text"
+                  name="amount"
+                  id="totalAmountJyotAndJyotType"
+                  style={{ width: "50%" }}
+                  disabled
+                  {...formik.getFieldProps("amount")}
+                  maxLength={50}
+                  className={jyotFormStyle.inputBox}
+                  // Code changed by - Ashlekh on 23-02-2024
+                  // Reason - both jyot & jyot detail amount will add and display
+                  // value={
+                  //   selectedJyotOptionData ? selectedJyotOptionData.amount : ""
+                  // }
+                  // value={
+                  //   selectedJyotOptionData && selectedJyotDetailsOptionData
+                  //     ? `${parseFloat(selectedJyotOptionData.amount).toFixed(2)} + ${parseFloat(selectedJyotDetailsOptionData.amount).toFixed(2)} = ${(parseFloat(selectedJyotOptionData.amount) + parseFloat(selectedJyotDetailsOptionData.amount)).toFixed(2)}`
+                  //     : ""
+                  // }
+                  value={
+                    selectedJyotOptionData && selectedJyotDetailsOptionData
+                      ? parseFloat(selectedJyotOptionData.amount) +
+                        parseFloat(selectedJyotDetailsOptionData.amount)
+                      : ""
+                  }
+                  // End of code - Ashlekh on 23-02-2024
+                  // Reason - both jyot & jyot detail amount will add and display
+                />
+              </div>
+            </div>
 
-        <div style={{ display: "flex", justifyContent: "center" }}>
-          <div style={{ color: "black", fontWeight: "bold" }}>
-            कृपया भुगतान के बाद पुष्टि करें :-
-          </div>
-        </div>
-        <div
-          className={jyotFormStyle.buttonContainer}
-          style={{
-            paddingTop: "2%",
-            display: "flex",
-            justifyContent: "center",
-          }}
-        >
-          <button
-            className={jyotFormStyle.button}
-            type="submit"
-          >
-            {Constants.SUBMIT_TEXT}
-          </button>
-        </div>
+            <div
+              className={`${jyotFormStyle.inputHolder} ${jyotFormStyle.inputHolderamountInWord}`}
+            >
+              <label
+                className={jyotFormStyle.label}
+                style={{ paddingLeft: "3px" }}
+              >
+                {Constants.RUPEE_IN_WORD}
+              </label>
+              <div
+                className={`${jyotFormStyle.colon}`}
+                style={{ paddingLeft: "2px" }}
+              >
+                {" "}
+                :{" "}
+              </div>
+              <div className={jyotFormStyle.inputWithError}>
+                ( {amountInHindi})
+              </div>
+            </div>
 
-        <div
-          className={jyotFormStyle.label}
-          style={{
-            width: "100%",
-            fontSize: "12px",
-            fontWeight: "500",
-            color: "red",
-            paddingLeft: "1%",
-            display: "flex",
-            paddingTop: "1%",
+            <div style={{ display: "flex", justifyContent: "center" }}>
+              <div style={{ color: "black", fontWeight: "bold" }}>
+                कृपया भुगतान के बाद पुष्टि करें :-
+              </div>
+            </div>
+            <div
+              className={jyotFormStyle.buttonContainer}
+              style={{
+                paddingTop: "2%",
+                display: "flex",
+                justifyContent: "center",
+              }}
+            >
+              <button className={jyotFormStyle.button} type="submit">
+                {Constants.SUBMIT_TEXT}
+              </button>
+            </div>
 
-          }}
-        >
-         
-          <span style={{ color: "red", fontSize: "18px" }}>• </span>
-          <span style={{ paddingLeft: "1%", paddingTop: "4px" }}>
-         
-            तेल ज्योति कलश को प्रज्वलित करने के लिए तेल का उपयोग किया जाता हैं,
-            जिसका मूल्य 1001/- होगा।
-          </span>
+            <div
+              className={jyotFormStyle.label}
+              style={{
+                width: "100%",
+                fontSize: "12px",
+                fontWeight: "500",
+                color: "red",
+                paddingLeft: "1%",
+                display: "flex",
+                paddingTop: "1%",
+              }}
+            >
+              <span style={{ color: "red", fontSize: "18px" }}>• </span>
+              <span style={{ paddingLeft: "1%", paddingTop: "4px" }}>
+                तेल ज्योति कलश को प्रज्वलित करने के लिए तेल का उपयोग किया जाता
+                हैं, जिसका मूल्य 1001/- होगा।
+              </span>
+            </div>
+
+            <div
+              className={jyotFormStyle.label}
+              style={{
+                width: "100%",
+                fontSize: "12px",
+                fontWeight: "500",
+                color: "red",
+                paddingLeft: "1%",
+
+                display: "flex",
+              }}
+            >
+              <span style={{ color: "red", fontSize: "18px" }}>• </span>
+              <span style={{ paddingLeft: "1%", paddingTop: "4px" }}>
+                घी ज्योति कलश को प्रज्वलित करने के लिए देशी घी का उपयोग किया
+                जाता हैं,जिसका मूल्य 2001/- होगा।
+              </span>
+            </div>
+
+            <div
+              className={jyotFormStyle.label}
+              style={{
+                width: "100%",
+                fontSize: "12px",
+                fontWeight: "500",
+                color: "red",
+                paddingLeft: "1%",
+
+                display: "flex",
+              }}
+            >
+              <span style={{ color: "red", fontSize: "18px" }}>• </span>
+              <span style={{ paddingLeft: "1%", paddingTop: "4px" }}>
+                ऊपर उल्लेखित ज्योति कलशों में से किसी को भी आपके नाम पर आजीवन
+                जलाए रखने का विकल्प चुना जा सकता हैं।
+              </span>
+            </div>
+          </form>
         </div>
-
-        <div
-          className={jyotFormStyle.label}
-          style={{
-            width: "100%",
-            fontSize: "12px",
-            fontWeight: "500",
-            color: "red",
-            paddingLeft: "1%",
-          
-            display: "flex",
-          }}
-        >
-        
-          <span style={{ color: "red", fontSize: "18px" }}>• </span>
-          <span style={{ paddingLeft: "1%", paddingTop: "4px" }}>
-            घी ज्योति कलश को प्रज्वलित करने के लिए देशी घी का उपयोग किया जाता
-            हैं,जिसका मूल्य 2001/- होगा।
-          </span>
-        </div>
-
-        <div
-          className={jyotFormStyle.label}
-          style={{
-            width: "100%",
-            fontSize: "12px",
-            fontWeight: "500",
-            color: "red",
-            paddingLeft: "1%",
-           
-            display: "flex",
-          }}
-        >
-         
-          <span style={{ color: "red", fontSize: "18px" }}>• </span>
-          <span style={{ paddingLeft: "1%", paddingTop: "4px" }}>
-            ऊपर उल्लेखित ज्योति कलशों में से किसी को भी आपके नाम पर आजीवन जलाए
-            रखने का विकल्प चुना जा सकता हैं।
-          </span>
-        </div>
-
-      </form>
-     </div>
-    ) : null}
+      ) : null}
     </div>
   );
 };
@@ -1409,10 +1426,10 @@ export default JyotForm;
 //               display: "flex",
 //             }}
 //           >
-          
+
 //             <span style={{ color: "red", fontSize: "18px" }}>• </span>
 //             <span style={{ paddingLeft: "1%", paddingTop: "4px" }}>
-             
+
 //               ऊपर उल्लेखित ज्योति कलशों में से किसी को भी आपके नाम पर आजीवन जलाए
 //               रखने का विकल्प चुना जा सकता हैं।
 //             </span>
@@ -1424,7 +1441,6 @@ export default JyotForm;
 // };
 
 // export default JyotForm;
-
 
 // End of modification and Commented by Om Shrivastava on 17-02-24
 // Reason : Need to use formik in this jyot form

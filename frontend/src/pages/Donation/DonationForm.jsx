@@ -496,7 +496,7 @@ const DonationForm = (props) => {
       // console.log(amount);
 
       const options = {
-        key: "rzp_test_H0DUa7BEfkphJ3", // Enter the Key ID generated from the Dashboard
+        key: "rzp_test_qM5hs5Hh3KoxYn", // Enter the Key ID generated from the Dashboard
         description: "Test Transaction",
         image: "https://example.com/your_logo",
         order_id: order_id, //This is a sample Order ID. Pass the `id` obtained in the response of createOrder().
