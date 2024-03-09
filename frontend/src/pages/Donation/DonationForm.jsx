@@ -476,10 +476,16 @@ const DonationForm = (props) => {
   //     });
   // };
 
-  async function razorpay_data(amount) {
+  async function razorpay_data(amount, orderId) {
     const requestData = {
       amount: parseFloat(amount),
       currency: "INR",
+      // Added by - Ashlekh on 02-03-2024
+      // Reason - To send orderId to razorpay so that we can save razorpya orderId in our donation request table
+      rowId: orderId,
+      key: "Applied For Donation",
+      // End of code - Ashlekh on 02-03-2024
+      // Reason - To send orderId to razorpay so that we can save razorpay orderId in our donation request table
     };
     const response = await postRazorPayRequriedApi(requestData);
     if (response) {
@@ -512,6 +518,7 @@ const DonationForm = (props) => {
         },
         notes: {
           address: "Razorpay Corporate Office",
+          request_for:"donation"
         },
         theme: {
           color: "#3399cc",
@@ -541,10 +548,11 @@ const DonationForm = (props) => {
       signature: signature,
       amount: amount,
     };
-    const response = await checkTransactionApi(requestData);
-    if (response) {
-      console.log(response);
-    }
+    // console.log("requestDataaa", requestData);
+    // const response = await checkTransactionApi(requestData);
+    // if (response) {
+    //   console.log("checkTransactionApi", response);
+    // }
   }
 
   async function submitJyotRequest(values) {
@@ -570,8 +578,14 @@ const DonationForm = (props) => {
       // nav("/donation_receipt");
       console.log(response.donation_request_details);
       var amount = response.donation_request_details.amount;
-      console.log(amount);
-      razorpay_data(amount);
+      // Added by - Ashlekh on 02-03-2024
+      // Reason - To save orderId
+      var orderId = response.donation_request_details.id;
+      // console.log(amount);
+      // razorpay_data(amount);
+      razorpay_data(amount, orderId);
+      // End of code - Ashlekh on 02-03-2024
+      // Reason - To save orderId
     } else if (response.error) {
       notificationObject.dismissAll();
       notificationObject.error(response.error);

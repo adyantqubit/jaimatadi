@@ -323,7 +323,7 @@ export const postRazorPayRequriedApi = async (contactUsRequestData) => {
 
 export const checkTransactionApi = async (contactUsRequestData) => {
   const response = await API.post(
-    `/order/complete/`,
+    `/save-transaction/`,
     contactUsRequestData,
     {
       headers: {

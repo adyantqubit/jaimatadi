@@ -4,7 +4,13 @@
 // Reason : As per discussion with Nishant sir, need to use this code.
 
 import jyotFormStyle from "./JyotForm.module.css";
-import { postJyotRequestApi } from "../../Api/services";
+import {
+  checkTransactionApi,
+  postJyotRequestApi,
+  postRazorPayRequriedApi,
+  checkTransactionApiForJyot,
+  postRazorPayRequriedApiForJyot,
+} from "../../Api/services";
 import notificationObject from "../../components/Widgets/Notification/Notification";
 import { useFormik } from "formik";
 import * as yup from "yup";
@@ -12,6 +18,7 @@ import Constants from "../../constants/Constants";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ToWords } from "to-words";
+import useRazorpay from "react-razorpay";
 
 const JyotForm = (props) => {
   const [isDataLoaded, setIsDataLoaded] = useState(false);
@@ -22,6 +29,11 @@ const JyotForm = (props) => {
   // End of code - Ashlekh on 23-02-2024
   // Reason - Parv is not used, instead of parv jyot will come
   const nav = useNavigate();
+  // Added by - Ashlekh on 25-02-2024
+  // Reason - For razorpay variable
+  const [Razorpay] = useRazorpay();
+  // End of code - Ashlekh on 25-02-2024
+  // Reason - For razorpay variable
   const [genderDetails, setGenderDetails] = useState([
     { id: 0, name: Constants.MALE_TEXT },
     { id: 1, name: Constants.FEMALE_TEXT },
@@ -139,9 +151,11 @@ const JyotForm = (props) => {
       // Code changed by - Ashlekh on 23-02-2024
       // Reason - total amount must be displayed ( jyot & jyotType )
       // amount: selectedJyotOptionData?.amount,
-      amount:
-        parseFloat(selectedJyotOptionData?.amount ?? 0) +
-        parseFloat(selectedJyotDetailsOptionData?.amount ?? 0),
+      // amount:
+      //   parseFloat(selectedJyotOptionData?.amount ?? 0) +
+      //   parseFloat(selectedJyotDetailsOptionData?.amount ?? 0),
+      amount: document.getElementById("totalAmountJyotAndJyotType")?.value,
+      currency: "INR",
       // Code changed by - Ashlekh on 23-02-2024
       // Reason - total amount must be displayed ( jyot & jyotType )
       // Reason - parv will not be used, instead jyot will come
@@ -187,7 +201,89 @@ const JyotForm = (props) => {
     }),
   });
 
-  
+  // Added by - Ashlekh on 25-02-2024
+  // Reason -
+  async function razorpay_data(amount, orderId) {
+    const requestData = {
+      amount: parseFloat(amount),
+      currency: "INR",
+      // Added by - Ashlekh on 04-03-2024
+      // Reason - To send orderId to razorpay so that we can save razorpay orderId in our jyotRequest Table
+      rowId: orderId,
+      key: "Applied For Jyot",
+      // End of code - Ashlekh on 04-03-2024
+      // Reason - To send orderId to razorpay so that we can save razorpay orderId in our jyotRequest Table
+    };
+    const response = await postRazorPayRequriedApi(requestData);
+    if (response) {
+      console.log("dataInResponse", response.data);
+      var order_id = response.data.id;
+      var amount = response.data.amount;
+      console.log("amounttt", amount);
+
+      const options = {
+        key: "rzp_test_fsfn3I4qO69IAC", // Enter the Key ID generated from the Dashboard
+        description: "Test Transaction",
+        image: "https://example.com/your_logo",
+        order_id: order_id, //This is a sample Order ID. Pass the `id` obtained in the response of createOrder().
+        handler: function (response) {
+          // alert(response.razorpay_payment_id);
+          // alert(response.razorpay_order_id);
+          // alert(response.razorpay_signature);
+          complete_order(
+            response.razorpay_payment_id,
+            response.razorpay_order_id,
+            response.razorpay_signature,
+            amount
+          );
+        },
+
+        prefill: {
+          name: "Piyush Garg",
+          email: "youremail@example.com",
+          contact: "9999999999",
+        },
+        notes: {
+          address: "Razorpay Corporate Office",
+          request_for: "jyot",
+        },
+        theme: {
+          color: "#3399cc",
+        },
+      };
+
+      const rzp1 = new Razorpay(options);
+
+      rzp1.on("payment.failed", function (response) {
+        // alert(response.error.code);
+        // alert(response.error.description);
+        // alert(response.error.source);
+        // alert(response.error.step);
+        // alert(response.error.reason);
+        // alert(response.error.metadata.order_id);
+        // alert(response.error.metadata.payment_id);
+      });
+
+      rzp1.open();
+    }
+  }
+
+  async function complete_order(paymentID, orderID, signature, amount) {
+    const requestData = {
+      payment_id: paymentID,
+      order_id: orderID,
+      signature: signature,
+      amount: amount,
+    };
+    // console.log("requestData", requestData);
+    // const response = await checkTransactionApi(requestData);
+    // if (response?.message == "transaction created") {
+    //   console.log("checkTransactionAPI", response);
+    //   // nav("/jyot_receipt", { state: response.jyot_request_details });
+    // }
+  }
+  // End of code - Ashlekh on 25-02-2024
+  // Reason
   async function submitJyotRequest(values) {
     const requestData = {
       // Code commented by - Ashlekh on 23-02-2024
@@ -216,9 +312,17 @@ const JyotForm = (props) => {
     if (response.message) {
       formik.resetForm();
       document.getElementById("form").reset();
-      notificationObject.dismissAll();
-      notificationObject.success(response.message);
-      nav("/jyot_receipt", { state: response.jyot_request_details });
+      // notificationObject.dismissAll();
+      // notificationObject.success(response.message);
+      var totalAmount = response.jyot_request_details.amount;
+      console.log("totalAmount", totalAmount);
+      // Code changed by - Ashlekh on 04-03-2024
+      // Reason - To save order Id
+      var orderId = response?.jyot_request_details?.id;
+      // razorpay_data(totalAmount);
+      razorpay_data(totalAmount, orderId);
+      // End of code - Ashlekh on 04-03-2024
+      // nav("/jyot_receipt", { state: response.jyot_request_details });
     } else if (response.error) {
       notificationObject.dismissAll();
       notificationObject.error(response.error);

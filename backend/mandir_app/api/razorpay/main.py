@@ -38,3 +38,18 @@ class RazorpayClient:
                 }
             )
             
+    def verify_webhook_signature(self,webhook_body, webhook_signature, webhook_secret):
+        try:
+            self.verify_signature = client.utility.verify_webhook_signature(
+               webhook_body,
+               webhook_signature,
+                webhook_secret
+            )
+            return self.verify_signature
+        except Exception as e:
+            raise ValidationError(
+                {
+                    "status_code": status.HTTP_400_BAD_REQUEST,
+                    "message": e
+                }
+            )

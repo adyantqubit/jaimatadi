@@ -439,6 +439,11 @@ PAYMENT_STATUS = (
     ("पेंडिंग", "पेंडिंग"),
     ("कंप्लीटेड", "कंप्लीटेड"),
     ("कैंसल्ड", "कैंसल्ड"),
+    # Added by - Ashlekh on 09-03-2024
+    # Reason - To add fail choice
+    ("फेल्ड", "फेल्ड"),
+    # End of code - Ashlekh on 09-03-2024
+    # Reason - To add fail choice
     # End of modification and addition by Om Shrivastava on 04-02-24
     # Reason : Need to change the english word to hindi word
 )
@@ -519,6 +524,11 @@ class JyotRequest(models.Model):
     date = models.DateTimeField(auto_now_add=True,verbose_name='Date & Time')
     # End of Addition by Om Shrivastava on 01-03-24
     # Reason : Need to add the date field
+    # Added by - Ashlekh on 09-03-2024
+    # Reason - To add order_id in jyot request
+    order_id = models.CharField(max_length=255, null=True,blank = True)
+    # End of code - Ashlekh on 09-03-2024
+    # Reason - To add order_id in jyot request
 
     def save(self, *args, **kwargs):
         # Added by - Ashish Dewangan on 31-01-2024
@@ -657,6 +667,11 @@ PAYMENT_MODE_CHOICES = (
 PAYMENT_STATUS = (
     ("पेंडिंग", "पेंडिंग"),
     ("कंप्लीटेड", "कंप्लीटेड"),
+    # Added by - Ashlekh on 06-03-2024
+    # Reason - To add failed option
+    ("फेल्ड", "फेल्ड"),
+    # End of code - Ashlekh on 06-03-2024
+    # Reason - To add failed option
 )
 # End of addition by - Om Shrivastava on 21-02-2024
 # Reason - Crete payment mode and payment status for donation request

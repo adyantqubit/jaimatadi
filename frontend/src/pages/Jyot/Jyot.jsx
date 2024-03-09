@@ -61,7 +61,7 @@ const Jyot = () => {
     setPaymentDetails(response?.payment_details);
     // Addition by Om Shrivastava on 28-01-24
     // Reason : Need to set the parv and jyot details
-    setJyotTypeDetails(response?.jyot_type);
+    if (response?.jyot_type != []) setJyotTypeDetails(response?.jyot_type);
     // Code changed by - Ashlekh on 23-02-2024
     // Reason - Parv will not be used, Instead of parv jyot will come
     // setParvDetails(response?.parv);
