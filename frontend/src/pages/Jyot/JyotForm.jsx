@@ -21,6 +21,8 @@ import { ToWords } from "to-words";
 import useRazorpay from "react-razorpay";
 
 const JyotForm = (props) => {
+var [jyotRequestId,setJyotRequestId]=useState(0);
+  // console.log("props@JyotForm", props);
   const [isDataLoaded, setIsDataLoaded] = useState(false);
   // Code changed by - Ashlekh on 23-02-2024
   // Reason - Parv is not used, instead of parv jyot will come
@@ -144,8 +146,8 @@ const JyotForm = (props) => {
       name: document.getElementById("userName")?.value,
       dob: document.getElementById("userAge")?.value,
 
-      gender: genderSelect?genderSelect:"",
-      
+      gender: genderSelect ? genderSelect : "",
+
       address: document.getElementById("userAddress")?.value,
       contact_number: document.getElementById("userContact")?.value,
       // Code changed by - Ashlekh on 23-02-2024
@@ -210,16 +212,18 @@ const JyotForm = (props) => {
       // Added by - Ashlekh on 04-03-2024
       // Reason - To send orderId to razorpay so that we can save razorpay orderId in our jyotRequest Table
       rowId: orderId,
-      key: "Applied For Jyot",
+      key: "jyot",
       // End of code - Ashlekh on 04-03-2024
       // Reason - To send orderId to razorpay so that we can save razorpay orderId in our jyotRequest Table
     };
     const response = await postRazorPayRequriedApi(requestData);
     if (response) {
-      console.log("dataInResponse", response.data);
-      var order_id = response.data.id;
-      var amount = response.data.amount;
-      console.log("amounttt", amount);
+      // console.log("dataInResponse", response.data);
+      var order_id = response?.data?.id;
+      var amount = response?.data?.amount;
+      var objectid = response?.details?.id;
+      setJyotRequestId( response?.details?.id)
+      // console.log("amounttt", amount);
 
       const options = {
         key: "rzp_test_fsfn3I4qO69IAC", // Enter the Key ID generated from the Dashboard
@@ -230,12 +234,18 @@ const JyotForm = (props) => {
           // alert(response.razorpay_payment_id);
           // alert(response.razorpay_order_id);
           // alert(response.razorpay_signature);
-          complete_order(
-            response.razorpay_payment_id,
-            response.razorpay_order_id,
-            response.razorpay_signature,
-            amount
-          );
+          // complete_order(
+          //   response.razorpay_payment_id,
+          //   response.razorpay_order_id,
+          //   response.razorpay_signature,
+          //   amount
+          // );
+          // Added by - Ashlekh on 09-03-2024
+          // Reason - When payment is completed then  navigate in jyot receipt
+          // console.log("jyotRequestId22222222222222222222", objectid);
+          // nav("/jyot_receipt", { state:objectid });
+          // End of code - Ashlekh on 09-03-2024
+          // Reason - When payment is completed then navigate in jyot receipt
         },
 
         prefill: {
@@ -246,6 +256,11 @@ const JyotForm = (props) => {
         notes: {
           address: "Razorpay Corporate Office",
           request_for: "jyot",
+          // Added by - Ashlekh on 09-03-2024
+          // Reason - To send rowId (so that we can navigate to receipt page)
+          rowId: objectid,
+          // End of code - Ashlekh on 09-03-2024
+          // Reason - To send rowId (so that we can navigate to receipt page)
         },
         theme: {
           color: "#3399cc",
@@ -315,7 +330,7 @@ const JyotForm = (props) => {
       // notificationObject.dismissAll();
       // notificationObject.success(response.message);
       var totalAmount = response.jyot_request_details.amount;
-      console.log("totalAmount", totalAmount);
+      // console.log("totalAmount", totalAmount);
       // Code changed by - Ashlekh on 04-03-2024
       // Reason - To save order Id
       var orderId = response?.jyot_request_details?.id;

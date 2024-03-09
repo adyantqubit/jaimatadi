@@ -9,6 +9,7 @@ import razorpay,json
 import hmac
 import hashlib
 from mandir_app.models import *
+from mandir_app.serializers import DonationRequestSerailizer, JyotRequestSerializer
 import datetime
 
 
@@ -33,7 +34,7 @@ class RazorpayOrderAPIView(APIView):
             # print("orderResponseee", order_response)
             # Added by - Ashlekh on 02-03-2024
             # Reason - To save razorpay orderId in donationrequest table
-            if request.data.get('key') == 'Applied For Donation':
+            if request.data.get('key') == 'donation':
                 try:
                     # donation_request = DonationRequest.objects.latest('id')
                     # donation_request = DonationRequest.objects.get(id=request.data['orderId'])
@@ -41,27 +42,46 @@ class RazorpayOrderAPIView(APIView):
                     # print("donationRequesttt", donation_request)
                     donation_request.order_id = order_response['id']
                     donation_request.save()
+                    serializer=DonationRequestSerailizer(donation_request)
+                    
+
+                    response = {
+                            "status_code": status.HTTP_201_CREATED,
+                            "message": "order created",
+                            "data": order_response,
+                            "details":serializer.data
+                        }
+                    return Response(response, status=status.HTTP_201_CREATED)
                 except Exception as e:
                     # print("errorrrrrrrrrrrrrrrrrrrrr", e)
                     return Response({"error": "error"}, status=200)
             
-            elif request.data.get('key') == "Applied For Jyot":
+            elif request.data.get('key') == "jyot":
                 try:
                     jyot_request = JyotRequest.objects.get(id=request.data['rowId'])
                     jyot_request.order_id = order_response['id']
                     jyot_request.save()
+                    serializer=JyotRequestSerializer(jyot_request)
+                    
+                    response = {
+                            "status_code": status.HTTP_201_CREATED,
+                            "message": "order created",
+                            "data": order_response,
+                            "details": serializer.data
+                        }
+                    return Response(response, status=status.HTTP_201_CREATED)
                 except Exception as e:
                     return Response({"error": "error"}, status=200)
 
             # End of code - Ashlekh on 02-03-2024
             # Reason - To save razorpay orderId in donationrequest table
 
-            response = {
-                "status_code": status.HTTP_201_CREATED,
-                "message": "order created",
-                "data": order_response
-            }
-            return Response(response, status=status.HTTP_201_CREATED)
+            # response = {
+            #     "status_code": status.HTTP_201_CREATED,
+            #     "message": "order created",
+            #     "data": order_response
+            # }
+            # return Response(response, status=status.HTTP_201_CREATED)
         else:
             response = {
                 "status_code": status.HTTP_400_BAD_REQUEST,

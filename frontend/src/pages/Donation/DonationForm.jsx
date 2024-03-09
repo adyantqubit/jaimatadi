@@ -483,16 +483,17 @@ const DonationForm = (props) => {
       // Added by - Ashlekh on 02-03-2024
       // Reason - To send orderId to razorpay so that we can save razorpya orderId in our donation request table
       rowId: orderId,
-      key: "Applied For Donation",
+      key: "donation",
       // End of code - Ashlekh on 02-03-2024
       // Reason - To send orderId to razorpay so that we can save razorpay orderId in our donation request table
     };
     const response = await postRazorPayRequriedApi(requestData);
     if (response) {
-      console.log(response.data);
+      // console.log("postRazorPayRequiredApi",response.data);
+      // console.log("postrazorpayrequiredapi", response);
       var order_id = response.data.id;
       var amount = response.data.amount;
-      console.log(amount);
+      // console.log(amount);
 
       const options = {
         key: "rzp_test_H0DUa7BEfkphJ3", // Enter the Key ID generated from the Dashboard
@@ -528,16 +529,18 @@ const DonationForm = (props) => {
       const rzp1 = new Razorpay(options);
 
       rzp1.on("payment.failed", function (response) {
-        alert(response.error.code);
-        alert(response.error.description);
-        alert(response.error.source);
-        alert(response.error.step);
-        alert(response.error.reason);
-        alert(response.error.metadata.order_id);
-        alert(response.error.metadata.payment_id);
+        // alert(response.error.code);
+        // alert(response.error.description);
+        // alert(response.error.source);
+        // alert(response.error.step);
+        // alert(response.error.reason);
+        // alert(response.error.metadata.order_id);
+        // alert(response.error.metadata.payment_id);
       });
+     
 
       rzp1.open();
+      
     }
   }
 
@@ -576,7 +579,7 @@ const DonationForm = (props) => {
     if (response.message) {
       notificationObject.success(response.message);
       // nav("/donation_receipt");
-      console.log(response.donation_request_details);
+      // console.log("response.donation_request_details",response.donation_request_details);
       var amount = response.donation_request_details.amount;
       // Added by - Ashlekh on 02-03-2024
       // Reason - To save orderId
@@ -593,7 +596,7 @@ const DonationForm = (props) => {
   }
 
   const onSubmit = (values) => {
-    console.log(JSON.stringify(values));
+    // console.log(JSON.stringify(values));
     submitJyotRequest(values);
   };
 
@@ -635,7 +638,7 @@ const DonationForm = (props) => {
   const handleFieldChange = (e) => {
     // e.stopPropagation()
     const { value } = e.target;
-    console.log("Current amount value:", value);
+    // console.log("Current amount value:", value);
     setAmountInHindi(value);
   };
 

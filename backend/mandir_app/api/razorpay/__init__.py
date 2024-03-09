@@ -3,8 +3,8 @@ from django.conf import settings
 
 
 client = razorpay.Client(auth=(
-    "rzp_test_H0DUa7BEfkphJ3",
-    "ZCorvLUfzWdiuikrEE3EywuM"
+    "rzp_test_fsfn3I4qO69IAC",
+    "ugLqL3DUCWqE5sfqlWovX2kw"
     )
 )
 
