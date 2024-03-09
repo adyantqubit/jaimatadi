@@ -35,6 +35,8 @@ export const ExportToExcel = ({ apiData, fileName }) => {
       delete e["payment_id"];
       delete e["order_id"];
       delete e["created_at"];
+      delete e["payment_mode"];
+
 
       delete Object.assign(e, { "Donation name": e["donation_type_name"] })["donation_type_name"];
      
@@ -398,6 +400,9 @@ console.log(donationTypeName)
                         </div>
                         <div className={style.label}>Completed</div>
                       </div>
+
+                      
+
                     </div>
                   </div>
                 </div>
@@ -437,7 +442,7 @@ console.log(donationTypeName)
                   <div className={style.table}>
                     <div className={style.tableHeadingContainer}>
                       <div className={style.sNoColumn}>S.No</div>
-                      <div className={style.actionColumn}>Donation</div>
+                      <div className={style.donationColumn}>Donation</div>
                       {/* <div className={style.OrderIdColumn}>Jyot Type</div>
                       <div className={style.orderStatusColumn}>From Date</div>
                       <div className={style.orderStatusColumn}>End date</div>
@@ -445,10 +450,12 @@ console.log(donationTypeName)
                         Receipt No
                       </div> */}
 
-                      <div className={style.subtotalColumn}>User Name</div>
-                      <div className={style.cgstColumn}>Amount</div>
-                      <div className={style.dateColumn}>Contact No</div>
+                      <div className={style.userNameColumn}>User Name</div>
+                      <div className={style.amountColumn}>Amount</div>
+                      <div className={style.contactNoCoulmn}>Contact No</div>
                       <div className={style.totalColumn}>Payment Status</div>
+                      <div className={style.createdDateColumn}>Created Date</div>
+
                     </div>
                     <div className={style.tableDataContainer}>
                       {filteredDonationRequestData &&
@@ -474,7 +481,7 @@ console.log(donationTypeName)
                             </div>
 
                             <div
-                              className={`${style.actionColumn} ${style.commonColumnData} `}
+                              className={`${style.donationColumn} ${style.commonColumnData} `}
                               style={{ wordBreak: "break-word" }}
                             >
                               {data.donation_type_name}
@@ -507,20 +514,20 @@ console.log(donationTypeName)
                             </div> */}
 
                             <div
-                              className={`${style.subtotalColumn} ${style.commonColumnData} `}
+                              className={`${style.userNameColumn} ${style.commonColumnData} `}
                               style={{ wordBreak: "break-word" }}
                             >
                               {data.name}
                             </div>
 
                             <div
-                              className={`${style.cgstColumn} ${style.commonColumnData} `}
+                              className={`${style.amountColumn} ${style.commonColumnData} `}
                               style={{ wordBreak: "break-word" }}
                             >
                               {data.amount}
                             </div>
                             <div
-                              className={`${style.dateColumn} ${style.commonColumnData} `}
+                              className={`${style.contactNoCoulmn} ${style.commonColumnData} `}
                               style={{ wordBreak: "break-word" }}
                             >
                               {data.contact_number}
@@ -530,6 +537,12 @@ console.log(donationTypeName)
                               style={{ wordBreak: "break-word" }}
                             >
                               {data.payment_status}
+                            </div>
+                            <div
+                              className={`${style.createdDateColumn} ${style.commonColumnData} `}
+                              style={{ wordBreak: "break-word" }}
+                            >
+                            {ExtractDateTime(data.created_at).date}
                             </div>
                           </div>
                         ))

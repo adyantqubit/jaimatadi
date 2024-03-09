@@ -3,7 +3,6 @@ import style from "./jyotReport.module.css";
 import {
   JyotFilterQueryAPI,
   getAllJyotDetailsApi,
-  getDetailsOfSelectedJyot,
 } from "../Api/services";
 import { useLocation } from "react-router-dom";
 import { usePDF } from "react-to-pdf";
@@ -11,10 +10,6 @@ import ReactToPrint from "react-to-print";
 import * as FileSaver from "file-saver";
 import * as XLSX from "xlsx";
 import { Message } from "../App";
-
-// import { getContactUsDetailsApi } from "../../Api/services";
-// import { MdEmail } from "react-icons/md";
-// import { BsFillTelephoneFill } from "react-icons/bs";
 
 // Added by Om Shrivastava on 04-03-23 - To download report in excel sheet
 export const ExportToExcel = ({ apiData, fileName }) => {
@@ -53,8 +48,6 @@ export const ExportToExcel = ({ apiData, fileName }) => {
       ];
       return e;
     });
-    console.log(filteredData, "checkkkkkkkk");
-    console.log(apiData, "checkkkkkkkk");
 
     if (filteredData.length) {
       const ws = XLSX.utils.json_to_sheet(filteredData);
@@ -88,9 +81,6 @@ const JyotReport = (props) => {
 
   const { toPDF, targetRef } = usePDF({ filename: "jyot_report.pdf" });
 
-  const [selectedJyotData, setSelectedJyotData] = useState([]);
-  const [selectedJyot, setSelectedJyot] = useState("");
-
   var [quickSelect, setQuickSelect] = useState({
     today: false,
     week: true,
@@ -106,7 +96,6 @@ const JyotReport = (props) => {
 
   function handleClick() {
     setShowDiv(true); // This will hide the div when clicked
-    console.log("fff");
   }
 
   useEffect(() => {
@@ -133,38 +122,11 @@ const JyotReport = (props) => {
   //   }
   // }, []);
 
-  // useEffect(() => {
-  //   getSelectedJyotData();
-  // }, []);
-
-  console.log(jyotSelectedID, "check jyot first selcted id");
-  console.log(jyotName, "all jyot name");
-  console.log(filteredJyotRequestData, "uuuuuuuu");
-
-  // useEffect(() => {
-  //   setJyotSelectedId(jyotName[0]?.id);
-  // }, [jyotName[0]?.id]);
-
-  // useEffect(() => {
-  //   jyotClick(jyotName[0]?.id);
-  // }, [jyotName[0]?.id]);
 
   function jyotClick(jyotId) {
     setJyotSelectedId(jyotId);
     postJyotFilteredQuery(jyotId);
   }
-
-  function checkData(jyotSelectedID) {
-    console.log("yyyyyyyy", jyotSelectedID);
-    postJyotFilteredQuery(jyotSelectedID);
-  }
-
-  const getSelectedJyotData = async (jyotId) => {
-    const response = await getDetailsOfSelectedJyot(jyotId);
-    if (response?.jyot_filtered_request != null) {
-      setSelectedJyotData(response?.jyot_filtered_request);
-    }
-  };
 
   const getJyotData = async () => {
     const response = await getAllJyotDetailsApi();
@@ -315,8 +277,6 @@ const JyotReport = (props) => {
                     htmlFor={`jyot-${data.id}`}
                     className={style.tabLabel}
                     key={data.id}
-                    // onClick={e => { setSelectedOrder(newlyPlaced); localStorage.setItem("selectedTab", "Newly_placed"); uncheckAll({ fade: false }) }}
-                    // onClick={() => jyotClick(data.id)}
                     onClick={() => {
                       jyotClick(data.id);
                     }}
@@ -486,6 +446,22 @@ const JyotReport = (props) => {
                         </div>
                         <div className={style.label}>Completed</div>
                       </div>
+                      {/* <div className={style.selectContainer}>
+                        <div>
+                          <input
+                            type="checkbox"
+                            id="cancelled"
+                            checked={paymentStatus.completed}
+                            value="कंप्लीटेड"
+                            onChange={(e) =>
+                              handlePaymentStatus(e.target.value)
+                            }
+                            style={{cursor:'pointer'}}
+
+                          />
+                        </div>
+                        <div className={style.label}>Cancelled</div>
+                      </div> */}
                     </div>
                   </div>
                 </div>
@@ -527,18 +503,20 @@ const JyotReport = (props) => {
                   <div className={style.table}>
                     <div className={style.tableHeadingContainer}>
                       <div className={style.sNoColumn}>S.No</div>
-                      <div className={style.actionColumn}>Jyot</div>
-                      <div className={style.OrderIdColumn}>Jyot Type</div>
-                      <div className={style.orderStatusColumn}>From Date</div>
-                      <div className={style.orderStatusColumn}>End date</div>
-                      <div className={style.paymentStatusColumn}>
+                      <div className={style.jyotCoulmn}>Jyot</div>
+                      <div className={style.jyotTypeColumn}>Jyot Type</div>
+                      <div className={style.fromEndDateCoulmn}>From Date</div>
+                      <div className={style.fromEndDateCoulmn}>End date</div>
+                      <div className={style.receiptNumberCoulmn}>
                         Receipt No
                       </div>
 
-                      <div className={style.subtotalColumn}>User Name</div>
-                      <div className={style.cgstColumn}>Amount</div>
-                      <div className={style.dateColumn}>Contact No</div>
-                      <div className={style.totalColumn}>Payment Status</div>
+                      <div className={style.userNameCoulmn}>User Name</div>
+                      <div className={style.amountCoulmn}>Amount</div>
+                      <div className={style.contactNoCoulmn}>Contact No</div>
+                      <div className={style.paymentStatusColumn}>Payment Status</div>
+                      <div className={style.createdDateColumn}>Created Date</div>
+
                     </div>
                     <div className={style.tableDataContainer}>
                       {filteredJyotRequestData &&
@@ -564,62 +542,68 @@ const JyotReport = (props) => {
                             </div>
 
                             <div
-                              className={`${style.actionColumn} ${style.commonColumnData} `}
+                              className={`${style.jyotCoulmn} ${style.commonColumnData} `}
                               style={{ wordBreak: "break-word" }}
                             >
                               {data.jyot_name}
                             </div>
 
                             <div
-                              className={`${style.OrderIdColumn} ${style.commonColumnData} `}
+                              className={`${style.jyotTypeColumn} ${style.commonColumnData} `}
                               style={{ wordBreak: "break-word" }}
                             >
                               {data.jyot_kalash_type}
                             </div>
 
                             <div
-                              className={`${style.orderStatusColumn} ${style.commonColumnData} `}
+                              className={`${style.fromEndDateCoulmn} ${style.commonColumnData} `}
                               style={{ wordBreak: "break-word" }}
                             >
                               {ExtractDateTime(data.fromDate).date}
                             </div>
                             <div
-                              className={`${style.orderStatusColumn} ${style.commonColumnData} `}
+                              className={`${style.fromEndDateCoulmn} ${style.commonColumnData} `}
                               style={{ wordBreak: "break-word" }}
                             >
                               {ExtractDateTime(data.endDate).date}
                             </div>
                             <div
-                              className={`${style.paymentStatusColumn} ${style.commonColumnData} `}
+                              className={`${style.receiptNumberCoulmn} ${style.commonColumnData} `}
                               style={{ wordBreak: "break-word" }}
                             >
                               {data.receipt_number}
                             </div>
 
                             <div
-                              className={`${style.subtotalColumn} ${style.commonColumnData} `}
+                              className={`${style.userNameCoulmn} ${style.commonColumnData} `}
                               style={{ wordBreak: "break-word" }}
                             >
                               {data.name}
                             </div>
 
                             <div
-                              className={`${style.cgstColumn} ${style.commonColumnData} `}
+                              className={`${style.amountCoulmn} ${style.commonColumnData} `}
                               style={{ wordBreak: "break-word" }}
                             >
                               {data.amount}
                             </div>
                             <div
-                              className={`${style.dateColumn} ${style.commonColumnData} `}
+                              className={`${style.contactNoCoulmn} ${style.commonColumnData} `}
                               style={{ wordBreak: "break-word" }}
                             >
                               {data.contact_number}
                             </div>
                             <div
-                              className={`${style.totalColumn} ${style.commonColumnData} `}
+                              className={`${style.paymentStatusColumn} ${style.commonColumnData} `}
                               style={{ wordBreak: "break-word" }}
                             >
                               {data.payment_status}
+                            </div>
+                            <div
+                              className={`${style.createdDateColumn} ${style.commonColumnData} `}
+                              style={{ wordBreak: "break-word" }}
+                            >
+                            {ExtractDateTime(data.date).date}
                             </div>
                           </div>
                         ))
@@ -649,7 +633,6 @@ const JyotReport = (props) => {
                         Print
                       </button>
                     )}
-                    // onAfterPrint={console.log(filteredJyotRequestData,"fffff")}
                     content={() => componentRef}
                   ></ReactToPrint>
 

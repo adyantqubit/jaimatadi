@@ -40,6 +40,7 @@
   border: none;
   border-radius: 10px;
   font-size: 14px;
+  cursor: pointer;
 }
 .content {
   font-size: var(--page-content-font-size);
@@ -60,6 +61,8 @@
   padding: 10px 10px 0 10px;
   height: auto;
   display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .radioButton {
   /* display: none; */
@@ -163,6 +166,7 @@
   border: none;
   border-radius: 10px;
   font-size: 14px;
+  cursor: pointer;
 }
 
 .selectContainer {
@@ -254,7 +258,7 @@ input[type="radio"]:checked + .tabLabel {
   padding: 4px 0;
 }
 
-.actionColumn {
+.jyotCoulmn {
   min-width: 80px;
   text-align: center;
   font-size: 14px;
@@ -264,7 +268,7 @@ input[type="radio"]:checked + .tabLabel {
   width: 70px;
 }
 
-.OrderIdColumn {
+.jyotTypeColumn {
   min-width: 100px;
   text-align: center;
   display: flex;
@@ -286,7 +290,7 @@ input[type="radio"]:checked + .tabLabel {
   padding: 4px 0;
 }
 
-.dateColumn {
+.contactNoCoulmn {
   min-width: 100px;
   text-align: center;
   display: flex;
@@ -296,7 +300,7 @@ input[type="radio"]:checked + .tabLabel {
   width: 70px;
 }
 
-.orderStatusColumn {
+.fromEndDateCoulmn {
   min-width: 100px;
   width: 70px;
   text-align: center;
@@ -307,7 +311,7 @@ input[type="radio"]:checked + .tabLabel {
   width: 70px;
 }
 
-.paymentStatusColumn {
+.receiptNumberCoulmn {
   min-width: 100px;
   text-align: center;
   display: flex;
@@ -317,7 +321,7 @@ input[type="radio"]:checked + .tabLabel {
   width: 70px;
 }
 
-.subtotalColumn {
+.userNameCoulmn {
   min-width: 100px;
   text-align: center;
   display: flex;
@@ -337,7 +341,7 @@ input[type="radio"]:checked + .tabLabel {
   width: 70px;
 }
 
-.totalColumn {
+.paymentStatusColumn {
   min-width: 100px;
   text-align: center;
   display: flex;
@@ -347,7 +351,17 @@ input[type="radio"]:checked + .tabLabel {
   width: 70px;
 }
 
-.cgstColumn {
+.createdDateColumn {
+  min-width: 100px;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  font-size: 14px;
+  padding: 4px 0;
+  width: 70px;
+}
+
+.amountCoulmn {
   min-width: 100px;
   text-align: center;
   display: flex;

@@ -727,7 +727,7 @@ class DonationRequest(models.Model):
 
             if lastDonationRequest != None:
                 lastReceiptNumber = lastDonationRequest.receipt_number
-                number = int(lastReceiptNumber[6:])
+                number = int(lastReceiptNumber[7:])
                 number = number + 1
 
             self.receipt_number = (

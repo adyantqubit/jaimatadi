@@ -40,6 +40,7 @@
     border: none;
     border-radius: 10px;
     font-size: 14px;
+    cursor: pointer;
   }
   .content {
     font-size: var(--page-content-font-size);
@@ -57,15 +58,11 @@
   }
   .tabContainer {
     width: 100%;
-    /* padding: 10px 10px 0 10px; */
-    padding: 0px;
-    /* margin: 2px 2px 2px 2px; */
-
+    padding: 10px 10px 0 10px;
     height: auto;
     display: flex;
-    /* justify-content: center;
-    align-items: center; */
-    /* border: 1px solid; */
+    align-items: center;
+    justify-content: center;
   }
   .radioButton {
     /* display: none; */
@@ -99,7 +96,12 @@
     min-height: 80px;
     padding: 0 12px;
     border-radius: 10px;
-    background-color: #1677ff14;
+    /* background-color: #1677ff14; */
+    background-color: #f4f1edf3;
+    /* background-color: #f7f5f2; */
+  
+  
+    
     display: flex;
     justify-content: space-evenly;
     /* flex-wrap: wrap; */
@@ -164,6 +166,7 @@
     border: none;
     border-radius: 10px;
     font-size: 14px;
+    cursor: pointer;
   }
   
   .selectContainer {
@@ -171,11 +174,9 @@
     width: 120px;
     justify-content: flex-start;
     gap: 10px;
-    /* border: 1px solid red; */
   }
   .selectContainerThisMnth {
    margin-left: 15%;
-   /* border: 1px solid red; */
   }
   .label {
     /* min-width: 100px; */
@@ -201,7 +202,8 @@
   }
   input[type="radio"]:checked + .tabLabel {
     color: #272c47;
-    background-color: #f8fafd;
+    /* background-color: #f8fafd; */
+    background-color: #f1ede7;
     border-top-left-radius: 5px;
     border-top-right-radius: 5px;
     font-weight: bold;
@@ -210,7 +212,7 @@
   }
   
   .tableContainer {
-    min-width: 85%;
+    min-width: 95%;
     width: max-content;
     padding: 4px;
     background-color: #efefef;
@@ -254,7 +256,7 @@
     padding: 4px 0;
   }
   
-  .actionColumn {
+  .donationColumn {
     min-width: 80px;
     text-align: center;
     font-size: 14px;
@@ -286,7 +288,7 @@
     padding: 4px 0;
   }
   
-  .dateColumn {
+  .contactNoCoulmn {
     min-width: 100px;
     text-align: center;
     display: flex;
@@ -295,7 +297,15 @@
     padding: 4px 0;
     width: 70px;
   }
-  
+  .createdDateColumn {
+    min-width: 100px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    font-size: 14px;
+    padding: 4px 0;
+    width: 70px;
+  }
   .orderStatusColumn {
     min-width: 100px;
     width: 70px;
@@ -317,7 +327,7 @@
     width: 70px;
   }
   
-  .subtotalColumn {
+  .userNameColumn {
     min-width: 100px;
     text-align: center;
     display: flex;
@@ -347,7 +357,7 @@
     width: 70px;
   }
   
-  .cgstColumn {
+  .amountColumn {
     min-width: 100px;
     text-align: center;
     display: flex;
@@ -396,7 +406,6 @@
   .filterRadiobtnContainer {
     display: flex;
     margin-top: -0.5%;
-    /* border: 1px solid red; */
   }
   @media screen and (max-width: 1120px) {
   }
@@ -493,7 +502,9 @@
       margin-left: -7%; */
     }
     .parentSelectContainer {
-      width: 85%;
+      /* width: 85%; */
+      width: 90%;
+
       /* min-width: 75%; */
   
       margin: 0 auto;
@@ -506,6 +517,7 @@
       margin: 0 auto;
       display: flex;
       flex-direction: row;
+      width: 90%;
     }
     .selectContainer {
       display: flex;
@@ -521,8 +533,8 @@
       font-weight: 500;
     }
     .filterRadiobtnContainer {
-      justify-content: space-around;
-      width: 67vw;
+      justify-content: space-between;
+      width: 100%;
     }
    
     .GenerateBtn{

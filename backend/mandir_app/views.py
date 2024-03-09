@@ -730,21 +730,16 @@ class FilteredJyotRequestView(APIView):
         # orderStatus=request.data['orderStatus'] 
         quickSelect = request.data['quickSelect']
         jyotId = request.data['jyotId']
-        print(jyotId,'checkkkkkkkkkkkkkkkkkkkkkkkkkk iddddddddddddddddddddddddddddd')
 
         jyotList=JyotRequest.objects.filter(jyot=jyotId).order_by("-id")
-        print(jyotList,'check filter dataaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')
         # jyotList = JyotRequest.objects.none().filter()
-        print("---------------------",request.data)
 
         # if columnToSort == "":
         #     jyotList = Order.objects.all()  
 
         if quickSelect['today'] == True :
             todayDate = datetime.today().date()
-            print("todayDate",todayDate)
             jyotList = jyotList.filter(date__gte=todayDate)
-            print("jyotList today", jyotList)
 
         if quickSelect['week'] == True :
             today=datetime.today().date()
@@ -753,15 +748,10 @@ class FilteredJyotRequestView(APIView):
             jyotList = jyotList.filter(date__gte=startOfTheWeek)
 
         if quickSelect['month'] == True :
-            # print("===============================", datetime.date.today().month)
             jyotList = jyotList.filter(date__month=datetime.now().month) 
         if quickSelect['year'] == True :
-            # # print("===============================",datetime.date.today().year)
-            # Order.objects.filter(created_at__year=today.year)
             jyotList = jyotList.filter(date__year=datetime.now().year)
-            # print("try''''''''''''''''''''''''''''' ",jyotList)    
 
-        # print(request.data['startDate'], request.data['endDate'])
 
         # if request.data['startDate'] :
         #     jyotList = JyotRequest.objects.filter(date__gte=request.data['startDate'],date__lt=request.data['endDate'])
@@ -818,7 +808,6 @@ class FilteredJyotRequestView(APIView):
 
         jyotPaymentList=[]
 
-        # print("------------declaration",jyotList) 
        
         if paymentStatus['pending'] == False and paymentStatus['completed'] == True :
            jyotPaymentList= jyotList.filter(payment_status = "कंप्लीटेड")
@@ -863,7 +852,6 @@ class FilteredJyotRequestView(APIView):
         #    orderStatusList=jyotPaymentList
         
         jyotFilteredData=jyotPaymentList
-        print(jyotFilteredData,'checkljjjjdsf')
         # orderListSerializer = OrderSerializer(filteredOrderList, many=True) 
         filteredJyotData= JyotRequestSerializer(jyotFilteredData, many=True)
         
@@ -918,34 +906,25 @@ class FilteredDonationRequestView(APIView):
         paymentStatus=request.data['paymentStatus'] 
         quickSelect = request.data['quickSelect']
         donationId = request.data['donationId']
-        print(donationId,'checkkkkkkkkkkkkkkkkkkkkkkkkkk iddddddddddddddddddddddddddddd')
 
         donationList=DonationRequest.objects.filter(donation_type=donationId).order_by("-id")
-        print(donationList,'check filter dataaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')
-        print("---------------------",request.data)
 
         if quickSelect['today'] == True :
             todayDate = datetime.today().date()
-            print("todayDate",todayDate)
             donationList = donationList.filter(created_at__gte=todayDate)
-            print("donationList today", donationList)
 
         if quickSelect['week'] == True :
             today=datetime.today().date()
             weekDay=today.weekday()
             startOfTheWeek=today - timedelta(days=weekDay)
             donationList = donationList.filter(created_at__gte=startOfTheWeek)
-            print("donationList week", donationList)
 
 
         if quickSelect['month'] == True :
             donationList = donationList.filter(created_at__month=datetime.now().month) 
-            print("donationList month", donationList)
 
         if quickSelect['year'] == True :
             donationList = donationList.filter(created_at__year=datetime.now().year)
-            print("donationList year", donationList)
-
 
         donationPaymentList=[]
 
@@ -957,7 +936,6 @@ class FilteredDonationRequestView(APIView):
             donationPaymentList = donationList
      
         donationFilteredData=donationPaymentList
-        print(donationFilteredData,'checkljjjjdsf')
         filteredJyotData= DonationRequestSerailizer(donationFilteredData, many=True)
         
         return Response({

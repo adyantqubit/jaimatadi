@@ -625,10 +625,10 @@ const DonationForm = (props) => {
     setAmountInHindi(value);
   };
 
-  var amountConvertInHindi = toWords?.convert(
-    amountInHindi != undefined && amountInHindi != "" ? amountInHindi : 0
-  );
-  console.log(amountInHindi, amountConvertInHindi);
+  // var amountConvertInHindi = toWords?.convert(
+  //   amountInHindi != undefined && amountInHindi != "" ? amountInHindi : 0
+  // );
+  // console.log(amountInHindi, amountConvertInHindi);
 
   return (
     <div className={`${donationFormStyle.formContainer}`}>
@@ -789,13 +789,13 @@ const DonationForm = (props) => {
                 type="number"
                 id="donationFormAmount"
                 className={donationFormStyle.amountInput}
-                onChange={(e) => handleFieldChange(e)}
+                // onChange={(e) => handleFieldChange(e)}
                 onClick={(e) => e.stopPropagation()}
               />
               {/* <ErrorMessage name="amount" render={renderError} /> */}
             </div>
           </div>
-          {amountInHindi != 0 ? (
+          {/* {amountInHindi != 0 ? (
             <div
               className={`${donationFormStyle.inputHolder} ${donationFormStyle.inputHolderamountInWord}`}
             >
@@ -815,7 +815,7 @@ const DonationForm = (props) => {
                 ({amountConvertInHindi})
               </div>
             </div>
-          ) : null}
+          ) : null} */}
 
           <div className={donationFormStyle.inputHolder}>
             <label
