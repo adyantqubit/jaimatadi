@@ -265,7 +265,14 @@ def payment_callback(request):
                         return HttpResponse(response,status=200)
 
                     elif request_for == "jyot":
-                        JyotRequest.objects.filter(order_id=web_hook_order_id).update(payment_status="कंप्लीटेड")
+                        # Code modified by - Ashlekh on 10-03-2024
+                        # Reason - Save method was not calling and we were not able to generate receipt no
+                        # JyotRequest.objects.filter(order_id=web_hook_order_id).update(payment_status="कंप्लीटेड")
+                        jyotRequest=JyotRequest.objects.get(order_id=web_hook_order_id)
+                        jyotRequest.payment_status="कंप्लीटेड"
+                        jyotRequest.save()
+                        # End of code - Ashlekh on 10-03-2024
+                        # Reason - Save method was not calling and we were not able to generate receipt no
 
                         transaction_object = JyotTransaction.objects.get(order_id=web_hook_order_id)
                         transaction_object.payment_status = "कंप्लीटेड"

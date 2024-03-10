@@ -333,16 +333,7 @@ Reason : Need to set the validation message */}
                       >
                         <Link
                           to={"/jyot_receipt"}
-                          /**
-                           * Modified by - Ashish Dewangan on 10-03-2024
-                           * Reason - To send jyot request id to receipt page instead of jyot request object
-                           */
-                          // state={item}
-                          state={item.id}
-                          /**
-                           * End of modification by - Ashish Dewangan on 10-03-2024
-                           * Reason - To send jyot request id to receipt page instead of jyot request object
-                           */
+                          state={item}
                           className={`${jyotReceiptHistory.tableButton}`}
                         >
                           {/* रसीद देखें */}

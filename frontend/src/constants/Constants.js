@@ -153,5 +153,7 @@ const Constants = {
   paymentStatusTextReceiptHistory: "पेमेंट स्टेटस",
   // End of code - Ashlekh on 18-02-2024
   // Reason - To have home page text
+
+  JYOT_PERIOD: "ज्योत प्रज्वलित तिथि",
 };
 export default Constants;

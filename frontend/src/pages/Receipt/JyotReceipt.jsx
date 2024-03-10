@@ -21,16 +21,8 @@ const JyotReceipt = () => {
 
   const location = useLocation();
   const dataReceived = location.state;
-  /**
-   * Modified by - Ashish Dewangan on 10-03-2024
-   * Reason - Because jyot request id is coming in location.state directly
-   */
-  // const jyotId = dataReceived.id;
-  const jyotId = location.state;
-  /**
-   * End of modification by - Ashish Dewangan on 10-03-2024
-   * Reason - Because jyot request id is coming in location.state directly
-   */
+   const jyotId = dataReceived.id;
+  // const jyotId = location.state;
   // Addition by Om Shrivastava on 04-02-24
   // Reaosn : Need to create this const for save the jyot receipt
   const { toPDF, targetRef } = usePDF({ filename: "jyot_receipt.pdf" });
@@ -415,7 +407,7 @@ const JyotReceipt = () => {
                         </>
 
                         {contactUsDetails.contact_number2 !== null ? (
-                          <>-{contactUsDetails.contact_number2}</>
+                          <>,{contactUsDetails.contact_number2}</>
                         ) : null}
                       </div>
                     ) : null}
@@ -423,9 +415,10 @@ const JyotReceipt = () => {
                     {/* End of addition by Om Shrivastava on 15-02-24
                     Reason : Need to set the contact data when its null */}
                     <div className={`${jyotReceiptStyle.parvData}`}>
-                      {dataReceived.parv_name} (
-                      {ExtractDateTime(dataReceived.fromDate).date} -{" "}
-                      {ExtractDateTime(dataReceived.endDate).date})
+                      {jyotReceipt.parv_name}
+                      {Constants.JYOT_PERIOD} (
+                      {ExtractDateTime(jyotReceipt.fromDate).date} -{" "}
+                      {ExtractDateTime(jyotReceipt.endDate).date})
                     </div>
                   </div>
                 </div>
@@ -451,8 +444,9 @@ const JyotReceipt = () => {
                       <div
                         className={`${jyotReceiptStyle.receiptThirdColumnData}`}
                       >
-                        {dataReceived?.receipt_number != "" ? (
-                          dataReceived.receipt_number
+                        
+                        {jyotReceipt?.receipt_number != "" ? (
+                          jyotReceipt.receipt_number
                         ) : (
                           <span style={{ paddingLeft: "13%" }}>-</span>
                         )}
