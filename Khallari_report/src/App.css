@@ -1,0 +1,207 @@
+
+:root {
+  --page-margin-left: 30px;
+  --page-margin-right: 30px;
+  --page-margin-top: 7vh;
+  --page-margin-bottom: 0;
+  --page-padding-top: 0.4vh;
+  --page-padding-bottom: 2vh;
+  --page-min-height: 86vh;
+
+  --page-title-font-size: 22.5px;
+  --page-title-font-color: black;
+  --page-title-font-weight: bold;
+  --page-title-text-align: center;
+  
+  --page-title-margin-bottom: 10px;
+  
+  /* --page-background-image: url("../public/mandala_art_bg.png"); */
+  --page-background-color: rgb(255, 254, 253, 0.7);
+
+  --page-subTitle-font-size: 18px;
+  --page-subTitle-font-color: black;
+  --page-subTitle-font-weight: bold;
+  --page-subTitle-text-align: left;
+
+  --page-content-title-font-size: 18px;
+  --page-content-title-font-color: black;
+  --page-content-title-font-weight: bold;
+  --page-content-title-text-align: left;
+
+  --page-content-subTitle-font-size: 16px;
+  --page-content-subTitle-font-color: black;
+  --page-content-subTitle-font-weight: bold;
+  --page-content-subTitle-text-align: left;
+
+  --bottom-margin-between-contents: 30px;
+
+  --page-content-font-size: 14px;
+  --page-content-font-color: black;
+  --page-content-font-weight: 400;
+  --page-content-text-align: left;
+  --page-content-margin-left: 70px;
+  --page-content-margin-right: 70px;
+
+  --page-content-not-found-margin-top: 1rem;
+  --page-content-not-found-margin-bottom: 0rem;
+  --page-content-not-found-text-align: center;
+  --page-content-not-found-font-size: 12px;
+  --page-content-not-fount-font-color: black;
+  --page-content-not-found-font-weight: 400;
+  
+  --page-validation-font-size: 12px;
+
+  --form-label-font-size: 13px;
+
+  --form-label-font-color: black;
+  --form-label-font-weight: bold;
+
+  --horizontal-line-thickness: 2px;
+  --horizontal-line-background-color: #e6e6e8;
+  --horizontal-line-bottom-margin: 5px;
+
+  --vertical-line-thickness: 2px;
+  --vertical-line-background-color: #e6e6e8;
+
+  --horizontal-line-drawer-color: black;
+  --horizontal-line-drawer-margin: 0.5rem 0;
+  --sidebar-color: #1cafbe;
+ 
+}
+
+.Collapsible__trigger {
+  background-color: #ffc107;
+  padding: 1%;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button { 
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    margin: 0; 
+}
+
+
+@media screen and (max-width: 720px) {
+  :root {
+   
+    --page-margin-left: 10px;
+    --page-margin-right: 10px;
+    --page-min-height: 76vh;
+    --page-content-margin-left: 0px;
+    --page-content-margin-right: 0px;
+
+    --page-margin-top: 7vh;
+    --page-margin-bottom: 0;
+
+    --horizontal-line-thickness: 2px;
+    --horizontal-line-background-color: #e6e6e8;
+    
+  }
+}
+
+.App {
+  text-align: center;
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-header {
+  background-color: #282c34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+
+.App-link {
+  color: #61dafb;
+}
+
+:where(.css-dev-only-do-not-override-1qhpsh8).ant-drawer .ant-drawer-content{
+  overflow: hidden;
+  border-radius: 3% !important;
+}
+
+:where(.css-dev-only-do-not-override-1qhpsh8).ant-drawer .ant-drawer-body {
+  overflow: hidden;
+}
+
+@media screen and (max-width: 720px) {
+  .ant-drawer-header {
+    background-color: #f2f2f6 !important;
+    border-radius: 0 !important;
+    width: 50vw;
+  }
+  .ant-drawer-content-wrapper {
+   
+    width: 55vw !important;
+  
+    height: 56vh;
+    
+  }
+ 
+  :where(.css-dev-only-do-not-override-1qhpsh8).ant-drawer .ant-drawer-content{
+    overflow: hidden;
+    border-radius: 3% !important;
+
+  }
+  :where(.css-dev-only-do-not-override-1qhpsh8).ant-drawer .ant-drawer-body {
+    padding: 15px;
+    overflow: hidden;
+  }
+  .ant-drawer-title {
+    color: #fff;
+    width: 50vw;
+  }
+
+  .ant-drawer-body {
+    background-color: #eeedf4;
+    color: #fff;
+    height: calc(100vh - 55px);
+    font-size: 3vh;
+    text-align: left;
+    width: 55vw;
+  }
+
+  .notyf__toast {
+    width: auto !important;
+  }
+}
+
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media screen and (max-width: 720px) {
+  .styles-module_whatsappButton__tVits {
+    margin-bottom: 17% !important;
+  }
+}
+
+@media screen and (max-width: 394px) {
+  .ant-drawer-content-wrapper {
+    height: 58vh;
+  }
+}
+

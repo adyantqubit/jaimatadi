@@ -7,16 +7,33 @@ import TermsAndConditions from "./pages/TermsAndConditions/TermsAndConditions";
 import AboutUs from "./pages/AboutUs/AboutUs";
 import AboutGod from "./pages/AboutGod/AboutGod";
 import Gallery from "./pages/Gallery/Gallery";
+import Home from "./pages/Home/Home";
+import Footer from "./components/Footer/Footer";
+import ContactUs from "./pages/ContactUs/ContactUs";
+import Jyot from "./pages/Jyot/Jyot";
+import JyotReceipt from "./pages/Receipt/JyotReceipt";
+import Volunteer from "./pages/Volunteer/Volunteer";
+import Receipt from "./pages/JyotReceiptHistory/JyotReceiptHistory";
+import JyotReceiptHistory from "./pages/JyotReceiptHistory/JyotReceiptHistory";
+import TempleTrustee from "./pages/TempleTrustee/TempleTrustee";
+import Donation from './pages/Donation/Donation'
+import DonationReceipt from "./pages/Donation/DonationReceipt";
 
 function App() {
   return (
     /**
-     * Added by - Ashlekh on 10-01-2023
+     * Added by - Ashlekh on 10-01-2024
      * Reason - To link/import all components
      */
     <div>
       <Header />
       <Routes>
+        {/* Added by - Ashish Dewangan on 13-01-2024
+        Reason - To have routes for home page */}
+        <Route path="/" element={<Home />} />
+        {/* End of addition by - Ashish Dewangan on 13-01-2024
+        Reason - To have routes for home page */}
+
         {/* Added by - Ashish Dewangan on 11-01-2024
         Reason - To have routes for privacy policy page */}
         <Route path="/privacy_policy" element={<PrivacyPolicy />} />
@@ -46,10 +63,64 @@ function App() {
         <Route path="/gallery" element={<Gallery />} />
         {/* End of addition by - Ashish Dewangan on 12-01-2024
         Reason - To have routes for gallery page */}
+
+        {/* Added by - Ashish Dewangan on 18-01-2024
+        Reason - To have routes for contact us page */}
+        <Route path="/contact_us" element={<ContactUs />} />
+        {/* End of addition by - Ashish Dewangan on 18-01-2024
+        Reason - To have routes for contact us page */}
+
+        {/* Added by - Om Shrivastava on 25-01-24
+        Reason - To have routes for jyot page */}
+        <Route path="/jyot" element={<Jyot />} />
+        {/* End of addition by - Om Shrivastava on 25-01-24
+        Reason - To have routes for jyot page */}
+
+        {/* Added by - Ashish Dewangan on 27-01-24
+        Reason - To have route for jyot receipt page */}
+        <Route path="/jyot_receipt" element={<JyotReceipt />} />
+        {/* End of addition by - Ashish Dewangan on 27-01-24
+        Reason - To have route for jyot receipt page */}
+
+        {/* Added by - Ashlekh on 25-01-2024
+        Reason - To have route for volunteer page */}
+        {/* Commented by - Ashlekh on 12-02-2024
+        Reason - Volunteer page not required */}
+        {/* <Route path="/volunteer" element={<Volunteer />} /> */}
+        {/* End of comment - Ashlekh on 12-02-2024
+        Reason - Volunteer page not required */}
+        {/* End of code addition by - Ashlekh on 25-01-2024
+        Reason - To have route for volunteer page */}
+
+        {/* Added by - Ashlekh on 26-01-2024
+        Reason - To have route for receipt page */}
+        <Route path="/jyot_receipt_history" element={<JyotReceiptHistory />} />
+        {/* End of code addition by - Ashlekh on 26-01-2024
+        Reason - To have route for receipt page */}
+
+        {/* Added by - Ashlekh on 12-02-2024
+        Reason - To have route for temple trustee */}
+        <Route path="/temple_trustee" element={<TempleTrustee/>} />
+        {/* End of code - Ashlekh on 12-02-2024
+        Reason - To have route for temple trustee */}
+        
+        {/* Added by - Om Shrivastava on 14-02-24
+        Reason - To have routes for Donation page */}
+        <Route path="/donation" element={<Donation />} />
+        {/* End of addition by - Om Shrivastava on 14-02-24
+        Reason - To have routes for Donation page */}
+
+        {/* Added by - Om Shrivastava on 15-02-2024
+        Reason - To have route for donation receipt */}
+        <Route path="/donation_receipt" element={<DonationReceipt/>} />
+        {/* End of code - Om Shrivastava on 15-02-2024
+        Reason - To have route for donation receipt */}
+
       </Routes>
+      <Footer />
     </div>
     /**
-     * End of code addition by - Ashlekh on 10-01-2023
+     * End of code addition by - Ashlekh on 10-01-2024
      * Reason - To link/import all components
      */
   );

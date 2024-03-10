@@ -1,16 +1,332 @@
 /**
- * Created by - Ashlekh on 10-01-2023\
+ * Created by - Ashlekh on 10-01-2024\
  * Reason - To have header section
  */
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import style from "./header.module.css";
 import config from "../../Api/config";
+import { GiHamburgerMenu } from "react-icons/gi";
+import { GrClose } from "react-icons/gr";
+import { getAllDetailsApi } from "../../Api/services";
+import { Link } from "react-router-dom";
+import "./Header.css";
+import { Drawer } from "antd";
+import Constants from "../../constants/Constants";
+// import 'antd/dist/antd.css';
 
 const Header = () => {
+  const [logo, setLogo] = useState("");
+  const [isOpen, setIsOpen] = React.useState(false);
+  const [visible, setVisible] = useState(false);
+  const closeDrawer = () => {
+    setIsOpen((prevState) => !prevState);
+  };
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    getHeaderLogo();
+  }, []);
+
+  const getHeaderLogo = async () => {
+    const response = await getAllDetailsApi();
+    if (response?.website_contents != null) {
+      setLogo(response?.website_contents?.header_logo);
+    }
+  };
+
+  function drawerMenu() {
+    setIsOpen(true);
+  }
+
   return (
-    <div className={style.container} style={{ backgroundColor: "blue" }}>
-      Header
+    <div>
+      <div className={`${style.mainHeaderContainer} `}>
+        {/* Added by - Ashlekh on 27-01-2024
+        Reason - To keep logo in and home jyot gallery about contact in one div */}
+        <div className={`${style.subContainer1}`}>
+          <div className={`${style.logoContainer} `}>
+            <div>
+              {logo?.length > 0 ? (
+                <Link to="">
+                  <img
+                    src={config.baseURL + logo}
+                    alt=""
+                    className={`${style.logo}`}
+                  />
+                </Link>
+              ) : (
+                ""
+              )}
+            </div>
+          </div>
+
+          <div className={`${style.navigationSubContainer1}`}>
+            <Link to="/" className={`${style.navigation} `}>
+              {/* होम */}
+              {Constants.homePageTitle}
+            </Link>
+            <Link to="/jyot" className={`${style.navigation} `}>
+              {/* ज्योत */}
+              {Constants.JYOT_TITLE_TEXT}
+            </Link>
+            <Link to="/gallery" className={`${style.navigation} `}>
+              {/* गैलरी */}
+              {Constants.galleryTitleText}
+            </Link>
+            <Link to="/about_us" className={`${style.navigation} `}>
+            {Constants.aboutUsTitleText}
+
+            </Link>
+            <Link to="/contact_us" className={`${style.navigation} `}>
+              {/* संपर्क करें */}
+              {Constants.contactUsTitleText}
+            </Link>
+            {/* Addition by Om Shrivastava on 14-02-24
+            Reason : Need to add the donation  */}
+            <Link to="/donation" className={`${style.navigation} `}>
+              {Constants.DONATION_TEXT}
+            </Link>
+            {/* End of addition by Om Shrivastava on 14-02-24
+            Reason : Need to add the donation  */}
+          </div>
+        </div>
+        {/* End of code addition by - Ashlekh on 27-01-2024
+        Reason - To keep logo in and home jyot gallery about contact in one div */}
+
+        {/* Added by - Ashlekh on 27-01-2024
+        Reason - To keep volunteer receipt in one div */}
+        <div className={`${style.subContainer2}`} id="navigationLink">
+          <div className={`${style.navigationSubContainer2}`}>
+            {/* Code changed by - Ashlekh on 12-02-2024
+            Reason - To remove volunteer and add temple trustee */}
+            {/* <Link to="/" className={`${style.navigation} `}>
+              वॉलंटियर
+            </Link> */}
+            <Link to="/temple_trustee" className={`${style.navigation} `}>
+              {/* ट्रस्टी */}
+              {Constants.templeTrusteeTitle}
+            </Link>
+            {/* End of code - Ashlekh on 12-02-2024
+            Reason - To remove volunteer and add temple trustee */}
+            <Link to="/jyot_receipt_history" className={`${style.navigation} `}>
+              {Constants.receiptTitleText}
+            </Link>
+          </div>
+        </div>
+        {/* End of code addition by - Ashlekh on 27-01-2024
+        Reason - To keep volunteer receipt in one div */}
+        {/* Code commented by - Ashlekh on 27-01-2024
+        Reason - To fix header design */}
+        {/* <div className={`${style.navigationContainer}`} id="navigationLink"> */}
+        {/* Code added by - Ashlekh on 24-01-2024
+          Reason - To have home jyot gallery about contact in one div */}
+        {/* <div className={`${style.navigationSubContainer1}`}>
+            <Link to="/" className={`${style.navigation} `}>
+              होम
+            </Link>
+            <Link to="" className={`${style.navigation} `}>
+              ज्योत
+            </Link> */}
+        {/* Commented by - Ashlekh on 24-01-2024
+          Reason - To remove aarti section */}
+        {/* <Link to="" className={`${style.navigation} `}>
+            आरती
+          </Link> */}
+        {/* End of comment by - Ashlekh on 24-01-2024
+          Reason - To remove aarti section */}
+        {/* <Link to="/gallery" className={`${style.navigation} `}>
+              गैलरी
+            </Link>
+            <Link to="/about_us" className={`${style.navigation} `}>
+              परिचय
+            </Link>
+            <Link to="/contact_us" className={`${style.navigation} `}>
+              संपर्क करें
+            </Link>
+          </div> */}
+        {/* End of code addition by - Ashlekh on 24-01-2024
+          Reason - To have home jyot gallery about contact in one div */}
+        {/* Added by - Ashlekh on 24-01-2024
+          Reason - To have volunteer receipt in one div */}
+        {/* <div className={`${style.navigationSubContainer2}`}>
+            <Link to="/volunteer" className={`${style.navigation} `}>
+              वॉलंटियर
+            </Link>
+            <Link to="/receipt" className={`${style.navigation} `}>
+              रिसिप्ट
+            </Link>
+          </div> */}
+        {/* End of code addition by - Ashlekh on 24-01-2024
+          Reason - To have volunteer receipt in one div */}
+        {/* </div> */}
+        {/* End of comment by - Ashlekh on 27-01-2024
+        Reason - To fix header design */}
+        <div className={`${style.iconContainer} `}>
+          {/* <GiHamburgerMenu onClick={drawerMenu} className={`${style.button}`} /> */}
+          <GiHamburgerMenu
+            onClick={closeDrawer}
+            className={`${style.button}`}
+          />
+        </div>
+      </div>
+      <Drawer
+        open={isOpen}
+        onClose={closeDrawer}
+        placement="right"
+        className={`${style.hamburgerDrawer}`}
+        // style={{ background: "linear-gradient(to right, #FFDE59, #FF914D)", }}
+      >
+        <ul
+          style={{
+            listStyle: "none",
+            padding: 0,
+            margin: 0,
+          }}
+          className={`${style.drawerMenu}}`}
+        >
+          <li className={style.li}>
+            {/* Addition by Om Shrivastav on 09-02-24
+            Reason : Need to set the image  */}
+            <div>
+              <img style={{ width: "5vw" }} src="house.png" alt="" />
+            </div>
+            {/* End of /* Addition by Om Shrivastav on 09-02-24
+            Reason : Need to set the image  */}
+            <Link onClick={closeDrawer} to="/" className={style.link}>
+              {/* होम */}
+              {Constants.homePageTitle}
+            </Link>
+          </li>
+          <hr className={`${style.horizontalLine}`} />
+          <li className={style.li}>
+            {/* Addition by Om Shrivastav on 09-02-24
+            Reason : Need to set the image  */}
+            <div>
+              <img style={{ width: "5vw" }} src="jyot.gif" alt="" />
+            </div>
+            {/* End of /* Addition by Om Shrivastav on 09-02-24
+            Reason : Need to set the image  */}
+            <Link onClick={closeDrawer} to="/jyot" className={style.link}>
+              {/* ज्योत */}
+              {Constants.JYOT_TITLE_TEXT}
+            </Link>
+          </li>
+          <hr className={`${style.horizontalLine}`} />
+          {/* Commented by - Ashlekh on 24-01-2024
+          Reason - to remove aarti section */}
+          {/* <li className={style.li}>
+            <Link onClick={closeDrawer} to="" className={style.link}>
+              आरती
+            </Link>
+          </li> */}
+          {/* End of comment by - Ashlekh on 24-01-2024
+          Reason - to remove aarti section */}
+          <li className={style.li}>
+            {/* Addition by Om Shrivastav on 09-02-24
+            Reason : Need to set the image  */}
+            <div>
+              <img style={{ width: "5vw" }} src="gallery.png" alt="" />
+            </div>
+            {/* End of /* Addition by Om Shrivastav on 09-02-24
+            Reason : Need to set the image  */}
+            <Link onClick={closeDrawer} to="/gallery" className={style.link}>
+              {/* गैलरी */}
+              {Constants.galleryTitleText}
+            </Link>
+          </li>
+          <hr className={`${style.horizontalLine}`} />
+          <li className={style.li}>
+            {/* Addition by Om Shrivastav on 09-02-24
+            Reason : Need to set the image  */}
+            <div>
+              <img style={{ width: "5vw" }} src="about.png" alt="" />
+            </div>
+            {/* End of /* Addition by Om Shrivastav on 09-02-24
+            Reason : Need to set the image  */}
+            <Link onClick={closeDrawer} to="/about_us" className={style.link}>
+              {Constants.aboutUsTitleText}
+            </Link>
+          </li>
+          <hr className={`${style.horizontalLine}`} />
+          <li className={style.li}>
+            {/* Addition by Om Shrivastav on 09-02-24
+            Reason : Need to set the image  */}
+            <div>
+              <img style={{ width: "5vw" }} src="contact.png" alt="" />
+            </div>
+            {/* End of /* Addition by Om Shrivastav on 09-02-24
+            Reason : Need to set the image  */}
+            <Link onClick={closeDrawer} to="/contact_us" className={style.link}>
+              {/* संपर्क करें */}
+              {Constants.contactUsTitleText}
+            </Link>
+          </li>
+          <hr className={`${style.horizontalLine}`} />
+          {/* Addition by Om Shrivastava on 14-02-24
+            Reason : Need to add the donation  */}
+          <li className={style.li}>
+            <div>
+              <img style={{ width: "6.5vw" }} src="donation.png" alt="" />
+            </div>
+            <Link 
+            // Addition by Om Shrivastava on 17-02-24
+            // Reason : Need to close the drawer when user navigate the donation form
+            onClick={closeDrawer}
+             // End of addition by Om Shrivastava on 17-02-24
+            // Reason : Need to close the drawer when user navigate the donation form
+            to="/donation" className={`${style.link} `}>
+              {Constants.DONATION_TEXT}
+            </Link>
+          </li>
+          {/* End of addition by Om Shrivastava on 14-02-24
+            Reason : Need to add the donation  */}
+
+          <hr className={`${style.horizontalLine}`} />
+          <li className={style.li}>
+            {/* Addition by Om Shrivastav on 09-02-24
+            Reason : Need to set the image  */}
+            <div>
+              <img style={{ width: "5vw" }} src="volunteer.png" alt="" />
+            </div>
+            {/* End of /* Addition by Om Shrivastav on 09-02-24
+            Reason : Need to set the image  */}
+            {/* Commented by - Ashlekh on 12-02-2024
+            Reason - To remove volunteer and add temple trustee */}
+            {/* <Link onClick={closeDrawer} to="/volunteer" className={style.link}>
+              वॉलंटियर
+            </Link> */}
+            <Link
+              onClick={closeDrawer}
+              to="/temple_trustee"
+              className={style.link}
+            >
+              {/* ट्रस्टी */}
+              {Constants.templeTrusteeTitle}
+            </Link>
+            {/* End of comment - Ashlekh on 12-02-2024
+            Reason - To remove volunteer and temple trustee */}
+          </li>
+          <hr className={`${style.horizontalLine}`} />
+          <li className={style.li}>
+            {/* Addition by Om Shrivastav on 09-02-24
+            Reason : Need to set the image  */}
+            <div>
+              <img style={{ width: "5vw" }} src="receipt.png" alt="" />
+            </div>
+            {/* End of /* Addition by Om Shrivastav on 09-02-24
+            Reason : Need to set the image  */}
+            <Link
+              onClick={closeDrawer}
+              to="/jyot_receipt_history"
+              className={style.link}
+            >
+              {Constants.receiptTitleText}
+            </Link>
+          </li>
+          {/* <hr className={`${style.horizontalLine}`}/> */}
+        </ul>
+      </Drawer>
     </div>
   );
 };

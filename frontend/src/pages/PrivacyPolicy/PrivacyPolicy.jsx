@@ -3,43 +3,70 @@
  * Reason - To have privacy policy page
  */
 import { useEffect, useState } from "react";
-import { getAllDetailsApi } from "../../Api/services";
+import {
+  getAllDetailsApi,
+  getPrivacyPolicyDetailsApi,
+} from "../../Api/services";
 
 import privacyPolicyStyle from "./PrivacyPolicy.module.css";
 import parse from "html-react-parser";
 import Constants from "../../constants/Constants";
+import notificationObject from "../../components/Widgets/Notification/Notification";
 
 const PrivacyPolicy = () => {
   const [privacyPolicyDetails, setPrivacyPolicyDetails] = useState("");
 
   useEffect(() => {
+    notificationObject.dismissAll();
+    window.scrollTo(0, 0);
     getPrivacyPolicyDetails();
   }, []);
 
   const getPrivacyPolicyDetails = async () => {
-    const response = await getAllDetailsApi();
+    /**
+     * Modified by - Ashish Dewangan on 20-01-2024
+     * Reason - Called relevant api for this page rather than calling api that gets details of other pages also
+     */
+    // const response = await getAllDetailsApi();
+    const response = await getPrivacyPolicyDetailsApi();
+    /**
+     * End of modification by - Ashish Dewangan on 20-01-2024
+     * Reason - Called relevant api for this page rather than calling api that gets details of other pages also
+     */
 
-    if (response?.website_contents != null) {
-      setPrivacyPolicyDetails(response?.website_contents?.privacy_policy);
+    if (response?.privacy_policy != null) {
+      setPrivacyPolicyDetails(response?.privacy_policy);
     }
   };
   return (
-    <div className={`${privacyPolicyStyle.pageContainer}`}>
-      {" "}
-      <div className={`${privacyPolicyStyle.title}`}>
-        {Constants.privacyPolicyTitleText}
-      </div>
-      <div className={`${privacyPolicyStyle.content}`}>
-        {parse(
-          privacyPolicyDetails != null && privacyPolicyDetails.length > 0
-            ? privacyPolicyDetails
-            : ""
-        )}
-        {(privacyPolicyDetails == null || privacyPolicyDetails.length == 0) && (
-          <div className={`${privacyPolicyStyle.noContentFoundText}`}>
-            {Constants.dataNotFoundText}
+    /**
+     * Added by - Ashish Dewangan on 01-02-2024
+     * Reason - To have background image
+     */
+    <div className={`${privacyPolicyStyle.pageFrame}`}>
+      <div className={`${privacyPolicyStyle.coloredBackground}`}>
+        {/* End of code addition by - Ashish Dewangan on 01-02-2024
+      Reason - To have background image */}
+        <div className={`${privacyPolicyStyle.pageContainer}`}>
+          {" "}
+          <div className={`${privacyPolicyStyle.title}`}>
+            {Constants.privacyPolicyTitleText}
           </div>
-        )}
+          <div className={`${privacyPolicyStyle.content}`}>
+            {parse(
+              privacyPolicyDetails != null &&
+                privacyPolicyDetails.trim().length > 0
+                ? privacyPolicyDetails
+                : ""
+            )}
+            {(privacyPolicyDetails == null ||
+              privacyPolicyDetails.trim().length == 0) && (
+              <div className={`${privacyPolicyStyle.noContentFoundText}`}>
+                {Constants.dataNotFoundText}
+              </div>
+            )}
+          </div>
+        </div>
       </div>
     </div>
   );

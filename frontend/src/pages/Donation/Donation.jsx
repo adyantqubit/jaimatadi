@@ -1,0 +1,97 @@
+/**
+ * Created by - Om Shrivastava on 14-02-24
+ * Reason - To have Donation page
+ */
+import { useEffect, useState } from "react";
+import { getContactUsDetailsApi, getDonationTypeApi, getWhatsAppDetailsApi } from "../../Api/services";
+
+import donationStyle from "./Donation.module.css";
+import Constants from "../../constants/Constants";
+import VerticalLine from "../../components/Widgets/Line/VerticalLine";
+import notificationObject from "../../components/Widgets/Notification/Notification";
+import DonationFlowContainer from "./DonationFlowContainer";
+import DonationForm from "./DonationForm";
+import DonationScannerContainer from "./DonationScannerContainer";
+
+const Donation = () => {
+  const [contactUsDetails, setContactUsDetails] = useState({});
+
+  const [paymentDetails, setPaymentDetails] = useState("");
+
+  const [donationType, setDonationType] = useState([]);
+  const [donationDescriptionData, setDonationDescriptionData] = useState('')
+
+  useEffect(() => {
+    getDonationTypeData();
+    getDonationDescription();
+  }, []);
+  /**
+   * Addition by - Om Shrivastava on 14-02-24
+   * Reason - Called Donation type details API
+   */
+  const getDonationTypeData = async () => {
+    const response = await getDonationTypeApi();
+
+    setDonationType(response?.donation_type);
+    setPaymentDetails(response?.payment_details);
+  };
+
+    //Get the Donation description data
+    const getDonationDescription = async () => {
+        const response = await getWhatsAppDetailsApi();
+        if (response != null) {
+          setDonationDescriptionData(response?.donation_description);
+        }
+      };
+      //End of addition for the getting the Donation description data
+
+  const date = new Date();
+
+  let day = date.getDate();
+  let month = date.getMonth() + 1;
+  let year = date.getFullYear();
+
+  let currentDate = `${day}-${month}-${year}`;
+
+  useEffect(() => {
+    notificationObject.dismissAll();
+    window.scrollTo(0, 0);
+    getContactUsDetails();
+  }, []);
+
+  const getContactUsDetails = async () => {
+    const response = await getContactUsDetailsApi();
+
+    if (response?.contact_us_details != null) {
+      setContactUsDetails(response?.contact_us_details);
+    }
+  };
+
+  return (
+    <div className={`${donationStyle.pageFrame}`}>
+      <div className={`${donationStyle.coloredBackground}`}>
+        <div className={`${donationStyle.pageContainer}`}>
+          {" "}
+          <div className={`${donationStyle.title}`}>
+            <div className={`${donationStyle.heading}`}>
+              {" "}
+              {Constants.DONATION_TEXT}
+            </div>
+            <div className={`${donationStyle.currentTimeData}`}>
+              {currentDate}
+            </div>
+          </div>
+          <div className={`${donationStyle.content} ${donationStyle.section}`}>
+            <DonationFlowContainer contactUsDetails={contactUsDetails} />
+            <VerticalLine />
+            <DonationForm donationTypeData={donationType} donationDescription = {donationDescriptionData}/>
+            <VerticalLine />
+            <DonationScannerContainer bankDetails={paymentDetails} />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Donation;

@@ -2,44 +2,79 @@
  * Created by - Ashish Dewangan on 12-01-2024
  * Reason - To have about us page
  */
-import { useEffect, useState } from "react";
-import { getAllDetailsApi } from "../../Api/services";
+import { useContext, useEffect, useState } from "react";
+import { getAboutUsDetailsApi, getAllDetailsApi } from "../../Api/services";
 
 import aboutUsStyle from "./AboutUs.module.css";
 import parse from "html-react-parser";
 import Constants from "../../constants/Constants";
+import notificationObject from "../../components/Widgets/Notification/Notification";
+import { GlobalContext } from "../../context/Context";
+import { useLocation } from "react-router-dom";
 
 const AboutUs = () => {
   const [aboutUsDetails, setAboutUsDetails] = useState("");
+  // Added by - Ashlekh on 14-02-2024
+  // Reason - To have context
+  var {globalCurrentRoute, setGlobalCurrentRoute} = useContext(GlobalContext);
+  const location = useLocation();
+  // End of code - Ashlekh on 14-02-2024
+  // Reason - To have context
 
   useEffect(() => {
+    notificationObject.dismissAll();
+    window.scrollTo(0, 0);
     getAboutUsDetails();
+    // Added by - Ashlekh on 14-02-2024
+    // Reason - For storing currentRoute
+    // localStorage.setItem("currentRoute", location.pathname);
+    setGlobalCurrentRoute(location.pathname);
+    // End of code by - Ashlekh on 14-02-2024
+    // Reason - For storing currentRoute
   }, []);
 
   const getAboutUsDetails = async () => {
-    const response = await getAllDetailsApi();
-
-    if (response?.website_contents != null) {
-      setAboutUsDetails(response?.website_contents?.about_us);
+    /**
+     * Modified by - Ashish Dewangan on 20-01-2024
+     * Reason - Called relevant api for this page rather than calling api that gets details of other pages also
+     */
+    // const response = await getAllDetailsApi();
+    const response = await getAboutUsDetailsApi();
+    /**
+     * End of modification by - Ashish Dewangan on 20-01-2024
+     * Reason - Called relevant api for this page rather than calling api that gets details of other pages also
+     */
+    if (response?.about_us) {
+      setAboutUsDetails(response?.about_us);
     }
   };
   return (
-    <div className={`${aboutUsStyle.pageContainer}`}>
-      {" "}
-      <div className={`${aboutUsStyle.title}`}>
-        {Constants.aboutUsTitleText}
-      </div>
-      <div className={`${aboutUsStyle.content}`}>
-        {parse(
-          aboutUsDetails != null && aboutUsDetails.length > 0
-            ? aboutUsDetails
-            : ""
-        )}
-        {(aboutUsDetails == null || aboutUsDetails.length == 0) && (
-          <div className={`${aboutUsStyle.noContentFoundText}`}>
-            {Constants.noContentFoundText}
+    /**
+     * Added by - Ashish Dewangan on 01-02-2024
+     * Reason - To have background image
+     */
+    <div className={`${aboutUsStyle.pageFrame}`}>
+      <div className={`${aboutUsStyle.coloredBackground}`}>
+        {/* End of code addition by - Ashish Dewangan on 01-02-2024
+      Reason - To have background image */}
+        <div className={`${aboutUsStyle.pageContainer}`}>
+          {" "}
+          <div className={`${aboutUsStyle.title}`}>
+            {Constants.aboutUsTitleText}
           </div>
-        )}
+          <div className={`${aboutUsStyle.content}`}>
+            {parse(
+              aboutUsDetails != null && aboutUsDetails.trim().length > 0
+                ? aboutUsDetails
+                : ""
+            )}
+            {(aboutUsDetails == null || aboutUsDetails.trim().length == 0) && (
+              <div className={`${aboutUsStyle.noContentFoundText}`}>
+                {Constants.noContentFoundText}
+              </div>
+            )}
+          </div>
+        </div>
       </div>
     </div>
   );

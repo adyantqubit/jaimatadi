@@ -2,25 +2,52 @@
  * Created by - Ashish Dewangan on 13-01-2024
  * Reason - To have gallery page
  */
-import { useEffect, useState } from "react";
-import { getAllDetailsApi } from "../../Api/services";
+import { useContext, useEffect, useState } from "react";
+import { getAllDetailsApi, getGalleryContentsApi } from "../../Api/services";
 import galleryStyle from "./Gallery.module.css";
 import ImagesContainer from "./ImagesContainer";
 import LiveVideoContainer from "./LiveVideoContainer";
 import Constants from "../../constants/Constants";
 import VideosContainer from "./VideosContainer";
+import notificationObject from "../../components/Widgets/Notification/Notification";
+import { useLocation } from "react-router-dom";
+import { GlobalContext } from "../../context/Context";
 
 const Gallery = () => {
   const [images, setImages] = useState([]);
   const [videos, setVideos] = useState([]);
   const [liveVideo, setLiveVideo] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+  // Added by - Ashlekh on 14-02-2024
+  // Reason - To have context
+  var {globalCurrentRoute, setGlobalCurrentRoute} = useContext(GlobalContext);
+  const location = useLocation();
+  // End of code - Ashlekh on 14-02-2024
+  // Reason - To have context
 
   useEffect(() => {
+    notificationObject.dismissAll();
+    window.scrollTo(0, 0);
     getGalleryData();
+    // Added by - Ashlekh on 14-02-2024
+    // Reason - For storing currentRoute
+    // localStorage.setItem("currentRoute", location.pathname);
+    setGlobalCurrentRoute(location.pathname);
+    // End of code by - Ashlekh on 14-02-2024
+    // Reason - For storing currentRoute
   }, []);
 
   const getGalleryData = async () => {
-    const response = await getAllDetailsApi();
+    /**
+     * Modified by - Ashish Dewangan on 20-01-2024
+     * Reason - Called relevant api for this page rather than calling api that gets details of other pages also
+     */
+    // const response = await getAllDetailsApi();
+    const response = await getGalleryContentsApi();
+    /**
+     * End of modification by - Ashish Dewangan on 20-01-2024
+     * Reason - Called relevant api for this page rather than calling api that gets details of other pages also
+     */
 
     if (
       response?.gallery_images != null &&
@@ -37,25 +64,88 @@ const Gallery = () => {
     if (response?.live_video != null) {
       setLiveVideo(response?.live_video);
     }
+    /**
+     * Added by - Ashish Dewangan on 22-01-2024
+     * Reason - To hide loader after api gives the response
+     */
+    setIsLoading(false);
+    /**
+     * End of code addition by - Ashish Dewangan on 22-01-2024
+     * Reason - To hide loader after api gives the response
+     */
   };
   return (
-    <div className={`${galleryStyle.pageContainer}`}>
-      {" "}
-      <div className={`${galleryStyle.title}`}>
-        {Constants.galleryTitleText}
-      </div>
-      <div className={`${galleryStyle.content}`}>
-        {images.length > 0 || videos.length > 0 || liveVideo != null ? (
-          <div>
-            {images.length > 0 && <ImagesContainer images={images} />}
-            {liveVideo != null && <LiveVideoContainer liveVideo={liveVideo} />}
-            {videos.length > 0 && <VideosContainer videos={videos} />}
+    /**
+     * Added by - Ashish Dewangan on 31-01-2024
+     * Reason - To provide background image
+     */
+    <div className={`${galleryStyle.pageFrame}`}>
+      <div className={`${galleryStyle.coloredBackground}`}>
+        {/* End of addition by - Ashish Dewangan on 31-01-2024
+      Reason - To provide background image */}
+
+        <div className={`${galleryStyle.pageContainer}`}>
+          {" "}
+          <div className={`${galleryStyle.title}`}>
+            {Constants.galleryTitleText}
           </div>
-        ) : (
-          <div className={`${galleryStyle.noContentFoundText}`}>
-            {Constants.dataNotFoundText}
-          </div>
-        )}
+          {/* Modified by - Ashish Dewangan on 22-01-2024
+      Reason - To show loading image while data is being fetched from api */}
+          {/* <div className={`${galleryStyle.content}`}>
+          {images.length > 0 || videos.length > 0 || liveVideo != null ? (
+            <div>
+              {images.length > 0 && <ImagesContainer images={images} />}
+              {liveVideo != null && (
+                <LiveVideoContainer liveVideo={liveVideo} />
+              )}
+              {videos.length > 0 && <VideosContainer videos={videos} />}
+            </div>
+          ) : (
+            <div className={`${galleryStyle.noContentFoundText}`}>
+              {Constants.dataNotFoundText}
+            </div>
+          )}
+        </div> */}
+          {isLoading ? (
+            <div
+              className={`${galleryStyle.content}`}
+              style={{
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+              }}
+            >
+              {/* Modified by - Ashish Dewangan on 31-01-2024
+          Reason - Changed loader from diya to adyant cloud */}
+              {/* <img src="diya.gif" /> */}
+              <img src="adyant_loader.gif" />
+              {/* End of modification by - Ashish Dewangan on 31-01-2024
+          Reason - Changed loader from diya to adyant cloud */}
+            </div>
+          ) : (
+            <div className={`${galleryStyle.content}`}>
+              {images.length > 0 || videos.length > 0 || liveVideo != null ? (
+                <div>
+                  {images.length > 0 && <ImagesContainer images={images} />}
+                  {/* Commented by Om Shrivastava on 11-02-24
+                  Reason : Need to remove the live video component  */}
+                  {/* {liveVideo != null && (
+                    <LiveVideoContainer liveVideo={liveVideo} />
+                  )} */}
+                   {/* End of commented by Om Shrivastava on 11-02-24
+                  Reason : Need to remove the live video component  */}
+                  {videos.length > 0 && <VideosContainer videos={videos} />}
+                </div>
+              ) : (
+                <div className={`${galleryStyle.noContentFoundText}`}>
+                  {Constants.dataNotFoundText}
+                </div>
+              )}
+            </div>
+          )}
+          {/* End of modification by - Ashish Dewangan on 22-01-2024
+      Reason - To show loading image while data is being fetched from api */}
+        </div>
       </div>
     </div>
   );

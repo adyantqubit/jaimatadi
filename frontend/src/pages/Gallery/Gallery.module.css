@@ -3,12 +3,41 @@
  * Reason - To have styling of gallery page
  */
 
+/**
+ Added by - Ashish Dewangan on 01-02-2024
+ Reason - To provide background image
+ **/
+.pageFrame {
+  background-image: var(--page-background-image);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+.coloredBackground {
+  background-color: var(--page-background-color);
+}
+/**
+ End of addition by - Ashish Dewangan on 01-02-2024
+ Reason - To provide background image
+ **/
+
 .pageContainer {
   margin-left: var(--page-margin-left);
   margin-right: var(--page-margin-right);
   margin-top: var(--page-margin-top);
   margin-bottom: var(--page-margin-bottom);
-
+  /**
+  Added by - Ashish Dewangan on 14-01-2024
+  Reason - To apply global padding for page
+  */
+  padding-top: var(--page-padding-top);
+  padding-bottom: var(--page-padding-bottom);
+  /**
+  End of code addition by - Ashish Dewangan on 14-01-2024
+  Reason - To apply global padding for page
+  */
   min-height: var(--page-min-height);
 }
 
@@ -17,6 +46,15 @@
   color: var(--page-title-font-color);
   font-weight: var(--page-title-font-weight);
   text-align: var(--page-title-text-align);
+  /**
+  Added by - Ashish Dewangan on 29-01-2024
+  Reason - To have bottom margin for title
+  **/
+  margin-bottom: var(--page-title-margin-bottom);
+  /**
+  End of code addition by - Ashish Dewangan on 29-01-2024
+  Reason - To have bottom margin for title
+  **/
 }
 
 .content {
