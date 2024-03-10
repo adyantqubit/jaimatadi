@@ -809,7 +809,7 @@ const DonationForm = (props) => {
                 // onChange={(e) => handleFieldChange(e)}
                 onClick={(e) => e.stopPropagation()}
               />
-              {/* <ErrorMessage name="amount" render={renderError} /> */}
+              <ErrorMessage name="amount" render={renderError} />
             </div>
           </div>
           {/* {amountInHindi != 0 ? (
