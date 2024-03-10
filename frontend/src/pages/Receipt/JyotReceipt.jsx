@@ -21,8 +21,16 @@ const JyotReceipt = () => {
 
   const location = useLocation();
   const dataReceived = location.state;
-
-  const jyotId = dataReceived.id;
+  /**
+   * Modified by - Ashish Dewangan on 10-03-2024
+   * Reason - Because jyot request id is coming in location.state directly
+   */
+  // const jyotId = dataReceived.id;
+  const jyotId = location.state;
+  /**
+   * End of modification by - Ashish Dewangan on 10-03-2024
+   * Reason - Because jyot request id is coming in location.state directly
+   */
   // Addition by Om Shrivastava on 04-02-24
   // Reaosn : Need to create this const for save the jyot receipt
   const { toPDF, targetRef } = usePDF({ filename: "jyot_receipt.pdf" });

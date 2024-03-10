@@ -243,7 +243,7 @@ const JyotForm = (props) => {
           // Added by - Ashlekh on 09-03-2024
           // Reason - When payment is completed then  navigate in jyot receipt
           // console.log("jyotRequestId22222222222222222222", objectid);
-          // nav("/jyot_receipt", { state:objectid });
+          nav("/jyot_receipt", { state:objectid });
           // End of code - Ashlekh on 09-03-2024
           // Reason - When payment is completed then navigate in jyot receipt
         },
