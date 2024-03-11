@@ -155,5 +155,11 @@ const Constants = {
   // Reason - To have home page text
 
   JYOT_PERIOD: "ज्योत प्रज्वलित तिथि",
+  // Addition by Om Shrivastava on 11-03-24
+  // Reason : Need to add the razorpay key id
+  // RAZORPAY_KEY_ID : "rzp_test_FU5SNWRBelrZDX"
+  // End of Addition by Om Shrivastava on 11-03-24
+  // Reason : Need to add the razorpay key id
+
 };
 export default Constants;

@@ -81,6 +81,9 @@ Reason : Need to add the heading of khallari darsan */
     font-weight: bold;
     padding: 2% 8% 0% 0%;
   }
+  .container {
+    margin-bottom: 20px;
+  }
 }
 /* End of addition by Om Shrivastava on 11-02-24
 Reason : Need to add the heading of khallari darsan */
