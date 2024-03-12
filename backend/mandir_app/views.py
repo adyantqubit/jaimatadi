@@ -11,6 +11,7 @@ from django.views.generic.base import RedirectView
 from django.utils.timezone import timedelta
 from django.utils.timezone import datetime
 from django.db.models import Sum
+
 # Create your views here.
 
 
@@ -107,9 +108,11 @@ class AllDetailsView(APIView):
 
         return Response(
             {
-                "website_contents": websiteConentsSerializer.data[0]
-                if websiteConentsSerializer.data
-                else None,
+                "website_contents": (
+                    websiteConentsSerializer.data[0]
+                    if websiteConentsSerializer.data
+                    else None
+                ),
                 "social_links": socialLinksSerializer.data,
                 # Added by - Ashish Dewangan on 12-01-2024
                 # Reason - To send details of gods data to frontend
@@ -195,9 +198,11 @@ class ContactUsDetailsView(APIView):
         )
         return Response(
             {
-                "contact_us_details": contactUsDetailsSerializer.data[0]
-                if contactUsDetailsSerializer.data
-                else None
+                "contact_us_details": (
+                    contactUsDetailsSerializer.data[0]
+                    if contactUsDetailsSerializer.data
+                    else None
+                )
             },
             status=200,
         )
@@ -239,9 +244,9 @@ class GalleryView(APIView):
             {
                 "gallery_images": galleryImageSerializer.data,
                 "gallery_videos": galleryvideoSerializer.data,
-                "live_video": liveVideoSerializer.data[0]
-                if liveVideoSerializer.data
-                else None,
+                "live_video": (
+                    liveVideoSerializer.data[0] if liveVideoSerializer.data else None
+                ),
             },
             status=200,
         )
@@ -264,9 +269,11 @@ class AboutUsDetailsView(APIView):
         websiteContentSerializer = WebsiteContentSerializer(websiteContent, many=True)
         return Response(
             {
-                "about_us": websiteContentSerializer.data[0]["about_us"]
-                if websiteContentSerializer.data
-                else None,
+                "about_us": (
+                    websiteContentSerializer.data[0]["about_us"]
+                    if websiteContentSerializer.data
+                    else None
+                ),
             },
             status=200,
         )
@@ -289,9 +296,11 @@ class PrivacyPolicyView(APIView):
         websiteContentSerializer = WebsiteContentSerializer(websiteContent, many=True)
         return Response(
             {
-                "privacy_policy": websiteContentSerializer.data[0]["privacy_policy"]
-                if websiteContentSerializer.data
-                else None,
+                "privacy_policy": (
+                    websiteContentSerializer.data[0]["privacy_policy"]
+                    if websiteContentSerializer.data
+                    else None
+                ),
             },
             status=200,
         )
@@ -314,11 +323,11 @@ class TermsAndConditionsView(APIView):
         websiteContentSerializer = WebsiteContentSerializer(websiteContent, many=True)
         return Response(
             {
-                "terms_and_conditions": websiteContentSerializer.data[0][
-                    "terms_and_conditions"
-                ]
-                if websiteContentSerializer.data
-                else None,
+                "terms_and_conditions": (
+                    websiteContentSerializer.data[0]["terms_and_conditions"]
+                    if websiteContentSerializer.data
+                    else None
+                ),
             },
             status=200,
         )
@@ -332,7 +341,7 @@ class TermsAndConditionsView(APIView):
 # Reason - Added API class for about god
 class DetailsOfGodView(APIView):
     def get(self, request, detailId):
-        detailsOfGod = DetailsOfGods.objects.get(id=detailId) 
+        detailsOfGod = DetailsOfGods.objects.get(id=detailId)
         detailsOfGodSerializer = DetailsOfGodsSerializer(detailsOfGod)
         return Response(
             {
@@ -383,7 +392,7 @@ class JyotView(APIView):
             return Response({"error": constants.get("TRY_AGAIN_TEXT")}, status=200)
 
     def post(self, request):
-    
+
         # Added by - Ashlekh on 29-02-2024
         # Reason - To store jyotId and to store its fromDate & endDate
         jyotId = request.data["jyot"]
@@ -422,7 +431,7 @@ class JyotView(APIView):
             # Reason : Need to set from date and to date for the save jyot data
             # Code changed by - Ashlekh on 28-02-2024
             # Reason - To store dates using jyotId
-            # data["fromDate"] = request.data["fromDate"] 
+            # data["fromDate"] = request.data["fromDate"]
             # data["endDate"] = request.data["endDate"]
             data["fromDate"] = fromDate
             data["endDate"] = endDate
@@ -505,7 +514,7 @@ class JyotReceiptHistoryView(APIView):
                 jyotReceiptHistory, many=True
             )
             # Code commented and added by - Ashlekh on 05-02-2024
-            # Reason - To send not found message 
+            # Reason - To send not found message
             # return Response(
             #     {"jyot_receipt_history": jyotReceiptHistorySerializer.data},
             #     status=200,
@@ -513,12 +522,12 @@ class JyotReceiptHistoryView(APIView):
             if not jyotReceiptHistorySerializer.data:
                 return Response(
                     {"message": constants.get("JYOT_RECEIPT_HISTORY_NOT_FOUND")},
-                        status=200,
+                    status=200,
                 )
             else:
                 return Response(
                     {"jyot_receipt_history": jyotReceiptHistorySerializer.data},
-                        status=200,
+                    status=200,
                 )
             # End of comment and addition by - Ashlekh on 05-02-2024
             # Reason - To send not found message
@@ -568,11 +577,7 @@ class EmailRequestView(APIView):
             if emailSubscirptionSerailizer.is_valid(raise_exception=True):
                 emailSubscirptionSerailizer.save()
                 return Response(
-                    {
-                        "message": constants.get(
-                            "EMAIL_REQUEST_SUCCESSFULLY_TEXT"
-                        )
-                    },
+                    {"message": constants.get("EMAIL_REQUEST_SUCCESSFULLY_TEXT")},
                     status=200,
                 )
         except Exception as e:
@@ -582,6 +587,7 @@ class EmailRequestView(APIView):
 # End of code addition by - Om Shrivastava on 31-01-24
 # Reason - API to apply post operation for the email subscription
 
+
 # Added by - Ashlekh on 01-02-2024
 # Reason - For getting whatsapp number
 class WhatsAppDetailsView(APIView):
@@ -590,26 +596,29 @@ class WhatsAppDetailsView(APIView):
             website_contents = WebsiteContents.objects.first()
             contact_details = ContactUsDetails.objects.first()
 
-            contactSerializer = ContactUsDetailsSerializer(contact_details) 
-            websiteSerializer = WebsiteContentSerializer(website_contents) 
+            contactSerializer = ContactUsDetailsSerializer(contact_details)
+            websiteSerializer = WebsiteContentSerializer(website_contents)
 
             response_data = {
-                "contact_number1": contactSerializer.data["contact_number1"], 
+                "contact_number1": contactSerializer.data["contact_number1"],
                 "header_logo": websiteSerializer.data["header_logo"],
                 # Addition by Om Shrivastava on 14-02-24
                 # Reason : Get the donation description data
                 "donation_description": websiteSerializer.data["donation_description"],
                 # End of Addition by Om Shrivastava on 14-02-24
-                # Reason : Get the donation description data 
+                # Reason : Get the donation description data
             }
 
             return Response(response_data, status=200)
 
         except Exception as e:
-            return Response({"error": "Not Found"}, status=200) 
+            return Response({"error": "Not Found"}, status=200)
+
+
 # End of code addition by - Ashlekh on 01-02-2024
 # Reason - For getting whatsapp number
-        
+
+
 # Added by - Ashlekh on 11-02-2024
 # Reason - For getting temple trustee details
 class TempleTrusteeView(APIView):
@@ -617,15 +626,19 @@ class TempleTrusteeView(APIView):
         try:
             templeTrustees = TempleTrustee.objects.all().order_by("-id")
             templeTrusteeSerializer = TempleTrusteeSerializer(templeTrustees, many=True)
-            return Response({"temple_trustees": templeTrusteeSerializer.data}, status=200)
+            return Response(
+                {"temple_trustees": templeTrusteeSerializer.data}, status=200
+            )
         except Exception as e:
             return Response({"error": "error"}, status=200)
 
+
 # End of code - Ashlekh on 11-02-2024
 # Reason - For getting temple trustee details
-        
+
 # Added by - Om Shrivastava on 12-02-24
 # Reason - API to apply crud operation on Doantion request and get donation type data
+
 
 class DonationTypeView(APIView):
     def get(self, request):
@@ -636,10 +649,16 @@ class DonationTypeView(APIView):
             paymentDetails = PaymentDetails.objects.first()
             paymentDetailsSerializer = PaymentDetailsSerializer(paymentDetails)
 
-            return Response({"donation_type": donationTyperializer.data,
-                              "payment_details": paymentDetailsSerializer.data}, status=200)
+            return Response(
+                {
+                    "donation_type": donationTyperializer.data,
+                    "payment_details": paymentDetailsSerializer.data,
+                },
+                status=200,
+            )
         except Exception as e:
             return Response({"error": "error"}, status=200)
+
 
 class DonationRequestView(APIView):
     def post(self, request):
@@ -653,10 +672,10 @@ class DonationRequestView(APIView):
                             "DONATION_REQUEST_SAVED_SUCCESSFULLY_TEXT"
                         ),
                         # Addition by Om Shrivastava on 24-02-24
-                        # Reason : Need to get the donation data, after saving data 
-                         "donation_request_details": donationRequestSerailizer.data,
+                        # Reason : Need to get the donation data, after saving data
+                        "donation_request_details": donationRequestSerailizer.data,
                         #  End of Addition by Om Shrivastava on 24-02-24
-                        # Reason : Need to get the donation data, after saving data 
+                        # Reason : Need to get the donation data, after saving data
                     },
                     status=200,
                 )
@@ -667,31 +686,35 @@ class DonationRequestView(APIView):
 # End of code addition by - Om Shrivastava on 12-02-24
 # Reason - API to apply crud operation on Doantion request
 
+
 # Added by - Ashlekh on 19-02-2024
-# Reason - API to reset jyot number       
+# Reason - API to reset jyot number
 class JyotNumberResetAPIView(APIView):
     def post(self, request, *args, **kwargs):
-        jyot_id = request.POST.get('id')
+        jyot_id = request.POST.get("id")
         if jyot_id:
             try:
                 jyot = Jyot.objects.get(id=jyot_id)
-                jyot.jyot_number = 1  
+                jyot.jyot_number = 1
                 jyot.save()
                 return redirect("/admin/")
             except Exception as e:
                 return Response({"error": "error"}, status=200)
         else:
             return Response({"error": "error"}, status=200)
+
+
 # End of code - Ashlekh on 19-02-2024
 # Reason - API to reset jyot number
-        
+
+
 # Addition by Om Shrivastava on 29-02-24
-# Reason : According to jyot data show jyot request 
+# Reason : According to jyot data show jyot request
 class JyotDetailsView(APIView):
     def get(self, request):
         try:
             jyot = Jyot.objects.all().order_by("id")
-            jyot_name = jyot.filter(is_active = True)
+            jyot_name = jyot.filter(is_active=True)
             jyotSerializer = JyotSerializer(jyot_name, many=True)
 
             return Response(
@@ -702,56 +725,58 @@ class JyotDetailsView(APIView):
             )
         except Exception as ee:
             return Response({"error": constants.get("TRY_AGAIN_TEXT")}, status=200)
-        
+
+
 import datetime
 from django.utils.timezone import datetime
+
+
 class FilteredJyotRequestView(APIView):
-    def get(self, request,jyotId):
-            try:
-                jyotFilteredData = JyotRequest.objects.filter(jyot=jyotId)
-                jyotFilteredDataSerializer = JyotRequestSerializer(jyotFilteredData, many=True)
+    def get(self, request, jyotId):
+        try:
+            jyotFilteredData = JyotRequest.objects.filter(jyot=jyotId)
+            jyotFilteredDataSerializer = JyotRequestSerializer(
+                jyotFilteredData, many=True
+            )
 
-                return Response(
-                    {
-                        'jyot_filtered_request':jyotFilteredDataSerializer.data
-                    },
-                    status=200,
-                )
-            except Exception as ee:
-                return Response({"error": constants.get("TRY_AGAIN_TEXT")}, status=200)
+            return Response(
+                {"jyot_filtered_request": jyotFilteredDataSerializer.data},
+                status=200,
+            )
+        except Exception as ee:
+            return Response({"error": constants.get("TRY_AGAIN_TEXT")}, status=200)
 
-    def post(self, request):       
+    def post(self, request):
         # paginationDetails=request.data['paginationDetails']
         # columnToSort=request.data['columnToSort']
         # columnSortingOrder=request.data['columnSortingOrder']
         # currentPage=paginationDetails['currentPage']
         # listPerPage=paginationDetails['listPerPage']
-        paymentStatus=request.data['paymentStatus'] 
-        # orderStatus=request.data['orderStatus'] 
-        quickSelect = request.data['quickSelect']
-        jyotId = request.data['jyotId']
+        paymentStatus = request.data["paymentStatus"]
+        # orderStatus=request.data['orderStatus']
+        quickSelect = request.data["quickSelect"]
+        jyotId = request.data["jyotId"]
 
-        jyotList=JyotRequest.objects.filter(jyot=jyotId).order_by("-id")
+        jyotList = JyotRequest.objects.filter(jyot=jyotId).order_by("-id")
         # jyotList = JyotRequest.objects.none().filter()
 
         # if columnToSort == "":
-        #     jyotList = Order.objects.all()  
+        #     jyotList = Order.objects.all()
 
-        if quickSelect['today'] == True :
+        if quickSelect["today"] == True:
             todayDate = datetime.today().date()
             jyotList = jyotList.filter(date__gte=todayDate)
 
-        if quickSelect['week'] == True :
-            today=datetime.today().date()
-            weekDay=today.weekday()
-            startOfTheWeek=today - timedelta(days=weekDay)
+        if quickSelect["week"] == True:
+            today = datetime.today().date()
+            weekDay = today.weekday()
+            startOfTheWeek = today - timedelta(days=weekDay)
             jyotList = jyotList.filter(date__gte=startOfTheWeek)
 
-        if quickSelect['month'] == True :
-            jyotList = jyotList.filter(date__month=datetime.now().month) 
-        if quickSelect['year'] == True :
+        if quickSelect["month"] == True:
+            jyotList = jyotList.filter(date__month=datetime.now().month)
+        if quickSelect["year"] == True:
             jyotList = jyotList.filter(date__year=datetime.now().year)
-
 
         # if request.data['startDate'] :
         #     jyotList = JyotRequest.objects.filter(date__gte=request.data['startDate'],date__lt=request.data['endDate'])
@@ -764,41 +789,41 @@ class FilteredJyotRequestView(APIView):
         # elif columnToSort == "order_id" and columnSortingOrder=="descending":
         #     jyotList = jyotList.order_by('-order_id')
         # elif columnToSort == "table_number" and columnSortingOrder=="ascending":
-        #     jyotList = jyotList.order_by('table_number')    
+        #     jyotList = jyotList.order_by('table_number')
         # elif columnToSort == "table_number" and columnSortingOrder=="descending":
-        #     jyotList = jyotList.order_by('-table_number')   
+        #     jyotList = jyotList.order_by('-table_number')
         # elif columnToSort == "date" and columnSortingOrder=="ascending":
-        #     jyotList = jyotList.order_by('date')    
+        #     jyotList = jyotList.order_by('date')
         # elif columnToSort == "date" and columnSortingOrder=="descending":
-        #     jyotList = jyotList.order_by('-date')  
+        #     jyotList = jyotList.order_by('-date')
         # elif columnToSort == "subtotal" and columnSortingOrder=="ascending":
-        #     jyotList = jyotList.order_by('sub_total')    
+        #     jyotList = jyotList.order_by('sub_total')
         # elif columnToSort == "subtotal" and columnSortingOrder=="descending":
-        #     jyotList = jyotList.order_by('-sub_total')    
+        #     jyotList = jyotList.order_by('-sub_total')
         # elif columnToSort == "discount" and columnSortingOrder=="ascending":
-        #     jyotList = jyotList.order_by('discount_rupees')    
+        #     jyotList = jyotList.order_by('discount_rupees')
         # elif columnToSort == "discount" and columnSortingOrder=="descending":
         #     jyotList = jyotList.order_by('-discount_rupees')
         # elif columnToSort == "loyalty" and columnSortingOrder=="ascending":
-        #     jyotList = jyotList.order_by('loyality_point_price')    
+        #     jyotList = jyotList.order_by('loyality_point_price')
         # elif columnToSort == "loyalty" and columnSortingOrder=="descending":
-        #     jyotList = jyotList.order_by('-loyality_point_price')     
+        #     jyotList = jyotList.order_by('-loyality_point_price')
         # elif columnToSort == "total" and columnSortingOrder=="ascending":
-        #     jyotList = jyotList.order_by('total')    
+        #     jyotList = jyotList.order_by('total')
         # elif columnToSort == "total" and columnSortingOrder=="descending":
-        #     jyotList = jyotList.order_by('-total')      
+        #     jyotList = jyotList.order_by('-total')
         # elif columnToSort == "cgst" and columnSortingOrder=="ascending":
-        #     jyotList = jyotList.order_by('cgst')    
+        #     jyotList = jyotList.order_by('cgst')
         # elif columnToSort == "cgst" and columnSortingOrder=="descending":
-        #     jyotList = jyotList.order_by('-cgst')      
+        #     jyotList = jyotList.order_by('-cgst')
         # elif columnToSort == "sgst" and columnSortingOrder=="ascending":
-        #     jyotList = jyotList.order_by('sgst')    
+        #     jyotList = jyotList.order_by('sgst')
         # elif columnToSort == "sgst" and columnSortingOrder=="descending":
-        #     jyotList = jyotList.order_by('-sgst') 
+        #     jyotList = jyotList.order_by('-sgst')
         # elif columnToSort == "final_amount" and columnSortingOrder=="ascending":
-        #     jyotList = jyotList.order_by('final_amount')    
+        #     jyotList = jyotList.order_by('final_amount')
         # elif columnToSort == "final_amount" and columnSortingOrder=="descending":
-        #     jyotList = jyotList.order_by('-final_amount')                        
+        #     jyotList = jyotList.order_by('-final_amount')
 
         # placedOrder = []
         # confirmOrder = []
@@ -806,7 +831,7 @@ class FilteredJyotRequestView(APIView):
         # servedOrder = []
         # cancelledOrder = []
 
-        jyotPaymentList=[]
+        jyotPaymentList = []
 
         pendingData = []
         completedData = []
@@ -818,25 +843,29 @@ class FilteredJyotRequestView(APIView):
         #     jyotPaymentList = jyotList.filter(payment_status = "पेंडिंग")
         # else :
         #     jyotPaymentList = jyotList
-     
-        if paymentStatus['pending'] == True:
-            pendingData = jyotList.filter(payment_status = "पेंडिंग")
-        
-        if paymentStatus['completed'] == True:
-            completedData = jyotList.filter(payment_status = "कंप्लीटेड")
 
-        if paymentStatus['cancelled'] == True:
-            cancelledData = jyotList.filter(payment_status = "कैंसल्ड")
-        
+        if paymentStatus["pending"] == True:
+            pendingData = jyotList.filter(payment_status="पेंडिंग")
+
+        if paymentStatus["completed"] == True:
+            completedData = jyotList.filter(payment_status="कंप्लीटेड")
+        # Modification and addition by Om Shrivastava on 12-03-24
+        # Reason : Need to remove cancelled status add only failed status
+        # if paymentStatus['cancelled'] == True:
+        #     cancelledData = jyotList.filter(payment_status = "कैंसल्ड")
+        if paymentStatus["failed"] == True:
+            cancelledData = jyotList.filter(payment_status="फेल्ड")
+            # End of Modification and addition by Om Shrivastava on 12-03-24
+        # Reason : Need to remove cancelled status add only failed status
+
         # jyotPaymentList = pendingData + completedData + cancelledData
         from itertools import chain
 
-        jyotPaymentList = list(chain(pendingData, completedData,cancelledData))
-        
-       
+        jyotPaymentList = list(chain(pendingData, completedData, cancelledData))
+
         # if orderStatus['placed'] == True :
         #     placedOrder = jyotPaymentList.filter(order_status = "Placed")
-           
+
         # if orderStatus['confirm'] == True :
         #     confirmOrder = jyotPaymentList.filter(order_status = "Confirm")
 
@@ -848,54 +877,63 @@ class FilteredJyotRequestView(APIView):
 
         # if orderStatus['cancelled'] == True :
         #     cancelledOrder = jyotPaymentList.filter(order_status = "Cancelled")
-      
+
         # orderStatusList=Order.objects.none()
 
         # if len(placedOrder):
         #     orderStatusList=orderStatusList | placedOrder
         # if len(confirmOrder):
-        #     orderStatusList=orderStatusList | confirmOrder    
+        #     orderStatusList=orderStatusList | confirmOrder
         # if len(cookedOrder):
-        #     orderStatusList=orderStatusList | cookedOrder    
+        #     orderStatusList=orderStatusList | cookedOrder
         # if len(servedOrder):
         #     orderStatusList=orderStatusList | servedOrder
         # if len(cancelledOrder):
         #     orderStatusList=orderStatusList | cancelledOrder
 
-        # if  (orderStatus['placed'] | orderStatus['confirm'] 
-        #                                 | orderStatus['cooked'] | orderStatus['served'] 
+        # if  (orderStatus['placed'] | orderStatus['confirm']
+        #                                 | orderStatus['cooked'] | orderStatus['served']
         #                                 | orderStatus['cancelled']):
         #    pass
         # else:
         #    orderStatusList=jyotPaymentList
-        
-        jyotFilteredData=jyotPaymentList
-        # orderListSerializer = OrderSerializer(filteredOrderList, many=True) 
-        filteredJyotData= JyotRequestSerializer(jyotFilteredData, many=True)
-        
-        return Response({
-            "msg":"success",
-            # "orderList":orderListSerializer.data,
-            # "orderListCount":orderListCount,
-            "filteredJyotData":filteredJyotData.data
-        })
-            
+
+        jyotFilteredData = jyotPaymentList
+        # orderListSerializer = OrderSerializer(filteredOrderList, many=True)
+        filteredJyotData = JyotRequestSerializer(jyotFilteredData, many=True)
+
+        return Response(
+            {
+                "msg": "success",
+                # "orderList":orderListSerializer.data,
+                # "orderListCount":orderListCount,
+                "filteredJyotData": filteredJyotData.data,
+            }
+        )
+
 
 # End of addition by Om Shrivastava on 29-02-24
-# Reason : According to jyot data show jyot request 
+# Reason : According to jyot data show jyot request
+
 
 # Addition by Om Shrivastava on 07-03-24
-# Reason : Need to create filter API for Donation Request 
+# Reason : Need to create filter API for Donation Request
 class DonationTypeAllView(APIView):
     def get(self, request):
         try:
             donation_type = DonationType.objects.all().order_by("id")
-            donation_type_name = donation_type.filter(is_active = True)
-            donationTypeSerailizer = DonationTypeSerailizer(donation_type_name, many=True)
+            donation_type_name = donation_type.filter(is_active=True)
+            donationTypeSerailizer = DonationTypeSerailizer(
+                donation_type_name, many=True
+            )
 
             return Response(
                 {
-                    "donation_type": donationTypeSerailizer.data if donationTypeSerailizer.data else None,
+                    "donation_type": (
+                        donationTypeSerailizer.data
+                        if donationTypeSerailizer.data
+                        else None
+                    ),
                 },
                 status=200,
             )
@@ -907,59 +945,65 @@ class FilteredDonationRequestView(APIView):
     def get(self, request):
         try:
             donation_type = DonationType.objects.all().order_by("id")
-            donation_type_name = donation_type.filter(is_active = True)
-            donationTypeSerailizer = DonationTypeSerailizer(donation_type_name, many=True)
+            donation_type_name = donation_type.filter(is_active=True)
+            donationTypeSerailizer = DonationTypeSerailizer(
+                donation_type_name, many=True
+            )
 
             return Response(
                 {
-                    "donation_type": donationTypeSerailizer.data if donationTypeSerailizer.data else None,
+                    "donation_type": (
+                        donationTypeSerailizer.data
+                        if donationTypeSerailizer.data
+                        else None
+                    ),
                 },
                 status=200,
             )
         except Exception as ee:
             return Response({"error": constants.get("TRY_AGAIN_TEXT")}, status=200)
 
+    def post(self, request):
+        paymentStatus = request.data["paymentStatus"]
+        quickSelect = request.data["quickSelect"]
+        donationId = request.data["donationId"]
 
-    def post(self, request):       
-        paymentStatus=request.data['paymentStatus'] 
-        quickSelect = request.data['quickSelect']
-        donationId = request.data['donationId']
+        donationList = DonationRequest.objects.filter(
+            donation_type=donationId
+        ).order_by("-id")
 
-        donationList=DonationRequest.objects.filter(donation_type=donationId).order_by("-id")
-
-        if quickSelect['today'] == True :
+        if quickSelect["today"] == True:
             todayDate = datetime.today().date()
             donationList = donationList.filter(created_at__gte=todayDate)
 
-        if quickSelect['week'] == True :
-            today=datetime.today().date()
-            weekDay=today.weekday()
-            startOfTheWeek=today - timedelta(days=weekDay)
+        if quickSelect["week"] == True:
+            today = datetime.today().date()
+            weekDay = today.weekday()
+            startOfTheWeek = today - timedelta(days=weekDay)
             donationList = donationList.filter(created_at__gte=startOfTheWeek)
 
+        if quickSelect["month"] == True:
+            donationList = donationList.filter(created_at__month=datetime.now().month)
 
-        if quickSelect['month'] == True :
-            donationList = donationList.filter(created_at__month=datetime.now().month) 
-
-        if quickSelect['year'] == True :
+        if quickSelect["year"] == True:
             donationList = donationList.filter(created_at__year=datetime.now().year)
 
-        donationPaymentList=[]
+        donationPaymentList = []
 
-        if paymentStatus['pending'] == False and paymentStatus['completed'] == True :
-           donationPaymentList= donationList.filter(payment_status = "कंप्लीटेड")
-        elif paymentStatus['pending'] == True and paymentStatus['completed'] == False :
-            donationPaymentList = donationList.filter(payment_status = "पेंडिंग")
-        else :
+        if paymentStatus["pending"] == False and paymentStatus["completed"] == True:
+            donationPaymentList = donationList.filter(payment_status="कंप्लीटेड")
+        elif paymentStatus["pending"] == True and paymentStatus["completed"] == False:
+            donationPaymentList = donationList.filter(payment_status="पेंडिंग")
+        else:
             donationPaymentList = donationList
-     
-        donationFilteredData=donationPaymentList
-        filteredJyotData= DonationRequestSerailizer(donationFilteredData, many=True)
-        
-        return Response({
-            "msg":"success",
-            "filteredDonationData":filteredJyotData.data
-        })
-    
+
+        donationFilteredData = donationPaymentList
+        filteredJyotData = DonationRequestSerailizer(donationFilteredData, many=True)
+
+        return Response(
+            {"msg": "success", "filteredDonationData": filteredJyotData.data}
+        )
+
+
 # End of addition by Om Shrivastava on 07-03-24
 # Reason : Need to create filter API for Donation Request

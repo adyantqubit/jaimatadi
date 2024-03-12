@@ -438,7 +438,11 @@ PAYMENT_STATUS = (
     # ("Cancelled", "Cancelled"),
     ("पेंडिंग", "पेंडिंग"),
     ("कंप्लीटेड", "कंप्लीटेड"),
-    ("कैंसल्ड", "कैंसल्ड"),
+    # Commeted by Om Shrivastava on 12-03-24 
+    # Reason : Need to comment this field 
+    # ("कैंसल्ड", "कैंसल्ड"),
+    # End of Commeted by Om Shrivastava on 12-03-24 
+    # Reason : Need to comment this field 
     # Added by - Ashlekh on 09-03-2024
     # Reason - To add fail choice
     ("फेल्ड", "फेल्ड"),

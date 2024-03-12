@@ -119,7 +119,12 @@ const JyotReceipt = () => {
   });
 
   var amountInHindi = toWords?.convert(
-    jyotReceipt?.amount != undefined ? jyotReceipt?.amount : 0
+    // Modification and addition by Om Shrivastava on 12-03-24
+    // Reason : Need to change the variable 
+    // jyotReceipt?.amount != undefined ? jyotReceipt?.amount : 0
+    dataReceived?.amount != undefined ? dataReceived?.amount : 0
+    // End of modification and addition by Om Shrivastava on 12-03-24
+    // Reason : Need to change the variable 
   );
   // End of Modification and addition by Om Shrivastava on 08-02-24
   // Reason : Need to add the hindi word for the amount section

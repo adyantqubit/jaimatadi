@@ -90,7 +90,7 @@ const JyotReport = (props) => {
   var [paymentStatus, setPaymentStatus] = useState({
     pending: false,
     completed: true,
-    cancelled: false,
+    failed: false,
 
   });
 
@@ -224,15 +224,15 @@ const JyotReport = (props) => {
         });
       }
     }
-    if (e == "कैंसल्ड") {
-      if (document.getElementById("cancelled").checked == true) {
+    if (e == "फेल्ड") {
+      if (document.getElementById("failed").checked == true) {
         setPaymentStatus((paymentStatus) => {
-          paymentStatus.cancelled = true;
+          paymentStatus.failed = true;
           return { ...paymentStatus };
         });
       } else {
         setPaymentStatus((paymentStatus) => {
-          paymentStatus.cancelled = false;
+          paymentStatus.failed = false;
           return { ...paymentStatus };
         });
       }
@@ -465,9 +465,9 @@ const JyotReport = (props) => {
                         <div>
                           <input
                             type="checkbox"
-                            id="cancelled"
-                            checked={paymentStatus.cancelled}
-                            value="कैंसल्ड"
+                            id="failed"
+                            checked={paymentStatus.failed}
+                            value="फेल्ड"
                             onChange={(e) =>
                               handlePaymentStatus(e.target.value)
                             }
@@ -475,7 +475,7 @@ const JyotReport = (props) => {
 
                           />
                         </div>
-                        <div className={style.label}>Cancelled</div>
+                        <div className={style.label}>Failed</div>
                       </div>
                     </div>
                   </div>
