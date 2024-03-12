@@ -87,7 +87,12 @@
   flex-direction: column;
 }
 .inputBox {
-  padding: 3px 10px;
+  /* Code changed by - Ashlekh on 12-03-2024
+  Reason - To decrease gap */
+  /* padding: 3px 10px; */
+  padding: 3px 5px;
+  /* End of code - Ashlekh on 12-03-2024
+  Reason - To decrease gap */
   outline: none;
 }
 
@@ -201,4 +206,12 @@
   .button {
     /* width: 100%;  */
   }
+  /* Added by - Ashlekh on 12-03-2024
+  Reason - To handle gap in mobile view */
+  .inputBox {
+    padding: 3px 5px;
+    outline: none;
+  }
+  /* End of code - Ashlekh on 12-03-2024
+  Reason - To handle gap in mobile view */
 }

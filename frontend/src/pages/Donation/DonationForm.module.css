@@ -143,7 +143,12 @@
   width: 80%;
 }
 .selectBox {
-  padding: 5px 10px;
+  /* Code changed by - Ashlekh on 12-03-2024
+  Reason - To decrease gap from left */
+  /* padding: 5px 10px; */
+  padding: 5px 1px;
+  /* End of code - Ashlekh on 12-03-2024
+  Reason - To decrease gap from left  */
   outline: none;
   width: 66%;
 }
@@ -165,12 +170,22 @@
   width: 90%;
 }
 .inputBox {
-  padding: 5px 10px;
+  /* Code changed by - Ashlekh on 12-03-2024
+  Reason - To decrease gap in input box */
+  /* padding: 5px 10px; */
+  padding: 5px 5px;
+  /* End of code - Ashlekh on 12-03-2024
+  Reason - To decrease gap in input box */
   outline: none;
   width: 45%;
 }
 .amountInput {
-  padding: 5px 10px;
+  /* Code changed by - Ashlekh on 12-03-2024
+  Reason - To decrease gap from left side */
+  /* padding: px 10px; */
+  padding: 5px 5px;
+  /* End of code - Ashlekh on 12-03-2024
+  Reason - To decrease gap from left side */
   outline: none;
   width: 22%;
 }
@@ -272,7 +287,12 @@ select option:first-of-type {
     width: 100%;
   }
   .selectBox {
-    padding: 5px 10px;
+    /* Code changed by - Ashlekh on 12-03-2024
+    Reason - To decrease gap from left */
+    /* padding: 5px 10px; */
+    padding: 5px 1px;
+    /* End of code - Ashlekh on 12-03-2024
+    Reason - To decrease gap from left */
     outline: none;
     width: 120%;
   }

@@ -26,7 +26,12 @@
   flex-direction: column;
 }
 .inputBox {
-  padding: 5px 10px;
+  /* Code changed by - Ashlekh on 12-03-2024
+  Reason - To decrease gap  */
+  /* padding: 5px 10px; */
+  padding: 5px 5px;
+  /* End of code - Ashlekh on 12-03-2024
+  Reason - To decrease gap */
   outline: none;
 }
 .textArea {
