@@ -11,6 +11,8 @@ import hashlib
 from mandir_app.models import *
 from mandir_app.serializers import DonationRequestSerailizer, JyotRequestSerializer
 import datetime
+import os
+from dotenv import load_dotenv
 
 
 rz_client = RazorpayClient()
@@ -19,6 +21,11 @@ class RazorpayOrderAPIView(APIView):
     """This API will create an order"""
     
     def post(self, request):
+    	# Added by - Ashlekh on 11-03-2024
+    	# Reason - To call load_dotenv() function for web hook secret key
+        load_dotenv()
+        # End of code - Ashlekh on 11-03-2024
+        # Reason - To call load_dotenv() function for web hook secret key
         razorpay_order_serializer = RazorpayOrderSerializer(
             data=request.data
         )
@@ -136,9 +143,9 @@ def payment_callback(request):
 
     if request.method == "POST":
         # Added by - Ashlekh on 09-03-2024
-        import os
+        # import os
         # from dotenv import load_dotenv
-        # load_dotenv()
+        load_dotenv()
         # print(os.getenv("RAZORPAY_KEY_SECRET"))
         body=request.body
         str_data = request.body.decode("utf-8").replace("'", '"')
@@ -161,9 +168,12 @@ def payment_callback(request):
             rz_client.verify_webhook_signature(
                    webhook_body= request.body.decode("utf-8"),
                    webhook_signature=signature,
-                    webhook_secret= "abc"
-                    # webhook_secret= os.getenv("RAZERPAY_WEBHOOK_SECRET")
-                    
+                    # Code changed by - Ashlekh on 11-03-2024
+                    # Reason - To access webhook_secret from .env file
+                    # webhook_secret= "abc"
+                    webhook_secret= os.getenv("RAZERPAY_WEBHOOK_SECRET")
+                    # End of Code - Ashlekh on 11-03-2024
+                    # Reason - To access webhook_secret from .env file                    
                 )
         
             if web_hook_payment_status == "failed":
@@ -265,7 +275,14 @@ def payment_callback(request):
                         return HttpResponse(response,status=200)
 
                     elif request_for == "jyot":
-                        JyotRequest.objects.filter(order_id=web_hook_order_id).update(payment_status="कंप्लीटेड")
+                        # Code modified by - Ashlekh on 10-03-2024
+                        # Reason - Save method was not calling and we were not able to generate receipt no
+                        # JyotRequest.objects.filter(order_id=web_hook_order_id).update(payment_status="कंप्लीटेड")
+                        jyotRequest=JyotRequest.objects.get(order_id=web_hook_order_id)
+                        jyotRequest.payment_status="कंप्लीटेड"
+                        jyotRequest.save()
+                        # End of code - Ashlekh on 10-03-2024
+                        # Reason - Save method was not calling and we were not able to generate receipt no
 
                         transaction_object = JyotTransaction.objects.get(order_id=web_hook_order_id)
                         transaction_object.payment_status = "कंप्लीटेड"

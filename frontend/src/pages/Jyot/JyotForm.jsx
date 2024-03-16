@@ -10,6 +10,7 @@ import {
   postRazorPayRequriedApi,
   checkTransactionApiForJyot,
   postRazorPayRequriedApiForJyot,
+  getJyotReceiptApi,
 } from "../../Api/services";
 import notificationObject from "../../components/Widgets/Notification/Notification";
 import { useFormik } from "formik";
@@ -19,6 +20,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ToWords } from "to-words";
 import useRazorpay from "react-razorpay";
+import config from "../../Api/config";
 
 const JyotForm = (props) => {
   var [jyotRequestId, setJyotRequestId] = useState(0);
@@ -203,6 +205,21 @@ const JyotForm = (props) => {
     }),
   });
 
+  /**
+   * Added by - Ashish Dewangan on 10-03-2024
+   * Reason - To get jyot request details from backend and send it to receipt page
+   */
+  async function getJyotReceipt(jyotReceiptId){
+    const response = await getJyotReceiptApi(jyotReceiptId);
+    if(response){
+      nav("/jyot_receipt", { state:response?.jyot_receipt });
+    }
+  }
+  /**
+   * End of code addition by - Ashish Dewangan on 10-03-2024
+   * Reason - To get jyot request details from backend and send it to receipt page
+   */
+
   // Added by - Ashlekh on 25-02-2024
   // Reason -
   async function razorpay_data(amount, orderId) {
@@ -226,7 +243,12 @@ const JyotForm = (props) => {
       // console.log("amounttt", amount);
 
       const options = {
-        key: "rzp_test_qM5hs5Hh3KoxYn", // Enter the Key ID generated from the Dashboard
+        // Modification and addition by Om Shrivastava on 11-03-24
+        // Reason : Need to add the razorpay key id
+        // key: "rzp_test_FU5SNWRBelrZDX", // Enter the Key ID generated from the Dashboard
+        key: config.RAZORPAY_KEY_ID, 
+        // Enf of modification and addition by Om Shrivastava on 11-03-24
+        // Reason : Need to add the razorpay key id
         description: "Test Transaction",
         image: "https://example.com/your_logo",
         order_id: order_id, //This is a sample Order ID. Pass the `id` obtained in the response of createOrder().
@@ -243,7 +265,8 @@ const JyotForm = (props) => {
           // Added by - Ashlekh on 09-03-2024
           // Reason - When payment is completed then  navigate in jyot receipt
           // console.log("jyotRequestId22222222222222222222", objectid);
-          nav("/jyot_receipt", { state:objectid });
+          getJyotReceipt(objectid)
+          // nav("/jyot_receipt", { state:objectid });
           // End of code - Ashlekh on 09-03-2024
           // Reason - When payment is completed then navigate in jyot receipt
         },

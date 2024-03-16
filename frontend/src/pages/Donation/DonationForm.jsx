@@ -394,6 +394,7 @@ import parse from "html-react-parser";
 import { ToWords } from "to-words";
 import useRazorpay from "react-razorpay";
 import axios from "axios";
+import config from "../../Api/config";
 
 const DonationForm = (props) => {
   const nav = useNavigate();
@@ -496,7 +497,12 @@ const DonationForm = (props) => {
       // console.log(amount);
 
       const options = {
-        key: "rzp_test_qM5hs5Hh3KoxYn", // Enter the Key ID generated from the Dashboard
+       // Modification and addition by Om Shrivastava on 11-03-24
+        // Reason : Need to add the razorpay key id
+        // key: "rzp_test_FU5SNWRBelrZDX", // Enter the Key ID generated from the Dashboard
+        key: config.RAZORPAY_KEY_ID, 
+        // Enf of modification and addition by Om Shrivastava on 11-03-24
+        // Reason : Need to add the razorpay key id
         description: "Test Transaction",
         image: "https://example.com/your_logo",
         order_id: order_id, //This is a sample Order ID. Pass the `id` obtained in the response of createOrder().

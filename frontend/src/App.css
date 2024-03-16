@@ -84,7 +84,12 @@ Reason - To specify global css styling
   /* Addition by Om Shrivastav on 08-02-24
 REason : Need to set the error font size globally */
   --page-validation-font-size: 12px;
-  --page-validation-padding-left:11px;
+  /* Code changed by - Ashlekh on 12-03-2024
+  Reason - To decrease gap for validation message */
+  /* --page-validation-padding-left:11px; */
+  --page-validation-padding-left:6px;
+  /* End of code - Ashlekh on 12-03-2024
+  Reason - To decrease gap for validation message */
 
   /* End of addition by Om Shrivastav on 08-02-24
 REason : Need to set the error font size globally  */

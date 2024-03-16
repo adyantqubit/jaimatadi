@@ -247,6 +247,12 @@ class JyotReceiptSerializer(serializers.ModelSerializer):
             # End of comment by - Ashlekh on 30-01-2024
             "amount",
             "payment_status",
+            # Added by - Ashish Dewangan on 10-03-2024
+            # Reason - to send jyot starting and end date to receipt page
+            "fromDate",
+            "endDate",
+            # End of code addition by - Ashish Dewangan on 10-03-2024
+            # Reason - to send jyot starting and end date to receipt page
         ]
 
 

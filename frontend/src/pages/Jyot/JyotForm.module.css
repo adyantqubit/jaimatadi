@@ -73,7 +73,12 @@ Reason : Need to add classname for the rupee and rupee in word section */
   flex-direction: column;
 }
 .inputBox {
-  padding: 5px 10px;
+  /* Code changed by - Ashlekh on 12-03-2024
+  Reason - To decrease spacing in input box */
+  /* padding: 5px 10px; */
+  padding: 5px 5px;
+  /* End of code - Ashlekh on 12-03-2024
+  Reason - To decrease spacing in input box */
   outline: none;
 }
 .textArea {
@@ -123,7 +128,11 @@ Reason : Need to add classname for the rupee and rupee in word section */
 /* Added by - Ashlekh on 08-02-2024
 Reason - To decrease width of age input box */
 .ageInputBox {
-  padding: 5px 10px;
+  /* Code changed by - Ashlekh on 12-03-2024
+  Reason - To decrease space from age input box */
+  padding: 5px 5px;
+  /* End of code - Ashlekh on 12-03-2024
+  Reason - To decrease space from age input box   */
   width: 13%;
   outline: none;
 }
