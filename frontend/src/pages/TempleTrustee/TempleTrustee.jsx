@@ -15,7 +15,7 @@ const TempleTrustee = () => {
   const [templeTrusteeDetails, setTempleTrusteeDetails] = useState("");
   // Added by - Ashlekh on 14-02-2024
   // Reason - To have context
-  var {globalCurrentRoute, setGlobalCurrentRoute} = useContext(GlobalContext);
+  var { globalCurrentRoute, setGlobalCurrentRoute } = useContext(GlobalContext);
   const location = useLocation();
   // End of code - Ashlekh on 14-02-2024
   // Reason - To have context
@@ -85,7 +85,13 @@ const TempleTrustee = () => {
                           style={{ order: index % 2 === 0 ? 0 : 1 }}
                         >
                           <div
-                            className={`${templeTrusteeStyle.imageSubContainer} ${index % 2 === 0 ? templeTrusteeStyle.even : templeTrusteeStyle.odd}`}
+                            className={`${
+                              templeTrusteeStyle.imageSubContainer
+                            } ${
+                              index % 2 === 0
+                                ? templeTrusteeStyle.even
+                                : templeTrusteeStyle.odd
+                            }`}
                           >
                             <img
                               className={`${templeTrusteeStyle.image}`}
@@ -94,12 +100,12 @@ const TempleTrustee = () => {
                                 templeTrustee.image.trim() != "" &&
                                 templeTrustee?.image?.length > 1
                                   ? `${config.baseURL}${templeTrustee.image}`
-                                  // Code changed by - Ashlekh on 23-02-2024
-                                  // Reason - To change default image
-                                  // : `${`default_mandir_member.jpg`}`
-                                  : `${`dummy-user.png`}`
-                                  // End of code - Ashlekh on 23-02-2024
-                                  // Reason - To change default image
+                                  : // Code changed by - Ashlekh on 23-02-2024
+                                    // Reason - To change default image
+                                    // : `${`default_mandir_member.jpg`}`
+                                    `${`dummy-user.png`}`
+                                // End of code - Ashlekh on 23-02-2024
+                                // Reason - To change default image
                               }
                               alt=""
                             />
@@ -125,8 +131,15 @@ const TempleTrustee = () => {
                             {parse(
                               templeTrustee?.description != null &&
                                 templeTrustee?.description?.length > 0
-                                ? templeTrustee.description
-                                : ""
+                                ? // Modification and commented by Om shrivastava on 18-03-24
+                                  // Reason : Need to add this section in div
+                                  // templeTrustee.description
+                                  `<div >
+                                    ${templeTrustee.description}
+                                  </div>`
+                                : // End of modification and commented by Om shrivastava on 18-03-24
+                                  // Reason : Need to add this section in div
+                                  ""
                             )}
                           </div>
                         </div>
@@ -135,7 +148,13 @@ const TempleTrustee = () => {
                       <div className={`${templeTrusteeStyle.mainContainer}`}>
                         <div className={`${templeTrusteeStyle.imageContainer}`}>
                           <div
-                            className={`${templeTrusteeStyle.imageSubContainer} ${index % 2 === 0 ? templeTrusteeStyle.even : templeTrusteeStyle.odd}`}
+                            className={`${
+                              templeTrusteeStyle.imageSubContainer
+                            } ${
+                              index % 2 === 0
+                                ? templeTrusteeStyle.even
+                                : templeTrusteeStyle.odd
+                            }`}
                           >
                             <img
                               className={`${templeTrusteeStyle.image}`}
@@ -169,8 +188,15 @@ const TempleTrustee = () => {
                             {parse(
                               templeTrustee?.description != null &&
                                 templeTrustee?.description?.length > 0
-                                ? templeTrustee.description
-                                : ""
+                                ? // Modification and commented by Om shrivastava on 18-03-24
+                                  // Reason : Need to add this section in div
+                                  // templeTrustee.description
+                                  `<div >
+                                    ${templeTrustee.description}
+                                  </div>`
+                                : // End of modification and commented by Om shrivastava on 18-03-24
+                                  // Reason : Need to add this section in div
+                                  ""
                             )}
                           </div>
                         </div>

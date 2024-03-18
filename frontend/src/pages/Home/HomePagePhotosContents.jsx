@@ -55,7 +55,7 @@ const HomePagePhotosContents = (props) => {
       slidesToSlide: 1,
     },
     // End of Addition by Om Shrivastava on 24-01-24
-  // Reason :Need to fix the resposiveness
+    // Reason :Need to fix the resposiveness
   };
 
   return (
@@ -68,12 +68,14 @@ const HomePagePhotosContents = (props) => {
             </Carousel.Item>
           ))}
         </Carousel> */}
-        <Carousel responsive={responsive} showDots={true} 
-        // Added by - Ashlekh on 04-02-2024
-        // Reason - In homePagePhotos if there is more than one image then arrow will display
-        arrows={props?.homePagePhotos?.length > 1 ? true : false}
-        // End of code addition by - Ashlekh on 04-02-2024
-        // Reason - In homePagePhotos if there is more than one image then arrow will display
+        <Carousel
+          responsive={responsive}
+          showDots={true}
+          // Added by - Ashlekh on 04-02-2024
+          // Reason - In homePagePhotos if there is more than one image then arrow will display
+          arrows={props?.homePagePhotos?.length > 1 ? true : false}
+          // End of code addition by - Ashlekh on 04-02-2024
+          // Reason - In homePagePhotos if there is more than one image then arrow will display
         >
           {props?.homePagePhotos.map((e, index) => {
             return (
@@ -84,7 +86,7 @@ const HomePagePhotosContents = (props) => {
                   src={config.baseURL + e.photo}
                   alt=""
                 />
-             </div>
+              </div>
               // </Carousel.Item>
             );
           })}
@@ -103,19 +105,27 @@ const HomePagePhotosContents = (props) => {
               )}
             </div> */}
 
-<div className={`${homePagePhotosContentsStyle.contentContainer}`}>
+      <div className={`${homePagePhotosContentsStyle.contentContainer}`}>
+        {/* <p style={{border:'1px solid red'}}> */}
         {parse(
           props?.homeContent != null && props?.homeContent.length > 0
-            ? props.homeContent
-            : ""
+            ? // Modification and commented by Om shrivastava on 18-03-24
+              // Reason : Need to add this section in div
+              // props.homeContent
+              `<div >
+                ${props.homeContent}
+              </div>`
+            : // End of modification and commented by Om shrivastava on 18-03-24
+              // Reason : Need to add this section in div
+              ""
         )}
+        {/* </p> */}
         {(props?.homeContent == null || props?.homeContent.length == 0) && (
           <div className={`${homePagePhotosContentsStyle.noContentFoundText}`}>
             {/* {Constants.dataNotFoundText} */}
           </div>
         )}
       </div>
-        
     </div>
   );
 };

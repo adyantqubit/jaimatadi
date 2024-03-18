@@ -56,8 +56,15 @@ const PrivacyPolicy = () => {
             {parse(
               privacyPolicyDetails != null &&
                 privacyPolicyDetails.trim().length > 0
-                ? privacyPolicyDetails
-                : ""
+                ? // Modification and commented by Om shrivastava on 18-03-24
+                // Reason : Need to add this section in div
+                // privacyPolicyDetails
+                `<div >
+                  ${privacyPolicyDetails}
+                </div>`
+              : // End of modification and commented by Om shrivastava on 18-03-24
+                // Reason : Need to add this section in div
+                ""
             )}
             {(privacyPolicyDetails == null ||
               privacyPolicyDetails.trim().length == 0) && (

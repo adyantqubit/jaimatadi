@@ -898,8 +898,15 @@ const DonationForm = (props) => {
             {parse(
               props.donationDescription != null &&
                 props.donationDescription.length > 0
-                ? props.donationDescription
-                : ""
+                ? // Modification and commented by Om shrivastava on 18-03-24
+                  // Reason : Need to add this section in div
+                  // props.donationDescription
+                  `<div >
+                    ${props.donationDescription}
+                  </div>`
+                : // End of modification and commented by Om shrivastava on 18-03-24
+                  // Reason : Need to add this section in div
+                  ""
             )}
           </div>
         </Form>

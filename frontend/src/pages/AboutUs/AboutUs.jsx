@@ -65,8 +65,15 @@ const AboutUs = () => {
           <div className={`${aboutUsStyle.content}`}>
             {parse(
               aboutUsDetails != null && aboutUsDetails.trim().length > 0
-                ? aboutUsDetails
-                : ""
+              ? // Modification and commented by Om shrivastava on 18-03-24
+              // Reason : Need to add this section in div
+              // aboutUsDetails
+              `<div >
+                ${aboutUsDetails}
+              </div>`
+            : // End of modification and commented by Om shrivastava on 18-03-24
+              // Reason : Need to add this section in div
+              ""
             )}
             {(aboutUsDetails == null || aboutUsDetails.trim().length == 0) && (
               <div className={`${aboutUsStyle.noContentFoundText}`}>
