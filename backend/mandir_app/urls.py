@@ -122,6 +122,12 @@ urlpatterns = [
     path("post_filtered_donation_details/", FilteredDonationRequestView.as_view()),
     # End of code addition by - Om Shrivastava on 29-02-24
     # Reason - Added url to get filtered jyot request details
+    # Added by - Om Shrivastava on 26-03-24
+    # Reason - Added url for getting details of donation receipt
+    path("get_donation_receipt/<donationRequestId>", DonationReceiptView.as_view()),
+    # End of code addition by - Om Shrivastava on 26-03-24
+    # Reason - Added url for getting details of donation receipt
+    
 ]
 # End of code addition by - Ashish Dewangan on 11-01-2024
 # Reason - To specify url for api

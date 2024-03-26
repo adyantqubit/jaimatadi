@@ -12,12 +12,12 @@ import Footer from "./components/Footer/Footer";
 import ContactUs from "./pages/ContactUs/ContactUs";
 import Jyot from "./pages/Jyot/Jyot";
 import JyotReceipt from "./pages/Receipt/JyotReceipt";
+import DonationReceipt from "./pages/Receipt/DonationReceipt";
 import Volunteer from "./pages/Volunteer/Volunteer";
 import Receipt from "./pages/JyotReceiptHistory/JyotReceiptHistory";
 import JyotReceiptHistory from "./pages/JyotReceiptHistory/JyotReceiptHistory";
 import TempleTrustee from "./pages/TempleTrustee/TempleTrustee";
 import Donation from './pages/Donation/Donation'
-import DonationReceipt from "./pages/Donation/DonationReceipt";
 
 function App() {
   return (
@@ -81,6 +81,12 @@ function App() {
         <Route path="/jyot_receipt" element={<JyotReceipt />} />
         {/* End of addition by - Ashish Dewangan on 27-01-24
         Reason - To have route for jyot receipt page */}
+
+        {/* Added by - Om Shrivastava on 26-03-24
+        Reason - To have route for donation receipt page */}
+        <Route path="/donation_receipt" element={<DonationReceipt />} />
+        {/* End of addition by - Om Shrivastava on 26-03-24
+        Reason - To have route for doantion receipt page */}
 
         {/* Added by - Ashlekh on 25-01-2024
         Reason - To have route for volunteer page */}

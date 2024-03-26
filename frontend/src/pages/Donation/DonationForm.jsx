@@ -381,6 +381,7 @@
 import donationFormStyle from "./DonationForm.module.css";
 import {
   checkTransactionApi,
+  getDonationReceiptApi,
   postDonationRequestApi,
   postRazorPayRequriedApi,
 } from "../../Api/services";
@@ -477,6 +478,21 @@ const DonationForm = (props) => {
   //     });
   // };
 
+   /**
+   * Added by - Om Shrivastava on 26-03-24
+   * Reason - To get donation request details from backend and send it to receipt page
+   */
+   async function getDonationReceipt(donationReceiptID){
+    const response = await getDonationReceiptApi(donationReceiptID);
+    if(response){
+      nav("/donation_receipt", { state:response?.donation_receipt });
+    }
+  }
+  /**
+   * End of code addition by - Om Shrivastava on 26-03-24
+   * Reason - To get donation request details from backend and send it to receipt page
+   */
+
   async function razorpay_data(amount, orderId) {
     const requestData = {
       amount: parseFloat(amount),
@@ -494,6 +510,11 @@ const DonationForm = (props) => {
       // console.log("postrazorpayrequiredapi", response);
       var order_id = response.data.id;
       var amount = response.data.amount;
+      // Addition by Om Shrivastava on 26-03-24
+      // Reason : Need to create function for sent the id in receipt page
+      var objectid = response?.details?.id;
+      // End of addition by Om Shrivastava on 26-03-24
+      // Reason : Need to create function for sent the id in receipt page
       // console.log(amount);
 
       const options = {
@@ -516,6 +537,11 @@ const DonationForm = (props) => {
             response.razorpay_signature,
             amount
           );
+          // Addition by Om Shrivastava on 26-03-24
+          // Reason : Need to create function for sent the id in receipt page
+          getDonationReceipt(objectid)
+          // End of addition by Om Shrivastava on 26-03-24
+          // Reason : Need to create function for sent the id in receipt page
         },
 
         prefill: {
@@ -525,7 +551,12 @@ const DonationForm = (props) => {
         },
         notes: {
           address: "Razorpay Corporate Office",
-          request_for:"donation"
+          request_for:"donation",
+          // Added by - Om Shrivastava on 26-03-24
+          // Reason - To send rowId (so that we can navigate to receipt page)
+          rowId: objectid,
+          // End of code - Om Shrivastava on 26-03-24
+          // Reason - To send rowId (so that we can navigate to receipt page)
         },
         theme: {
           color: "#3399cc",

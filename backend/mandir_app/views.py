@@ -1007,3 +1007,27 @@ class FilteredDonationRequestView(APIView):
 
 # End of addition by Om Shrivastava on 07-03-24
 # Reason : Need to create filter API for Donation Request
+    
+# Added by - Om Shrivastava on 26-03-24
+# Reason - Added API class for Donation receipt
+class DonationReceiptView(APIView):
+    def get(self, request, donationRequestId):
+        try:
+            donationRequest = DonationRequest.objects.get(id=donationRequestId)
+            donationReceiptSerializer = DonationRequestSerailizer(donationRequest)
+            return Response(
+                {
+                    "donation_receipt": donationReceiptSerializer.data,
+                },
+                status=200,
+            )
+        except Exception as e:
+            return Response(
+                {
+                    "error": constants.get("JYOT_RECEIPT_NOT_FOUND"),
+                },
+                status=404,
+            )
+
+# End of addition by - Om Shrivastava on 26-03-24
+# Reason - Added API class for Donation receipt
