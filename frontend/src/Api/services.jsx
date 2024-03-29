@@ -337,6 +337,23 @@ export const checkTransactionApi = async (contactUsRequestData) => {
 // Reasonb : Need to add the razorpay post and verify payment API
 
 /**
+ * Added by - Om Shrivastava on 26-03-24
+ * Reason - To get donation receipt of a donation request id
+ */
+export const getDonationReceiptApi = async (donationRequestId) => {
+  const response = await API.get(`/get_donation_receipt/${donationRequestId}`, {
+    headers: {
+      "Content-Type": "application/json",
+    },
+  }).catch((err) => console.log(err));
+  return response ? response.data : {};
+};
+/**
+ * End of code addition by - Om Shrivastava on 26-03-24
+ * Reason - To get donation receipt of a donation request id
+ */
+
+/**
  * End of code addition by - Om Shrivastava on 14-02-24
  * Reason - To post donation details to backend
  */

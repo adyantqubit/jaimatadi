@@ -88,8 +88,15 @@ const AboutGod = (props) => {
               <div className={`${aboutGodStyle.descriptionSection}`}>
                 {parse(
                   detailsOfGod?.description?.length > 0
-                    ? detailsOfGod?.description
-                    : ""
+                  ? // Modification and commented by Om shrivastava on 18-03-24
+                  // Reason : Need to add this section in div
+                  // detailsOfGod?.description
+                  `<div >
+                    ${detailsOfGod?.description}
+                  </div>`
+                : // End of modification and commented by Om shrivastava on 18-03-24
+                  // Reason : Need to add this section in div
+                  ""
                 )}
               </div>
             </div>

@@ -18,8 +18,15 @@ const HomePageDescription = (props) => {
       {parse(
         props.homePageDescription != null &&
           props.homePageDescription.length > 0
-          ? props.homePageDescription
-          : ""
+          ? // Modification and commented by Om shrivastava on 18-03-24
+            // Reason : Need to add this section in div
+            // props.homePageDescription
+            `<div >
+                    ${props.homePageDescription}
+                  </div>`
+          : // End of modification and commented by Om shrivastava on 18-03-24
+            // Reason : Need to add this section in div
+            ""
       )}
       {(props.homePageDescription == null ||
         props.homePageDescription.length == 0) && (

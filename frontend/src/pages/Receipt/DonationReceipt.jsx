@@ -1,0 +1,422 @@
+/**
+ * Created by - Om Shrivastava on 26-03-24
+ * Reason - To have donation receipt page
+ */
+import { useEffect, useRef, useState } from "react";
+import { getContactUsDetailsApi } from "../../Api/services";
+import { useLocation } from "react-router-dom";
+import donationReceiptStyle from "./DonationReceipt.module.css";
+import Constants from "../../constants/Constants";
+import ReactToPrint from "react-to-print";
+import { usePDF } from "react-to-pdf";
+import { ToWords } from "to-words";
+
+const DonationReceipt = () => {
+  const [contactUsDetails, setContactUsDetails] = useState({});
+
+  const location = useLocation();
+  const dataReceived = location.state;
+  
+  const { toPDF, targetRef } = usePDF({ filename: "donation_receipt.pdf" });
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    getContactUsDetails();
+  }, []);
+
+  // Addition by Om Shrivastava on 26-03-24
+  // Reason : Need to get admin details
+  const getContactUsDetails = async () => {
+    const response = await getContactUsDetailsApi();
+    if (response?.contact_us_details != null) {
+      setContactUsDetails(response?.contact_us_details);
+    }
+  };
+  // End of addition by Om Shrivastava on 26-03-24
+  // Reason : Need to get admin details
+
+  const date = new Date();
+
+  let componentRef = useRef();
+
+  let day = date.getDate();
+  let month = date.getMonth() + 1;
+  let year = date.getFullYear();
+
+  let currentDate = `${day}-${month}-${year}`;
+  // Addition by Om Shrivastava on 26-03-24
+  // Reason : Need to add the hindi word for the amount section
+  var toWords = new ToWords({
+    localeCode: "hi-IN",
+    converterOptions: {
+      currency: true,
+      ignoreDecimal: false,
+      ignoreZeroCurrency: false,
+      doNotAddOnly: false,
+      currencyOptions: {
+        // can be used to override defaults for the selected locale
+        name: "Rupee",
+        plural: "रुपये मात्र ",
+        symbol: "₹",
+        fractionalUnit: {
+          name: "Paisa",
+          plural: "Paise",
+          symbol: "",
+        },
+      },
+    },
+  });
+
+  var amountInHindi = toWords?.convert(
+    dataReceived?.amount != undefined ? dataReceived?.amount : 0
+  );
+
+  return (
+    <div className={`${donationReceiptStyle.pageFrame}`}>
+      <div className={`${donationReceiptStyle.coloredBackground}`}>
+        <div className={`${donationReceiptStyle.pageContainer}`}>
+          {" "}
+          <div ref={targetRef}>
+            <div ref={(el) => (componentRef = el)}>
+              <div className={`${donationReceiptStyle.title}`}>
+                {Constants.receiptTitleText}
+              </div>
+
+              <div className={`${donationReceiptStyle.receiptContainer}`}>
+                <div
+                  className={`${donationReceiptStyle.receiptFirstRowContainer}`}
+                >
+                  <div
+                    className={`${donationReceiptStyle.receiptImgContainer}`}
+                  >
+                    <img
+                      className={`${donationReceiptStyle.receiptImg}`}
+                      src="project_logo.png"
+                      alt=""
+                    />
+                  </div>
+
+                  <div
+                    className={`${donationReceiptStyle.adminDetailsContainer}`}
+                  >
+                    <div
+                      className={`${donationReceiptStyle.headingDateConatainer}`}
+                    >
+                      <div className={`${donationReceiptStyle.heading}`}>
+                        <img
+                          className={`${donationReceiptStyle.receiptHeadingImg}`}
+                          src="jyot_heading.png"
+                          alt=""
+                        />
+                      </div>
+                      <div style={{ fontSize: "12px", fontWeight: "bold" }}>
+                        {" "}
+                        {currentDate}
+                      </div>
+                    </div>
+
+                    {contactUsDetails.address !== null ? (
+                      <div className={`${donationReceiptStyle.receiptAddress}`}>
+                        {contactUsDetails?.address
+                          ? contactUsDetails.address
+                          : ""}
+                      </div>
+                    ) : null}
+
+                    {console.log(contactUsDetails)}
+
+                    {contactUsDetails.contact_number1 != null ||
+                    contactUsDetails.contact_number1 != undefined ? (
+                      <div className={`${donationReceiptStyle.receiptContact}`}>
+                        <>
+                          {Constants.contactUsTitleText}{" "}
+                          {contactUsDetails.contact_number1}
+                        </>
+
+                        {contactUsDetails.contact_number2 !== null ? (
+                          <>,{contactUsDetails.contact_number2}</>
+                        ) : null}
+                      </div>
+                    ) : null}
+
+                  </div>
+                </div>
+
+                <div
+                  className={`${donationReceiptStyle.receiptSecondRowContainer}`}
+                  style={{ padding: "0.5% 0% 0% 2%" }}
+                >
+                  <div
+                    className={`${donationReceiptStyle.receiptDataContainer}`}
+                  >
+                    <div
+                      className={`${donationReceiptStyle.receiptFirstColumnDataContainer}`}
+                    >
+                      <div
+                        className={`${donationReceiptStyle.receiptFirstColumnData}`}
+                      >
+                        {Constants.receiptTitleText}{" "}
+                      </div>
+                      <div
+                        className={`${donationReceiptStyle.receiptSecondColumnData}`}
+                      >
+                        :
+                      </div>
+                      <div
+                        className={`${donationReceiptStyle.receiptThirdColumnData}`}
+                      >
+                        {dataReceived?.receipt_number != "" ? (
+                          dataReceived.receipt_number
+                        ) : (
+                          <span style={{ paddingLeft: "13%" }}>-</span>
+                        )}
+                      </div>
+                    </div>
+                    <div
+                      className={`${donationReceiptStyle.receiptSecondColumnDataContainer}`}
+                    >
+                      <div
+                        className={`${donationReceiptStyle.receiptFirstColumnData}`}
+                      >
+                        {Constants.receiptMobileNumber}{" "}
+                      </div>
+                      <div
+                        className={`${donationReceiptStyle.receiptSecondColumnData}`}
+                      >
+                        :
+                      </div>
+                      <div
+                        className={`${donationReceiptStyle.receiptThirdColumnData}`}
+                      >
+                        {dataReceived.contact_number != null ? (
+                          <span> {dataReceived.contact_number}</span>
+                        ) : (
+                          <span style={{ paddingLeft: "13%" }}>-</span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  
+
+                  <div
+                    className={`${donationReceiptStyle.receiptDataContainer}`}
+                    style={{ paddingTop: "1%" }}
+                  >
+                    <div
+                      className={`${donationReceiptStyle.receiptFirstColumnDataContainer}`}
+                    >
+                      <div
+                        className={`${donationReceiptStyle.receiptAddressFirstColumnData}`}
+                      >
+                        {Constants.DONATION_TYPE_TEXT}{" "}
+                      </div>
+                      <div
+                        className={`${donationReceiptStyle.receiptAddressSecondColumnData}`}
+                      >
+                        :
+                      </div>
+                      <div
+                        className={`${donationReceiptStyle.receiptAddressThirdColumnData}`}
+                      >
+                        {dataReceived?.donation_type_name != "" ? (
+                          <span> {dataReceived?.donation_type_name}</span>
+                        ) : (
+                          <span style={{ paddingLeft: "5.6%" }}>-</span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    className={`${donationReceiptStyle.receiptDataContainer}`}
+                    style={{ paddingTop: "1%" }}
+                  >
+                    <div
+                      className={`${donationReceiptStyle.receiptFirstColumnDataContainer}`}
+                    >
+                      <div
+                        className={`${donationReceiptStyle.receiptFirstColumnData}`}
+                      >
+                        {Constants.NAME_TEXT}{" "}
+                      </div>
+                      <div
+                        className={`${donationReceiptStyle.receiptSecondColumnData}`}
+                      >
+                        :
+                      </div>
+                      <div
+                        className={`${donationReceiptStyle.receiptThirdColumnData}`}
+                      >
+                        {dataReceived?.name != "" ||
+                        dataReceived?.name != null ? (
+                          <span> {dataReceived?.name}</span>
+                        ) : (
+                          <span style={{ paddingLeft: "13%" }}>-</span>
+                        )}
+                      </div>
+                    </div>
+                    <div
+                      className={`${donationReceiptStyle.receiptSecondColumnDataContainer}`}
+                    >
+                      <div
+                        className={`${donationReceiptStyle.receiptFirstColumnData}`}
+                      >
+                        {Constants.GENDER_TEXT}{" "}
+                      </div>
+                      <div
+                        className={`${donationReceiptStyle.receiptSecondColumnData}`}
+                      >
+                        :
+                      </div>
+                      <div
+                        className={`${donationReceiptStyle.receiptThirdColumnData}`}
+                      >
+                        {dataReceived?.gender != "" ? (
+                          <span> {dataReceived?.gender}</span>
+                        ) : (
+                          <span style={{ paddingLeft: "13%" }}>-</span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div
+                    className={`${donationReceiptStyle.receiptDataContainer}`}
+                    style={{ paddingTop: "1%" }}
+                  >
+                    <div
+                      className={`${donationReceiptStyle.receiptFirstColumnDataContainer}`}
+                    >
+                      <div
+                        className={`${donationReceiptStyle.receiptAddressFirstColumnData}`}
+                      >
+                        {Constants.ADDRESS_TEXT}{" "}
+                      </div>
+                      <div
+                        className={`${donationReceiptStyle.receiptAddressSecondColumnData}`}
+                      >
+                        :
+                      </div>
+                      <div
+                        className={`${donationReceiptStyle.receiptAddressThirdColumnData}`}
+                      >
+                        {dataReceived?.address != "" ? (
+                          <span> {dataReceived.address}</span>
+                        ) : (
+                          <span style={{ paddingLeft: "5.1%" }}>-</span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div
+                    className={`${donationReceiptStyle.receiptDataContainer}`}
+                    style={{ paddingTop: "1%" }}
+                  >
+                    <div
+                      className={`${donationReceiptStyle.receiptFirstColumnDataContainer}`}
+                    >
+                      <div
+                        className={`${donationReceiptStyle.receiptFirstColumnData}`}
+                      >
+                        {Constants.RUPEE_TEXT}
+                      </div>
+                      <div
+                        className={`${donationReceiptStyle.receiptSecondColumnData}`}
+                      >
+                        :
+                      </div>
+                      <div
+                        className={`${donationReceiptStyle.receiptThirdColumnData} ${donationReceiptStyle.receiptThirdColumnBtn}`}
+                      >
+                        <button
+                          style={{
+                            paddingLeft: "3px",
+                            height: "40px",
+                            cursor: "none",
+                          }}
+                          className={`${donationReceiptStyle.donation_button}`}
+                        >
+                          {dataReceived?.amount != "" ? (
+                            <span> {dataReceived?.amount} /-</span>
+                          ) : (
+                            <span style={{ paddingLeft: "12%" }}>-</span>
+                          )}
+                        </button>
+                      </div>
+                    </div>
+                    <div
+                      className={`${donationReceiptStyle.receiptSecondColumnDataContainer}`}
+                    >
+                      <div
+                        className={`${donationReceiptStyle.receiptFirstColumnData}`}
+                      >
+                        {Constants.RUPEE_IN_WORD}
+                      </div>
+                      <div
+                        className={`${donationReceiptStyle.receiptSecondColumnData}`}
+                      >
+                        :
+                      </div>
+                      <div
+                        className={`${donationReceiptStyle.receiptThirdColumnData} ${donationReceiptStyle.receiptThirdColumnBtn}`}
+                      >
+                        <button
+                          style={{ cursor: "none" }}
+                          className={`${donationReceiptStyle.donation_button}`}
+                        >
+                          {amountInHindi}
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  className={`${donationReceiptStyle.receiptThirdRowContainer}`}
+                  style={{ paddingBottom: "1.5%" }}
+                >
+                  <div
+                    className={`${donationReceiptStyle.receiptSignatureFirstColumnData}`}
+                  >
+                    {Constants.RECIEVER_SIGNATURE_TEXT}
+                  </div>
+                  <div
+                    className={`${donationReceiptStyle.receiptSignatureSecondColumnData}`}
+                  >
+                    :
+                  </div>
+                  <div
+                    className={`${donationReceiptStyle.receiptSignatureThirdColumnData}`}
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className={`${donationReceiptStyle.title}`}>
+            <div className={donationReceiptStyle.buttonContainer}>
+              <ReactToPrint
+                trigger={() => (
+                  <button className={donationReceiptStyle.button} type="submit">
+                    {Constants.PRINT_RECEIPT}
+                  </button>
+                )}
+                content={() => componentRef}
+              ></ReactToPrint>
+
+              <button
+                className={donationReceiptStyle.button}
+                type="submit"
+                onClick={() => toPDF()}
+              >
+                {Constants.DOWNLOAD_TEXT}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default DonationReceipt;

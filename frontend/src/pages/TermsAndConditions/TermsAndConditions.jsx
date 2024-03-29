@@ -58,8 +58,15 @@ const TermsAndConditions = () => {
             {parse(
               termsAndConditionsDetails != null &&
                 termsAndConditionsDetails.trim().length > 0
-                ? termsAndConditionsDetails
-                : ""
+                ? // Modification and commented by Om shrivastava on 18-03-24
+                  // Reason : Need to add this section in div
+                  // termsAndConditionsDetails
+                  `<div >
+                ${termsAndConditionsDetails}
+              </div>`
+                : // End of modification and commented by Om shrivastava on 18-03-24
+                  // Reason : Need to add this section in div
+                  ""
             )}
             {(termsAndConditionsDetails == null ||
               termsAndConditionsDetails.trim().length == 0) && (
