@@ -39,6 +39,11 @@ const JyotReceipt = () => {
     // notificationObject.dismissAll();
     window.scrollTo(0, 0);
     getContactUsDetails();
+    // Added by - Ashlekh on 29-03-2024
+    // Reason - To store current route
+    setGlobalCurrentRoute(location.pathname);
+    // End of code - Ashlekh on 29-03-2024
+    // Reason - To store current route
   }, []);
 
   // Addition by Om Shrivastava on 10-02-24
@@ -415,7 +420,7 @@ const JyotReceipt = () => {
                     contactUsDetails.contact_number1 != undefined ? (
                       <div className={`${jyotReceiptStyle.receiptContact}`}>
                         <>
-                          {Constants.contactUsTitleText}{" "}
+                          {Constants.contactUsTitleText}{" - "}
                           {contactUsDetails.contact_number1}
                         </>
 

@@ -130,7 +130,12 @@
   .navigationSubContainer1 {
     display: flex;
     flex-direction: row;
-    width: 33%;
+    /* Code changed by - Ashlekh on 29-03-2024
+    Reason - To fix width */
+    /* width: 33%; */
+    width: 40%;
+    /* End of code - Ashlekh on 29-03-2024
+    Reason - To fix width */
     justify-content: space-between;
     /* padding-right: 5%; */
     padding-left: 3.9%;
@@ -138,8 +143,14 @@
   .navigationSubContainer2 {
     display: flex;
     flex-direction: row;
-    width: 20%;
-    gap: 30px;
+    /* Code changed by - Ashlekh on 29-03-2024
+    Reason - To fix width and gap */
+    /* width: 20%; */
+    /* gap: 30px; */
+    width: 100%;
+    gap: 26px;
+    /* End of code - Ashlekh on 29-03-2024
+    Reason - To fix width and gap */
     justify-content: space-around;
   }
   /* End of code addition by - Ashlekh on 25-01-2024
@@ -152,7 +163,12 @@
     /* Modification and addition by Om Shrivastava on 27-03-24
     Reason : Need to set the width  */
     /* width: 100%; */
-    width: 86.4%;
+    /* Code changed by - Ashlekh on 29-03-2024
+    Reason - To fix width */
+    /* width: 86.4%; */
+    width: 79%;
+    /* End of code - Ashlekh on 29-03-2024
+    Reason - To fix width */
      /* End of modification and addition by Om Shrivastava on 27-03-24
     Reason : Need to set the width  */
   }

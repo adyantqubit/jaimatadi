@@ -1031,3 +1031,25 @@ class DonationReceiptView(APIView):
 
 # End of addition by - Om Shrivastava on 26-03-24
 # Reason - Added API class for Donation receipt
+
+# Added by - Ashlekh on 29-03-2024
+# Reason - To have API for donation receipt history
+class DonationReceiptHistoryView(APIView):
+    def get(self, request, mobileNumber):
+        try:
+            donationReceiptHistory = DonationRequest.objects.filter(contact_number=mobileNumber).order_by("-id")
+            donationReceiptHistorySerializer = DonationRequestSerailizer(donationReceiptHistory, many=True)
+            if not donationReceiptHistorySerializer.data:
+                return Response(
+                    {"message": constants.get("JYOT_RECEIPT_HISTORY_NOT_FOUND")},
+                    status=200,
+                )
+            else:
+                return Response(
+                    {"donation_receipt_history": donationReceiptHistorySerializer.data},
+                    status=200,
+                )
+        except Exception as e:
+            return Response({"error": "Not Found"}, status=404,)
+# End of code - Ashlekh on 29-03-2024
+# Reason - To have API for donation receipt history

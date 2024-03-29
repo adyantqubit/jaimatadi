@@ -2,7 +2,7 @@
  * Created by - Om Shrivastava on 26-03-24
  * Reason - To have donation receipt page
  */
-import { useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { getContactUsDetailsApi } from "../../Api/services";
 import { useLocation } from "react-router-dom";
 import donationReceiptStyle from "./DonationReceipt.module.css";
@@ -10,6 +10,7 @@ import Constants from "../../constants/Constants";
 import ReactToPrint from "react-to-print";
 import { usePDF } from "react-to-pdf";
 import { ToWords } from "to-words";
+import { GlobalContext } from "../../context/Context";
 
 const DonationReceipt = () => {
   const [contactUsDetails, setContactUsDetails] = useState({});
@@ -18,10 +19,20 @@ const DonationReceipt = () => {
   const dataReceived = location.state;
   
   const { toPDF, targetRef } = usePDF({ filename: "donation_receipt.pdf" });
-
+  // Added by - Ashlekh on 29-03-2024
+  // Reason - To have context variables
+  var { globalCurrentRoute, setGlobalCurrentRoute } = useContext(GlobalContext);
+  console.log("currentRoute@DonationReceipt", globalCurrentRoute);
+  // End of code - Ashlekh on 29-03-2024
+  // Reason - To have context variables
   useEffect(() => {
     window.scrollTo(0, 0);
     getContactUsDetails();
+    // Added by - Ashlekh on 29-03-2024
+    // Reason - To store current route
+    setGlobalCurrentRoute(location.pathname);
+    // End of code - Ashlekh on 29-03-2024
+    // Reason - To store current route
   }, []);
 
   // Addition by Om Shrivastava on 26-03-24
@@ -79,7 +90,12 @@ const DonationReceipt = () => {
           <div ref={targetRef}>
             <div ref={(el) => (componentRef = el)}>
               <div className={`${donationReceiptStyle.title}`}>
-                {Constants.receiptTitleText}
+                {/* Code changed by - Ashlekh on 29-03-2024
+                Reason - To change heading of donation */}
+                {/* {Constants.receiptTitleText} */}
+                {Constants.donationReceiptTitleText}
+                {/* End of code - Ashlekh on 29-03-2024
+                Reason - To change heading of donation */}
               </div>
 
               <div className={`${donationReceiptStyle.receiptContainer}`}>
@@ -129,7 +145,7 @@ const DonationReceipt = () => {
                     contactUsDetails.contact_number1 != undefined ? (
                       <div className={`${donationReceiptStyle.receiptContact}`}>
                         <>
-                          {Constants.contactUsTitleText}{" "}
+                          {Constants.contactUsTitleText}{" - "}
                           {contactUsDetails.contact_number1}
                         </>
 

@@ -112,6 +112,14 @@ const Header = () => {
             <Link to="/jyot_receipt_history" className={`${style.navigation} `}>
               {Constants.receiptTitleText}
             </Link>
+
+            {/* Added by - Ashlekh on 29-03-2024
+            Reason - To add donation receipt history */}
+            <Link to="/donation_receipt_history" className={`${style.navigation} `}>
+              {Constants.donationReceiptTitleText}
+            </Link>
+            {/* End of code - Ashlekh on 29-03-2024
+            Reason - To add donation receipt history */}
           </div>
         </div>
         {/* End of code addition by - Ashlekh on 27-01-2024
@@ -324,7 +332,23 @@ const Header = () => {
               {Constants.receiptTitleText}
             </Link>
           </li>
-          {/* <hr className={`${style.horizontalLine}`}/> */}
+          {/* Added by - Ashlekh on 29-03-2024
+          Reason - To have donation receipt history */}
+          <hr className={`${style.horizontalLine}`} />
+          <li className={style.li}>
+            <div>
+              <img style={{ width: "5vw" }} src="receipt.png" alt="" />
+            </div>
+            <Link
+              onClick={closeDrawer}
+              to="/donation_receipt_history"
+              className={style.link}
+            >
+              {Constants.donationReceiptTitleText}
+            </Link>
+          </li>
+          {/* End of code - Ashlekh on 29-03-2024
+          Reason - To have donation receipt history */}
         </ul>
       </Drawer>
     </div>

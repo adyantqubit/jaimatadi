@@ -27,4 +27,9 @@ constants = {
     "DONATION_REQUEST_SAVED_SUCCESSFULLY_TEXT": "सफलतापूर्वक दर्ज हुआ",
     # End of addition by Om Shrivastava on 12-02-24 
     # Reason : Need to store message for the donation request 
+    # Added by - Ashlekh on 29-03-2024
+    # Reason - To store message if donation receipt not found
+    "DONATION_RECEIPT_HISTORY_NOT_FOUND": "इस मोबाइल नंबर पर रसीद उपलब्ध नहीं है।",
+    # End of code - Ashlekh on 29-03-2024
+    # Reason - To store message if donation receipt not found
 }

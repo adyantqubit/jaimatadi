@@ -25,7 +25,7 @@ const Constants = {
    * Added by - Ashish Dewangan on 27-01-2024
    * Reason - Added hindi text for  receipt
    */
-  receiptTitleText: "रसीद",
+  receiptTitleText: "ज्योत रसीद",
   /**
    * End of addition by - Ashish Dewangan on 27-01-2024
    * Reason - Added hindi text for  receipt
@@ -160,6 +160,13 @@ const Constants = {
   // RAZORPAY_KEY_ID : "rzp_test_FU5SNWRBelrZDX"
   // End of Addition by Om Shrivastava on 11-03-24
   // Reason : Need to add the razorpay key id
+
+  // Added by - Ashlekh on 29-03-2024
+  // Reason - To add donation receipt title
+  donationReceiptTitleText: "दान रसीद",
+  donationReceiptSubtitleText: "कृपया रसीद प्राप्त करने के लिए मोबाइल नंबर दर्ज करें।",
+  // End of code - Ashlekh on 29-03-2024
+  // Reason - To add donation receipt title
 
 };
 export default Constants;

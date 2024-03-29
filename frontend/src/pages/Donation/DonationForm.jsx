@@ -430,7 +430,7 @@ const DonationForm = (props) => {
     amount: document.getElementById("donationFormAmount")?.value,
     currency: "INR",
   };
-  console.log(amountInHindi);
+  // console.log(amountInHindi);
 
   const validationSchema = Yup.object({
     donation_type: Yup.string().required("कृपया दान के प्रकार चुने"),

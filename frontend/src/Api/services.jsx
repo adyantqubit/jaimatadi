@@ -357,3 +357,21 @@ export const getDonationReceiptApi = async (donationRequestId) => {
  * End of code addition by - Om Shrivastava on 14-02-24
  * Reason - To post donation details to backend
  */
+
+/**
+ * Added by - Ashlekh on 29-03-2024
+ * Reason - To post mobile number for donation receipt history
+ */
+export const getDonationReceiptHistoryApi = async (mobileNumber) => {
+  const response = await API.get(`/donation_receipt_history/${mobileNumber}`, {
+    headers: {
+      "Content-Type": "multipart/form-data",
+      // "Content-Type": "application/json",
+    },
+  }).catch((err) => console.log(err));
+  return response ? response.data : {};
+};
+/**
+ * End of code - Ashlekh on 29-03-2024
+ * Reason - To post mobile number for donation receipt history
+ */

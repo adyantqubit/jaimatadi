@@ -71,6 +71,17 @@ Reason - To have styling of scanner container
   text-align: left;
 }
 
+/* Added by - Ashlekh on 19-03-2024 
+   Reason - For text in bullet points */
+.label{
+  font-size: var(--form-label-font-size);
+  color: var(--form-label-font-color);
+  font-weight: var(--form-label-font-weight);
+  width: 13%;
+}
+/* End of code - Ashlekh on 19-03-2024 
+   Reason - For text in bullet points */
+
 @media screen and (max-width: 720px) {
   .contactUsDetailsContainer {
     width: 100%;
