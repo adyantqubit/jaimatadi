@@ -187,9 +187,12 @@ const JyotForm = (props) => {
     validationSchema: yup.object({
       name: yup
         .string()
-        
-        .matches(/^[a-zA-Z0-9\u0900-\u097F\s]+$/, "कृपया सही प्रारूप में नाम दर्ज करे")
-      
+
+        .matches(
+          /^[a-zA-Z0-9\u0900-\u097F\s]+$/,
+          "कृपया सही प्रारूप में नाम दर्ज करे"
+        )
+
         .required("कृपया नाम दर्ज करें"),
 
       contact_number: yup
@@ -209,10 +212,10 @@ const JyotForm = (props) => {
    * Added by - Ashish Dewangan on 10-03-2024
    * Reason - To get jyot request details from backend and send it to receipt page
    */
-  async function getJyotReceipt(jyotReceiptId){
+  async function getJyotReceipt(jyotReceiptId) {
     const response = await getJyotReceiptApi(jyotReceiptId);
-    if(response){
-      nav("/jyot_receipt", { state:response?.jyot_receipt });
+    if (response) {
+      nav("/jyot_receipt", { state: response?.jyot_receipt });
     }
   }
   /**
@@ -246,7 +249,7 @@ const JyotForm = (props) => {
         // Modification and addition by Om Shrivastava on 11-03-24
         // Reason : Need to add the razorpay key id
         // key: "rzp_test_FU5SNWRBelrZDX", // Enter the Key ID generated from the Dashboard
-        key: config.RAZORPAY_KEY_ID, 
+        key: config.RAZORPAY_KEY_ID,
         // Enf of modification and addition by Om Shrivastava on 11-03-24
         // Reason : Need to add the razorpay key id
         description: "Test Transaction",
@@ -265,7 +268,7 @@ const JyotForm = (props) => {
           // Added by - Ashlekh on 09-03-2024
           // Reason - When payment is completed then  navigate in jyot receipt
           // console.log("jyotRequestId22222222222222222222", objectid);
-          getJyotReceipt(objectid)
+          getJyotReceipt(objectid);
           // nav("/jyot_receipt", { state:objectid });
           // End of code - Ashlekh on 09-03-2024
           // Reason - When payment is completed then navigate in jyot receipt
@@ -366,7 +369,6 @@ const JyotForm = (props) => {
       notificationObject.error(response.error);
     }
   }
- 
 
   function ExtractDateTime(format) {
     var d = new Date(format);
@@ -422,12 +424,15 @@ const JyotForm = (props) => {
             />
           </div>
         </div> */}
-        <div className={jyotFormStyle.inputHolder}>
-          <label className={jyotFormStyle.label} style={{ paddingLeft: "1px" }}>
-            {Constants.JYOT_TITLE_TEXT}
-          </label>
+            <div className={jyotFormStyle.inputHolder}>
+              <label
+                className={jyotFormStyle.label}
+                style={{ paddingLeft: "1px" }}
+              >
+                {Constants.JYOT_TITLE_TEXT}
+              </label>
 
-          <div className={`${jyotFormStyle.colon}`}> : </div>
+              <div className={`${jyotFormStyle.colon}`}> : </div>
 
               <div
                 className={jyotFormStyle.label}
@@ -877,7 +882,9 @@ Reason - To display date from jyot */}
               </button>
             </div>
 
-            <div
+            {/* Code commented by - Ashlekh on 19-03-2024
+            Reason - To remove bullet points information */}
+            {/* <div
               className={jyotFormStyle.label}
               style={{
                 width: "100%",
@@ -894,9 +901,9 @@ Reason - To display date from jyot */}
                 तेल ज्योति कलश को प्रज्वलित करने के लिए तेल का उपयोग किया जाता
                 हैं, जिसका मूल्य 1001/- होगा।
               </span>
-            </div>
+            </div> */}
 
-            <div
+            {/* <div
               className={jyotFormStyle.label}
               style={{
                 width: "100%",
@@ -913,9 +920,9 @@ Reason - To display date from jyot */}
                 घी ज्योति कलश को प्रज्वलित करने के लिए देशी घी का उपयोग किया
                 जाता हैं,जिसका मूल्य 2001/- होगा।
               </span>
-            </div>
+            </div> */}
 
-            <div
+            {/* <div
               className={jyotFormStyle.label}
               style={{
                 width: "100%",
@@ -932,7 +939,9 @@ Reason - To display date from jyot */}
                 ऊपर उल्लेखित ज्योति कलशों में से किसी को भी आपके नाम पर आजीवन
                 जलाए रखने का विकल्प चुना जा सकता हैं।
               </span>
-            </div>
+            </div> */}
+            {/* End of comment - Ashlekh on 19-03-2024
+            Reason - To remove bullet points information */}
           </form>
         </div>
       ) : null}
@@ -1325,7 +1334,7 @@ export default JyotForm;
 //           </div>
 
 //           <div
-          
+	          
 //             className={`${jyotFormStyle.inputHolder} ${jyotFormStyle.inputHolderamount}`}
            
 //           >

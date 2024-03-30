@@ -2,7 +2,7 @@
  * Created by - Om Shrivastava on 26-03-24
  * Reason - To have donation receipt page
  */
-import { useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { getContactUsDetailsApi } from "../../Api/services";
 import { useLocation } from "react-router-dom";
 import donationReceiptStyle from "./DonationReceipt.module.css";
@@ -10,18 +10,35 @@ import Constants from "../../constants/Constants";
 import ReactToPrint from "react-to-print";
 import { usePDF } from "react-to-pdf";
 import { ToWords } from "to-words";
+import config from "../../Api/config";
+import { GlobalContext } from "../../context/Context";
 
 const DonationReceipt = () => {
+  // Addition by Om Shrivastava on 30-03-24
+  // Reason : Set logo from context file 
+  var {logo} = useContext(GlobalContext);
+  // End of addition by Om Shrivastava on 30-03-24
+  // Reason : Set logo from context file 
   const [contactUsDetails, setContactUsDetails] = useState({});
 
   const location = useLocation();
   const dataReceived = location.state;
   
   const { toPDF, targetRef } = usePDF({ filename: "donation_receipt.pdf" });
-
+  // Added by - Ashlekh on 29-03-2024
+  // Reason - To have context variables
+  var { globalCurrentRoute, setGlobalCurrentRoute } = useContext(GlobalContext);
+  console.log("currentRoute@DonationReceipt", globalCurrentRoute);
+  // End of code - Ashlekh on 29-03-2024
+  // Reason - To have context variables
   useEffect(() => {
     window.scrollTo(0, 0);
     getContactUsDetails();
+    // Added by - Ashlekh on 29-03-2024
+    // Reason - To store current route
+    setGlobalCurrentRoute(location.pathname);
+    // End of code - Ashlekh on 29-03-2024
+    // Reason - To store current route
   }, []);
 
   // Addition by Om Shrivastava on 26-03-24
@@ -79,7 +96,12 @@ const DonationReceipt = () => {
           <div ref={targetRef}>
             <div ref={(el) => (componentRef = el)}>
               <div className={`${donationReceiptStyle.title}`}>
-                {Constants.receiptTitleText}
+                {/* Code changed by - Ashlekh on 29-03-2024
+                Reason - To change heading of donation */}
+                {/* {Constants.receiptTitleText} */}
+                {Constants.donationReceiptTitleText}
+                {/* End of code - Ashlekh on 29-03-2024
+                Reason - To change heading of donation */}
               </div>
 
               <div className={`${donationReceiptStyle.receiptContainer}`}>
@@ -91,7 +113,17 @@ const DonationReceipt = () => {
                   >
                     <img
                       className={`${donationReceiptStyle.receiptImg}`}
-                      src="project_logo.png"
+                      // Modification and addition by Om Shrivastava on 29-03-24
+              // Reason : Need to set image path 
+              // src="project_logo.png"
+               // Addition by Om Shrivastava on 30-03-24
+              // Reason : Set the image from backend 
+              // src={config.mediaURL + "project_logo.png"}
+              src={config.baseURL +logo}
+              // End of addition by Om Shrivastava on 30-03-24
+              // Reason : Set the image from backend 
+              // End of modification and addition by Om Shrivastava on 29-03-24
+              // Reason : Need to set image path 
                       alt=""
                     />
                   </div>
@@ -129,7 +161,7 @@ const DonationReceipt = () => {
                     contactUsDetails.contact_number1 != undefined ? (
                       <div className={`${donationReceiptStyle.receiptContact}`}>
                         <>
-                          {Constants.contactUsTitleText}{" "}
+                          {Constants.contactUsTitleText}{" - "}
                           {contactUsDetails.contact_number1}
                         </>
 
@@ -155,7 +187,12 @@ const DonationReceipt = () => {
                       <div
                         className={`${donationReceiptStyle.receiptFirstColumnData}`}
                       >
-                        {Constants.receiptTitleText}{" "}
+                        {/* Code changed by - Ashlekh on 30-03-2024
+                        Reason - To change name */}
+                        {/* {Constants.receiptTitleText}{" "} */}
+                        {Constants.donationReceiptTitleText}
+                        {/* End of code - Ashlekh on 30-03-2024
+                        Reason - To change name */}
                       </div>
                       <div
                         className={`${donationReceiptStyle.receiptSecondColumnData}`}
@@ -315,6 +352,11 @@ const DonationReceipt = () => {
                   >
                     <div
                       className={`${donationReceiptStyle.receiptFirstColumnDataContainer}`}
+                      // Added by - Ashlekh on 30-03-2024
+                      // Reason - To align values in center
+                      style={{alignItems: "center"}}
+                      // End of code - Ashlekh on 30-03-2024
+                      // Reason - To align values in center
                     >
                       <div
                         className={`${donationReceiptStyle.receiptFirstColumnData}`}
@@ -332,7 +374,12 @@ const DonationReceipt = () => {
                         <button
                           style={{
                             paddingLeft: "3px",
-                            height: "40px",
+                            // Code changed by - Ashlekh on 30-03-2024
+                            // Reason - To manage height
+                            // height: "40px",
+                            height: "30px",
+                            // End of code - Ashlekh on 30-03-2024
+                            // Reason - To manage height
                             cursor: "none",
                           }}
                           className={`${donationReceiptStyle.donation_button}`}
@@ -347,6 +394,11 @@ const DonationReceipt = () => {
                     </div>
                     <div
                       className={`${donationReceiptStyle.receiptSecondColumnDataContainer}`}
+                      // Added by - Ashlekh on 30-03-2024
+                      // Reason - To align values in center
+                      style={{alignItems: "center"}}
+                      // End of code - Ashlekh on 30-03-2024
+                      // Reason - To align values in center
                     >
                       <div
                         className={`${donationReceiptStyle.receiptFirstColumnData}`}

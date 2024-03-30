@@ -365,7 +365,12 @@ class JyotView(APIView):
             # parv = Parv.objects.filter(is_selected=True).first()
             # parvSerializer = ParvSerializer(parv)
             jyot = Jyot.objects.all().order_by("id")
-            jyotSerializer = JyotSerializer(jyot, many=True)
+            # Addition by Om Shrivastava on 30-03-24
+            # Reason : Need to add is active functionality 
+            jyot_name = jyot.filter(is_active=True)
+            jyotSerializer = JyotSerializer(jyot_name, many=True)
+            # End of addition by Om Shrivastava on 30-03-24
+            # Reason : Need to add is active functionality 
             # End of change - Ashlekh on 22-02-2024
             # Reason - For serializing jyot
 
@@ -644,8 +649,12 @@ class DonationTypeView(APIView):
     def get(self, request):
         try:
             donationType = DonationType.objects.all().order_by("-id")
-            donationTyperializer = DonationTypeSerailizer(donationType, many=True)
-
+            # Addition by Om Shrivastava on 30-03-24
+            # Reason : Need to set is active functionality 
+            donation_type_name = donationType.filter(is_active=True)
+            donationTyperializer = DonationTypeSerailizer(donation_type_name, many=True)
+            # End of addition by Om Shrivastava on 30-03-24
+            # Reason : Need to set is active functionality 
             paymentDetails = PaymentDetails.objects.first()
             paymentDetailsSerializer = PaymentDetailsSerializer(paymentDetails)
 
@@ -714,7 +723,7 @@ class JyotDetailsView(APIView):
     def get(self, request):
         try:
             jyot = Jyot.objects.all().order_by("id")
-            jyot_name = jyot.filter(is_active=True)
+            jyot_name = jyot.filter(is_active=True)  
             jyotSerializer = JyotSerializer(jyot_name, many=True)
 
             return Response(
@@ -1031,3 +1040,25 @@ class DonationReceiptView(APIView):
 
 # End of addition by - Om Shrivastava on 26-03-24
 # Reason - Added API class for Donation receipt
+
+# Added by - Ashlekh on 29-03-2024
+# Reason - To have API for donation receipt history
+class DonationReceiptHistoryView(APIView):
+    def get(self, request, mobileNumber):
+        try:
+            donationReceiptHistory = DonationRequest.objects.filter(contact_number=mobileNumber).order_by("-id")
+            donationReceiptHistorySerializer = DonationRequestSerailizer(donationReceiptHistory, many=True)
+            if not donationReceiptHistorySerializer.data:
+                return Response(
+                    {"message": constants.get("JYOT_RECEIPT_HISTORY_NOT_FOUND")},
+                    status=200,
+                )
+            else:
+                return Response(
+                    {"donation_receipt_history": donationReceiptHistorySerializer.data},
+                    status=200,
+                )
+        except Exception as e:
+            return Response({"error": "Not Found"}, status=404,)
+# End of code - Ashlekh on 29-03-2024
+# Reason - To have API for donation receipt history

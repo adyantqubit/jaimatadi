@@ -13,10 +13,15 @@ import { usePDF } from "react-to-pdf";
 import { ToWords } from "to-words";
 import { GlobalContext } from "../../context/Context";
 import { useContext } from "react";
+import config from "../../Api/config";
 
 const JyotReceipt = () => {
   const [jyotReceipt, setJyotReceipt] = useState({});
-
+  // Addition by Om Shrivastava on 30-03-24
+  // Reason : Set logo from context file 
+  var {logo} = useContext(GlobalContext);
+  // End of addition by Om Shrivastava on 30-03-24
+  // Reason : Set logo from context file 
   const [contactUsDetails, setContactUsDetails] = useState({});
 
   const location = useLocation();
@@ -39,6 +44,11 @@ const JyotReceipt = () => {
     // notificationObject.dismissAll();
     window.scrollTo(0, 0);
     getContactUsDetails();
+    // Added by - Ashlekh on 29-03-2024
+    // Reason - To store current route
+    setGlobalCurrentRoute(location.pathname);
+    // End of code - Ashlekh on 29-03-2024
+    // Reason - To store current route
   }, []);
 
   // Addition by Om Shrivastava on 10-02-24
@@ -367,7 +377,17 @@ const JyotReceipt = () => {
                   <div className={`${jyotReceiptStyle.receiptImgContainer}`}>
                     <img
                       className={`${jyotReceiptStyle.receiptImg}`}
-                      src="project_logo.png"
+                       // Modification and addition by Om Shrivastava on 29-03-24
+              // Reason : Need to set image path 
+              // src="project_logo.png"
+              // Addition by Om Shrivastava on 30-03-24
+              // Reason : Set the image from backend 
+              // src={config.mediaURL + "project_logo.png"}
+              src={config.baseURL +logo}
+              // End of addition by Om Shrivastava on 30-03-24
+              // Reason : Set the image from backend 
+              // End of modification and addition by Om Shrivastava on 29-03-24
+              // Reason : Need to set image path 
                       alt=""
                     />
                   </div>
@@ -415,7 +435,7 @@ const JyotReceipt = () => {
                     contactUsDetails.contact_number1 != undefined ? (
                       <div className={`${jyotReceiptStyle.receiptContact}`}>
                         <>
-                          {Constants.contactUsTitleText}{" "}
+                          {Constants.contactUsTitleText}{" - "}
                           {contactUsDetails.contact_number1}
                         </>
 
@@ -812,6 +832,11 @@ const JyotReceipt = () => {
                   >
                     <div
                       className={`${jyotReceiptStyle.receiptFirstColumnDataContainer}`}
+                      // Added by - Ashlekh on 30-03-2024
+                      // Reason - To align values in center
+                      style={{alignItems: "center"}}
+                      // End of code - Ashlekh on 30-03-2024
+                      // Reason - To align values in center
                     >
                       <div
                         className={`${jyotReceiptStyle.receiptFirstColumnData}`}
@@ -829,7 +854,12 @@ const JyotReceipt = () => {
                         <button
                           style={{
                             paddingLeft: "3px",
-                            height: "40px",
+                            // Code changed by - Ashlekh on 30-03-2024
+                            // Reason - To change height
+                            // height: "40px",
+                            height: "30px",
+                            // End of code - Ashlekh on 30-03-2024
+                            // Reason - To change height
                             cursor: "none",
                           }}
                           className={`${jyotReceiptStyle.donation_button}`}
@@ -853,6 +883,11 @@ const JyotReceipt = () => {
                     </div>
                     <div
                       className={`${jyotReceiptStyle.receiptSecondColumnDataContainer}`}
+                      // Added by - Ashlekh on 30-03-2024
+                      // Reason - To align values in center
+                      style={{alignItems: "center"}}
+                      // End of code - Ashlekh on 30-03-2024
+                      // Reason - To align values in center
                     >
                       <div
                         className={`${jyotReceiptStyle.receiptFirstColumnData}`}

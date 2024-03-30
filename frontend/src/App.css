@@ -235,7 +235,12 @@ Reason : Need to remove the scroll functionality  */
   .ant-drawer-content-wrapper {
     /*Code changed by - Ashlekh on 03-02-2024 */
     /* width: 70vw !important; */
-    width: 55vw !important;
+    /* Code changed by - Ashlekh on 29-03-2024
+    Reason - To fix width */
+    /* width: 55vw !important; */
+    width: 57vw !important;
+    /* End of code - Ashlekh on 29-03-2024
+    Reason - To fix width */
     /* Code changed by - Ashlekh on 15-02-2024
     Reason - To fix drawer height */
     /* height: 48vh !important; */
@@ -312,7 +317,12 @@ Reason : Need to fix the whatsapp icon  */
 Reason - Need to fix drawer in responsive */
 @media screen and (max-width: 394px) {
   .ant-drawer-content-wrapper {
-    height: 58vh;
+    /* Code changed by - Ashlekh on 29-03-2024
+    Reason - To fix drawer height */
+    /* height: 58vh; */
+    height: 62vh;
+    /* End of code - Ashlekh on 29-03-2024
+    Reason - To fix drawer height */
   }
 }
 /* End of code - Ashlekh on 16-02-2024

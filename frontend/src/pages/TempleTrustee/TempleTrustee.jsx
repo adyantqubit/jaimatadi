@@ -77,7 +77,7 @@ const TempleTrustee = () => {
               templeTrusteeDetails?.length > 0 ? (
                 templeTrusteeDetails?.map((templeTrustee, index) => (
                   <div key={index}>
-                    {console.log("templeTrustee", templeTrustee)}
+                    {/* {console.log("templeTrustee", templeTrustee)} */}
                     {window.innerWidth > 720 ? (
                       <div className={`${templeTrusteeStyle.mainContainer}`}>
                         <div

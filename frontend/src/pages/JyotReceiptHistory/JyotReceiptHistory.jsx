@@ -1,6 +1,6 @@
 /**
  * Created by - Ashlekh on 26-01-2024
- * Reason - For receipt section
+ * Reason - For jyot receipt history section
  */
 
 import { useContext, useEffect, useState } from "react";
@@ -50,7 +50,11 @@ Reason : NEed to set the validation message */}
     }
     // End of code - Ashlekh on 14-02-2024
     // Reason - For checking route
-    
+    // Added by - Ashlekh on 29-03-2024
+    // Reason - To store current route
+    setGlobalCurrentRoute(location.pathname);
+    // End of code - Ashlekh on 29-03-2024
+    // Reason - To store current route
   }, []);
 
   // const getJyotReceiptHistory = async () => {

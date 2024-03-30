@@ -18,6 +18,7 @@ import Receipt from "./pages/JyotReceiptHistory/JyotReceiptHistory";
 import JyotReceiptHistory from "./pages/JyotReceiptHistory/JyotReceiptHistory";
 import TempleTrustee from "./pages/TempleTrustee/TempleTrustee";
 import Donation from './pages/Donation/Donation'
+import DonationReceiptHistory from "./pages/DonationReceiptHistory/DonationReceiptHistory";
 
 function App() {
   return (
@@ -122,6 +123,11 @@ function App() {
         {/* End of code - Om Shrivastava on 15-02-2024
         Reason - To have route for donation receipt */}
 
+        {/* Added by - Ashlekh on 29-03-2024
+        Reason - To have route for donation receipt history page */}
+        <Route path="/donation_receipt_history" element={<DonationReceiptHistory />} />
+        {/* End of code - Ashlekh on 29-03-2024
+        Reason - To have route for donation receipt history page */}
       </Routes>
       <Footer />
     </div>

@@ -127,7 +127,11 @@ urlpatterns = [
     path("get_donation_receipt/<donationRequestId>", DonationReceiptView.as_view()),
     # End of code addition by - Om Shrivastava on 26-03-24
     # Reason - Added url for getting details of donation receipt
-    
+    # Added by - Ashlekh on 29-03-2024
+    # Reason - url to get details of donation receipt history
+    path("donation_receipt_history/<mobileNumber>", DonationReceiptHistoryView.as_view()),
+    # End of code - Ashlekh on 29-03-2024
+    # Reason - url to get details of donation receipt history
 ]
 # End of code addition by - Ashish Dewangan on 11-01-2024
 # Reason - To specify url for api
