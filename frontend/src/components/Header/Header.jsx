@@ -3,7 +3,7 @@
  * Reason - To have header section
  */
 
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import style from "./header.module.css";
 import config from "../../Api/config";
 import { GiHamburgerMenu } from "react-icons/gi";
@@ -13,10 +13,17 @@ import { Link } from "react-router-dom";
 import "./Header.css";
 import { Drawer } from "antd";
 import Constants from "../../constants/Constants";
+import { GlobalContext } from "../../context/Context";
 // import 'antd/dist/antd.css';
 
 const Header = () => {
-  const [logo, setLogo] = useState("");
+  // Addition by Om Shrivastava on 30-03-24
+  // Reason : Set logo from context file 
+  // const [logo, setLogo] = useState("");
+  var {logo} = useContext(GlobalContext);
+  // End of addition by Om Shrivastava on 30-03-24
+  // Reason : Set logo from context file 
+
   const [isOpen, setIsOpen] = React.useState(false);
   const [visible, setVisible] = useState(false);
   const closeDrawer = () => {
@@ -25,15 +32,23 @@ const Header = () => {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    getHeaderLogo();
+    // Commented by Om Shrivastava on 30-03-24
+    // Reason : No need to call API 
+    // getHeaderLogo();
+    // End of commented by Om Shrivastava on 30-03-24
+    // Reason : No need to call API 
   }, []);
 
-  const getHeaderLogo = async () => {
-    const response = await getAllDetailsApi();
-    if (response?.website_contents != null) {
-      setLogo(response?.website_contents?.header_logo);
-    }
-  };
+  // Commented by Om Shrivastava on 30-03-24
+  // Reason : No need to call API 
+  // const getHeaderLogo = async () => {
+  //   const response = await getAllDetailsApi();
+  //   if (response?.website_contents != null) {
+  //     setLogo(response?.website_contents?.header_logo);
+  //   }
+  // };
+  // End of commented by Om Shrivastava on 30-03-24
+  // Reason : No need to call API 
 
   function drawerMenu() {
     setIsOpen(true);

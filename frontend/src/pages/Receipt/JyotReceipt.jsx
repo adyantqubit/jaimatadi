@@ -13,10 +13,15 @@ import { usePDF } from "react-to-pdf";
 import { ToWords } from "to-words";
 import { GlobalContext } from "../../context/Context";
 import { useContext } from "react";
+import config from "../../Api/config";
 
 const JyotReceipt = () => {
   const [jyotReceipt, setJyotReceipt] = useState({});
-
+  // Addition by Om Shrivastava on 30-03-24
+  // Reason : Set logo from context file 
+  var {logo} = useContext(GlobalContext);
+  // End of addition by Om Shrivastava on 30-03-24
+  // Reason : Set logo from context file 
   const [contactUsDetails, setContactUsDetails] = useState({});
 
   const location = useLocation();
@@ -372,7 +377,17 @@ const JyotReceipt = () => {
                   <div className={`${jyotReceiptStyle.receiptImgContainer}`}>
                     <img
                       className={`${jyotReceiptStyle.receiptImg}`}
-                      src="project_logo.png"
+                       // Modification and addition by Om Shrivastava on 29-03-24
+              // Reason : Need to set image path 
+              // src="project_logo.png"
+              // Addition by Om Shrivastava on 30-03-24
+              // Reason : Set the image from backend 
+              // src={config.mediaURL + "project_logo.png"}
+              src={config.baseURL +logo}
+              // End of addition by Om Shrivastava on 30-03-24
+              // Reason : Set the image from backend 
+              // End of modification and addition by Om Shrivastava on 29-03-24
+              // Reason : Need to set image path 
                       alt=""
                     />
                   </div>

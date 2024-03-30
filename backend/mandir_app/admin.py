@@ -35,6 +35,17 @@ class WebsiteContentAdmin(admin.ModelAdmin):
 
     def has_add_permission(self, request):
         return not WebsiteContents.objects.exists()
+    
+    # Addition by Om Shrivastava on 30-03-24
+    # Reason : Need to remove background image field from the list 
+    def get_form(self, request, obj, **kwargs):
+        form = super(WebsiteContentAdmin, self).get_form(request, obj, **kwargs)
+        field = form.base_fields['background_image']
+        field.widget = field.hidden_widget()
+        return form    
+    # End of addition by Om Shrivastava on 30-03-24
+    # Reason : Need to remove this field from the list 
+
 
     def __init__(self, model, admin_site):
         self.request = None

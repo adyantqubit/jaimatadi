@@ -10,9 +10,15 @@ import Constants from "../../constants/Constants";
 import ReactToPrint from "react-to-print";
 import { usePDF } from "react-to-pdf";
 import { ToWords } from "to-words";
+import config from "../../Api/config";
 import { GlobalContext } from "../../context/Context";
 
 const DonationReceipt = () => {
+  // Addition by Om Shrivastava on 30-03-24
+  // Reason : Set logo from context file 
+  var {logo} = useContext(GlobalContext);
+  // End of addition by Om Shrivastava on 30-03-24
+  // Reason : Set logo from context file 
   const [contactUsDetails, setContactUsDetails] = useState({});
 
   const location = useLocation();
@@ -107,7 +113,17 @@ const DonationReceipt = () => {
                   >
                     <img
                       className={`${donationReceiptStyle.receiptImg}`}
-                      src="project_logo.png"
+                      // Modification and addition by Om Shrivastava on 29-03-24
+              // Reason : Need to set image path 
+              // src="project_logo.png"
+               // Addition by Om Shrivastava on 30-03-24
+              // Reason : Set the image from backend 
+              // src={config.mediaURL + "project_logo.png"}
+              src={config.baseURL +logo}
+              // End of addition by Om Shrivastava on 30-03-24
+              // Reason : Set the image from backend 
+              // End of modification and addition by Om Shrivastava on 29-03-24
+              // Reason : Need to set image path 
                       alt=""
                     />
                   </div>
