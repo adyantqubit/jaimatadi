@@ -832,6 +832,11 @@ const JyotReceipt = () => {
                   >
                     <div
                       className={`${jyotReceiptStyle.receiptFirstColumnDataContainer}`}
+                      // Added by - Ashlekh on 30-03-2024
+                      // Reason - To align values in center
+                      style={{alignItems: "center"}}
+                      // End of code - Ashlekh on 30-03-2024
+                      // Reason - To align values in center
                     >
                       <div
                         className={`${jyotReceiptStyle.receiptFirstColumnData}`}
@@ -849,7 +854,12 @@ const JyotReceipt = () => {
                         <button
                           style={{
                             paddingLeft: "3px",
-                            height: "40px",
+                            // Code changed by - Ashlekh on 30-03-2024
+                            // Reason - To change height
+                            // height: "40px",
+                            height: "30px",
+                            // End of code - Ashlekh on 30-03-2024
+                            // Reason - To change height
                             cursor: "none",
                           }}
                           className={`${jyotReceiptStyle.donation_button}`}
@@ -873,6 +883,11 @@ const JyotReceipt = () => {
                     </div>
                     <div
                       className={`${jyotReceiptStyle.receiptSecondColumnDataContainer}`}
+                      // Added by - Ashlekh on 30-03-2024
+                      // Reason - To align values in center
+                      style={{alignItems: "center"}}
+                      // End of code - Ashlekh on 30-03-2024
+                      // Reason - To align values in center
                     >
                       <div
                         className={`${jyotReceiptStyle.receiptFirstColumnData}`}

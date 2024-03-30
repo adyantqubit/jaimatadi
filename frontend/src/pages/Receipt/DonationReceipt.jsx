@@ -187,7 +187,12 @@ const DonationReceipt = () => {
                       <div
                         className={`${donationReceiptStyle.receiptFirstColumnData}`}
                       >
-                        {Constants.receiptTitleText}{" "}
+                        {/* Code changed by - Ashlekh on 30-03-2024
+                        Reason - To change name */}
+                        {/* {Constants.receiptTitleText}{" "} */}
+                        {Constants.donationReceiptTitleText}
+                        {/* End of code - Ashlekh on 30-03-2024
+                        Reason - To change name */}
                       </div>
                       <div
                         className={`${donationReceiptStyle.receiptSecondColumnData}`}
@@ -347,6 +352,11 @@ const DonationReceipt = () => {
                   >
                     <div
                       className={`${donationReceiptStyle.receiptFirstColumnDataContainer}`}
+                      // Added by - Ashlekh on 30-03-2024
+                      // Reason - To align values in center
+                      style={{alignItems: "center"}}
+                      // End of code - Ashlekh on 30-03-2024
+                      // Reason - To align values in center
                     >
                       <div
                         className={`${donationReceiptStyle.receiptFirstColumnData}`}
@@ -364,7 +374,12 @@ const DonationReceipt = () => {
                         <button
                           style={{
                             paddingLeft: "3px",
-                            height: "40px",
+                            // Code changed by - Ashlekh on 30-03-2024
+                            // Reason - To manage height
+                            // height: "40px",
+                            height: "30px",
+                            // End of code - Ashlekh on 30-03-2024
+                            // Reason - To manage height
                             cursor: "none",
                           }}
                           className={`${donationReceiptStyle.donation_button}`}
@@ -379,6 +394,11 @@ const DonationReceipt = () => {
                     </div>
                     <div
                       className={`${donationReceiptStyle.receiptSecondColumnDataContainer}`}
+                      // Added by - Ashlekh on 30-03-2024
+                      // Reason - To align values in center
+                      style={{alignItems: "center"}}
+                      // End of code - Ashlekh on 30-03-2024
+                      // Reason - To align values in center
                     >
                       <div
                         className={`${donationReceiptStyle.receiptFirstColumnData}`}

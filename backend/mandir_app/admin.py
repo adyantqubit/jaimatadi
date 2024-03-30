@@ -853,6 +853,11 @@ class DonationRequestAdmin(admin.ModelAdmin):
     list_display = (
         "get_serial_number",
         "name",
+        # Added by - Ashlekh on 30-03-2024
+        # Reason - To display receipt number of donation
+        "receipt_number",
+        # End of code - Ashlekh on 30-03-2024
+        # Reason - To display receipt number of donation
                     "donation_type","contact_number","email","address","amount","payment_status",)
     list_display_links = ("name",)
     readonly_fields = (
