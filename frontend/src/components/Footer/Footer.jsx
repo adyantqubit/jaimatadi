@@ -6,7 +6,11 @@
 import React, { useEffect, useState } from "react";
 import config from "../../Api/config";
 import { GiHamburgerMenu } from "react-icons/gi";
-import { getAllDetailsApi, getWhatsAppDetailsApi, postEmailRequestApi } from "../../Api/services";
+import {
+  getAllDetailsApi,
+  getWhatsAppDetailsApi,
+  postEmailRequestApi,
+} from "../../Api/services";
 import { Link } from "react-router-dom";
 import { TfiAngleDoubleRight } from "react-icons/tfi";
 import style from "./footer.module.css";
@@ -50,27 +54,39 @@ const Footer = () => {
         .required("कृपया ई-मेल दर्ज करें"),
     }),
   });
-/**
+  /**
    * Addition by - Om Shrivastava on 31-01-24
    * Reason - Added method to Submit the email post functionality
    */
 
-  async function submitEmailRequest(values) {
-    const requestData = {
-      email: values.email,
-    };
-    formik.resetForm();
+  // async function submitEmailRequest(values) {
+  //   const requestData = {
+  //     email: values.email,
+  //   };
+  //   formik.resetForm();
 
+  //   const response = await postEmailRequestApi(requestData);
+  //   if (response.message) {
+  //     document.getElementById("form").reset();
+  //     notificationObject.success(response.message);
+  //   } else if (response.error) {
+  //     notificationObject.error(response.error);
+  //   }
+  // }
+  async function submitEmailRequest() {
+    const requestData = {
+      email: document.getElementById("email")?.value,
+    };
     const response = await postEmailRequestApi(requestData);
     if (response.message) {
-      
-      document.getElementById("form").reset();
+      // document.getElementById("form").reset();
       notificationObject.success(response.message);
+      document.getElementById("email").value = "";
     } else if (response.error) {
       notificationObject.error(response.error);
     }
   }
-/**
+  /**
    * End of code addition by - Om Shrivastava on 31-01-24
    * Reason - Added method to Submit the email post functionality
    */
@@ -106,15 +122,22 @@ const Footer = () => {
   };
 
   //Added by - Ashlekh on 01-02-2024
-  const getWhatsAppDetails = async() => {
+  const getWhatsAppDetails = async () => {
     const response = await getWhatsAppDetailsApi();
     // console.log("response@footer", response);
-    if(response != null) {
+    if (response != null) {
       setWhatsAppDetails(response);
       setLogo(response?.header_logo);
     }
-  }
+  };
   //End of code addition by - Ashlekh on 01-02-2024
+
+  function submitForm() {
+    var email2 = document.getElementById("email")?.value;
+
+    console.log("Submitted email:", email2);
+    // Here you can send the email value to your backend or perform any other action.
+  }
 
   return (
     <div className={`${style.footerContainer}`}>
@@ -208,79 +231,38 @@ const Footer = () => {
       </div>
 
       <div className={`${style.footerSection4}`}>
+        {/* Modification and addition by Om Shrivastava on 30-03-24
+       Reason : Need to set simple form for submitting the email data */}
         <form
-          // className={contactUsFormStyle.form}
-        id="form"
-        onSubmit={formik.handleSubmit}
-        noValidate={true}
+          // id="form"
+          // onSubmit={formik.handleSubmit}
+          // noValidate={true}
+          onSubmit={(e) => {
+            e.preventDefault();
+            submitEmailRequest();
+          }}
         >
-          {/* <div className={`${style.subscribe}`}> */}
-          {/* Modification and addition by Om Shrivastava on 22-01-24
-          Reason : Need to design the email button and apply the post functionality */}
-          {/* <img src="" alt="" className={`${style.emailLogo}`} />
-          <input
-            className={`${style.emailInput}`}
-            type="email"
-            maxLength="30"
-            placeholder="Enter your email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-          <img src="" alt="" className={`${style.emailLogo}`} /> */}
           <div className={`${style.wrapper}`}>
             <input
-            // Modification and addition by Om Shrivastava on 02-02-24
-            // Reason : Need to fix the height
-              // className={formik.touched.email && formik.errors.email ? `${style.inputBtn2}`:`${style.inputBtn}`}
               className={`${style.inputBtn2}`}
-              // End of modification and addition by Om Shrivastava on 02-02-24
-            // Reason : Need to fix the height
-              type="text"
+              type="email"
+              id="email"
               name="email"
-              {...formik.getFieldProps("email")}
+              required
               placeholder="
                 अपना ई-मेल दर्ज करें"
             />
-             {formik.touched.email && formik.errors.email ? (
-              <div style={{ color: "red", fontSize:'10px',paddingLeft:'2%' }}>{formik.errors.email}</div>
-            ) : null}
-            {/* When we apply formik then we need to apply height 40%,
-         but when error not show then button height will be 80px */}
-            {/* <p style={{ color: "red" }}>
-          {formik.errors.query}
-          </p> */}
-            <button  
-             className={formik.touched.email && formik.errors.email ? `${style.submitBtn}`:`${style.submitBtn2}`}
-            // style={{height:"40%"}}
-             type="submit">
-              {/* <svg
-                xmlns="http://www.w3.org/2000/svg"
-                // width="20"
-                // height="25"
-                width={formik.touched.email && formik.errors.email?"25":"25"}
-                height={formik.touched.email && formik.errors.email?"23":"10"}
-                paddingtop
-                color="white"
-                viewBox="0 0 24 24"
-                stroke-width="2"
-                stroke="currentColor"
-                fill="none"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-                <path d="M5 12l14 0"></path>
-                <path d="M13 18l6 -6"></path>
-                <path d="M13 6l6 6"></path>
-              </svg> */}
-               <AiOutlineSend className={`${style.emailBtnn}`} color="black"  
-              //  style={{marginTop:'-50%',border:'2px solid red',fontSize:'20px'}}
-            // onClick={closeDrawer}
-            // className={`${style.button}`}
-          />
+
+            <button
+              className={`${style.submitBtn}`}
+              type="submit"
+            >
+              <AiOutlineSend className={`${style.emailBtnn}`} color="black" />
             </button>
           </div>
         </form>
+        {/* End of modification and addition by Om Shrivastava on 30-03-24
+       Reason : Need to set simple form for submitting the email data */}
         {/* End of modification and addition by Om Shrivastava on 22-01-24
           Reason : Need to design the email button and apply the post functionality */}
         {/* </div> */}
@@ -312,18 +294,19 @@ const Footer = () => {
       </div>
       {/* Added by - Ashlekh on 02-02-2024
       Reason - For whatsapp  */}
-      {whatsAppDetails.contact_number1 != null && whatsAppDetails?.contact_number1?.length > 0 ?
+      {whatsAppDetails.contact_number1 != null &&
+      whatsAppDetails?.contact_number1?.length > 0 ? (
         <div className={`${style.whatsAppIcon}`} draggable={true}>
           <FloatingWhatsApp
-            style={{right: -30}}
-            buttonStyle={{width: 40, height: 40, bottom: "8%"}}
+            style={{ right: -30 }}
+            buttonStyle={{ width: 40, height: 40, bottom: "8%" }}
             phoneNumber={whatsAppDetails?.contact_number1}
-            avatar={config.baseURL+logo}
+            avatar={config.baseURL + logo}
             accountName="Khallari Mata Mandir"
           />
         </div>
-       :null}
-       {/* End of code addition by - Ashlekh on 02-02-2024
+      ) : null}
+      {/* End of code addition by - Ashlekh on 02-02-2024
        Reason - For whatsapp */}
     </div>
   );

@@ -66,7 +66,12 @@ Reason - To add background image on footer
 }
 
 .element {
-  margin-top: 15px;
+  /* Modification and addition by Om Shrivastava on 30-03-24
+  Reason : Need to align the content */
+  /* margin-top: 15px; */
+  margin-top: 2px;
+  /* End of modification and addition by Om Shrivastava on 30-03-24
+  Reason : Need to align the content */
 }
 
 .element2 {
@@ -104,7 +109,12 @@ Reason - To add background image on footer
 .footerSection4 {
   display: flex;
   flex-direction: column;
-  height: 75%;
+  /* Modification and addition by Om Shrivastava on 30-03-24
+  Reason : Need to set the height of the footer section  */
+  /* height: 75%; */
+  height: 57%;
+   /* Modification and addition by Om Shrivastava on 30-03-24
+  Reason : Need to set the height of the footer section  */
   width: 20%;
   align-items: center;
 }
