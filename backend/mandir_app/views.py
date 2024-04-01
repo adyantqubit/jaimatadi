@@ -998,14 +998,34 @@ class FilteredDonationRequestView(APIView):
             donationList = donationList.filter(created_at__year=datetime.now().year)
 
         donationPaymentList = []
+        # Added by - Ashlekh on 01-04-2024
+        # Reason - To add dict for pending completed and failed payment status
+        pendingData = []
+        completedData = []
+        failedData = []
+        # End of code - Ashlekh on 01-04-2024
+        # Reason - To add dict for pending completed and failed payment status
 
-        if paymentStatus["pending"] == False and paymentStatus["completed"] == True:
-            donationPaymentList = donationList.filter(payment_status="कंप्लीटेड")
-        elif paymentStatus["pending"] == True and paymentStatus["completed"] == False:
-            donationPaymentList = donationList.filter(payment_status="पेंडिंग")
-        else:
-            donationPaymentList = donationList
+        # Code changed by - Ashlekh on 01-04-2024
+        # Reason - To add pending completed and failed status
+        # if paymentStatus["pending"] == False and paymentStatus["completed"] == True:
+        #     donationPaymentList = donationList.filter(payment_status="कंप्लीटेड")
+        # elif paymentStatus["pending"] == True and paymentStatus["completed"] == False:
+        #     donationPaymentList = donationList.filter(payment_status="पेंडिंग")
+        # else:
+        #     donationPaymentList = donationList
+        if paymentStatus["pending"] == True:
+            pendingData = donationList.filter(payment_status="पेंडिंग")
+        if paymentStatus["completed"] == True:
+            completedData = donationList.filter(payment_status="कंप्लीटेड")
+        if paymentStatus["failed"] == True:
+            failedData = donationList.filter(payment_status="फेल्ड")
+        
+        from itertools import chain
 
+        donationPaymentList = list(chain(pendingData, completedData, failedData))
+        # End of code - Ashlekh on 01-04-2024
+        # Reason - To add pending completed and failed status
         donationFilteredData = donationPaymentList
         filteredJyotData = DonationRequestSerailizer(donationFilteredData, many=True)
 

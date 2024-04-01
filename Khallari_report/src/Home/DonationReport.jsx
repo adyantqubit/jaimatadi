@@ -92,6 +92,11 @@ const DonationReport = (props) => {
   var [paymentStatus, setPaymentStatus] = useState({
     pending: false,
     completed: true,
+    // Added by - Ashlekh on 01-04-2024
+    // Reason - To add failed payment status
+    failed: false,
+    // End of code - Ashlekh on 01-04-2024
+    // Reason - To add failed payment status
   });
 
   const [showDiv, setShowDiv] = useState(false);
@@ -210,6 +215,23 @@ const DonationReport = (props) => {
         });
       }
     }
+    // Added by - Ashlekh on 01-04-2024
+    // Reason - To add failed payment status
+    if (e == "फेल्ड") {
+      if (document.getElementById("failed").checked == true) {
+        setPaymentStatus((paymentStatus) => {
+          paymentStatus.failed = true;
+          return { ...paymentStatus };
+        });
+      } else {
+        setPaymentStatus((paymentStatus) => {
+          paymentStatus.failed = false;
+          return { ...paymentStatus };
+        });
+      }
+    }
+    // End of code - Ashlekh on 01-04-2024
+    // Reason - To add failed payment status
   }
 
   function ExtractDateTime(format) {
@@ -393,9 +415,26 @@ const DonationReport = (props) => {
                         </div>
                         <div className={style.label}>Completed</div>
                       </div>
+                      {/* Added by - Ashlekh on 01-04-2024
+                      Reason - To add failed payment status */}
+                      <div className={style.selectContainer}>
+                        <div>
+                          <input
+                            type="checkbox"
+                            id="failed"
+                            checked={paymentStatus.failed}
+                            value="फेल्ड"
+                            onChange={(e) =>
+                              handlePaymentStatus(e.target.value)
+                            }
+                            style={{cursor:'pointer'}}
 
-                      
-
+                          />
+                        </div>
+                        <div className={style.label}>Failed</div>
+                      </div>
+                      {/* End of code - Ashlekh on 01-04-2024
+                      Reason - To add failed payment status */}
                     </div>
                   </div>
                 </div>

@@ -587,7 +587,11 @@ class JyotRequestAdmin(admin.ModelAdmin):
         "payment_status",
         # Commented by Om Shrivastava on 28-01-24
         # Reason : Need to remove this field
-        # "date",
+        # Uncommented by - Ashlekh on 30-03-2024
+        # Reason - Need to display date field
+        "date",
+        # Uncommented by - Ashlekh on 30-03-2024
+        # Reason - Need to display date field
         # Commented by Om Shrivastava on 28-01-24
         # Reason : Need to remove this field
     )
@@ -710,43 +714,46 @@ class PaymentDetailsAdmin(admin.ModelAdmin):
 # End of code addition by - Ashish Dewangan on 25-01-2024
 # Reason - To register and design admin page for payment details
 
-
+# Commented by - Ashlekh on 01-04-2024
+# Reason - SiteConfiguration is not required
 # Added by - Ashish Dewangan on 25-01-2024
 # Reason - To register and design admin page for site configurations
 
 
-@admin.register(SiteConfiguration)
-class SiteConfigurationAdmin(admin.ModelAdmin):
-    list_display = ("action", "jyot_number")
-    list_display_links = ("action",)
-    readonly_fields = ("jyot_number",)
+# @admin.register(SiteConfiguration)
+# class SiteConfigurationAdmin(admin.ModelAdmin):
+#     list_display = ("action", "jyot_number")
+#     list_display_links = ("action",)
+#     readonly_fields = ("jyot_number",)
 
-    def has_add_permission(self, request):
-        return not SiteConfiguration.objects.exists()
+#     def has_add_permission(self, request):
+#         return not SiteConfiguration.objects.exists()
 
-    def __init__(self, model, admin_site):
-        self.request = None
-        super().__init__(model, admin_site)
+#     def __init__(self, model, admin_site):
+#         self.request = None
+#         super().__init__(model, admin_site)
 
-    def get_queryset(self, request):
-        self.request = request
-        return super().get_queryset(request)
+#     def get_queryset(self, request):
+#         self.request = request
+#         return super().get_queryset(request)
 
-    def action(self, obj):
-        return format_html(
-            "<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='"
-            + settings.HTTP_METHOD
-            + self.request.get_host()
-            + "/admin/mandir_app/siteconfiguration/"
-            + str(obj.id)
-            + "/change/'>View Details</a>"
-        )
+#     def action(self, obj):
+#         return format_html(
+#             "<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='"
+#             + settings.HTTP_METHOD
+#             + self.request.get_host()
+#             + "/admin/mandir_app/siteconfiguration/"
+#             + str(obj.id)
+#             + "/change/'>View Details</a>"
+#         )
 
-    action.allow_tags = True
+#     action.allow_tags = True
 
 
 # End of code addition by - Ashish Dewangan on 25-01-2024
 # Reason - To register and design admin page for site configurations
+# End of comment - Ashlekh on 01-04-2024
+# Reason - SiteConfiguration is not required
 
 
 # Added by - Om Shrivastava on 31-01-24
@@ -858,7 +865,22 @@ class DonationRequestAdmin(admin.ModelAdmin):
         "receipt_number",
         # End of code - Ashlekh on 30-03-2024
         # Reason - To display receipt number of donation
-                    "donation_type","contact_number","email","address","amount","payment_status",)
+        "donation_type",
+        "contact_number",
+        "email",
+        # Commented by - Ashlekh on 30-03-2024
+        # Reason - No need to display address
+        # "address",
+        # End of comment - Ashlekh on 30-03-2024
+        # Reason - No need to display address
+        "amount",
+        "payment_status",
+        # Added by - Ashlekh on 30-03-2024
+        # Reason - To display created date of donation
+        "created_at",
+        # End of code - Ashlekh on 30-03-2024
+        # Reason - To display created date of donation 
+        )
     list_display_links = ("name",)
     readonly_fields = (
         "created_at",
