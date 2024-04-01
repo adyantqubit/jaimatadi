@@ -482,7 +482,11 @@ const DonationReport = (props) => {
                       <div className={style.paymentStatusColumn}>
                         Receipt No
                       </div> */}
-
+                      {/* Added by - Ashlekh on 01-04-2024
+                      Reason - To display donation receipt number */}
+                      <div className={style.userNameColumn}>Receipt Number</div>
+                      {/* End of code - Ashlekh on 01-04-2024
+                      Reason - To display donation receipt number */}
                       <div className={style.userNameColumn}>User Name</div>
                       <div className={style.amountColumn}>Amount</div>
                       <div className={style.contactNoCoulmn}>Contact No</div>
@@ -519,7 +523,16 @@ const DonationReport = (props) => {
                             >
                               {data.donation_type_name}
                             </div>
-
+                            {/* Added by - Ashlekh on 01-04-2024
+                            Reason - To display donation receipt number */}
+                            <div
+                              className={`${style.donationColumn} ${style.commonColumnData} `}
+                              style={{ wordBreak: "break-word" }}
+                            >
+                              {data.receipt_number}
+                            </div>
+                            {/* End of code - Ashlekh on 01-04-2024
+                            Reason - To display donation receipt number */}
                             {/* <div
                               className={`${style.OrderIdColumn} ${style.commonColumnData} `}
                               style={{ wordBreak: "break-word" }}
