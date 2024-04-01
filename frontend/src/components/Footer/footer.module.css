@@ -74,10 +74,6 @@ Reason - To add background image on footer
   Reason : Need to align the content */
 }
 
-.element2 {
-  margin-top: 10px;
-}
-
 .footerSection2 {
   display: flex;
   /* flex-direction: column; */
@@ -421,7 +417,7 @@ Reason - For styling in whatsapp icon */
     Reason - To fix footer social media links */
   }
 .element{
-  margin-top: 0%;
+  margin-top: 1%;
 }
 .footerLink {
   /* Code changed by - Ashlekh on 09-02-2024
@@ -456,5 +452,8 @@ Reason - To decrease size of social media */
 }
 /* End of code by - Ashlekh on 09-02-2024
 Reason - To decrease size of social media  */
+.element2 {
+  margin-top: 12px;
+}
 
 }

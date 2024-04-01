@@ -86,7 +86,9 @@ const Donation = () => {
             <VerticalLine />
             <DonationForm donationTypeData={donationType} donationDescription = {donationDescriptionData}/>
             <VerticalLine />
-            <DonationScannerContainer bankDetails={paymentDetails} />
+            <DonationScannerContainer bankDetails={paymentDetails}
+            donationDescription = {donationDescriptionData}
+            />
           </div>
         </div>
       </div>

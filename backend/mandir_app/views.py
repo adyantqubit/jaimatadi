@@ -723,8 +723,13 @@ class JyotDetailsView(APIView):
     def get(self, request):
         try:
             jyot = Jyot.objects.all().order_by("id")
-            jyot_name = jyot.filter(is_active=True)  
-            jyotSerializer = JyotSerializer(jyot_name, many=True)
+            # Modification and addition by Om Shrivastava on 01-04-24
+            # Reason : Remove the is active data from jyot report section, show all jyot
+            # jyot_name = jyot.filter(is_active=True)
+            # jyotSerializer = JyotSerializer(jyot_name, many=True)
+            jyotSerializer = JyotSerializer(jyot, many=True)
+            # End of modification and addition by Om Shrivastava on 01-04-24
+            # Reason : Remove the is active data from jyot report section, show all jyot
 
             return Response(
                 {
@@ -931,11 +936,16 @@ class DonationTypeAllView(APIView):
     def get(self, request):
         try:
             donation_type = DonationType.objects.all().order_by("id")
-            donation_type_name = donation_type.filter(is_active=True)
-            donationTypeSerailizer = DonationTypeSerailizer(
-                donation_type_name, many=True
-            )
+            # Modification and addition by Om Shrivastava on 01-04-24
+            # Reason : Remove the is active data from donation report section, show all donation
+            # donation_type_name = donation_type.filter(is_active=True)
+            # donationTypeSerailizer = DonationTypeSerailizer(
+            #     donation_type_name, many=True
+            # )
 
+            donationTypeSerailizer = DonationTypeSerailizer(donation_type, many=True)
+            # End of modification and addition by Om Shrivastava on 01-04-24
+            # Reason : Remove the is active data from jyot report section, show all donation
             return Response(
                 {
                     "donation_type": (
@@ -954,10 +964,15 @@ class FilteredDonationRequestView(APIView):
     def get(self, request):
         try:
             donation_type = DonationType.objects.all().order_by("id")
-            donation_type_name = donation_type.filter(is_active=True)
-            donationTypeSerailizer = DonationTypeSerailizer(
-                donation_type_name, many=True
-            )
+            # Modification and addition by Om Shrivastava on 01-04-24
+            # Reason : Remove the is active data from donation report section, show all donation
+            # donation_type_name = donation_type.filter(is_active=True)
+            # donationTypeSerailizer = DonationTypeSerailizer(
+            #     donation_type_name, many=True
+            # )
+            donationTypeSerailizer = DonationTypeSerailizer(donation_type, many=True)
+            # End of modification and addition by Om Shrivastava on 01-04-24
+            # Reason : Remove the is active data from donation report section, show all donation
 
             return Response(
                 {
@@ -1066,8 +1081,12 @@ class DonationReceiptView(APIView):
 class DonationReceiptHistoryView(APIView):
     def get(self, request, mobileNumber):
         try:
-            donationReceiptHistory = DonationRequest.objects.filter(contact_number=mobileNumber).order_by("-id")
-            donationReceiptHistorySerializer = DonationRequestSerailizer(donationReceiptHistory, many=True)
+            donationReceiptHistory = DonationRequest.objects.filter(
+                contact_number=mobileNumber
+            ).order_by("-id")
+            donationReceiptHistorySerializer = DonationRequestSerailizer(
+                donationReceiptHistory, many=True
+            )
             if not donationReceiptHistorySerializer.data:
                 return Response(
                     {"message": constants.get("JYOT_RECEIPT_HISTORY_NOT_FOUND")},
@@ -1079,6 +1098,11 @@ class DonationReceiptHistoryView(APIView):
                     status=200,
                 )
         except Exception as e:
-            return Response({"error": "Not Found"}, status=404,)
+            return Response(
+                {"error": "Not Found"},
+                status=404,
+            )
+
+
 # End of code - Ashlekh on 29-03-2024
 # Reason - To have API for donation receipt history

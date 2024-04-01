@@ -925,7 +925,7 @@ const DonationForm = (props) => {
               {Constants.SUBMIT_TEXT}
             </button>
           </div>
-          <div className={donationFormStyle.descriptionContainer}>
+          {/* <div className={donationFormStyle.descriptionContainer}>
             {parse(
               props.donationDescription != null &&
                 props.donationDescription.length > 0
@@ -939,7 +939,7 @@ const DonationForm = (props) => {
                   // Reason : Need to add this section in div
                   ""
             )}
-          </div>
+          </div> */}
         </Form>
       </Formik>
     </div>

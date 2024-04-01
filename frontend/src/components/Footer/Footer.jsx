@@ -3,7 +3,7 @@
  * Reason - To have footer section
  */
 
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import config from "../../Api/config";
 import { GiHamburgerMenu } from "react-icons/gi";
 import {
@@ -19,20 +19,28 @@ import { useFormik } from "formik";
 import * as yup from "yup";
 import notificationObject from "../Widgets/Notification/Notification";
 import { FloatingWhatsApp } from "react-floating-whatsapp";
+import { GlobalContext } from "../../context/Context";
 
 const Footer = () => {
   const [whatsappLogo, setWhatsappLogo] = useState("");
   const [instagramLogo, setInstagramLogo] = useState("");
   const [facebookLogo, setFacebookLogo] = useState("");
   const [email, setEmail] = useState("");
-  const [socialMediaDetails, setSocialMediaDetails] = useState([]);
+
+  // const [socialMediaDetails, setSocialMediaDetails] = useState([]);
+  var { socialMediaDetails } = useContext(GlobalContext);
+
   //Added by - Ashlekh on 02-02-2024
   const [whatsAppDetails, setWhatsAppDetails] = useState([]);
   const [logo, setLogo] = useState([]);
   //End of code addition by - Ashlekh on 02-02-2024
 
   useEffect(() => {
-    getFooterLogo();
+    // Commented by Om Shrivastava on 01-04-24
+    // Reason : Need to remove this method
+    // getFooterLogo();
+    // End of commented by Om Shrivastava on 01-04-24
+    // Reason : Need to remove this method
     //Added by - Ashlekh on 02-02-2024
     getWhatsAppDetails();
     //End of code addition by - Ashlekh on 02-02-2024
@@ -90,36 +98,39 @@ const Footer = () => {
    * End of code addition by - Om Shrivastava on 31-01-24
    * Reason - Added method to Submit the email post functionality
    */
+  // Commented by Om Shrivastava on 01-04-24
+  // Reason : Need to remove this method
+  // const getFooterLogo = async () => {
+  //   const response = await getAllDetailsApi();
+  //   // console.log("response", response);
+  //   if (response?.social_links != null) {
+  //     //Commented by - Ashlekh on 21-12-2024
+  //     //Reason - To change footer section
+  //     // var socialPlatforms = response.social_links;
 
-  const getFooterLogo = async () => {
-    const response = await getAllDetailsApi();
-    // console.log("response", response);
-    if (response?.social_links != null) {
-      //Commented by - Ashlekh on 21-12-2024
-      //Reason - To change footer section
-      // var socialPlatforms = response.social_links;
+  //     // const whatsapp = socialPlatforms.find(
+  //     //   (platform) => platform.name === "Whatsapp"
+  //     // )?.logo;
+  //     // const instagram = socialPlatforms.find(
+  //     //   (platform) => platform.name === "Instagram"
+  //     // )?.logo;
+  //     // const facebook = socialPlatforms.find(
+  //     //   (platform) => platform.name === "Facebook"
+  //     // )?.logo;
 
-      // const whatsapp = socialPlatforms.find(
-      //   (platform) => platform.name === "Whatsapp"
-      // )?.logo;
-      // const instagram = socialPlatforms.find(
-      //   (platform) => platform.name === "Instagram"
-      // )?.logo;
-      // const facebook = socialPlatforms.find(
-      //   (platform) => platform.name === "Facebook"
-      // )?.logo;
+  //     // setWhatsappLogo(whatsapp);
+  //     // setInstagramLogo(instagram);
+  //     // setFacebookLogo(facebook);
+  //     setSocialMediaDetails(response.social_links);
+  //     //End of comment by - Ashlekh on 21-01-2024
+  //     //Reason - To change footer section
 
-      // setWhatsappLogo(whatsapp);
-      // setInstagramLogo(instagram);
-      // setFacebookLogo(facebook);
-      setSocialMediaDetails(response.social_links);
-      //End of comment by - Ashlekh on 21-01-2024
-      //Reason - To change footer section
-
-      // console.log("aaaaaaaaaa", whatsappLogo, instagramLogo, facebookLogo);
-    }
-    // console.log(socialPlatforms,'linkkkkkk')
-  };
+  //     // console.log("aaaaaaaaaa", whatsappLogo, instagramLogo, facebookLogo);
+  //   }
+  //   // console.log(socialPlatforms,'linkkkkkk')
+  // };
+  // Commented by Om Shrivastava on 01-04-24
+  // Reason : Need to remove this method
 
   //Added by - Ashlekh on 01-02-2024
   const getWhatsAppDetails = async () => {
@@ -253,10 +264,7 @@ const Footer = () => {
                 अपना ई-मेल दर्ज करें"
             />
 
-            <button
-              className={`${style.submitBtn}`}
-              type="submit"
-            >
+            <button className={`${style.submitBtn}`} type="submit">
               <AiOutlineSend className={`${style.emailBtnn}`} color="black" />
             </button>
           </div>

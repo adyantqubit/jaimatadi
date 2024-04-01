@@ -15,10 +15,13 @@ export default function Context(props) {
   // Added by - Ashlekh on 14-02-2024
   // Reason - For storing currentRoute in context
   const [globalCurrentRoute, setGlobalCurrentRoute] = useState("");
-  const [globalJyotReceiptHistoryMobileNumber, setGlobalJyotReceiptHistoryMobileNumber] = useState("");
+  const [
+    globalJyotReceiptHistoryMobileNumber,
+    setGlobalJyotReceiptHistoryMobileNumber,
+  ] = useState("");
   // End of code - Ashlekh on 14-02-2024
   // Reason - For storing currentRoute in context
-  
+
   // Added by - Ashlekh on 29-03-2024
   // Reason - For storing donation receipt history list & mobile number
   var [globalDonationReceiptList, setGlobalDonationReceiptList] = useState([]);
@@ -29,23 +32,49 @@ export default function Context(props) {
   // End of code - Ashlekh on 29-03-2024
   // Reason - For storing donation receipt history list & mobile number
 
-  
+  const [socialMediaDetails, setSocialMediaDetails] = useState([]);
+  // Addition by Om Shrivastava on 01-04-24
+  // Reason : Need to set social links, coverphotos, homepages details
+  const [backgroundImage, setBackgroundImage] = useState("");
+  const [godDetails, setGodDetails] = useState([]);
+  const [marqueeText, setMarqueeText] = useState("");
+  const [coverPhotos, setCoverPhotos] = useState([]);
+  const [homePagePhotos, setHomePagePhotos] = useState([]);
+  const [homeContent, setHomeContent] = useState("");
+  const [mandirMemberDetails, setMandirMemberDetails] = useState([]);
+  const [homePageDescription, setHomePageDescription] = useState("");
+  // End of addition by Om Shrivastava on 01-04-24
+  // Reason : Need to set social links, coverphotos, homepages details
   // Addition by Om Shrivastava on 30-03-24
   // Reason : Need to set logo in from backend
   const [logo, setLogo] = useState("");
-  
+
   useEffect(() => {
     getHeaderLogo();
-  },[]);
+  }, []);
 
   const getHeaderLogo = async () => {
     const response = await getAllDetailsApi();
-    if (response?.website_contents.header_logo != null) {
-      setLogo(response?.website_contents?.header_logo);
-    }
+    // if (response?.website_contents.header_logo != null) {
+    setLogo(response?.website_contents?.header_logo);
+    // Addition by Om Shrivastava on 01-04-24
+    // Reason : Need to set social links, coverphotos, homepages details
+    setSocialMediaDetails(response?.social_links);
+
+    setBackgroundImage(response?.website_contents?.background_image);
+    setMarqueeText(response?.website_contents?.banner_text);
+    setGodDetails(response?.details_of_gods);
+    setCoverPhotos(response?.cover_photos);
+    setHomePagePhotos(response?.home_page_photos);
+    setHomeContent(response?.website_contents?.home_content);
+    setMandirMemberDetails(response?.mandir_members);
+    setHomePageDescription(response?.website_contents?.description);
+    // End of addition by Om Shrivastava on 01-04-24
+    // Reason : Need to set social links, coverphotos, homepages details
+    // }
   };
- // End of addition by Om Shrivastava on 30-03-24
-// Reason : Need to set logo in usestate
+  // End of addition by Om Shrivastava on 30-03-24
+  // Reason : Need to set logo in usestate
 
   return (
     <>
@@ -62,7 +91,7 @@ export default function Context(props) {
           setGlobalJyotReceiptHistoryMobileNumber,
           // End of code - Ashlekh on 14-02-2024
           // Reason - To make globalCurrentRoute setGlobalCurrentRoute globalJyotReceiptHistoryMobileNumber setGlobalJyotReceiptHistoryMobileNumber available to other components
-          
+
           // Added by - Ashlekh on 29-03-2024
           // Reason - To make globalDonationReceiptList, setGlobalDonationReceiptList, globalDonationReceiptHistoyrMobileNumber, setGlobalDonationReceiptHistoryMobileNumber available to other components
           globalDonationReceiptList,
@@ -71,12 +100,35 @@ export default function Context(props) {
           setGlobalDonationReceiptHistoryMobileNumber,
           // End of code - Ashlekh on 29-03-2024
           // Reason - To make globalDonationReceiptList, setGlobalDonationReceiptList, globalDonationReceiptHistoyrMobileNumber, setGlobalDonationReceiptHistoryMobileNumber available to other components
-          
+
           // Addition by Om Shrivastava on 30-03-24
-          // Reason : Set the logo in context 
-          logo, setLogo
+          // Reason : Set the logo in context
+          logo,
+          setLogo,
           // End of Addition by Om Shrivastava on 30-03-24
-          // Reason : Set the logo in context 
+          // Reason : Set the logo in context
+          // Addition by Om Shrivastava on 01-04-24
+          // Reason : Need to set social links, coverphotos, homepages details
+          socialMediaDetails,
+          setSocialMediaDetails,
+          backgroundImage,
+          setBackgroundImage,
+          godDetails,
+          setGodDetails,
+          marqueeText,
+          setMarqueeText,
+          coverPhotos,
+          setCoverPhotos,
+          homePagePhotos,
+          setHomePagePhotos,
+          homeContent,
+          setHomeContent,
+          mandirMemberDetails,
+          setMandirMemberDetails,
+          homePageDescription,
+          setHomePageDescription,
+          // End of addition by Om Shrivastava on 01-04-24
+          // Reason : Need to set social links, coverphotos, homepages details
         }}
       >
         {props.children}

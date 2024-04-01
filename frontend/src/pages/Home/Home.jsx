@@ -19,14 +19,28 @@ import { useLocation } from "react-router-dom";
 import { GlobalContext } from "../../context/Context";
 
 const Home = (props) => {
-  const [backgroundImage, setBackgroundImage] = useState("");
-  const [godDetails, setGodDetails] = useState([]);
-  const [marqueeText, setMarqueeText] = useState("");
-  const [coverPhotos, setCoverPhotos] = useState([]);
-  const [homePagePhotos, setHomePagePhotos] = useState([]);
-  const [homeContent, setHomeContent] = useState("");
-  const [mandirMemberDetails, setMandirMemberDetails] = useState([]);
-  const [homePageDescription, setHomePageDescription] = useState("");
+  // Modification and addition by Om Shrivastava on 01-04-24
+  // Reason : This usestate data is not used yet
+  // const [backgroundImage, setBackgroundImage] = useState("");
+  // const [godDetails, setGodDetails] = useState([]);
+  // const [marqueeText, setMarqueeText] = useState("");
+  // const [coverPhotos, setCoverPhotos] = useState([]);
+  // const [homePagePhotos, setHomePagePhotos] = useState([]);
+  // const [homeContent, setHomeContent] = useState("");
+  // const [mandirMemberDetails, setMandirMemberDetails] = useState([]);
+  // const [homePageDescription, setHomePageDescription] = useState("");
+  var {
+    backgroundImage,
+    godDetails,
+    marqueeText,
+    coverPhotos,
+    homePagePhotos,
+    homeContent,
+    mandirMemberDetails,
+    homePageDescription,
+  } = useContext(GlobalContext);
+  // End of modification and addition by Om Shrivastava on 01-04-24
+  // Reason : This usestate data is not used yet
   // Addition by Om Shrivastava on 11-02-24
   // Reason : Need to set the live video data
   const [liveVideo, setLiveVideo] = useState(null);
@@ -49,7 +63,11 @@ const Home = (props) => {
   const location = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);
-    getDetails();
+    // Commented this code by Om Shrivastava on 01-04-24
+    // Reason : This method is not used
+    // getDetails();
+    // End of Commented this code by Om Shrivastava on 01-04-24
+    // Reason : This method is not used
     // Addition by Om Shrivastava on 11-02-24
     // Reason : Need to set the live video data
     getGalleryData();
@@ -64,31 +82,33 @@ const Home = (props) => {
     // End of code by - Ashlekh on 14-02-2024
     // Reason - For storing currentRoute
   }, []);
-
+  // Commented this code by Om Shrivastava on 01-04-24
+  // Reason : This method is not used
   //Added by - Ashlekh on 14-01-2024
   //Reason - To get all details
-  const getDetails = async () => {
-    const response = await getAllDetailsApi();
+  // const getDetails = async () => {
+  //   const response = await getAllDetailsApi();
 
-    // if (response?.website_contents != null) {
-    setBackgroundImage(response?.website_contents?.background_image);
-    setMarqueeText(response?.website_contents?.banner_text);
-    setGodDetails(response?.details_of_gods);
-    setCoverPhotos(response?.cover_photos);
-    setHomePagePhotos(response?.home_page_photos);
-    setHomeContent(response?.website_contents?.home_content);
-    setMandirMemberDetails(response?.mandir_members);
-    setHomePageDescription(response?.website_contents?.description);
-  };
+  //   // if (response?.website_contents != null) {
+  //   setBackgroundImage(response?.website_contents?.background_image);
+  //   setMarqueeText(response?.website_contents?.banner_text);
+  //   setGodDetails(response?.details_of_gods);
+  //   setCoverPhotos(response?.cover_photos);
+  //   setHomePagePhotos(response?.home_page_photos);
+  //   setHomeContent(response?.website_contents?.home_content);
+  //   setMandirMemberDetails(response?.mandir_members);
+  //   setHomePageDescription(response?.website_contents?.description);
+  // };
   // }
   //End of code addition by - Ashlekh on 14-01-2024
   //Reason - To get all details
-
+  // End of commented this code by Om Shrivastava on 01-04-24
+  // Reason : This method is not used
   // Addition by Om Shrivastava on 11-02-24
   // Reason : Get the gallery details data
   const getGalleryData = async () => {
     const response = await getGalleryContentsApi();
-    
+
     if (response?.live_video != null) {
       setLiveVideo(response?.live_video);
     }
@@ -187,9 +207,9 @@ const Home = (props) => {
           Reason : Need to add the live video section  */}
           {/* Condition added by Om Shrivastava on 14-02-24
           Reason : Need to add the condition when data is null */}
-          {liveVideo!=null || liveVideo!=undefined ?
-          <LiveVideoContainer liveVideo={liveVideo} />
-          :null}
+          {liveVideo != null || liveVideo != undefined ? (
+            <LiveVideoContainer liveVideo={liveVideo} />
+          ) : null}
           {/* Condition added by Om Shrivastava on 14-02-24
           Reason : Need to add the condition when data is null */}
           {/* End of addition by Om Shrivastava on 11-02-24
