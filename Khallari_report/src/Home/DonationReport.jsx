@@ -484,7 +484,7 @@ const DonationReport = (props) => {
                       </div> */}
                       {/* Added by - Ashlekh on 01-04-2024
                       Reason - To display donation receipt number */}
-                      <div className={style.userNameColumn}>Receipt Number</div>
+                      <div className={style.donationReceiptNumberColumn}>Receipt Number</div>
                       {/* End of code - Ashlekh on 01-04-2024
                       Reason - To display donation receipt number */}
                       <div className={style.userNameColumn}>User Name</div>
@@ -526,7 +526,7 @@ const DonationReport = (props) => {
                             {/* Added by - Ashlekh on 01-04-2024
                             Reason - To display donation receipt number */}
                             <div
-                              className={`${style.donationColumn} ${style.commonColumnData} `}
+                              className={`${style.donationReceiptNumberColumn} ${style.commonColumnData} `}
                               style={{ wordBreak: "break-word" }}
                             >
                               {data.receipt_number}
