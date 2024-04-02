@@ -925,6 +925,8 @@ const DonationForm = (props) => {
               {Constants.SUBMIT_TEXT}
             </button>
           </div>
+          {/* Commented by Om Shrivastava on 01-04-24
+          Reason : Remove this content from form page  */}
           {/* <div className={donationFormStyle.descriptionContainer}>
             {parse(
               props.donationDescription != null &&
@@ -940,6 +942,9 @@ const DonationForm = (props) => {
                   ""
             )}
           </div> */}
+
+          {/* End of commented code by Om Shrivastava on 01-04-24
+          Reason : Remove this content from form page */}
         </Form>
       </Formik>
     </div>

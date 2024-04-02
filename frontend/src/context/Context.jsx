@@ -45,6 +45,11 @@ export default function Context(props) {
   const [homePageDescription, setHomePageDescription] = useState("");
   // End of addition by Om Shrivastava on 01-04-24
   // Reason : Need to set social links, coverphotos, homepages details
+  // Addition by Om Shrivastava on 02-04-24
+  // Reason : Need to set donation description
+  const [donationDescriptionData, setDonationDescriptionData] = useState("");
+  // End of addition by Om Shrivastava on 02-04-24
+  // Reason : Need to set donation description
   // Addition by Om Shrivastava on 30-03-24
   // Reason : Need to set logo in from backend
   const [logo, setLogo] = useState("");
@@ -71,6 +76,13 @@ export default function Context(props) {
     setHomePageDescription(response?.website_contents?.description);
     // End of addition by Om Shrivastava on 01-04-24
     // Reason : Need to set social links, coverphotos, homepages details
+    // Addition by Om Shrivastava on 02-04-24
+    // Reason : Need to set donation description
+    setDonationDescriptionData(
+      response?.website_contents?.donation_description
+    );
+    // End of addition by Om Shrivastava on 02-04-24
+    // Reason : Need to set donation description
     // }
   };
   // End of addition by Om Shrivastava on 30-03-24
@@ -129,6 +141,12 @@ export default function Context(props) {
           setHomePageDescription,
           // End of addition by Om Shrivastava on 01-04-24
           // Reason : Need to set social links, coverphotos, homepages details
+          // Addition by Om Shrivastava on 02-04-24
+          // Reason : Need to set donation description
+          donationDescriptionData,
+          setDonationDescriptionData,
+          // End of addition by Om Shrivastava on 01-04-24
+          // Reason : Need to set donation description
         }}
       >
         {props.children}

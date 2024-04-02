@@ -2,8 +2,12 @@
  * Created by - Om Shrivastava on 14-02-24
  * Reason - To have Donation page
  */
-import { useEffect, useState } from "react";
-import { getContactUsDetailsApi, getDonationTypeApi, getWhatsAppDetailsApi } from "../../Api/services";
+import { useContext, useEffect, useState } from "react";
+import {
+  getContactUsDetailsApi,
+  getDonationTypeApi,
+  getWhatsAppDetailsApi,
+} from "../../Api/services";
 
 import donationStyle from "./Donation.module.css";
 import Constants from "../../constants/Constants";
@@ -12,6 +16,7 @@ import notificationObject from "../../components/Widgets/Notification/Notificati
 import DonationFlowContainer from "./DonationFlowContainer";
 import DonationForm from "./DonationForm";
 import DonationScannerContainer from "./DonationScannerContainer";
+import { GlobalContext } from "../../context/Context";
 
 const Donation = () => {
   const [contactUsDetails, setContactUsDetails] = useState({});
@@ -19,11 +24,13 @@ const Donation = () => {
   const [paymentDetails, setPaymentDetails] = useState("");
 
   const [donationType, setDonationType] = useState([]);
-  const [donationDescriptionData, setDonationDescriptionData] = useState('')
+  // const [donationDescriptionData, setDonationDescriptionData] = useState('')
+  var { donationDescriptionData } = useContext(GlobalContext);
 
   useEffect(() => {
     getDonationTypeData();
-    getDonationDescription();
+
+    // getDonationDescription();
   }, []);
   /**
    * Addition by - Om Shrivastava on 14-02-24
@@ -36,14 +43,16 @@ const Donation = () => {
     setPaymentDetails(response?.payment_details);
   };
 
-    //Get the Donation description data
-    const getDonationDescription = async () => {
-        const response = await getWhatsAppDetailsApi();
-        if (response != null) {
-          setDonationDescriptionData(response?.donation_description);
-        }
-      };
-      //End of addition for the getting the Donation description data
+  //Get the Donation description data
+
+  // const getDonationDescription = async () => {
+  //     const response = await getWhatsAppDetailsApi();
+  //     if (response != null) {
+  //       setDonationDescriptionData(response?.donation_description);
+  //     }
+  //   };
+
+  //End of addition for the getting the Donation description data
 
   const date = new Date();
 
@@ -56,7 +65,11 @@ const Donation = () => {
   useEffect(() => {
     notificationObject.dismissAll();
     window.scrollTo(0, 0);
-    getContactUsDetails();
+    // Commented by Om Shrivastava on 02-04-24
+    // Reason : Need to comment this method because no need to use contact details
+    // getContactUsDetails();
+    // End of commented by Om Shrivastava on 02-04-24
+    // Reason : Need to comment this method because no need to use contact details
   }, []);
 
   const getContactUsDetails = async () => {
@@ -82,12 +95,21 @@ const Donation = () => {
             </div>
           </div>
           <div className={`${donationStyle.content} ${donationStyle.section}`}>
-            <DonationFlowContainer contactUsDetails={contactUsDetails} />
+            {/* // Commented by Om Shrivastava on 02-04-24
+    // Reason : Need to comment this method because no need to use contact details */}
+            {/* <DonationFlowContainer contactUsDetails={contactUsDetails} /> */}
+            <DonationFlowContainer />
+            {/* // End of commented by Om Shrivastava on 02-04-24
+    // Reason : Need to comment this method because no need to use contact details */}
             <VerticalLine />
-            <DonationForm donationTypeData={donationType} donationDescription = {donationDescriptionData}/>
+            <DonationForm
+              donationTypeData={donationType}
+              donationDescription={donationDescriptionData}
+            />
             <VerticalLine />
-            <DonationScannerContainer bankDetails={paymentDetails}
-            donationDescription = {donationDescriptionData}
+            <DonationScannerContainer
+              bankDetails={paymentDetails}
+              donationDescription={donationDescriptionData}
             />
           </div>
         </div>
