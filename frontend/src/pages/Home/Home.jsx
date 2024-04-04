@@ -56,6 +56,7 @@ const Home = (props) => {
     setGlobalJyotReceiptList,
     globalJyotReceiptHistoryMobileNumber,
     setGlobalJyotReceiptHistoryMobileNumber,
+    isHomePageLoader
   } = useContext(GlobalContext);
   // End of code - Ashlekh on 14-02-2024
   // Reason - To have context
@@ -111,6 +112,7 @@ const Home = (props) => {
 
     if (response?.live_video != null) {
       setLiveVideo(response?.live_video);
+     
     }
   };
   // End of addition by Om Shrivastava on 11-02-24
@@ -122,28 +124,45 @@ const Home = (props) => {
      * Reason - To have background image
      */
     <div className={`${homeStyle.pageFrame}`}>
-      <div className={`${homeStyle.coloredBackground}`}>
-        {/* End of code addition by - Ashish Dewangan on 01-02-2024
+      {/* Addition by Om Shrivastava on 04-04-24
+      Reason : Need to add loader in this page  */}
+      {isHomePageLoader ? (
+        <div
+          className={`${homeStyle.loaderDiv}`}
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            minHeight: "93vh",
+          }}
+        >
+          <img style={{ height: "30vh" }} src="adyant_loader.gif" />
+        </div>
+      ) : (
+        //       End of addition by Om Shrivastava on 04-04-24
+        // Reason : Need to add loader in this page
+        <div className={`${homeStyle.coloredBackground}`}>
+          {/* End of code addition by - Ashish Dewangan on 01-02-2024
       Reason - To have background image */}
-        <div className={`${homeStyle.pageContainer}`}>
-          {/* Added by - Ashlekh on 14-01-2024
+          <div className={`${homeStyle.pageContainer}`}>
+            {/* Added by - Ashlekh on 14-01-2024
           Reason -  For different contents in home page*/}
-          <div className={`${homeStyle.marqueeContainer}`}>
-            {/* Modification and addition by Om Shrivastava on 22-01-24
+            <div className={`${homeStyle.marqueeContainer}`}>
+              {/* Modification and addition by Om Shrivastava on 22-01-24
             Reason : Need to fix some bugs marquee tag */}
-            {/* <marquee
+              {/* <marquee
               className={`${homeStyle.marqueeText}`}
               // behavior="scroll" direction="left" style={{ color: "black" }}
             >
               {marqueeText}
             </marquee> */}
-            <Marquee>{marqueeText}</Marquee>
-            {/* End of modification and addition by Om Shrivastava on 22-01-24
+              <Marquee>{marqueeText}</Marquee>
+              {/* End of modification and addition by Om Shrivastava on 22-01-24
             Reason : Need to fix some bugs marquee tag */}
-          </div>
-          {/* Code commented and added by - Ashlekh on 18-01-2024
+            </div>
+            {/* Code commented and added by - Ashlekh on 18-01-2024
           Reason - To import GodsPhotoContainer */}
-          {/* <div className={`${homeStyle.godsPhotoContainer}`}>
+            {/* <div className={`${homeStyle.godsPhotoContainer}`}>
             {godDetails?.map((god, index) => (
               <div key={index} className={`${homeStyle.godsPhotoSubContainer}`}>
                 <img className={`${homeStyle.godImage}`} src={`${config.baseUrl}${god.image}`} alt="" />
@@ -153,13 +172,13 @@ const Home = (props) => {
             ))}
             <hr />
           </div> */}
-          <GodsPhotoContainer godDetails={godDetails} />
-          {/* End of comment by - Ashlekh on 18-01-2024
+            <GodsPhotoContainer godDetails={godDetails} />
+            {/* End of comment by - Ashlekh on 18-01-2024
           Reason - To import GodsPhotoContainer */}
 
-          {/* Code commented by - Ashlekh on 18-01-2024
+            {/* Code commented by - Ashlekh on 18-01-2024
           Reason - To import CoverImage */}
-          {/* <div className={`${homeStyle.coverImageContainer}`}>
+            {/* <div className={`${homeStyle.coverImageContainer}`}>
             <div className={`${homeStyle.sliderContainer}`}>
 
               <Carousel autoPlay={true} transitionTime={1} infiniteLoop={true}>
@@ -174,13 +193,13 @@ const Home = (props) => {
               </Carousel>
             </div>
           </div> */}
-          {coverPhotos.length > 0 && <CoverImage coverPhotos={coverPhotos} />}
-          {/* End of comment by - Ashlekh on 18-01-2024
+            {coverPhotos.length > 0 && <CoverImage coverPhotos={coverPhotos} />}
+            {/* End of comment by - Ashlekh on 18-01-2024
           Reason - To import CoverImage */}
 
-          {/* Added by - Ashlekh on 17-01-2024
+            {/* Added by - Ashlekh on 17-01-2024
           Reason - To add home page photos & contents */}
-          {/* <div className={`${homeStyle.photoAndContentContainer}`}>
+            {/* <div className={`${homeStyle.photoAndContentContainer}`}>
             <div className={`${homeStyle.sliderContent}`}>
               <Carousel autoPlay={true} transitionTime={1} infiniteLoop={true}>
                 {homePagePhotos.map(photo => (
@@ -203,38 +222,39 @@ const Home = (props) => {
               )}
             </div>
           </div> */}
-          {/* Addition by Om Shrivastava on 11-02-24
+            {/* Addition by Om Shrivastava on 11-02-24
           Reason : Need to add the live video section  */}
-          {/* Condition added by Om Shrivastava on 14-02-24
+            {/* Condition added by Om Shrivastava on 14-02-24
           Reason : Need to add the condition when data is null */}
-          {liveVideo != null || liveVideo != undefined ? (
-            <LiveVideoContainer liveVideo={liveVideo} />
-          ) : null}
-          {/* Condition added by Om Shrivastava on 14-02-24
+            {liveVideo != null || liveVideo != undefined ? (
+              <LiveVideoContainer liveVideo={liveVideo} />
+            ) : null}
+            {/* Condition added by Om Shrivastava on 14-02-24
           Reason : Need to add the condition when data is null */}
-          {/* End of addition by Om Shrivastava on 11-02-24
+            {/* End of addition by Om Shrivastava on 11-02-24
           Reason : Need to add the live video section  */}
 
-          <HomePagePhotosContents
-            homePagePhotos={homePagePhotos}
-            homeContent={homeContent}
-          />
-          {/* End of code addition by - Ashlekh on 17-01-2024
+            <HomePagePhotosContents
+              homePagePhotos={homePagePhotos}
+              homeContent={homeContent}
+            />
+            {/* End of code addition by - Ashlekh on 17-01-2024
           Reason - To add home page photos & contents */}
 
-          {/* Added by - Ashlekh on 17-01-2024
+            {/* Added by - Ashlekh on 17-01-2024
           Reason - For mandir members */}
-          {/* <div className={`${homeStyle.mandirMembersContainer}`}>
+            {/* <div className={`${homeStyle.mandirMembersContainer}`}>
             <div>
 
             </div>
           </div> */}
-          <MandirMembers mandirMemberDetails={mandirMemberDetails} />
-          <HomePageDescription homePageDescription={homePageDescription} />
-          {/* End of code addition by - Ashlekh on 14-01-2024
+            <MandirMembers mandirMemberDetails={mandirMemberDetails} />
+            <HomePageDescription homePageDescription={homePageDescription} />
+            {/* End of code addition by - Ashlekh on 14-01-2024
         Reason - For different contents in home page */}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 };

@@ -54,6 +54,12 @@ export default function Context(props) {
   // Reason : Need to set logo in from backend
   const [logo, setLogo] = useState("");
 
+  /* Addition by Om Shrivastava on 04-04-24
+  Reason : Set the usestate data for loader  */
+  const [isHomePageLoader, setIsHomePageLoader] = useState(true);
+  /* End of addition by Om Shrivastava on 04-04-24
+  Reason : Set the usestate data for loader  */
+
   useEffect(() => {
     getHeaderLogo();
   }, []);
@@ -84,6 +90,11 @@ export default function Context(props) {
     // End of addition by Om Shrivastava on 02-04-24
     // Reason : Need to set donation description
     // }
+     /* Addition by Om Shrivastava on 04-04-24
+      Reason : Need to set usestate data for loader  */
+      setIsHomePageLoader(false);
+      /* End of addition by Om Shrivastava on 04-04-24
+      Reason : Need to set usestate data for loader  */
   };
   // End of addition by Om Shrivastava on 30-03-24
   // Reason : Need to set logo in usestate
@@ -147,6 +158,11 @@ export default function Context(props) {
           setDonationDescriptionData,
           // End of addition by Om Shrivastava on 01-04-24
           // Reason : Need to set donation description
+          // Addition by Om Shrivastava on 04-04-24
+          // Reason : Need to set home page loader
+          isHomePageLoader, setIsHomePageLoader
+          // End of addition by Om Shrivastava on 04-04-24
+          // Reason : Need to set home page loader
         }}
       >
         {props.children}
