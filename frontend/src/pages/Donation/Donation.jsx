@@ -23,6 +23,14 @@ const Donation = () => {
 
   const [paymentDetails, setPaymentDetails] = useState("");
 
+  /* Addition by Om Shrivastava on 04-04-24
+      Reason : Set the usestate data for loader  */
+
+  const [isLoading, setIsLoading] = useState(true);
+
+  /* End of addition by Om Shrivastava on 04-04-24
+      Reason : Set the usestate data for loader  */
+
   const [donationType, setDonationType] = useState([]);
   // const [donationDescriptionData, setDonationDescriptionData] = useState('')
   var { donationDescriptionData } = useContext(GlobalContext);
@@ -41,6 +49,14 @@ const Donation = () => {
 
     setDonationType(response?.donation_type);
     setPaymentDetails(response?.payment_details);
+
+    /* Addition by Om Shrivastava on 04-04-24
+      Reason : Need to set usestate data for loader  */
+
+    setIsLoading(false);
+
+    /* End of addition by Om Shrivastava on 04-04-24
+      Reason : Need to set usestate data for loader  */
   };
 
   //Get the Donation description data
@@ -82,6 +98,23 @@ const Donation = () => {
 
   return (
     <div className={`${donationStyle.pageFrame}`}>
+      {/* Addition by Om Shrivastava on 04-04-24
+      Reason : Need to add loader in this page  */}
+      {isLoading ? (
+        <div
+          className={`${donationStyle.content}`}
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            minHeight: "93vh",
+          }}
+        >
+          <img src="adyant_loader.gif" />
+        </div>
+      ) : (
+        //       End of addition by Om Shrivastava on 04-04-24
+        // Reason : Need to add loader in this page
       <div className={`${donationStyle.coloredBackground}`}>
         <div className={`${donationStyle.pageContainer}`}>
           {" "}
@@ -114,6 +147,7 @@ const Donation = () => {
           </div>
         </div>
       </div>
+       )}
     </div>
   );
 };
