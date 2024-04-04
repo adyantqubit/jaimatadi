@@ -95,7 +95,13 @@ const DonationReceipt = () => {
           {" "}
           <div ref={targetRef}>
             <div ref={(el) => (componentRef = el)}>
-              <div className={`${donationReceiptStyle.title}`}>
+              <div className={`${donationReceiptStyle.title}`}
+                // Added by - Ashlekh on 03-04-2024
+                // Reason - When we were printing receipt then heading was not printing properly
+                style={{paddingTop:'10px'}}
+                // End of code - Ashlekh on 03-04-2024
+                // Reason - When we were printing receipt then heading was not printing properly
+              >
                 {/* Code changed by - Ashlekh on 29-03-2024
                 Reason - To change heading of donation */}
                 {/* {Constants.receiptTitleText} */}

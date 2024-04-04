@@ -368,7 +368,13 @@ const JyotReceipt = () => {
           {" "}
           <div ref={targetRef}>
             <div ref={(el) => (componentRef = el)}>
-              <div className={`${jyotReceiptStyle.title}`}>
+              <div className={`${jyotReceiptStyle.title}`}
+              // Added by - Ashlekh on 03-04-2024
+              // Reason - When we were printing receipt then heading was not printing properly
+              style={{paddingTop:'10px'}}
+              // End of code - Ashlekh on 03-04-2024
+              // Reason - When we were printing receipt then heading was not printing properly 
+              >
                 {Constants.receiptTitleText}
               </div>
 
