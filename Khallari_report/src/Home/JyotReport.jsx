@@ -27,6 +27,12 @@ export const ExportToExcel = ({ apiData, fileName }) => {
       delete e["date"];
       delete e["dob"];
       delete e["gender"];
+      // Addition by Om Shrivastava on 04-04-24
+      // Reason : Remove this order id field 
+      delete e["order_id"];
+      // End of addition by Om Shrivastava on 04-04-24
+      // Reason : Remove this order id field 
+
 
       delete Object.assign(e, { "Jyot name": e["jyot_name"] })["jyot_name"];
       delete Object.assign(e, {
