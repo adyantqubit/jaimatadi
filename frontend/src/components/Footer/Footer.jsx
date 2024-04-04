@@ -149,6 +149,26 @@ const Footer = () => {
     console.log("Submitted email:", email2);
     // Here you can send the email value to your backend or perform any other action.
   }
+  // Addition by Om Shrivastava on 04-04-24
+  // Reason : Create method for email validation
+  const InvalidMsg = (event) => {
+    const textbox = event.target;
+    const email = textbox.value.toLowerCase(); // Convert email to lowercase for case-insensitive matching
+    if (email === "") {
+      textbox.setCustomValidity("कृपया ई-मेल दर्ज करें");
+    } else if (textbox.validity.typeMismatch) {
+      textbox.setCustomValidity("कृपया ई-मेल दर्ज करें");
+    } else if (
+      !email.endsWith("@gmail.com") &&
+      !email.endsWith("@gmail.co.in")
+    ) {
+      textbox.setCustomValidity("कृपया सही फार्मेट में ईमेल दर्ज करें");
+    } else {
+      textbox.setCustomValidity("");
+    }
+  };
+  // End of addition by Om Shrivastava on 04-04-24
+  // Reason : Create method for email validation
 
   return (
     <div className={`${style.footerContainer}`}>
@@ -259,6 +279,12 @@ const Footer = () => {
               type="email"
               id="email"
               name="email"
+              // Addition by Om Shrivastava on 04-04-24
+              // Reason : Create oninvalid and oninput for email validation
+              onInvalid={InvalidMsg}
+              onInput={InvalidMsg}
+              // End of addition by Om Shrivastava on 04-04-24
+              // Reason : Create oninvalid and oninput for email validation
               required
               placeholder="
                 अपना ई-मेल दर्ज करें"

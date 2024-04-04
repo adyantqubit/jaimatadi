@@ -52,6 +52,16 @@
   font-weight: var(--page-content-font-weight);
   text-align: var(--page-content-text-align);
 }
+/* Addition by Om Shrivastava on 04-04-24 
+Reason : Need to set min height in mobile view  */
+.loaderDiv{
+  font-size: var(--page-content-font-size);
+  color: var(--page-content-font-color);
+  font-weight: var(--page-content-font-weight);
+  text-align: var(--page-content-text-align);
+}
+/* End of addition by Om Shrivastava on 04-04-24 
+Reason : Need to set min height in mobile view  */
 
 .section {
   display: flex;
@@ -84,4 +94,11 @@
     margin-left: auto auto auto 3%;
     position: absolute;
   }
+/* Addition by Om Shrivastava on 04-04-24 
+Reason : Need to set min height in mobile view  */
+.loaderDiv{
+  min-height: 85vh;
+}
+/* End of addition by Om Shrivastava on 04-04-24 
+Reason : Need to set min height in mobile view  */
 }

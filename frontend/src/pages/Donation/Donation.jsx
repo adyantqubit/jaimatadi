@@ -102,7 +102,7 @@ const Donation = () => {
       Reason : Need to add loader in this page  */}
       {isLoading ? (
         <div
-          className={`${donationStyle.content}`}
+          className={`${donationStyle.loaderDiv}`}
           style={{
             display: "flex",
             justifyContent: "center",
@@ -110,7 +110,7 @@ const Donation = () => {
             minHeight: "93vh",
           }}
         >
-          <img src="adyant_loader.gif" />
+          <img  style={{height:'30vh'}} src="adyant_loader.gif" />
         </div>
       ) : (
         //       End of addition by Om Shrivastava on 04-04-24

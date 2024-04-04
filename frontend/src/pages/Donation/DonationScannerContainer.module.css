@@ -4,6 +4,11 @@ Reason - To have styling of scanner container
 */
 .contactUsDetailsContainer {
     width: 35%;
+    /* Addition by Om Shrivastava on 04-04-24 
+    Reason : Need to set the gap between line and content  */
+    padding-left: 2%;
+    /* End of Addition by Om Shrivastava on 04-04-24 
+    Reason : Need to set the gap between line and content   */
     /* width: 20%; */
   
     /* border: 1px solid yellow; */

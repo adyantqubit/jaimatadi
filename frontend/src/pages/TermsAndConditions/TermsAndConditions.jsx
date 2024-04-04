@@ -18,6 +18,11 @@ const TermsAndConditions = () => {
   const [termsAndConditionsDetails, setTermsAndConditionsDetails] =
     useState("");
 
+  /* Addition by Om Shrivastava on 04-04-24
+      Reason : Set the usestate data for loader  */
+  const [isLoading, setIsLoading] = useState(true);
+  /* End of addition by Om Shrivastava on 04-04-24
+              Reason : Set the usestate data for loader  */
   useEffect(() => {
     notificationObject.dismissAll();
     window.scrollTo(0, 0);
@@ -38,6 +43,11 @@ const TermsAndConditions = () => {
 
     if (response?.terms_and_conditions != null) {
       setTermsAndConditionsDetails(response?.terms_and_conditions);
+      /* Addition by Om Shrivastava on 04-04-24
+      Reason : Need to set usestate data for loader  */
+      setIsLoading(false);
+      /* End of addition by Om Shrivastava on 04-04-24
+      Reason : Need to set usestate data for loader  */
     }
   };
   return (
@@ -46,6 +56,23 @@ const TermsAndConditions = () => {
      * Reason - To have background image
      */
     <div className={`${TermsAndConditionsStyle.pageFrame}`}>
+       {/* Addition by Om Shrivastava on 04-04-24
+      Reason : Need to add loader in this page  */}
+      {isLoading ? (
+        <div
+          className={`${TermsAndConditionsStyle.loaderDiv}`}
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            minHeight: "93vh",
+          }}
+        >
+          <img style={{ height: "30vh" }} src="adyant_loader.gif" />
+        </div>
+      ) : (
+        //       End of addition by Om Shrivastava on 04-04-24
+        // Reason : Need to add loader in this page
       <div className={`${TermsAndConditionsStyle.coloredBackground}`}>
         {/* End of code addition by - Ashish Dewangan on 01-02-2024
       Reason - To have background image */}
@@ -77,6 +104,7 @@ const TermsAndConditions = () => {
           </div>
         </div>
       </div>
+      )}
     </div>
   );
 };

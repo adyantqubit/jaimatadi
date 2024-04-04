@@ -54,15 +54,15 @@ const AboutUs = () => {
      */
     if (response?.about_us) {
       setAboutUsDetails(response?.about_us);
-      {
+      
         /* Addition by Om Shrivastava on 04-04-24
       Reason : Need to set usestate data for loader  */
-      }
+      
       setIsLoading(false);
-      {
+      
         /* End of addition by Om Shrivastava on 04-04-24
       Reason : Need to set usestate data for loader  */
-      }
+      
     }
   };
   return (
@@ -75,7 +75,7 @@ const AboutUs = () => {
       Reason : Need to add loader in this page  */}
       {isLoading ? (
         <div
-          className={`${aboutUsStyle.content}`}
+          className={`${aboutUsStyle.loaderDiv}`}
           style={{
             display: "flex",
             justifyContent: "center",
@@ -83,7 +83,7 @@ const AboutUs = () => {
             minHeight: "93vh",
           }}
         >
-          <img src="adyant_loader.gif" />
+          <img style={{height:'30vh'}} src="adyant_loader.gif" />
         </div>
       ) : (
         //       End of addition by Om Shrivastava on 04-04-24
