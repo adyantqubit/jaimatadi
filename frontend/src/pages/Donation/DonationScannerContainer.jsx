@@ -66,6 +66,7 @@ const DonationScannerContainer = (props) => {
     <div
       className={`${donationScannerConatainerStyle.contactUsDetailsContainer}`}
     >
+    <h3 style={{fontSize:'17px',color:'#f5781f',fontWeight:"bold", textAlign:'left'}}>{Constants.noteTitleText} : </h3>
       <div className={donationScannerConatainerStyle.descriptionContainer}>
         {parse(
           props.donationDescription != null &&

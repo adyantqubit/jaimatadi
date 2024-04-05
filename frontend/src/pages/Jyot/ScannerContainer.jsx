@@ -64,6 +64,8 @@ const ScannerContainer = (props) => {
     //End of comment - Ashlekh on 19-03-2024
     //Reason - To remove scanner & its details
     <div>
+    <h3 style={{fontSize:'17px',color:'#f5781f',fontWeight:"bold", textAlign:'left',paddingLeft:'1%'}}>{Constants.noteTitleText} : </h3>
+
       <div
         className={scannerContainerStyle.label}
         style={{
