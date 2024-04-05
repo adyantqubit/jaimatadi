@@ -320,7 +320,8 @@ Reason - Need to fix drawer in responsive */
     /* Code changed by - Ashlekh on 29-03-2024
     Reason - To fix drawer height */
     /* height: 58vh; */
-    height: 62vh;
+    /* height: 62vh; */
+    height: 64vh;
     /* End of code - Ashlekh on 29-03-2024
     Reason - To fix drawer height */
   }

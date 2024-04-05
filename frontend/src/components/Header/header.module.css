@@ -323,8 +323,13 @@
   margin-right: 13%; */
   /* End of addition by Om Shrivastava on 05-04-24
     Reason : Set the padding for the logo  */
-    height: 12vh;
-    border-radius: 0% 50% 50% 0%;
+    /* Code changed by - Ashlekh on 05-04-2024
+    Reason - To fix header logo size */
+    /* height: 12vh;
+    border-radius: 0% 50% 50% 0%; */
+    height: 13vh;
+    /* End of code - Ashlekh on 05-04-2024
+    Reason - To fix header logo size */
     /**
       End of modification by - Ashish Dewangan on 30-01-2024
       Reason - To design logo on responsive
