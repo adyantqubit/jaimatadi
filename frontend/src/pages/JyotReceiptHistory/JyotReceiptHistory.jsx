@@ -19,11 +19,15 @@ import { GlobalContext } from "../../context/Context";
 
 const JyotReceiptHistory = (props) => {
   const [jyotReceiptList, setJyotReceiptList] = useState("");
- {/* Addition by Om Shrivastava on 08-02-24
-Reason : NEed to set the validation message */}
+  {
+    /* Addition by Om Shrivastava on 08-02-24
+Reason : NEed to set the validation message */
+  }
   let [validationMsg, setValidationMsg] = useState("");
- {/* End of addition by Om Shrivastava on 08-02-24
-Reason : NEed to set the validation message */}
+  {
+    /* End of addition by Om Shrivastava on 08-02-24
+Reason : NEed to set the validation message */
+  }
   const navigate = useNavigate();
   const location = useLocation();
   // Added by - Ashlekh on 14-02-2024
@@ -35,6 +39,14 @@ Reason : NEed to set the validation message */}
     setGlobalCurrentRoute,
     globalJyotReceiptHistoryMobileNumber,
     setGlobalJyotReceiptHistoryMobileNumber,
+    // Added by - Ashlekh on 05-04-2024
+    // Reason - To have variables from context file
+    globalDonationReceiptHistoryMobileNumber,
+    setGlobalDonationReceiptHistoryMobileNumber,
+    globalDonationReceiptList,
+    setGlobalDonationReceiptList,
+    // End of code - Ashlekh on 05-04-2024
+    // Reason - To have variables from context file
   } = useContext(GlobalContext);
   // End of code - Ashlekh on 14-02-2024
   // Reason - To have context
@@ -42,8 +54,8 @@ Reason : NEed to set the validation message */}
     window.scrollTo(0, 0);
     // getJyotReceiptHistory();
     // Added by - Ashlekh on 14-02-2024
-    // Reason - For checking route 
-    
+    // Reason - For checking route
+
     if (globalCurrentRoute !== "/jyot_receipt") {
       setGlobalJyotReceiptList([]);
       setGlobalJyotReceiptHistoryMobileNumber("");
@@ -55,6 +67,12 @@ Reason : NEed to set the validation message */}
     setGlobalCurrentRoute(location.pathname);
     // End of code - Ashlekh on 29-03-2024
     // Reason - To store current route
+    // Added by - Ashlekh on 05-04-2024
+    // Reason - set variables to empty in mobile number and list
+    setGlobalDonationReceiptHistoryMobileNumber("");
+    setGlobalDonationReceiptList([]);
+    // End of code - Ashlekh on 05-04-2024
+    // Reason - set variables to empty in mobile number and list
   }, []);
 
   // const getJyotReceiptHistory = async () => {
@@ -67,7 +85,10 @@ Reason : NEed to set the validation message */}
       // Code changed by - Ashlekh on 15-02-2024
       // reason - To add condition in contact_number
       // contact_number: "",
-      contact_number: globalJyotReceiptHistoryMobileNumber === "" ? "" : globalJyotReceiptHistoryMobileNumber,
+      contact_number:
+        globalJyotReceiptHistoryMobileNumber === ""
+          ? ""
+          : globalJyotReceiptHistoryMobileNumber,
       // End of code - Ashlekh on 15-02-2024
       // Reason - To add condition in contact_number
     },
@@ -125,7 +146,7 @@ Reason : NEed to set the validation message */}
   function viewJyotReceipt() {}
   // Added by - Ashlekh on 19-02-2024
   // Reason - To clear validation message when user enters registered no
-  function handleChange(e){
+  function handleChange(e) {
     setValidationMsg("");
   }
   // End of code - Ashlekh on 19-02-2024
@@ -161,18 +182,21 @@ Reason : NEed to set the validation message */}
       <div className={`${jyotReceiptHistory.submitButton}`}>
         <button >Submit</button>
       </div> */}
-          <form id="form" onSubmit={formik.handleSubmit} noValidate={true} 
-          // Added by - Ashlekh on 19-02-2024
-          // Reason - To clear validation message when user enters registered no
-          onChange={(e) => handleChange(e)}
-          // End of code - Ashlekh on 19-02-2024
-          // Reason - To clear validation message when user enters registered no
+          <form
+            id="form"
+            onSubmit={formik.handleSubmit}
+            noValidate={true}
+            // Added by - Ashlekh on 19-02-2024
+            // Reason - To clear validation message when user enters registered no
+            onChange={(e) => handleChange(e)}
+            // End of code - Ashlekh on 19-02-2024
+            // Reason - To clear validation message when user enters registered no
           >
             <div className={jyotReceiptHistory.inputHolder}>
               <label className={jyotReceiptHistory.label}>
                 <span style={{ color: "red" }}>*</span>
                 {/* {" मोबाइल नंबर : "} */}
-                {" "+Constants.receiptMobileNumber+" : "}
+                {" " + Constants.receiptMobileNumber + " : "}
               </label>
               <div className={jyotReceiptHistory.inputWithError}>
                 <input
@@ -244,7 +268,6 @@ Reason : Need to set the validation message */}
           {/* {jyotReceiptList != null && jyotReceiptList?.length > 0 ? ( */}
           {globalJyotReceiptList != null &&
           globalJyotReceiptList?.length > 0 ? (
-            
             <div className={`${jyotReceiptHistory.tableContainer}`}>
               <table
                 style={{

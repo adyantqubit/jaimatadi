@@ -2,7 +2,7 @@
  * Created by - Ashish Dewangan on 11-01-2024
  * Reason - To have privacy policy page
  */
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import {
   getAllDetailsApi,
   getPrivacyPolicyDetailsApi,
@@ -12,6 +12,7 @@ import privacyPolicyStyle from "./PrivacyPolicy.module.css";
 import parse from "html-react-parser";
 import Constants from "../../constants/Constants";
 import notificationObject from "../../components/Widgets/Notification/Notification";
+import { GlobalContext } from "../../context/Context";
 
 const PrivacyPolicy = () => {
   const [privacyPolicyDetails, setPrivacyPolicyDetails] = useState("");
@@ -20,11 +21,34 @@ const PrivacyPolicy = () => {
   const [isLoading, setIsLoading] = useState(true);
   /* End of addition by Om Shrivastava on 04-04-24
               Reason : Set the usestate data for loader  */
-
+  // Added by - Ashlekh on 05-04-2024
+  // Reason - To have variables of context
+  var {
+    globalDonationReceiptHistoryMobileNumber,
+    setGlobalDonationReceiptHistoryMobileNumber,
+    globalDonationReceiptList,
+    setGlobalDonationReceiptList,
+    globalCurrentRoute,
+    setGlobalCurrentRoute,
+    globalJyotReceiptHistoryMobileNumber,
+    setGlobalJyotReceiptHistoryMobileNumber,
+    globalJyotReceiptList,
+    setGlobalJyotReceiptList,
+  } = useContext(GlobalContext);
+  // End of code - Ashlekh on 05-04-2024
+  // Reason - To have variables of context
   useEffect(() => {
     notificationObject.dismissAll();
     window.scrollTo(0, 0);
     getPrivacyPolicyDetails();
+    // Added by - Ashlekh on 05-04-2024
+    // Reason - set variables to empty in mobile number and list
+    setGlobalJyotReceiptHistoryMobileNumber("");
+    setGlobalJyotReceiptList([]);
+    setGlobalDonationReceiptHistoryMobileNumber("");
+    setGlobalDonationReceiptList([]);
+    // End of code - Ashlekh on 05-04-2024
+    // Reason - set variables to empty in mobile number and list
   }, []);
 
   const getPrivacyPolicyDetails = async () => {

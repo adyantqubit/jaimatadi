@@ -16,7 +16,22 @@ const AboutUs = () => {
   const [aboutUsDetails, setAboutUsDetails] = useState("");
   // Added by - Ashlekh on 14-02-2024
   // Reason - To have context
-  var { globalCurrentRoute, setGlobalCurrentRoute } = useContext(GlobalContext);
+  var {
+    globalCurrentRoute,
+    setGlobalCurrentRoute,
+    // Added by - Ashlekh on 05-04-2024
+    // Reason - To have variables from context file
+    globalJyotReceiptList,
+    setGlobalJyotReceiptList,
+    globalJyotReceiptHistoryMobileNumber,
+    setGlobalJyotReceiptHistoryMobileNumber,
+    globalDonationReceiptList,
+    setGlobalDonationReceiptList,
+    globalDonationReceiptHistoryMobileNumber,
+    setGlobalDonationReceiptHistoryMobileNumber,
+    // End of code - Ashlekh on 05-04-2024
+    // Reason - To have variables from context file
+  } = useContext(GlobalContext);
   const location = useLocation();
   // End of code - Ashlekh on 14-02-2024
   // Reason - To have context
@@ -39,6 +54,14 @@ const AboutUs = () => {
     setGlobalCurrentRoute(location.pathname);
     // End of code by - Ashlekh on 14-02-2024
     // Reason - For storing currentRoute
+    // Added by - Ashlekh on 05-04-2024
+    // Reason - set variables to empty in mobile number and list
+    setGlobalJyotReceiptHistoryMobileNumber("");
+    setGlobalJyotReceiptList([]);
+    setGlobalDonationReceiptHistoryMobileNumber("");
+    setGlobalDonationReceiptList([]);
+    // End of code - Ashlekh on 05-04-2024
+    // Reason - set variables to empty in mobile number and list
   }, []);
 
   const getAboutUsDetails = async () => {
@@ -54,15 +77,14 @@ const AboutUs = () => {
      */
     if (response?.about_us) {
       setAboutUsDetails(response?.about_us);
-      
-        /* Addition by Om Shrivastava on 04-04-24
+
+      /* Addition by Om Shrivastava on 04-04-24
       Reason : Need to set usestate data for loader  */
-      
+
       setIsLoading(false);
-      
-        /* End of addition by Om Shrivastava on 04-04-24
+
+      /* End of addition by Om Shrivastava on 04-04-24
       Reason : Need to set usestate data for loader  */
-      
     }
   };
   return (

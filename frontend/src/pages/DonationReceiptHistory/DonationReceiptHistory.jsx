@@ -23,6 +23,14 @@ const DonationReceiptHistory = () => {
     setGlobalDonationReceiptList,
     globalCurrentRoute,
     setGlobalCurrentRoute,
+    // Added by - Ashlekh on 05-04-2024
+    // Reason - To have variables from context file
+    globalJyotReceiptHistoryMobileNumber,
+    setGlobalJyotReceiptHistoryMobileNumber,
+    globalJyotReceiptList,
+    setGlobalJyotReceiptList,
+    // End of code - Ashlekh on 05-04-2024
+    // Reason - To have variables from context file
   } = useContext(GlobalContext);
 
   useEffect(() => {
@@ -32,6 +40,12 @@ const DonationReceiptHistory = () => {
       setGlobalDonationReceiptHistoryMobileNumber("");
       setGlobalCurrentRoute(location.pathname);
     }
+    // Added by - Ashlekh on 05-04-2024
+    // Reason - set variables to empty in mobile number and list
+    setGlobalJyotReceiptHistoryMobileNumber("");
+    setGlobalJyotReceiptList([]);
+    // End of code - Ashlekh on 05-04-2024
+    // Reason - set variables to empty in mobile number and list
   }, []);
   const formik = useFormik({
     initialValues: {

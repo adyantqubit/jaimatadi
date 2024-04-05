@@ -33,12 +33,34 @@ const Donation = () => {
 
   const [donationType, setDonationType] = useState([]);
   // const [donationDescriptionData, setDonationDescriptionData] = useState('')
-  var { donationDescriptionData } = useContext(GlobalContext);
+  var {
+    donationDescriptionData,
+    // Added by - Ashlekh on 05-04-2024
+    // Reason - To have variables from context file
+    globalJyotReceiptList,
+    setGlobalJyotReceiptList,
+    globalJyotReceiptHistoryMobileNumber,
+    setGlobalJyotReceiptHistoryMobileNumber,
+    globalDonationReceiptList,
+    setGlobalDonationReceiptList,
+    globalDonationReceiptHistoryMobileNumber,
+    setGlobalDonationReceiptHistoryMobileNumber,
+    // End of code - Ashlekh on 05-04-2024
+    // Reason - To have variables from context file
+  } = useContext(GlobalContext);
 
   useEffect(() => {
     getDonationTypeData();
 
     // getDonationDescription();
+    // Added by - Ashlekh on 05-04-2024
+    // Reason - set variables to empty in mobile number and list
+    setGlobalJyotReceiptHistoryMobileNumber("");
+    setGlobalJyotReceiptList([]);
+    setGlobalDonationReceiptHistoryMobileNumber("");
+    setGlobalDonationReceiptList([]);
+    // End of code - Ashlekh on 05-04-2024
+    // Reason - set variables to empty in mobile number and list
   }, []);
   /**
    * Addition by - Om Shrivastava on 14-02-24
@@ -110,44 +132,46 @@ const Donation = () => {
             minHeight: "93vh",
           }}
         >
-          <img  style={{height:'30vh'}} src="adyant_loader.gif" />
+          <img style={{ height: "30vh" }} src="adyant_loader.gif" />
         </div>
       ) : (
         //       End of addition by Om Shrivastava on 04-04-24
         // Reason : Need to add loader in this page
-      <div className={`${donationStyle.coloredBackground}`}>
-        <div className={`${donationStyle.pageContainer}`}>
-          {" "}
-          <div className={`${donationStyle.title}`}>
-            <div className={`${donationStyle.heading}`}>
-              {" "}
-              {Constants.DONATION_TEXT}
+        <div className={`${donationStyle.coloredBackground}`}>
+          <div className={`${donationStyle.pageContainer}`}>
+            {" "}
+            <div className={`${donationStyle.title}`}>
+              <div className={`${donationStyle.heading}`}>
+                {" "}
+                {Constants.DONATION_TEXT}
+              </div>
+              <div className={`${donationStyle.currentTimeData}`}>
+                {currentDate}
+              </div>
             </div>
-            <div className={`${donationStyle.currentTimeData}`}>
-              {currentDate}
+            <div
+              className={`${donationStyle.content} ${donationStyle.section}`}
+            >
+              {/* // Commented by Om Shrivastava on 02-04-24
+    // Reason : Need to comment this method because no need to use contact details */}
+              {/* <DonationFlowContainer contactUsDetails={contactUsDetails} /> */}
+              <DonationFlowContainer />
+              {/* // End of commented by Om Shrivastava on 02-04-24
+    // Reason : Need to comment this method because no need to use contact details */}
+              <VerticalLine />
+              <DonationForm
+                donationTypeData={donationType}
+                donationDescription={donationDescriptionData}
+              />
+              <VerticalLine />
+              <DonationScannerContainer
+                bankDetails={paymentDetails}
+                donationDescription={donationDescriptionData}
+              />
             </div>
-          </div>
-          <div className={`${donationStyle.content} ${donationStyle.section}`}>
-            {/* // Commented by Om Shrivastava on 02-04-24
-    // Reason : Need to comment this method because no need to use contact details */}
-            {/* <DonationFlowContainer contactUsDetails={contactUsDetails} /> */}
-            <DonationFlowContainer />
-            {/* // End of commented by Om Shrivastava on 02-04-24
-    // Reason : Need to comment this method because no need to use contact details */}
-            <VerticalLine />
-            <DonationForm
-              donationTypeData={donationType}
-              donationDescription={donationDescriptionData}
-            />
-            <VerticalLine />
-            <DonationScannerContainer
-              bankDetails={paymentDetails}
-              donationDescription={donationDescriptionData}
-            />
           </div>
         </div>
-      </div>
-       )}
+      )}
     </div>
   );
 };

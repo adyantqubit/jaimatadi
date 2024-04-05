@@ -56,7 +56,15 @@ const Home = (props) => {
     setGlobalJyotReceiptList,
     globalJyotReceiptHistoryMobileNumber,
     setGlobalJyotReceiptHistoryMobileNumber,
-    isHomePageLoader
+    isHomePageLoader,
+    // Added by - Ashlekh on 05-04-2024
+    // Reason - To add context variable of donation
+    globalDonationReceiptList,
+    setGlobalDonationReceiptList,
+    globalDonationReceiptHistoryMobileNumber,
+    setGlobalDonationReceiptHistoryMobileNumber,
+    // End of code - Ashlekh on 05-04-2024
+    // Reason - To add context variable of donation
   } = useContext(GlobalContext);
   // End of code - Ashlekh on 14-02-2024
   // Reason - To have context
@@ -82,6 +90,12 @@ const Home = (props) => {
     setGlobalJyotReceiptList([]);
     // End of code by - Ashlekh on 14-02-2024
     // Reason - For storing currentRoute
+    // Added by - Ashlekh on 05-04-2024
+    // Reason - set variable to empty in mobile number and list
+    setGlobalDonationReceiptHistoryMobileNumber("");
+    setGlobalDonationReceiptList([]);
+    // End of code - Ashlekh on 05-04-2024
+    // Reason - set variable to empty in mobile number and list
   }, []);
   // Commented this code by Om Shrivastava on 01-04-24
   // Reason : This method is not used
@@ -112,7 +126,6 @@ const Home = (props) => {
 
     if (response?.live_video != null) {
       setLiveVideo(response?.live_video);
-     
     }
   };
   // End of addition by Om Shrivastava on 11-02-24
