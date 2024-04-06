@@ -328,6 +328,8 @@
     /* height: 12vh;
     border-radius: 0% 50% 50% 0%; */
     height: 13vh;
+    margin-left: -10%;
+    padding-top: 8px;
     /* End of code - Ashlekh on 05-04-2024
     Reason - To fix header logo size */
     /**
