@@ -447,21 +447,26 @@ const JyotForm = (props) => {
                       alignItems: "center",
                     }}
                   >
-                    <input
-                      type="radio"
-                      name="jyot"
-                      {...formik.getFieldProps("jyot")}
-                      id="html"
-                      value={index.id}
-                      checked={parseInt(selectedJyotOption) === index.id}
-                      onChange={handleJyotDetailsChange}
-                    />
-                    &nbsp;{" "}
-                    <label style={{ marginTop: "1%" }} htmlFor="html">
+                    <label
+                      htmlFor={`jyot-${index.id}`}
+                      style={{ fontWeight: "bold" }}
+                    >
+                      <input
+                        type="radio"
+                        name="jyot"
+                        {...formik.getFieldProps("jyot")}
+                        // id="html"
+                        id={`jyot-${index.id}`}
+                        value={index.id}
+                        checked={parseInt(selectedJyotOption) === index.id}
+                        onChange={handleJyotDetailsChange}
+                      />
+                      &nbsp;{" "}
+                      {/* <label style={{ marginTop: "1%" }} htmlFor="html">
                       {index.name.charAt(0).toUpperCase() + index.name.slice(1)}
-                      {/* &nbsp; &nbsp;
-                  {new Date(index.fromDate).toLocaleDateString()} &nbsp; &nbsp;
-                  {new Date(index.endDate).toLocaleDateString()} */}
+                      
+                    </label> */}
+                      {index.name.charAt(0).toUpperCase() + index.name.slice(1)}
                     </label>
                   </div>
                 ))}
@@ -493,17 +498,25 @@ const JyotForm = (props) => {
                       alignItems: "center",
                     }}
                   >
-                    <input
-                      type="radio"
-                      name="jyot_type"
-                      {...formik.getFieldProps("jyot_type")}
-                      id="jyot_type"
-                      value={option.id}
-                      checked={parseInt(selectedJyotTypeOption) === option.id}
-                      onChange={handleJyotOptionChange}
-                    />
-                    &nbsp;{" "}
-                    <label style={{ marginTop: "1%" }} htmlFor="html">
+                    <label
+                      htmlFor={`jyot_type-${option.id}`}
+                      style={{ fontWeight: "bold" }}
+                    >
+                      <input
+                        type="radio"
+                        name="jyot_type"
+                        {...formik.getFieldProps("jyot_type")}
+                        // id="jyot_type"
+                        id={`jyot_type-${option.id}`}
+                        value={option.id}
+                        checked={parseInt(selectedJyotTypeOption) === option.id}
+                        onChange={handleJyotOptionChange}
+                      />
+                      &nbsp;{" "}
+                      {/* <label style={{ marginTop: "1%" }} htmlFor="html">
+                      {option.name.charAt(0).toUpperCase() +
+                        option.name.slice(1)}
+                    </label> */}
                       {option.name.charAt(0).toUpperCase() +
                         option.name.slice(1)}
                     </label>
@@ -976,7 +989,6 @@ export default JyotForm;
 
 //   console.log(props);
 
-  
 //   const [genderDetails, setGenderDetails] = useState([
 //     { id: 0, name: Constants.MALE_TEXT },
 //     { id: 1, name: Constants.FEMALE_TEXT },
@@ -984,7 +996,6 @@ export default JyotForm;
 //   ]);
 
 //   const [genderSelect, setGenderSelect] = useState(genderDetails[0]?.name);
-  
 
 //   const [selectedJyotTypeOption, setSelectedJyotTypeOption] = useState(
 //     props.jyotData[0]?.id
@@ -1005,11 +1016,10 @@ export default JyotForm;
 //   useEffect(() => {
 //     setSelectedJyotTypeOption(props.jyotData[0]?.id);
 //   }, [props.jyotData[0]?.id]);
- 
+
 //   useEffect(() => {
 //     setGenderSelect(genderDetails[0]?.name);
 //   }, [genderDetails[0]?.name]);
-
 
 //   useEffect(() => {
 //     setParvDataId(props.parvData?.id);
@@ -1164,7 +1174,7 @@ export default JyotForm;
 //               style={{ width: "60%", display: "flex", flexWrap: "wrap" }}
 //             >
 //               <div className={jyotFormStyle.manageWidthForRadioAndDropdown}>
-               
+
 //                 {props.jyotData.map((dataa) => (
 //                   <label
 //                     style={{
@@ -1314,7 +1324,7 @@ export default JyotForm;
 //             <div className={`${jyotFormStyle.colon}`}> : </div>
 //             <div className={jyotFormStyle.inputWithError}>
 //               <div className={jyotFormStyle.dateContainer}>
-              
+
 //                 <Field
 //                   name="fromDate"
 //                   type="text"
@@ -1334,9 +1344,9 @@ export default JyotForm;
 //           </div>
 
 //           <div
-	          
+
 //             className={`${jyotFormStyle.inputHolder} ${jyotFormStyle.inputHolderamount}`}
-           
+
 //           >
 //             <label
 //               className={jyotFormStyle.label}
@@ -1354,7 +1364,7 @@ export default JyotForm;
 //               className={jyotFormStyle.inputWithError}
 //               style={{ paddingLeft: "1px" }}
 //             >
-            
+
 //               <Field
 //                 name="amount"
 //                 type="text"
@@ -1416,10 +1426,10 @@ export default JyotForm;
 //               paddingTop: "1%",
 //             }}
 //           >
-            
+
 //             <span style={{ color: "red", fontSize: "18px" }}>• </span>
 //             <span style={{ paddingLeft: "1%", paddingTop: "4px" }}>
-              
+
 //               तेल ज्योति कलश को प्रज्वलित करने के लिए तेल का उपयोग किया जाता
 //               हैं, जिसका मूल्य 1001/- होगा।
 //             </span>
@@ -1433,14 +1443,14 @@ export default JyotForm;
 //               fontWeight: "500",
 //               color: "red",
 //               paddingLeft: "1%",
-             
+
 //               display: "flex",
 //             }}
 //           >
-           
+
 //             <span style={{ color: "red", fontSize: "18px" }}>• </span>
 //             <span style={{ paddingLeft: "1%", paddingTop: "4px" }}>
-             
+
 //               घी ज्योति कलश को प्रज्वलित करने के लिए देशी घी का उपयोग किया जाता
 //               हैं,जिसका मूल्य 2001/- होगा।
 //             </span>
@@ -1454,7 +1464,7 @@ export default JyotForm;
 //               fontWeight: "500",
 //               color: "red",
 //               paddingLeft: "1%",
-            
+
 //               display: "flex",
 //             }}
 //           >
