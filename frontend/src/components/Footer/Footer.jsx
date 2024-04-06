@@ -156,8 +156,8 @@ const Footer = () => {
     const email = textbox.value.toLowerCase(); // Convert email to lowercase for case-insensitive matching
     if (email === "") {
       textbox.setCustomValidity("कृपया ई-मेल दर्ज करें");
-    } else if (textbox.validity.typeMismatch) {
-      textbox.setCustomValidity("कृपया ई-मेल दर्ज करें");
+    // } else if (textbox.validity.typeMismatch) {
+    //   textbox.setCustomValidity("कृपया ई-मेल दर्ज करें");
     } else if (
       !email.endsWith("@gmail.com") &&
       !email.endsWith("@gmail.co.in")

@@ -189,6 +189,12 @@ class CoverPhotos(models.Model):
     # End of Modification and addition by Om Shrivastava on 22-01-24
     # Reason : Set the image blank photo
 
+    # Addition by Om Shrivastava on 06-04-24
+    # Reason : Need to change the model name
+    class Meta:
+        verbose_name_plural = 'Banner Photo'
+    # End of Addition by Om Shrivastava on 06-04-24
+    # Reason : Need to change the model name
 
 # End of code addition by - Ashlekh on 14-01-2024
 # Reason - To have model for cover images
