@@ -26,7 +26,12 @@ const JyotFlowContainer = () => {
           // Modification and addition by Om Shrivastava on 02-02-24
           // Reason : Need to to change the image
           // src="formpath.jpg"
-          src="formpath.png"
+          // Code changed by - Ashlekh on 07-04-2024
+          // Reason - To change tool tip image
+          // src="formpath.png"
+          src="jyotformpath.png"
+          // End of code - Ashlekh on 07-04-2024
+          // Reason - To change tool tip image
           // End of Modification and addition by Om Shrivastava on 02-02-24
           // Reason : Need to to change the image
 
