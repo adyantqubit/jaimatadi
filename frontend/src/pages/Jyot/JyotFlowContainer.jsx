@@ -51,7 +51,12 @@ const JyotFlowContainer = () => {
             // Modification and addition by Om Shrivastava on 16-02-24
             // Reason : Need to add the image, where adding is also show
             // src="form_path_mobile_view.png"
-            src="form_path_mobile_view.jpg"
+            // Code changed by - Ashlekh on 09-04-2024
+            // Reason - To change jyot tool tip image
+            // src="form_path_mobile_view.jpg"
+            src="jyotformpath_mobile_view.png"
+            // End of code - Ashlekh on 09-04-2024
+            // Reason - To change jyot tool tip image
             // End of Modification and addition by Om Shrivastava on 16-02-24
             // Reason : Need to add the image, where adding is also show
 
