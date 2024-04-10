@@ -433,26 +433,39 @@ const DonationForm = (props) => {
   // console.log(amountInHindi);
 
   const validationSchema = Yup.object({
-    donation_type: Yup.string().required("कृपया दान के प्रकार चुने"),
+    donation_type: Yup.string().required("कृपया दान के प्रकार चुने | "),
     contact_number: Yup.number()
       .transform((value, originalValue) =>
         /\s/.test(originalValue) ? NaN : value
       )
       .integer()
-      .typeError("कृपया 10 अंको का मोबाइल नंबर दर्ज करें")
-      .required("कृपया मोबाइल नंबर दर्ज करें")
-      .min(1000000000, "कृपया 10 अंको का मोबाइल नंबर दर्ज करें")
-      .max(9999999999, "कृपया 10 अंको का मोबाइल नंबर दर्ज करें"),
+      .typeError("कृपया 10 अंको का मोबाइल नंबर दर्ज करें | ")
+      .required("कृपया मोबाइल नंबर दर्ज करें | ")
+      .min(1000000000, "कृपया 10 अंको का मोबाइल नंबर दर्ज करें | ")
+      .max(9999999999, "कृपया 10 अंको का मोबाइल नंबर दर्ज करें | "),
     name: Yup.string()
       .matches(
         /^[a-zA-Z0-9\u0900-\u097F\s]+$/,
-        "कृपया सही प्रारूप में नाम दर्ज करे"
+        "कृपया सही प्रारूप में नाम दर्ज करे | "
       )
-      .required("कृपया नाम दर्ज करें"),
-    amount: Yup.string().required("कृपया राशि दर्ज करें"),
+      .required("कृपया नाम दर्ज करें | "),
+    // Modification and addition by Om Shrivastava on 10-04-24
+    // Reason : Add validation for amount field 
+    // amount: Yup.string().required("कृपया राशि दर्ज करें | "),
+    amount: Yup.number()
+    .transform((value, originalValue) =>
+      /\s/.test(originalValue) ? NaN : value
+    )
+    .integer()
+    .typeError("कृपया राशि दर्ज करें | ")
+    .required("कृपया राशि दर्ज करें | ")
+    .max(999999999, "कृपया 9 अंको का राशि दर्ज करें | "),
+    // End of modification and addition by Om Shrivastava on 10-04-24
+    // Reason : Add validation for amount field 
+
     // Addiiton by Om Shrivastava on 17-02-24
     // Reason : Need to add the validation for email
-    email: Yup.string().trim().email("कृपया सही फार्मेट में ई-मेल दर्ज करें"),
+    email: Yup.string().trim().email("कृपया सही फार्मेट में ई-मेल दर्ज करें | "),
     // End of addition by Om Shrivastava on 17-02-24
     // Reason : Need to add the validation for email
     // gender: Yup.string().required("कृपया लिंग चुने"),
@@ -695,7 +708,13 @@ const DonationForm = (props) => {
         }}
         enableReinitialize={true}
       >
-        <Form>
+        <Form
+        // Addition by Om Shrivastava on 10-04-24
+        // Reason : For removing the html error method 
+        noValidate={true}
+        // End of addition by Om Shrivastava on 10-04-24
+        // Reason : For removing the html error method 
+        >
           <div className={donationFormStyle.inputHolder}>
             <label className={donationFormStyle.label}>
               {Constants.DONATION_TYPE_TEXT}

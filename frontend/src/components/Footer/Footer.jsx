@@ -155,14 +155,14 @@ const Footer = () => {
     const textbox = event.target;
     const email = textbox.value.toLowerCase(); // Convert email to lowercase for case-insensitive matching
     if (email === "") {
-      textbox.setCustomValidity("कृपया ई-मेल दर्ज करें");
+      textbox.setCustomValidity("कृपया ई-मेल दर्ज करें | ");
     // } else if (textbox.validity.typeMismatch) {
     //   textbox.setCustomValidity("कृपया ई-मेल दर्ज करें");
     } else if (
       !email.endsWith("@gmail.com") &&
       !email.endsWith("@gmail.co.in")
     ) {
-      textbox.setCustomValidity("कृपया सही फार्मेट में ईमेल दर्ज करें");
+      textbox.setCustomValidity("कृपया सही फार्मेट में ईमेल दर्ज करें | ");
     } else {
       textbox.setCustomValidity("");
     }

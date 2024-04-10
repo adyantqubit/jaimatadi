@@ -12,7 +12,12 @@ from django.core.exceptions import ValidationError
 # Added by - Ashlekh on 11-01-2024
 # Reason - To have model for website contents
 class WebsiteContents(models.Model):
-    header_logo = models.ImageField(upload_to="Images/", blank=True, null=True)
+    # Modification and addition by Om Shrivastava on 04-04-24
+    # Reason : Make this field mandatory
+    # header_logo = models.ImageField(upload_to="Images/", blank=True, null=True)
+    header_logo = models.ImageField(upload_to="Images/",null=True)
+    # End of modification and addition by Om Shrivastava on 04-04-24
+    # Reason : Make this field mandatory
     # Code changed by - Ashlekh on 14-02-2024
     # Reason - To remove mandatory from privacy policy and terms & conditions
     # privacy_policy = RichTextField()
