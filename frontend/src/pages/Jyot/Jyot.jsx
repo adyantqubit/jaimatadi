@@ -35,6 +35,7 @@ const Jyot = () => {
   var {
     globalCurrentRoute,
     setGlobalCurrentRoute,
+    jyotDescriptionData,
     // Added by - Ashlekh on 05-04-2024
     // Reason - To have variables from context file
     globalJyotReceiptList,
@@ -182,7 +183,9 @@ const Jyot = () => {
               />
 
               <VerticalLine />
-              <ScannerContainer bankDetails={paymentDetails} />
+              <ScannerContainer bankDetails={paymentDetails} 
+              jyotDescription = {jyotDescriptionData}
+              />
             </div>
           )}
         </div>

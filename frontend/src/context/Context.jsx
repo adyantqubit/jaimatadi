@@ -50,6 +50,11 @@ export default function Context(props) {
   const [donationDescriptionData, setDonationDescriptionData] = useState("");
   // End of addition by Om Shrivastava on 02-04-24
   // Reason : Need to set donation description
+  // Addition by Om Shrivastava on 12-04-24
+  // Reason : Need to set jyot description
+  const [jyotDescriptionData, setJyotDescriptionData] = useState("");
+  // End of addition by Om Shrivastava on 12-04-24
+  // Reason : Need to set donation description
   // Addition by Om Shrivastava on 30-03-24
   // Reason : Need to set logo in from backend
   const [logo, setLogo] = useState("");
@@ -82,6 +87,11 @@ export default function Context(props) {
     setHomePageDescription(response?.website_contents?.description);
     // End of addition by Om Shrivastava on 01-04-24
     // Reason : Need to set social links, coverphotos, homepages details
+    // Addition by Om Shrivastava on 12-04-24
+    // Reason : Need to set jyot description
+    setJyotDescriptionData(response?.website_contents?.jyot_description);
+    // End of addition by Om Shrivastava on 12-04-24
+    // Reason : Need to set jyot description
     // Addition by Om Shrivastava on 02-04-24
     // Reason : Need to set donation description
     setDonationDescriptionData(
@@ -90,10 +100,10 @@ export default function Context(props) {
     // End of addition by Om Shrivastava on 02-04-24
     // Reason : Need to set donation description
     // }
-     /* Addition by Om Shrivastava on 04-04-24
+    /* Addition by Om Shrivastava on 04-04-24
       Reason : Need to set usestate data for loader  */
-      setIsHomePageLoader(false);
-      /* End of addition by Om Shrivastava on 04-04-24
+    setIsHomePageLoader(false);
+    /* End of addition by Om Shrivastava on 04-04-24
       Reason : Need to set usestate data for loader  */
   };
   // End of addition by Om Shrivastava on 30-03-24
@@ -158,9 +168,16 @@ export default function Context(props) {
           setDonationDescriptionData,
           // End of addition by Om Shrivastava on 01-04-24
           // Reason : Need to set donation description
+          // Addition by Om Shrivastava on 12-04-24
+          // Reason : Need to set jyot description
+          jyotDescriptionData,
+          setJyotDescriptionData,
+          // End of addition by Om Shrivastava on 12-04-24
+          // Reason : Need to set jyot description
           // Addition by Om Shrivastava on 04-04-24
           // Reason : Need to set home page loader
-          isHomePageLoader, setIsHomePageLoader
+          isHomePageLoader,
+          setIsHomePageLoader,
           // End of addition by Om Shrivastava on 04-04-24
           // Reason : Need to set home page loader
         }}

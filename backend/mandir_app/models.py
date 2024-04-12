@@ -63,6 +63,11 @@ class WebsiteContents(models.Model):
     donation_description = RichTextField(null=True, blank=True, max_length=1900)
     # End of Addition by Om Shrivastava on 14-02-24
     # Reason : Need to add the donation description data
+    # Addition by Om Shrivastava on 11-04-24
+    # Reason : Need to add the donation description data
+    jyot_description = RichTextField(null=True, blank=True, max_length=1900)
+    # End of Addition by Om Shrivastava on 11-04-24
+    # Reason : Need to add the donation description data
     # home_content = models.CharField(null=True,blank=True,max_length=)
     # End of modification and addition by Om Shrivastava on 24-01-24
     # Reason : Need to add the max length for the home content

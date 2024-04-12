@@ -449,7 +449,9 @@ const JyotForm = (props) => {
                   >
                     <label
                       htmlFor={`jyot-${index.id}`}
-                      style={{ fontWeight: "bold" }}
+                      // style={{ fontWeight: "bold" }}
+                    style={{ display:'flex',alignItems:"center" }}
+
                     >
                       <input
                         type="radio"
@@ -500,7 +502,9 @@ const JyotForm = (props) => {
                   >
                     <label
                       htmlFor={`jyot_type-${option.id}`}
-                      style={{ fontWeight: "bold" }}
+                      // style={{ fontWeight: "bold" }}
+                    style={{ display:'flex',alignItems:"normal",border:'1px solid red' }}
+
                     >
                       <input
                         type="radio"
@@ -517,8 +521,9 @@ const JyotForm = (props) => {
                       {option.name.charAt(0).toUpperCase() +
                         option.name.slice(1)}
                     </label> */}
-                      {option.name.charAt(0).toUpperCase() +
-                        option.name.slice(1)}
+                      {/* {option.name.charAt(0).toUpperCase() +
+                        option.name.slice(1)} */}
+                        ytyut hgftyff nggtftyfytftfhf ghftyftyf gftyfytfytf
                     </label>
                   </div>
                 ))}
@@ -607,7 +612,8 @@ const JyotForm = (props) => {
               </label> */}
                   <label
                     htmlFor={`gender-${option.id}`}
-                    style={{ fontWeight: "bold" }}
+                    style={{ fontWeight: "bold",display:'flex',alignItems:"center" }}
+                    
                   >
                     <input
                       type="radio"
@@ -617,6 +623,7 @@ const JyotForm = (props) => {
                       value={option.name}
                       checked={genderSelect === option.name}
                       onChange={handleGenderValueChange}
+                      style={{border:'1px solid green'}}
                     />
                     &nbsp;
                     {option.name.charAt(0).toUpperCase() + option.name.slice(1)}

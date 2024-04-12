@@ -189,7 +189,11 @@ Reason : Need to set min height in mobile view  */
   width: 50%;
   padding-top: 2%;
   padding-left: 2%;
-  word-break: break-all;
+   /* Modification and addition by Om Shrivastava on 11-04-24
+    Reason : Need to remove this property */
+    /* word-break: break-all; */
+     /*End of modification and addition by Om Shrivastava on 11-04-24
+    Reason : Need to remove this property */
 }
 
 .noContentFoundText {

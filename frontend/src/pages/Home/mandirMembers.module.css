@@ -81,13 +81,21 @@ Reason - To change colour by even & odd */
   font-weight: bold;
   text-align: center;
   /* word-wrap: break-word; */
-  word-break: break-all;
+   /* Modification and addition by Om Shrivastava on 11-04-24
+    Reason : Need to remove this property */
+    /* word-break: break-all; */
+     /*End of modification and addition by Om Shrivastava on 11-04-24
+    Reason : Need to remove this property */
 }
 
 .memberDesignation {
   text-align: center;
   /* word-wrap: break-word; */
-  word-break: break-all;
+   /* Modification and addition by Om Shrivastava on 11-04-24
+    Reason : Need to remove this property */
+    /* word-break: break-all; */
+     /*End of modification and addition by Om Shrivastava on 11-04-24
+    Reason : Need to remove this property */
   font-weight: bold;
 }
 
@@ -102,7 +110,11 @@ Reason - To change colour by even & odd */
 
   /* min-width: 70%; */
   /* width: 90%; */
-  word-break: break-all;
+   /* Modification and addition by Om Shrivastava on 11-04-24
+    Reason : Need to remove this property */
+    /* word-break: break-all; */
+     /*End of modification and addition by Om Shrivastava on 11-04-24
+    Reason : Need to remove this property */
   word-wrap: break-word;
   padding-left: 12%;
   padding-right: 12%;

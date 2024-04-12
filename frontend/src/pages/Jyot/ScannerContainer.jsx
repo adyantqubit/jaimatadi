@@ -8,6 +8,7 @@ import Constants from "../../constants/Constants";
 import { MdEmail } from "react-icons/md";
 import { BsFillTelephoneFill } from "react-icons/bs";
 import config from "../../Api/config";
+import parse from "html-react-parser";
 
 const ScannerContainer = (props) => {
   return (
@@ -63,10 +64,12 @@ const ScannerContainer = (props) => {
     // </div>
     //End of comment - Ashlekh on 19-03-2024
     //Reason - To remove scanner & its details
-    <div>
+    <div
+    className={`${scannerContainerStyle.contactUsDetailsContainer}`}
+    >
     <h3 style={{fontSize:'17px',color:'#f5781f',fontWeight:"bold", textAlign:'left',paddingLeft:'1%'}}>{Constants.noteTitleText} : </h3>
 
-      <div
+      {/* <div
         className={scannerContainerStyle.label}
         style={{
           width: "100%",
@@ -117,6 +120,21 @@ const ScannerContainer = (props) => {
           ऊपर उल्लेखित ज्योति कलशों में से किसी को भी आपके नाम पर आजीवन जलाए
           रखने का विकल्प चुना जा सकता हैं।
         </span>
+      </div> */}
+      <div className={scannerContainerStyle.descriptionContainer}>
+        {parse(
+          props.jyotDescription != null &&
+            props.jyotDescription.length > 0
+            ? // Modification and commented by Om shrivastava on 18-03-24
+              // Reason : Need to add this section in div
+              // props.jyotDescription
+              `<div >
+                    ${props.jyotDescription}
+                  </div>`
+            : // End of modification and commented by Om shrivastava on 18-03-24
+              // Reason : Need to add this section in div
+              ""
+        )}
       </div>
     </div>
   );

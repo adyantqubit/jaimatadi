@@ -280,7 +280,7 @@ const Header = () => {
             </div>
             {/* End of /* Addition by Om Shrivastav on 09-02-24
             Reason : Need to set the image  */}
-            <Link onClick={closeDrawer} to="/contact_us" className={style.link}>
+            <Link onClick={closeDrawer} to="/contact_us" className={style.link} >
               {/* संपर्क करें */}
               {Constants.contactUsTitleText}
             </Link>
@@ -290,7 +290,9 @@ const Header = () => {
             Reason : Need to add the donation  */}
           <li className={style.li}>
             <div>
-              <img style={{ width: "6.5vw" }} src="donation.png" alt="" />
+              {/* <img style={{ width: "6.5vw" }} src="donation.png" alt="" /> */}
+              <img style={{ width: "6.5vw" }} src="donation_drawer_img.png" alt="" />
+
             </div>
             <Link 
             // Addition by Om Shrivastava on 17-02-24
@@ -298,7 +300,7 @@ const Header = () => {
             onClick={closeDrawer}
              // End of addition by Om Shrivastava on 17-02-24
             // Reason : Need to close the drawer when user navigate the donation form
-            to="/donation" className={`${style.link} `}>
+            to="/donation" className={`${style.link} `} style={{ paddingLeft:'0.1%' }}>
               {Constants.DONATION_TEXT}
             </Link>
           </li>
@@ -335,7 +337,13 @@ const Header = () => {
             {/* Addition by Om Shrivastav on 09-02-24
             Reason : Need to set the image  */}
             <div>
-              <img style={{ width: "5vw" }} src="receipt.png" alt="" />
+              {/* Modification and addition by Om Shrivastava on 11-04-24
+              Reason : Need to change the drawer image  */}
+              {/* <img style={{ width: "5vw" }} src="receipt.png" alt="" /> */}
+              <img style={{ width: "5vw" }} src="jyot_receipt.png" alt="" />
+               {/* End of modification and addition by Om Shrivastava on 11-04-24
+              Reason : Need to change the drawer image  */}
+
             </div>
             {/* End of /* Addition by Om Shrivastav on 09-02-24
             Reason : Need to set the image  */}
@@ -352,7 +360,7 @@ const Header = () => {
           <hr className={`${style.horizontalLine}`} />
           <li className={style.li}>
             <div>
-              <img style={{ width: "5vw" }} src="receipt.png" alt="" />
+              <img style={{ width: "5vw" }} src="donation_drawer.png" alt="" />
             </div>
             <Link
               onClick={closeDrawer}
