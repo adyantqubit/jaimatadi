@@ -503,7 +503,7 @@ const JyotForm = (props) => {
                     <label
                       htmlFor={`jyot_type-${option.id}`}
                       // style={{ fontWeight: "bold" }}
-                    style={{ display:'flex',alignItems:"normal",border:'1px solid red' }}
+                    style={{ display:'flex',alignItems:"normal" }}
 
                     >
                       <input
