@@ -81,10 +81,6 @@ const Header = () => {
               {/* होम */}
               {Constants.homePageTitle}
             </Link>
-            <Link to="/jyot" className={`${style.navigation} `}>
-              {/* ज्योत */}
-              {Constants.JYOT_TITLE_TEXT}
-            </Link>
             <Link to="/gallery" className={`${style.navigation} `}>
               {/* गैलरी */}
               {Constants.galleryTitleText}
@@ -104,6 +100,14 @@ const Header = () => {
             </Link>
             {/* End of addition by Om Shrivastava on 14-02-24
             Reason : Need to add the donation  */}
+            <Link to="/jyot" className={`${style.navigation} `}>
+              {/* ज्योत */}
+              {Constants.JYOT_TITLE_TEXT}
+            </Link>
+            
+            
+           
+            
           </div>
         </div>
         {/* End of code addition by - Ashlekh on 27-01-2024
@@ -122,19 +126,20 @@ const Header = () => {
               {/* ट्रस्टी */}
               {Constants.templeTrusteeTitle}
             </Link>
-            {/* End of code - Ashlekh on 12-02-2024
-            Reason - To remove volunteer and add temple trustee */}
-            <Link to="/jyot_receipt_history" className={`${style.navigation} `}>
-              {Constants.receiptTitleText}
-            </Link>
-
-            {/* Added by - Ashlekh on 29-03-2024
+             {/* Added by - Ashlekh on 29-03-2024
             Reason - To add donation receipt history */}
             <Link to="/donation_receipt_history" className={`${style.navigation} `}>
               {Constants.donationReceiptTitleText}
             </Link>
             {/* End of code - Ashlekh on 29-03-2024
             Reason - To add donation receipt history */}
+            {/* End of code - Ashlekh on 12-02-2024
+            Reason - To remove volunteer and add temple trustee */}
+            <Link to="/jyot_receipt_history" className={`${style.navigation} `}>
+              {Constants.receiptTitleText}
+            </Link>
+
+           
           </div>
         </div>
         {/* End of code addition by - Ashlekh on 27-01-2024
@@ -222,20 +227,7 @@ const Header = () => {
             </Link>
           </li>
           <hr className={`${style.horizontalLine}`} />
-          <li className={style.li}>
-            {/* Addition by Om Shrivastav on 09-02-24
-            Reason : Need to set the image  */}
-            <div>
-              <img style={{ width: "5vw" }} src="jyot.gif" alt="" />
-            </div>
-            {/* End of /* Addition by Om Shrivastav on 09-02-24
-            Reason : Need to set the image  */}
-            <Link onClick={closeDrawer} to="/jyot" className={style.link}>
-              {/* ज्योत */}
-              {Constants.JYOT_TITLE_TEXT}
-            </Link>
-          </li>
-          <hr className={`${style.horizontalLine}`} />
+          
           {/* Commented by - Ashlekh on 24-01-2024
           Reason - to remove aarti section */}
           {/* <li className={style.li}>
@@ -312,6 +304,20 @@ const Header = () => {
             {/* Addition by Om Shrivastav on 09-02-24
             Reason : Need to set the image  */}
             <div>
+              <img style={{ width: "5vw" }} src="jyot.gif" alt="" />
+            </div>
+            {/* End of /* Addition by Om Shrivastav on 09-02-24
+            Reason : Need to set the image  */}
+            <Link onClick={closeDrawer} to="/jyot" className={style.link}>
+              {/* ज्योत */}
+              {Constants.JYOT_TITLE_TEXT}
+            </Link>
+          </li>
+          <hr className={`${style.horizontalLine}`} />
+          <li className={style.li}>
+            {/* Addition by Om Shrivastav on 09-02-24
+            Reason : Need to set the image  */}
+            <div>
               <img style={{ width: "5vw" }} src="volunteer.png" alt="" />
             </div>
             {/* End of /* Addition by Om Shrivastav on 09-02-24
@@ -331,6 +337,22 @@ const Header = () => {
             </Link>
             {/* End of comment - Ashlekh on 12-02-2024
             Reason - To remove volunteer and temple trustee */}
+          </li>
+          
+          {/* Added by - Ashlekh on 29-03-2024
+          Reason - To have donation receipt history */}
+          <hr className={`${style.horizontalLine}`} />
+          <li className={style.li}>
+            <div>
+              <img style={{ width: "5vw" }} src="donation_drawer.png" alt="" />
+            </div>
+            <Link
+              onClick={closeDrawer}
+              to="/donation_receipt_history"
+              className={style.link}
+            >
+              {Constants.donationReceiptTitleText}
+            </Link>
           </li>
           <hr className={`${style.horizontalLine}`} />
           <li className={style.li}>
@@ -353,21 +375,6 @@ const Header = () => {
               className={style.link}
             >
               {Constants.receiptTitleText}
-            </Link>
-          </li>
-          {/* Added by - Ashlekh on 29-03-2024
-          Reason - To have donation receipt history */}
-          <hr className={`${style.horizontalLine}`} />
-          <li className={style.li}>
-            <div>
-              <img style={{ width: "5vw" }} src="donation_drawer.png" alt="" />
-            </div>
-            <Link
-              onClick={closeDrawer}
-              to="/donation_receipt_history"
-              className={style.link}
-            >
-              {Constants.donationReceiptTitleText}
             </Link>
           </li>
           {/* End of code - Ashlekh on 29-03-2024

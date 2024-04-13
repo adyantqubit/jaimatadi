@@ -450,25 +450,33 @@ const JyotForm = (props) => {
                     <label
                       htmlFor={`jyot-${index.id}`}
                       // style={{ fontWeight: "bold" }}
-                    style={{ display:'flex',alignItems:"center" }}
-
+                      style={{ display: "flex", alignItems: "center" }}
                     >
-                      <input
-                        type="radio"
-                        name="jyot"
-                        {...formik.getFieldProps("jyot")}
-                        // id="html"
-                        id={`jyot-${index.id}`}
-                        value={index.id}
-                        checked={parseInt(selectedJyotOption) === index.id}
-                        onChange={handleJyotDetailsChange}
-                      />
+                      <div
+                        style={{ display: "flex", alignItems: "flex-start" }}
+                      >
+                        <div style={{ paddingTop: "2px" }}>
+                        <input
+                          type="radio"
+                          name="jyot"
+                          {...formik.getFieldProps("jyot")}
+                          // id="html"
+                          id={`jyot-${index.id}`}
+                          value={index.id}
+                          checked={parseInt(selectedJyotOption) === index.id}
+                          onChange={handleJyotDetailsChange}
+                        />
+                      </div>
                       &nbsp;{" "}
                       {/* <label style={{ marginTop: "1%" }} htmlFor="html">
                       {index.name.charAt(0).toUpperCase() + index.name.slice(1)}
                       
                     </label> */}
-                      {index.name.charAt(0).toUpperCase() + index.name.slice(1)}
+                      <div>
+                        {index.name.charAt(0).toUpperCase() +
+                          index.name.slice(1)}
+                      </div>
+                      </div>
                     </label>
                   </div>
                 ))}
@@ -500,30 +508,30 @@ const JyotForm = (props) => {
                       alignItems: "center",
                     }}
                   >
-                    <label
-                      htmlFor={`jyot_type-${option.id}`}
-                      // style={{ fontWeight: "bold" }}
-                    style={{ display:'flex',alignItems:"normal" }}
-
-                    >
-                      <input
-                        type="radio"
-                        name="jyot_type"
-                        {...formik.getFieldProps("jyot_type")}
-                        // id="jyot_type"
-                        id={`jyot_type-${option.id}`}
-                        value={option.id}
-                        checked={parseInt(selectedJyotTypeOption) === option.id}
-                        onChange={handleJyotOptionChange}
-                      />
-                      &nbsp;{" "}
-                      {/* <label style={{ marginTop: "1%" }} htmlFor="html">
-                      {option.name.charAt(0).toUpperCase() +
-                        option.name.slice(1)}
-                    </label> */}
-                      {/* {option.name.charAt(0).toUpperCase() +
-                        option.name.slice(1)} */}
-                        ytyut hgftyff nggtftyfytftfhf ghftyftyf gftyfytfytf
+                    <label htmlFor={`jyot_type-${option.id}`}>
+                      <div
+                        style={{ display: "flex", alignItems: "flex-start" }}
+                      >
+                        <div style={{ paddingTop: "2px" }}>
+                          <input
+                            type="radio"
+                            name="jyot_type"
+                            {...formik.getFieldProps("jyot_type")}
+                            // id="jyot_type"
+                            id={`jyot_type-${option.id}`}
+                            value={option.id}
+                            checked={
+                              parseInt(selectedJyotTypeOption) === option.id
+                            }
+                            onChange={handleJyotOptionChange}
+                          />
+                        </div>
+                        &nbsp;{" "}
+                        <div>
+                          {option.name.charAt(0).toUpperCase() +
+                            option.name.slice(1)}
+                        </div>
+                      </div>
                     </label>
                   </div>
                 ))}
@@ -612,8 +620,11 @@ const JyotForm = (props) => {
               </label> */}
                   <label
                     htmlFor={`gender-${option.id}`}
-                    style={{ fontWeight: "bold",display:'flex',alignItems:"center" }}
-                    
+                    style={{
+                      fontWeight: "bold",
+                      display: "flex",
+                      alignItems: "center",
+                    }}
                   >
                     <input
                       type="radio"
@@ -623,7 +634,7 @@ const JyotForm = (props) => {
                       value={option.name}
                       checked={genderSelect === option.name}
                       onChange={handleGenderValueChange}
-                      style={{border:'1px solid green'}}
+                      // style={{ border: "1px solid green" }}
                     />
                     &nbsp;
                     {option.name.charAt(0).toUpperCase() + option.name.slice(1)}
