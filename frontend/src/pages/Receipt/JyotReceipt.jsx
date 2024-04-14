@@ -375,10 +375,16 @@ const JyotReceipt = () => {
               // End of code - Ashlekh on 03-04-2024
               // Reason - When we were printing receipt then heading was not printing properly 
               >
-                {Constants.receiptTitleText}
+                {/* {Constants.receiptTitleText} */}
               </div>
 
               <div className={`${jyotReceiptStyle.receiptContainer}`}>
+                
+{/* Addition by Om Shrivastava on 13-04-24
+                Reason : Add heading inside the receipt  */}
+               <h3 style={{padding:'0',margin:'0',paddingTop:'1%'}} className={`${jyotReceiptStyle.title}`} >{Constants.receiptTitleText} </h3> 
+                {/* End of Addition by Om Shrivastava on 13-04-24
+                Reason : Add heading inside the receipt   */}
                 <div className={`${jyotReceiptStyle.receiptFirstRowContainer}`}>
                   <div className={`${jyotReceiptStyle.receiptImgContainer}`}>
                     <img

@@ -75,7 +75,7 @@ const AboutUs = () => {
      * End of modification by - Ashish Dewangan on 20-01-2024
      * Reason - Called relevant api for this page rather than calling api that gets details of other pages also
      */
-    if (response?.about_us) {
+    if (response?.about_us!= null) {
       setAboutUsDetails(response?.about_us);
 
       /* Addition by Om Shrivastava on 04-04-24
@@ -134,7 +134,7 @@ const AboutUs = () => {
               {(aboutUsDetails == null ||
                 aboutUsDetails.trim().length == 0) && (
                 <div className={`${aboutUsStyle.noContentFoundText}`}>
-                  {Constants.noContentFoundText}
+                  {Constants.dataNotFoundText}
                 </div>
               )}
             </div>

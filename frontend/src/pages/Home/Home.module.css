@@ -222,6 +222,7 @@ Reason : Set the padding top property */
 Reason : Set the padding top property  */
   .marqueeContainer {
     padding-top: 0px;
+    padding-left: 2%;
   }
   /* Addition by Om Shrivastava on 04-04-24 
 Reason : Need to set min height in mobile view  */

@@ -105,18 +105,25 @@ const DonationReceipt = () => {
                 {/* Code changed by - Ashlekh on 29-03-2024
                 Reason - To change heading of donation */}
                 {/* {Constants.receiptTitleText} */}
-                {Constants.donationReceiptTitleText}
+                {/* {Constants.donationReceiptTitleText} */}
                 {/* End of code - Ashlekh on 29-03-2024
                 Reason - To change heading of donation */}
               </div>
 
               <div className={`${donationReceiptStyle.receiptContainer}`}>
+                {/* Addition by Om Shrivastava on 13-04-24
+                Reason : Add heading inside the receipt  */}
+               <h3 style={{padding:'0',margin:'0',paddingTop:'1%'}} className={`${donationReceiptStyle.title}`} > {Constants.donationReceiptTitleText}</h3> 
+                {/* End of Addition by Om Shrivastava on 13-04-24
+                Reason : Add heading inside the receipt   */}
                 <div
                   className={`${donationReceiptStyle.receiptFirstRowContainer}`}
                 >
+                  
                   <div
                     className={`${donationReceiptStyle.receiptImgContainer}`}
                   >
+                    
                     <img
                       className={`${donationReceiptStyle.receiptImg}`}
                       // Modification and addition by Om Shrivastava on 29-03-24
