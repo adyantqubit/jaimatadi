@@ -21,6 +21,7 @@ import { useNavigate } from "react-router-dom";
 import { ToWords } from "to-words";
 import useRazorpay from "react-razorpay";
 import config from "../../Api/config";
+import parse from "html-react-parser";
 
 const JyotForm = (props) => {
   var [jyotRequestId, setJyotRequestId] = useState(0);
@@ -456,26 +457,26 @@ const JyotForm = (props) => {
                         style={{ display: "flex", alignItems: "flex-start" }}
                       >
                         <div style={{ paddingTop: "2px" }}>
-                        <input
-                          type="radio"
-                          name="jyot"
-                          {...formik.getFieldProps("jyot")}
-                          // id="html"
-                          id={`jyot-${index.id}`}
-                          value={index.id}
-                          checked={parseInt(selectedJyotOption) === index.id}
-                          onChange={handleJyotDetailsChange}
-                        />
-                      </div>
-                      &nbsp;{" "}
-                      {/* <label style={{ marginTop: "1%" }} htmlFor="html">
+                          <input
+                            type="radio"
+                            name="jyot"
+                            {...formik.getFieldProps("jyot")}
+                            // id="html"
+                            id={`jyot-${index.id}`}
+                            value={index.id}
+                            checked={parseInt(selectedJyotOption) === index.id}
+                            onChange={handleJyotDetailsChange}
+                          />
+                        </div>
+                        &nbsp;{" "}
+                        {/* <label style={{ marginTop: "1%" }} htmlFor="html">
                       {index.name.charAt(0).toUpperCase() + index.name.slice(1)}
                       
                     </label> */}
-                      <div>
-                        {index.name.charAt(0).toUpperCase() +
-                          index.name.slice(1)}
-                      </div>
+                        <div>
+                          {index.name.charAt(0).toUpperCase() +
+                            index.name.slice(1)}
+                        </div>
                       </div>
                     </label>
                   </div>
@@ -915,6 +916,25 @@ Reason - To display date from jyot */}
 
             {/* Code commented by - Ashlekh on 19-03-2024
             Reason - To remove bullet points information */}
+            {/* Addition by Om Shrivastava on 18-05-2024
+            Reason : Add the jyot form description part  */}
+            <div className={jyotFormStyle.descriptionContainer}>
+              {parse(
+                props.jyotDescription != null &&
+                  props.jyotDescription.length > 0
+                  ? // Modification and commented by Om shrivastava on 18-03-24
+                    // Reason : Need to add this section in div
+                    // props.donationDescription
+                    `<div >
+                    ${props.jyotDescription}
+                  </div>`
+                  : // End of modification and commented by Om shrivastava on 18-03-24
+                    // Reason : Need to add this section in div
+                    ""
+              )}
+            </div>
+            {/* End of addition by Om Shrivastava on 18-05-2024
+            Reason : Add the jyot form description part  */}
             {/* <div
               className={jyotFormStyle.label}
               style={{

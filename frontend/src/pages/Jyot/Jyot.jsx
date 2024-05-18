@@ -180,6 +180,11 @@ const Jyot = () => {
                 // Reason - Not required to send parv, instead jyot will be sent
                 // End of addition by Om Shrivastava on 28-01-24
                 // Reason : Need to send the parv and jyot type details
+                // Addition by Om Shrivastava on 18-05-2024
+                // Reason : Send the jyot description data 
+                jyotDescription = {jyotDescriptionData}
+                // End of addition by Om Shrivastava on 18-05-2024
+                // Reason : Send the jyot description data 
               />
 
               <VerticalLine />

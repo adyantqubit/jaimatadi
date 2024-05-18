@@ -947,7 +947,9 @@ const DonationForm = (props) => {
           </div>
           {/* Commented by Om Shrivastava on 01-04-24
           Reason : Remove this content from form page  */}
-          {/* <div className={donationFormStyle.descriptionContainer}>
+          {/* Uncommented by Om Shrivastava on 18-05-2024
+          Reason : As per discuss with Ashish sir,show the description below the donation form */}
+          <div className={donationFormStyle.descriptionContainer}>
             {parse(
               props.donationDescription != null &&
                 props.donationDescription.length > 0
@@ -961,8 +963,9 @@ const DonationForm = (props) => {
                   // Reason : Need to add this section in div
                   ""
             )}
-          </div> */}
-
+          </div>
+          {/* Uncommented by Om Shrivastava on 18-05-2024
+          Reason : As per discuss with Ashish sir,show the description below the donation form */}
           {/* End of commented code by Om Shrivastava on 01-04-24
           Reason : Remove this content from form page */}
         </Form>
