@@ -630,16 +630,23 @@ const DonationForm = (props) => {
     if (response.message) {
       notificationObject.success(response.message);
       // nav("/donation_receipt");
-      // console.log("response.donation_request_details",response.donation_request_details);
-      var amount = response.donation_request_details.amount;
-      // Added by - Ashlekh on 02-03-2024
-      // Reason - To save orderId
-      var orderId = response.donation_request_details.id;
-      // console.log(amount);
-      // razorpay_data(amount);
-      razorpay_data(amount, orderId);
-      // End of code - Ashlekh on 02-03-2024
-      // Reason - To save orderId
+
+    //  Modification and addition by Om Shrivastava on 20-05-2024
+    //  Reason : Currently No use of payment gateway 
+      // var amount = response.donation_request_details.amount;
+      // // Added by - Ashlekh on 02-03-2024
+      // // Reason - To save orderId
+      // var orderId = response.donation_request_details.id;
+      // // console.log(amount);
+      // // razorpay_data(amount);
+      // razorpay_data(amount, orderId);
+      // // End of code - Ashlekh on 02-03-2024
+      // // Reason - To save orderId
+      var objectid = response?.donation_request_details?.id;
+      getDonationReceipt(objectid)
+      //  End of modification and addition by Om Shrivastava on 20-05-2024
+      //  Reason : Currently No use of payment gateway 
+
     } else if (response.error) {
       notificationObject.dismissAll();
       notificationObject.error(response.error);

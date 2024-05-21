@@ -354,15 +354,21 @@ const JyotForm = (props) => {
     if (response.message) {
       formik.resetForm();
       document.getElementById("form").reset();
-      // notificationObject.dismissAll();
-      // notificationObject.success(response.message);
-      var totalAmount = response.jyot_request_details.amount;
-      // console.log("totalAmount", totalAmount);
-      // Code changed by - Ashlekh on 04-03-2024
-      // Reason - To save order Id
-      var orderId = response?.jyot_request_details?.id;
-      // razorpay_data(totalAmount);
-      razorpay_data(totalAmount, orderId);
+      //  Modification and addition by Om Shrivastava on 20-05-2024
+      //  Reason : Currently No use of payment gateway 
+      // // notificationObject.dismissAll();
+      // // notificationObject.success(response.message);
+      // var totalAmount = response.jyot_request_details.amount;
+      // // console.log("totalAmount", totalAmount);
+      // // Code changed by - Ashlekh on 04-03-2024
+      // // Reason - To save order Id
+      // var orderId = response?.jyot_request_details?.id;
+      // // razorpay_data(totalAmount);
+      // razorpay_data(totalAmount, orderId);
+      var objectid = response?.jyot_request_details?.id;
+      getJyotReceipt(objectid);
+      //  End of modification and addition by Om Shrivastava on 20-05-2024
+      //  Reason : Currently No use of payment gateway 
       // End of code - Ashlekh on 04-03-2024
       // nav("/jyot_receipt", { state: response.jyot_request_details });
     } else if (response.error) {
