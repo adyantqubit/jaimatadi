@@ -218,7 +218,7 @@ const JyotForm = (props) => {
     if (response) {
       nav("/jyot_receipt", { state: response?.jyot_receipt });
     }
-  }
+  } 
   /**
    * End of code addition by - Ashish Dewangan on 10-03-2024
    * Reason - To get jyot request details from backend and send it to receipt page

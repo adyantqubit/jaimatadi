@@ -28,7 +28,7 @@ const DonationReceipt = () => {
   // Added by - Ashlekh on 29-03-2024
   // Reason - To have context variables
   var { globalCurrentRoute, setGlobalCurrentRoute } = useContext(GlobalContext);
-  console.log("currentRoute@DonationReceipt", globalCurrentRoute);
+  // console.log("currentRoute@DonationReceipt", globalCurrentRoute);
   // End of code - Ashlekh on 29-03-2024
   // Reason - To have context variables
   useEffect(() => {
@@ -168,8 +168,6 @@ const DonationReceipt = () => {
                       </div>
                     ) : null}
 
-                    {console.log(contactUsDetails)}
-
                     {contactUsDetails.contact_number1 != null ||
                     contactUsDetails.contact_number1 != undefined ? (
                       <div className={`${donationReceiptStyle.receiptContact}`}>
@@ -215,7 +213,7 @@ const DonationReceipt = () => {
                       <div
                         className={`${donationReceiptStyle.receiptThirdColumnData}`}
                       >
-                        {dataReceived?.receipt_number != "" ? (
+                        {dataReceived?.receipt_number != "" || dataReceived?.receipt_number != null ? (
                           dataReceived.receipt_number
                         ) : (
                           <span style={{ paddingLeft: "13%" }}>-</span>
@@ -238,7 +236,7 @@ const DonationReceipt = () => {
                       <div
                         className={`${donationReceiptStyle.receiptThirdColumnData}`}
                       >
-                        {dataReceived.contact_number != null ? (
+                        {dataReceived?.contact_number != null ? (
                           <span> {dataReceived.contact_number}</span>
                         ) : (
                           <span style={{ paddingLeft: "13%" }}>-</span>
