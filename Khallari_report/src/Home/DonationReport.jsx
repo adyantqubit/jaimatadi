@@ -28,7 +28,11 @@ export const ExportToExcel = ({ apiData, fileName }) => {
       delete e["donation_type"];
       delete e["email"];
       delete e["id"];
-      delete e["receipt_number"];
+      // Commented by - Ashlekh on 24-05-2024
+      // Reason - To display receipt number (when we export report in excel sheet)
+      // delete e["receipt_number"];
+      // End of comment - Ashlekh on 24-05-2024
+      // Reason - To display receipt number (when we export report in excel sheet)
       delete e["transaction_id"];
       delete e["comment"];
       delete e["gender"];
@@ -48,6 +52,13 @@ export const ExportToExcel = ({ apiData, fileName }) => {
       delete Object.assign(e, { "Payment status": e["payment_status"] })[
         "payment_status"
       ];
+      // Added by - Ashlekh on 24-05-2024
+      // Reason - To add receipt number
+      delete Object.assign(e, { "Receipt Number": e["receipt_number"] })[
+        "receipt_number"
+      ];
+      // End of code - Ashlekh on 24-05-2024
+      // Reason - To add receipt number
       return e;
     });
 

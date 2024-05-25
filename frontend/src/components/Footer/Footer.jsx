@@ -333,7 +333,12 @@ const Footer = () => {
         <div className={`${style.whatsAppIcon}`} draggable={true}>
           <FloatingWhatsApp
             style={{ right: -30 }}
-            buttonStyle={{ width: 40, height: 40, bottom: "8%" }}
+            // Code changed by - Ashlekh on 25-05-2024
+            // Reason - To increase whatsapp icon height from bottom
+            // buttonStyle={{ width: 40, height: 40, bottom: "8%" }}
+            buttonStyle={{ width: 40, height: 40, bottom: "12%" }}
+            // End of code - Ashlekh on 25-05-2024
+            // Reason - To increase whatsapp icon height from bottom
             phoneNumber={whatsAppDetails?.contact_number1}
             avatar={config.baseURL + logo}
             accountName="Khallari Mata Mandir"

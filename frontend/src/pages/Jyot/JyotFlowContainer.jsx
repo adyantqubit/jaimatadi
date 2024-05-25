@@ -29,7 +29,12 @@ const JyotFlowContainer = () => {
           // Code changed by - Ashlekh on 07-04-2024
           // Reason - To change tool tip image
           // src="formpath.png"
-          src="jyotformpath.png"
+          // Code changed by - Ashlekh on 24-05-2024
+          // Reason - To change tool tip
+          // src="jyotformpath.png"
+          src="formpath.png"
+          // End of code - Ashlekh on 24-05-2024
+          // Reason - To change tool tip
           // End of code - Ashlekh on 07-04-2024
           // Reason - To change tool tip image
           // End of Modification and addition by Om Shrivastava on 02-02-24
@@ -54,7 +59,12 @@ const JyotFlowContainer = () => {
             // Code changed by - Ashlekh on 09-04-2024
             // Reason - To change jyot tool tip image
             // src="form_path_mobile_view.jpg"
-            src="jyotformpath_mobile_view.png"
+            // Code changed by - Ashlekh on 24-05-2024
+            // Reason - To change tool tip image in mobile view
+            // src="jyotformpath_mobile_view.png"
+            src="form_path_mobile_view.jpg"
+            // End of code - Ashlekh on 24-05-2024
+            // Reason - To change tool tip image in mobile view
             // End of code - Ashlekh on 09-04-2024
             // Reason - To change jyot tool tip image
             // End of Modification and addition by Om Shrivastava on 16-02-24
