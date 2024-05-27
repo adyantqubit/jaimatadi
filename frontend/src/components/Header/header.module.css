@@ -72,6 +72,15 @@
   font-size: 20px;
   text-decoration: none;
 }
+/* Added by - Ashlekh on 25-05-2024
+Reason - To have background color when we click on any option of header */
+.active{
+  background-color: rgb(218, 99, 15);
+  padding-left: 3px;
+  padding-right: 3px;
+}
+/* End of code - Ashlekh on 25-05-2024
+Reason - To have background color when we click on any option of hedaer */
 
 .logoContainer {
   /* width: 5vw; */

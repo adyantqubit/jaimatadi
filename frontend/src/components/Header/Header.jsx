@@ -9,7 +9,7 @@ import config from "../../Api/config";
 import { GiHamburgerMenu } from "react-icons/gi";
 import { GrClose } from "react-icons/gr";
 import { getAllDetailsApi } from "../../Api/services";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import "./Header.css";
 import { Drawer } from "antd";
 import Constants from "../../constants/Constants";
@@ -26,9 +26,24 @@ const Header = () => {
 
   const [isOpen, setIsOpen] = React.useState(false);
   const [visible, setVisible] = useState(false);
+  // Added by - Ashlekh on 25-05-2024
+  // Reason - To have useState for header options 
+  
+  
+  const [activeLink, setActiveLink] = useState("");
+  // End of code - Ashlekh on 25-05-2024
+  // Reason - To have useState for headre options
   const closeDrawer = () => {
     setIsOpen((prevState) => !prevState);
   };
+  // Added by - Ashlekh on 25-05-2024
+  // Reason - When options from header are clicked then to update activeLink
+  const handleClick = (link) => {
+    setActiveLink(link);
+  };
+  
+  // End of code - Ashlekh on 25-05-2024
+  // Reason - When options from header are clicked then to update activeLink
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -77,34 +92,70 @@ const Header = () => {
           </div>
 
           <div className={`${style.navigationSubContainer1}`}>
-            <Link to="/" className={`${style.navigation} `}>
-              {/* होम */}
+            {/* Code changed by - Ashlekh on 25-05-2024
+            Reason - When user clicks on any option of header then it must be highlighted */}
+            {/* <Link to="/" className={`${style.navigation}`}>
+              {Constants.homePageTitle}
+            </Link> */}
+            <Link to="/" className={`${style.navigation} ${activeLink === '/' ? style.active : ''}`} onClick={() => handleClick("/")}>
               {Constants.homePageTitle}
             </Link>
-            <Link to="/gallery" className={`${style.navigation} `}>
-              {/* गैलरी */}
+            {/* End of code - Ashlekh on 25-05-2024
+            Reason - When user clicks on any option of header then it must be highlighted */}
+            {/* Code changed by - Ashlekh on 25-05-2024
+            Reason - When user clicks on any option of header then it must be highlighted */}
+            {/* <Link to="/gallery" className={`${style.navigation} `}>
+              {Constants.galleryTitleText}
+            </Link> */}
+            <Link to="/gallery" className={`${style.navigation} ${activeLink === '/gallery' ? style.active : ''} `} onClick={() => handleClick("/gallery")}>
               {Constants.galleryTitleText}
             </Link>
-            <Link to="/about_us" className={`${style.navigation} `}>
+            {/* End of code - Ashlekh on 25-05-2024
+            Reason - When user clicks on any option of header then it must be highlighted */}
+            {/* Code changed by - Ashlekh on 25-05-2024
+            Reason - When user clicks on any option of header then it must be highlighted */}
+            {/* <Link to="/about_us" className={`${style.navigation} `}>
             {Constants.aboutUsTitleText}
-
+            </Link> */}
+            <Link to="/about_us" className={`${style.navigation} ${activeLink === '/about_us' ? style.active : ''}`} onClick={() => handleClick("/about_us")}>
+            {Constants.aboutUsTitleText}
             </Link>
-            <Link to="/contact_us" className={`${style.navigation} `}>
-              {/* संपर्क करें */}
+            {/* End of code - Ashlekh on 25-05-2024
+            Reason - When user clicks on any option of header then it must be highlighted */}
+            {/* Code changed by - Ashlekh on 25-05-2024
+            Reason - When user clicks on any option of header then it must be highlighted */}
+            {/* <Link to="/contact_us" className={`${style.navigation} `}>
+              {Constants.contactUsTitleText}
+            </Link> */}
+            <Link to="/contact_us" className={`${style.navigation} ${activeLink === '/contact_us' ? style.active : ''}`} onClick={() => handleClick("/contact_us")}>
               {Constants.contactUsTitleText}
             </Link>
+            {/* End of code - Ashlekh on 25-05-2024
+            Reason - When user clicks on any option of header then it must be highlighted */}
             {/* Addition by Om Shrivastava on 14-02-24
             Reason : Need to add the donation  */}
-            <Link to="/donation" className={`${style.navigation} `}>
+            {/* Code changed by - Ashlekh on 25-05-2024
+            Reason - When user clicks on any option of header then it must be highlighted */}
+            {/* <Link to="/donation" className={`${style.navigation} `}>
+              {Constants.DONATION_TEXT}
+            </Link> */}
+            <Link to="/donation" className={`${style.navigation} ${activeLink === '/donation' ? style.active : ''}`} onClick={() => handleClick("/donation")}>
               {Constants.DONATION_TEXT}
             </Link>
+            {/* End of code - Ashlekh on 25-05-2024
+            Reason - When user clicks on any option of header then it must be highlighted */}
             {/* End of addition by Om Shrivastava on 14-02-24
             Reason : Need to add the donation  */}
-            <Link to="/jyot" className={`${style.navigation} `}>
-              {/* ज्योत */}
+            {/* Code changed by - Ashlekh on 25-05-2024
+            Reason - When user clicks on any option of header then it must be highlighted */}
+            {/* <Link to="/jyot" className={`${style.navigation} `}>
+              {Constants.JYOT_TITLE_TEXT}
+            </Link> */}
+            <Link to="/jyot" className={`${style.navigation} ${activeLink === '/jyot' ? style.active : ''}`} onClick={() => handleClick("/jyot")}>
               {Constants.JYOT_TITLE_TEXT}
             </Link>
-            
+            {/* End of code - Ashlekh on 25-05-2024
+            Reason - When user clicks on any option of header then it must be highlighted */}
             
            
             
@@ -122,23 +173,42 @@ const Header = () => {
             {/* <Link to="/" className={`${style.navigation} `}>
               वॉलंटियर
             </Link> */}
-            <Link to="/temple_trustee" className={`${style.navigation} `}>
-              {/* ट्रस्टी */}
+            {/* Code changed by - Ashlekh on 25-05-2024
+            Reason - When user clicks on any option of header then it must be highlighted */}
+            {/* <Link to="/temple_trustee" className={`${style.navigation} `}>
+              {Constants.templeTrusteeTitle}
+            </Link> */}
+            <Link to="/temple_trustee" className={`${style.navigation} ${activeLink === '/temple_trustee' ? style.active : ''}`} onClick={() => handleClick("/temple_trustee")}>
               {Constants.templeTrusteeTitle}
             </Link>
+            {/* End of code - Ashlekh on 25-05-2024
+            Reason - When user clicks on any option of header then it must be highlighted */}
              {/* Added by - Ashlekh on 29-03-2024
             Reason - To add donation receipt history */}
-            <Link to="/donation_receipt_history" className={`${style.navigation} `}>
+            {/* Code changed by - Ashlekh on 25-05-2024
+            Reason - When user clicks on any option of header then it must be highlighted */}
+            {/* <Link to="/donation_receipt_history" className={`${style.navigation} `}>
+              {Constants.donationReceiptTitleText}
+            </Link> */}
+            <Link to="/donation_receipt_history" className={`${style.navigation} ${activeLink === '/donation_receipt_history' ? style.active : ''}`} onClick={() => handleClick("/donation_receipt_history")}>
               {Constants.donationReceiptTitleText}
             </Link>
+            {/* End of code - Ashlekh on 25-05-2024
+            Reason - When user clicks on any option of header then it must be highlighted */}
             {/* End of code - Ashlekh on 29-03-2024
             Reason - To add donation receipt history */}
             {/* End of code - Ashlekh on 12-02-2024
             Reason - To remove volunteer and add temple trustee */}
-            <Link to="/jyot_receipt_history" className={`${style.navigation} `}>
+            {/* Added by - Ashlekh on 25-05-2024
+            Reason - When user clicks on any option of header then it must be highlighted */}
+            {/* <Link to="/jyot_receipt_history" className={`${style.navigation} `}>
+              {Constants.receiptTitleText}
+            </Link> */}
+            <Link to="/jyot_receipt_history" className={`${style.navigation} ${activeLink === '/jyot_receipt_history' ? style.active : ''}`} onClick={() => handleClick("/jyot_receipt_history")}>
               {Constants.receiptTitleText}
             </Link>
-
+            {/* End of code - Ashlekh on 25-05-2024
+            Reason - When user clicks on any option of header then it must be highlighted */}
            
           </div>
         </div>
