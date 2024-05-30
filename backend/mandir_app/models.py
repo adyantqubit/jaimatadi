@@ -12,7 +12,12 @@ from django.core.exceptions import ValidationError
 # Added by - Ashlekh on 11-01-2024
 # Reason - To have model for website contents
 class WebsiteContents(models.Model):
-    header_logo = models.ImageField(upload_to="Images/", blank=True, null=True)
+    # Modification and addition by Om Shrivastava on 04-04-24
+    # Reason : Make this field mandatory
+    # header_logo = models.ImageField(upload_to="Images/", blank=True, null=True)
+    header_logo = models.ImageField(upload_to="Images/",null=True)
+    # End of modification and addition by Om Shrivastava on 04-04-24
+    # Reason : Make this field mandatory
     # Code changed by - Ashlekh on 14-02-2024
     # Reason - To remove mandatory from privacy policy and terms & conditions
     # privacy_policy = RichTextField()
@@ -57,6 +62,11 @@ class WebsiteContents(models.Model):
     # Reason : Need to add the donation description data
     donation_description = RichTextField(null=True, blank=True, max_length=1900)
     # End of Addition by Om Shrivastava on 14-02-24
+    # Reason : Need to add the donation description data
+    # Addition by Om Shrivastava on 11-04-24
+    # Reason : Need to add the donation description data
+    jyot_description = RichTextField(null=True, blank=True, max_length=1900)
+    # End of Addition by Om Shrivastava on 11-04-24
     # Reason : Need to add the donation description data
     # home_content = models.CharField(null=True,blank=True,max_length=)
     # End of modification and addition by Om Shrivastava on 24-01-24
@@ -189,6 +199,12 @@ class CoverPhotos(models.Model):
     # End of Modification and addition by Om Shrivastava on 22-01-24
     # Reason : Set the image blank photo
 
+    # Addition by Om Shrivastava on 06-04-24
+    # Reason : Need to change the model name
+    class Meta:
+        verbose_name_plural = 'Banner Photo'
+    # End of Addition by Om Shrivastava on 06-04-24
+    # Reason : Need to change the model name
 
 # End of code addition by - Ashlekh on 14-01-2024
 # Reason - To have model for cover images

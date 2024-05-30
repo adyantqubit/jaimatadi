@@ -23,7 +23,28 @@ const ContactUs = () => {
   const [contactUsDetails, setContactUsDetails] = useState({});
   // Added by - Ashlekh on 14-02-2024
   // Reason - To have context
-  var {globalCurrentRoute, setGlobalCurrentRoute} = useContext(GlobalContext);
+  var {
+    globalCurrentRoute,
+    setGlobalCurrentRoute,
+    // Added by - Ashlekh on 05-04-2024
+    // Reason - To have variables from context file
+    globalJyotReceiptList,
+    setGlobalJyotReceiptList,
+    globalJyotReceiptHistoryMobileNumber,
+    setGlobalJyotReceiptHistoryMobileNumber,
+    globalDonationReceiptList,
+    setGlobalDonationReceiptList,
+    globalDonationReceiptHistoryMobileNumber,
+    setGlobalDonationReceiptHistoryMobileNumber,
+    // End of code - Ashlekh on 05-04-2024
+    // Reason - To have variables from context file
+  } = useContext(GlobalContext);
+
+  /* Addition by Om Shrivastava on 04-04-24
+      Reason : Set the usestate data for loader  */
+  const [isLoading, setIsLoading] = useState(true);
+  /* End of addition by Om Shrivastava on 04-04-24
+          Reason : Set the usestate data for loader  */
   const location = useLocation();
   // End of code - Ashlekh on 14-02-2024
   // Reason - To have context
@@ -38,6 +59,14 @@ const ContactUs = () => {
     setGlobalCurrentRoute(location.pathname);
     // End of code by - Ashlekh on 14-02-2024
     // Reason - For storing currentRoute
+    // Added by - Ashlekh on 05-04-2024
+    // Reason - set variables to empty in mobile number and list
+    setGlobalJyotReceiptHistoryMobileNumber("");
+    setGlobalJyotReceiptList([]);
+    setGlobalDonationReceiptHistoryMobileNumber("");
+    setGlobalDonationReceiptList([]);
+    // End of code - Ashlekh on 05-04-2024
+    // Reason - set variables to empty in mobile number and list
   }, []);
 
   const getContactUsDetails = async () => {
@@ -54,6 +83,11 @@ const ContactUs = () => {
 
     if (response?.contact_us_details != null) {
       setContactUsDetails(response?.contact_us_details);
+      /* Addition by Om Shrivastava on 04-04-24
+      Reason : Need to set usestate data for loader  */
+      setIsLoading(false);
+      /* End of addition by Om Shrivastava on 04-04-24
+      Reason : Need to set usestate data for loader  */
     }
   };
 
@@ -63,44 +97,62 @@ const ContactUs = () => {
      * Reason - To have background image
      */
     <div className={`${contactUsStyle.pageFrame}`}>
-      <div className={`${contactUsStyle.coloredBackground}`}>
-        {/* End of code addition by - Ashish Dewangan on 01-02-2024
-      Reason - To have background image */}
-        <div className={`${contactUsStyle.pageContainer}`}>
-          {" "}
-          <div className={`${contactUsStyle.title}`}>
-            {Constants.contactUsTitleText}
-          </div>
-          <div
-            className={`${contactUsStyle.content} ${contactUsStyle.section}`}
-          >
-            <ContactUsDetails contactUsDetails={contactUsDetails} />
-            {/* <VerticalLine /> */}
-            <ContactUsForm contactUsDetails={contactUsDetails} />
-          </div>
-          {/* Added by - Ashish Dewangan on 31-01-2024
-          Reason - To resize map */}
-          <div
-            className={`${contactUsStyle.content} ${contactUsStyle.section}`}
-            style={{ justifyContent: "center" }}
-          >
-            {" "}
-            {contactUsDetails?.google_map_link?.length > 0 && (
-              <iframe
-                className={`${contactUsStyle.map}`}
-                title="Map"
-                src={contactUsDetails?.google_map_link}
-                allowfullscreen=""
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                style={{ border: "0", outline: "none" }}
-              ></iframe>
-            )}
-          </div>
-          {/* End of addition by - Ashish Dewangan on 31-01-2024
-          Reason - To resize map */}
+      {/* Addition by Om Shrivastava on 04-04-24
+      Reason : Need to add loader in this page  */}
+      {isLoading ? (
+        <div
+          className={`${contactUsStyle.loaderDiv}`}
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            minHeight: "93vh",
+          }}
+        >
+          <img style={{height:'30vh'}} src="adyant_loader.gif" />
         </div>
-      </div>
+      ) : (
+        //       End of addition by Om Shrivastava on 04-04-24
+        // Reason : Need to add loader in this page
+        <div className={`${contactUsStyle.coloredBackground}`}>
+          {/* End of code addition by - Ashish Dewangan on 01-02-2024
+      Reason - To have background image */}
+          <div className={`${contactUsStyle.pageContainer}`}>
+            {" "}
+            <div className={`${contactUsStyle.title}`}>
+              {Constants.contactUsTitleText}
+            </div>
+            <div
+              className={`${contactUsStyle.content} ${contactUsStyle.section}`}
+            >
+              <ContactUsDetails contactUsDetails={contactUsDetails} />
+              {/* <VerticalLine /> */}
+              <ContactUsForm contactUsDetails={contactUsDetails} />
+            </div>
+            {/* Added by - Ashish Dewangan on 31-01-2024
+          Reason - To resize map */}
+            <div
+              className={`${contactUsStyle.content} ${contactUsStyle.section}`}
+              style={{ justifyContent: "center" }}
+            >
+              {" "}
+              {contactUsDetails?.google_map_link?.length > 0 && (
+                <iframe
+                  className={`${contactUsStyle.map}`}
+                  title="Map"
+                  src={contactUsDetails?.google_map_link}
+                  allowfullscreen=""
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  style={{ border: "0", outline: "none" }}
+                ></iframe>
+              )}
+            </div>
+            {/* End of addition by - Ashish Dewangan on 31-01-2024
+          Reason - To resize map */}
+          </div>
+        </div>
+      )}
     </div>
   );
 };

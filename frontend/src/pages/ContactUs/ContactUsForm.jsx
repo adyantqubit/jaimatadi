@@ -25,7 +25,7 @@ const ContactUsForm = (props) => {
       submitContactUsRequest(values);
     },
     validationSchema: yup.object({
-      name: yup.string().required("कृपया नाम दर्ज करें"),
+      name: yup.string().required("कृपया नाम दर्ज करें | "),
       contact_number: yup
         .number()
         .transform((value, originalValue) =>
@@ -40,11 +40,11 @@ const ContactUsForm = (props) => {
          * Reason - To validate if space is added in input
          */
         .integer()
-        .typeError("कृपया 10 अंको का मोबाइल नंबर दर्ज करें")
-        .required("कृपया मोबाइल नंबर दर्ज करें")
-        .min(1000000000, "कृपया 10 अंको का मोबाइल नंबर दर्ज करें")
-        .max(9999999999, "कृपया 10 अंको का मोबाइल नंबर दर्ज करें"),
-      query: yup.string().required("कृपया सवाल लिखें"),
+        .typeError("कृपया 10 अंको का मोबाइल नंबर दर्ज करें | ")
+        .required("कृपया मोबाइल नंबर दर्ज करें | ")
+        .min(1000000000, "कृपया 10 अंको का मोबाइल नंबर दर्ज करें | ")
+        .max(9999999999, "कृपया 10 अंको का मोबाइल नंबर दर्ज करें | "),
+      query: yup.string().required("कृपया सवाल लिखें | "),
     }),
   });
   /**

@@ -66,6 +66,18 @@
   margin-left: var(--page-content-margin-left);
   margin-right: var(--page-content-margin-right);
 }
+/* Addition by Om Shrivastava on 04-04-24 
+Reason : Need to set min height in mobile view  */
+.loaderDiv{
+  font-size: var(--page-content-font-size);
+  color: var(--page-content-font-color);
+  font-weight: var(--page-content-font-weight);
+  text-align: var(--page-content-text-align);
+  margin-left: var(--page-content-margin-left);
+  margin-right: var(--page-content-margin-right);
+}
+/* End of addition by Om Shrivastava on 04-04-24 
+Reason : Need to set min height in mobile view  */
 
 .noContentFoundText {
   margin-top: var(--page-content-not-found-margin-top);
@@ -177,7 +189,11 @@
   width: 50%;
   padding-top: 2%;
   padding-left: 2%;
-  word-break: break-all;
+   /* Modification and addition by Om Shrivastava on 11-04-24
+    Reason : Need to remove this property */
+    /* word-break: break-all; */
+     /*End of modification and addition by Om Shrivastava on 11-04-24
+    Reason : Need to remove this property */
 }
 
 .noContentFoundText {
@@ -206,7 +222,15 @@ Reason : Set the padding top property */
 Reason : Set the padding top property  */
   .marqueeContainer {
     padding-top: 0px;
+    padding-left: 2%;
   }
+  /* Addition by Om Shrivastava on 04-04-24 
+Reason : Need to set min height in mobile view  */
+.loaderDiv {
+  min-height: 85vh;
+}
+/* End of addition by Om Shrivastava on 04-04-24 
+Reason : Need to set min height in mobile view  */
   /* End of Addition by Om Shrivastava on 22-01-24
 Reason : Set the padding top property */
 }

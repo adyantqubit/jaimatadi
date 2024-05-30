@@ -28,7 +28,11 @@ export const ExportToExcel = ({ apiData, fileName }) => {
       delete e["donation_type"];
       delete e["email"];
       delete e["id"];
-      delete e["receipt_number"];
+      // Commented by - Ashlekh on 24-05-2024
+      // Reason - To display receipt number (when we export report in excel sheet)
+      // delete e["receipt_number"];
+      // End of comment - Ashlekh on 24-05-2024
+      // Reason - To display receipt number (when we export report in excel sheet)
       delete e["transaction_id"];
       delete e["comment"];
       delete e["gender"];
@@ -48,6 +52,13 @@ export const ExportToExcel = ({ apiData, fileName }) => {
       delete Object.assign(e, { "Payment status": e["payment_status"] })[
         "payment_status"
       ];
+      // Added by - Ashlekh on 24-05-2024
+      // Reason - To add receipt number
+      delete Object.assign(e, { "Receipt Number": e["receipt_number"] })[
+        "receipt_number"
+      ];
+      // End of code - Ashlekh on 24-05-2024
+      // Reason - To add receipt number
       return e;
     });
 
@@ -92,6 +103,11 @@ const DonationReport = (props) => {
   var [paymentStatus, setPaymentStatus] = useState({
     pending: false,
     completed: true,
+    // Added by - Ashlekh on 01-04-2024
+    // Reason - To add failed payment status
+    failed: false,
+    // End of code - Ashlekh on 01-04-2024
+    // Reason - To add failed payment status
   });
 
   const [showDiv, setShowDiv] = useState(false);
@@ -210,6 +226,23 @@ const DonationReport = (props) => {
         });
       }
     }
+    // Added by - Ashlekh on 01-04-2024
+    // Reason - To add failed payment status
+    if (e == "फेल्ड") {
+      if (document.getElementById("failed").checked == true) {
+        setPaymentStatus((paymentStatus) => {
+          paymentStatus.failed = true;
+          return { ...paymentStatus };
+        });
+      } else {
+        setPaymentStatus((paymentStatus) => {
+          paymentStatus.failed = false;
+          return { ...paymentStatus };
+        });
+      }
+    }
+    // End of code - Ashlekh on 01-04-2024
+    // Reason - To add failed payment status
   }
 
   function ExtractDateTime(format) {
@@ -393,9 +426,26 @@ const DonationReport = (props) => {
                         </div>
                         <div className={style.label}>Completed</div>
                       </div>
+                      {/* Added by - Ashlekh on 01-04-2024
+                      Reason - To add failed payment status */}
+                      <div className={style.selectContainer}>
+                        <div>
+                          <input
+                            type="checkbox"
+                            id="failed"
+                            checked={paymentStatus.failed}
+                            value="फेल्ड"
+                            onChange={(e) =>
+                              handlePaymentStatus(e.target.value)
+                            }
+                            style={{cursor:'pointer'}}
 
-                      
-
+                          />
+                        </div>
+                        <div className={style.label}>Failed</div>
+                      </div>
+                      {/* End of code - Ashlekh on 01-04-2024
+                      Reason - To add failed payment status */}
                     </div>
                   </div>
                 </div>
@@ -443,7 +493,11 @@ const DonationReport = (props) => {
                       <div className={style.paymentStatusColumn}>
                         Receipt No
                       </div> */}
-
+                      {/* Added by - Ashlekh on 01-04-2024
+                      Reason - To display donation receipt number */}
+                      <div className={style.donationReceiptNumberColumn}>Receipt Number</div>
+                      {/* End of code - Ashlekh on 01-04-2024
+                      Reason - To display donation receipt number */}
                       <div className={style.userNameColumn}>User Name</div>
                       <div className={style.amountColumn}>Amount</div>
                       <div className={style.contactNoCoulmn}>Contact No</div>
@@ -480,7 +534,16 @@ const DonationReport = (props) => {
                             >
                               {data.donation_type_name}
                             </div>
-
+                            {/* Added by - Ashlekh on 01-04-2024
+                            Reason - To display donation receipt number */}
+                            <div
+                              className={`${style.donationReceiptNumberColumn} ${style.commonColumnData} `}
+                              style={{ wordBreak: "break-word" }}
+                            >
+                              {data.receipt_number}
+                            </div>
+                            {/* End of code - Ashlekh on 01-04-2024
+                            Reason - To display donation receipt number */}
                             {/* <div
                               className={`${style.OrderIdColumn} ${style.commonColumnData} `}
                               style={{ wordBreak: "break-word" }}

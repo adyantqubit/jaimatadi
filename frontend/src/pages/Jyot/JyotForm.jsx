@@ -21,6 +21,7 @@ import { useNavigate } from "react-router-dom";
 import { ToWords } from "to-words";
 import useRazorpay from "react-razorpay";
 import config from "../../Api/config";
+import parse from "html-react-parser";
 
 const JyotForm = (props) => {
   var [jyotRequestId, setJyotRequestId] = useState(0);
@@ -190,10 +191,10 @@ const JyotForm = (props) => {
 
         .matches(
           /^[a-zA-Z0-9\u0900-\u097F\s]+$/,
-          "कृपया सही प्रारूप में नाम दर्ज करे"
+          "कृपया सही प्रारूप में नाम दर्ज करे | "
         )
 
-        .required("कृपया नाम दर्ज करें"),
+        .required("कृपया नाम दर्ज करें | "),
 
       contact_number: yup
         .number()
@@ -201,10 +202,10 @@ const JyotForm = (props) => {
           /\s/.test(originalValue) ? NaN : value
         )
         .integer()
-        .typeError("कृपया 10 अंको का मोबाइल नंबर दर्ज करें")
-        .required("कृपया मोबाइल नंबर दर्ज करें")
-        .min(1000000000, "कृपया 10 अंको का मोबाइल नंबर दर्ज करें")
-        .max(9999999999, "कृपया 10 अंको का मोबाइल नंबर दर्ज करें"),
+        .typeError("कृपया 10 अंको का मोबाइल नंबर दर्ज करें | ")
+        .required("कृपया मोबाइल नंबर दर्ज करें |")
+        .min(1000000000, "कृपया 10 अंको का मोबाइल नंबर दर्ज करें | ")
+        .max(9999999999, "कृपया 10 अंको का मोबाइल नंबर दर्ज करें | "),
     }),
   });
 
@@ -217,7 +218,7 @@ const JyotForm = (props) => {
     if (response) {
       nav("/jyot_receipt", { state: response?.jyot_receipt });
     }
-  }
+  } 
   /**
    * End of code addition by - Ashish Dewangan on 10-03-2024
    * Reason - To get jyot request details from backend and send it to receipt page
@@ -353,15 +354,21 @@ const JyotForm = (props) => {
     if (response.message) {
       formik.resetForm();
       document.getElementById("form").reset();
-      // notificationObject.dismissAll();
-      // notificationObject.success(response.message);
-      var totalAmount = response.jyot_request_details.amount;
-      // console.log("totalAmount", totalAmount);
-      // Code changed by - Ashlekh on 04-03-2024
-      // Reason - To save order Id
-      var orderId = response?.jyot_request_details?.id;
-      // razorpay_data(totalAmount);
-      razorpay_data(totalAmount, orderId);
+      //  Modification and addition by Om Shrivastava on 20-05-2024
+      //  Reason : Currently No use of payment gateway 
+      // // notificationObject.dismissAll();
+      // // notificationObject.success(response.message);
+      // var totalAmount = response.jyot_request_details.amount;
+      // // console.log("totalAmount", totalAmount);
+      // // Code changed by - Ashlekh on 04-03-2024
+      // // Reason - To save order Id
+      // var orderId = response?.jyot_request_details?.id;
+      // // razorpay_data(totalAmount);
+      // razorpay_data(totalAmount, orderId);
+      var objectid = response?.jyot_request_details?.id;
+      getJyotReceipt(objectid);
+      //  End of modification and addition by Om Shrivastava on 20-05-2024
+      //  Reason : Currently No use of payment gateway 
       // End of code - Ashlekh on 04-03-2024
       // nav("/jyot_receipt", { state: response.jyot_request_details });
     } else if (response.error) {
@@ -447,21 +454,36 @@ const JyotForm = (props) => {
                       alignItems: "center",
                     }}
                   >
-                    <input
-                      type="radio"
-                      name="jyot"
-                      {...formik.getFieldProps("jyot")}
-                      id="html"
-                      value={index.id}
-                      checked={parseInt(selectedJyotOption) === index.id}
-                      onChange={handleJyotDetailsChange}
-                    />
-                    &nbsp;{" "}
-                    <label style={{ marginTop: "1%" }} htmlFor="html">
+                    <label
+                      htmlFor={`jyot-${index.id}`}
+                      // style={{ fontWeight: "bold" }}
+                      style={{ display: "flex", alignItems: "center" }}
+                    >
+                      <div
+                        style={{ display: "flex", alignItems: "flex-start" }}
+                      >
+                        <div style={{ paddingTop: "2px" }}>
+                          <input
+                            type="radio"
+                            name="jyot"
+                            {...formik.getFieldProps("jyot")}
+                            // id="html"
+                            id={`jyot-${index.id}`}
+                            value={index.id}
+                            checked={parseInt(selectedJyotOption) === index.id}
+                            onChange={handleJyotDetailsChange}
+                          />
+                        </div>
+                        &nbsp;{" "}
+                        {/* <label style={{ marginTop: "1%" }} htmlFor="html">
                       {index.name.charAt(0).toUpperCase() + index.name.slice(1)}
-                      {/* &nbsp; &nbsp;
-                  {new Date(index.fromDate).toLocaleDateString()} &nbsp; &nbsp;
-                  {new Date(index.endDate).toLocaleDateString()} */}
+                      
+                    </label> */}
+                        <div>
+                          {index.name.charAt(0).toUpperCase() +
+                            index.name.slice(1)}
+                        </div>
+                      </div>
                     </label>
                   </div>
                 ))}
@@ -493,19 +515,30 @@ const JyotForm = (props) => {
                       alignItems: "center",
                     }}
                   >
-                    <input
-                      type="radio"
-                      name="jyot_type"
-                      {...formik.getFieldProps("jyot_type")}
-                      id="jyot_type"
-                      value={option.id}
-                      checked={parseInt(selectedJyotTypeOption) === option.id}
-                      onChange={handleJyotOptionChange}
-                    />
-                    &nbsp;{" "}
-                    <label style={{ marginTop: "1%" }} htmlFor="html">
-                      {option.name.charAt(0).toUpperCase() +
-                        option.name.slice(1)}
+                    <label htmlFor={`jyot_type-${option.id}`}>
+                      <div
+                        style={{ display: "flex", alignItems: "flex-start" }}
+                      >
+                        <div style={{ paddingTop: "2px" }}>
+                          <input
+                            type="radio"
+                            name="jyot_type"
+                            {...formik.getFieldProps("jyot_type")}
+                            // id="jyot_type"
+                            id={`jyot_type-${option.id}`}
+                            value={option.id}
+                            checked={
+                              parseInt(selectedJyotTypeOption) === option.id
+                            }
+                            onChange={handleJyotOptionChange}
+                          />
+                        </div>
+                        &nbsp;{" "}
+                        <div>
+                          {option.name.charAt(0).toUpperCase() +
+                            option.name.slice(1)}
+                        </div>
+                      </div>
                     </label>
                   </div>
                 ))}
@@ -594,7 +627,11 @@ const JyotForm = (props) => {
               </label> */}
                   <label
                     htmlFor={`gender-${option.id}`}
-                    style={{ fontWeight: "bold" }}
+                    style={{
+                      fontWeight: "bold",
+                      display: "flex",
+                      alignItems: "center",
+                    }}
                   >
                     <input
                       type="radio"
@@ -604,6 +641,7 @@ const JyotForm = (props) => {
                       value={option.name}
                       checked={genderSelect === option.name}
                       onChange={handleGenderValueChange}
+                      // style={{ border: "1px solid green" }}
                     />
                     &nbsp;
                     {option.name.charAt(0).toUpperCase() + option.name.slice(1)}
@@ -884,6 +922,25 @@ Reason - To display date from jyot */}
 
             {/* Code commented by - Ashlekh on 19-03-2024
             Reason - To remove bullet points information */}
+            {/* Addition by Om Shrivastava on 18-05-2024
+            Reason : Add the jyot form description part  */}
+            <div className={jyotFormStyle.descriptionContainer}>
+              {parse(
+                props.jyotDescription != null &&
+                  props.jyotDescription.length > 0
+                  ? // Modification and commented by Om shrivastava on 18-03-24
+                    // Reason : Need to add this section in div
+                    // props.donationDescription
+                    `<div >
+                    ${props.jyotDescription}
+                  </div>`
+                  : // End of modification and commented by Om shrivastava on 18-03-24
+                    // Reason : Need to add this section in div
+                    ""
+              )}
+            </div>
+            {/* End of addition by Om Shrivastava on 18-05-2024
+            Reason : Add the jyot form description part  */}
             {/* <div
               className={jyotFormStyle.label}
               style={{
@@ -976,7 +1033,6 @@ export default JyotForm;
 
 //   console.log(props);
 
-  
 //   const [genderDetails, setGenderDetails] = useState([
 //     { id: 0, name: Constants.MALE_TEXT },
 //     { id: 1, name: Constants.FEMALE_TEXT },
@@ -984,7 +1040,6 @@ export default JyotForm;
 //   ]);
 
 //   const [genderSelect, setGenderSelect] = useState(genderDetails[0]?.name);
-  
 
 //   const [selectedJyotTypeOption, setSelectedJyotTypeOption] = useState(
 //     props.jyotData[0]?.id
@@ -1005,11 +1060,10 @@ export default JyotForm;
 //   useEffect(() => {
 //     setSelectedJyotTypeOption(props.jyotData[0]?.id);
 //   }, [props.jyotData[0]?.id]);
- 
+
 //   useEffect(() => {
 //     setGenderSelect(genderDetails[0]?.name);
 //   }, [genderDetails[0]?.name]);
-
 
 //   useEffect(() => {
 //     setParvDataId(props.parvData?.id);
@@ -1164,7 +1218,7 @@ export default JyotForm;
 //               style={{ width: "60%", display: "flex", flexWrap: "wrap" }}
 //             >
 //               <div className={jyotFormStyle.manageWidthForRadioAndDropdown}>
-               
+
 //                 {props.jyotData.map((dataa) => (
 //                   <label
 //                     style={{
@@ -1314,7 +1368,7 @@ export default JyotForm;
 //             <div className={`${jyotFormStyle.colon}`}> : </div>
 //             <div className={jyotFormStyle.inputWithError}>
 //               <div className={jyotFormStyle.dateContainer}>
-              
+
 //                 <Field
 //                   name="fromDate"
 //                   type="text"
@@ -1334,9 +1388,9 @@ export default JyotForm;
 //           </div>
 
 //           <div
-	          
+
 //             className={`${jyotFormStyle.inputHolder} ${jyotFormStyle.inputHolderamount}`}
-           
+
 //           >
 //             <label
 //               className={jyotFormStyle.label}
@@ -1354,7 +1408,7 @@ export default JyotForm;
 //               className={jyotFormStyle.inputWithError}
 //               style={{ paddingLeft: "1px" }}
 //             >
-            
+
 //               <Field
 //                 name="amount"
 //                 type="text"
@@ -1416,10 +1470,10 @@ export default JyotForm;
 //               paddingTop: "1%",
 //             }}
 //           >
-            
+
 //             <span style={{ color: "red", fontSize: "18px" }}>• </span>
 //             <span style={{ paddingLeft: "1%", paddingTop: "4px" }}>
-              
+
 //               तेल ज्योति कलश को प्रज्वलित करने के लिए तेल का उपयोग किया जाता
 //               हैं, जिसका मूल्य 1001/- होगा।
 //             </span>
@@ -1433,14 +1487,14 @@ export default JyotForm;
 //               fontWeight: "500",
 //               color: "red",
 //               paddingLeft: "1%",
-             
+
 //               display: "flex",
 //             }}
 //           >
-           
+
 //             <span style={{ color: "red", fontSize: "18px" }}>• </span>
 //             <span style={{ paddingLeft: "1%", paddingTop: "4px" }}>
-             
+
 //               घी ज्योति कलश को प्रज्वलित करने के लिए देशी घी का उपयोग किया जाता
 //               हैं,जिसका मूल्य 2001/- होगा।
 //             </span>
@@ -1454,7 +1508,7 @@ export default JyotForm;
 //               fontWeight: "500",
 //               color: "red",
 //               paddingLeft: "1%",
-            
+
 //               display: "flex",
 //             }}
 //           >

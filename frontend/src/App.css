@@ -280,7 +280,7 @@ Reason : Need to remove the scroll functionality  */
     /* width: calc(100vw -55px); */
     /* Code changed by - Ashlekh on 15-02-2024 */
     /*width: 70vw; */
-    width: 55vw;
+    width: 56.5vw;
     /* End of code - Ashlekh on 15-02-2024 */
   }
 
@@ -320,7 +320,8 @@ Reason - Need to fix drawer in responsive */
     /* Code changed by - Ashlekh on 29-03-2024
     Reason - To fix drawer height */
     /* height: 58vh; */
-    height: 62vh;
+    /* height: 62vh; */
+    height: 64vh;
     /* End of code - Ashlekh on 29-03-2024
     Reason - To fix drawer height */
   }

@@ -57,10 +57,14 @@ Reason - To give bottom margin globally
   margin-top: 7px;
   text-align: center;
   font-weight: bold;
-  word-break: break-all;
+   /* Modification and addition by Om Shrivastava on 12-04-24 
+    Reason : Need to remove this property */
+    /* word-break: break-all; */
+     /*End of modification and addition by Om Shrivastava on 12-04-24 
+    Reason : Need to remove this property */
   word-wrap: break-word;
   /* word-spacing: normal; */
-  font-size: 14px;
+  font-size: 13px;
   margin-bottom: 0px !important;
   width: 80%;
   /* border: 1px solid black; */

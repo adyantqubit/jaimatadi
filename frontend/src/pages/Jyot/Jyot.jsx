@@ -32,7 +32,23 @@ const Jyot = () => {
 
   // Added by - Ashlekh on 14-02-2024
   // Reason - To have context
-  var { globalCurrentRoute, setGlobalCurrentRoute } = useContext(GlobalContext);
+  var {
+    globalCurrentRoute,
+    setGlobalCurrentRoute,
+    jyotDescriptionData,
+    // Added by - Ashlekh on 05-04-2024
+    // Reason - To have variables from context file
+    globalJyotReceiptList,
+    setGlobalJyotReceiptList,
+    globalJyotReceiptHistoryMobileNumber,
+    setGlobalJyotReceiptHistoryMobileNumber,
+    globalDonationReceiptList,
+    setGlobalDonationReceiptList,
+    globalDonationReceiptHistoryMobileNumber,
+    setGlobalDonationReceiptHistoryMobileNumber,
+    // End of code - Ashlekh on 05-04-2024
+    // Reason - To have variables from context file
+  } = useContext(GlobalContext);
   const location = useLocation();
   // End of code - Ashlekh on 14-02-2024
   // Reason - To have context
@@ -44,6 +60,14 @@ const Jyot = () => {
     setGlobalCurrentRoute(location.pathname);
     // End of code by - Ashlekh on 14-02-2024
     // Reason - For storing currentRoute
+    // Added by - Ashlekh on 05-04-2024
+    // Reason - set variables to empty in mobile number and list
+    setGlobalJyotReceiptHistoryMobileNumber("");
+    setGlobalJyotReceiptList([]);
+    setGlobalDonationReceiptHistoryMobileNumber("");
+    setGlobalDonationReceiptList([]);
+    // End of code - Ashlekh on 05-04-2024
+    // Reason - set variables to empty in mobile number and list
   }, []);
 
   const getJyotDetailsData = async () => {
@@ -85,7 +109,11 @@ const Jyot = () => {
   useEffect(() => {
     notificationObject.dismissAll();
     window.scrollTo(0, 0);
-    getContactUsDetails();
+    // Commented by Om Shrivastava on 02-04-24
+    // Reason : Need to comment this method because no need to use contact details
+    // getContactUsDetails();
+    // End of commented by Om Shrivastava on 02-04-24
+    // Reason : Need to comment this method because no need to use contact details
   }, []);
 
   const getContactUsDetails = async () => {
@@ -103,59 +131,70 @@ const Jyot = () => {
      */
     <div className={`${jyotStyle.pageFrame}`}>
       {/* {isLoading == false ? ( */}
-        <div className={`${jyotStyle.coloredBackground}`}>
-          {/* End of code addition by - Ashish Dewangan on 01-02-2024
+      <div className={`${jyotStyle.coloredBackground}`}>
+        {/* End of code addition by - Ashish Dewangan on 01-02-2024
       Reason - To have background image */}
-          <div className={`${jyotStyle.pageContainer}`}>
-            {" "}
-            <div className={`${jyotStyle.title}`}>
-              <div className={`${jyotStyle.heading}`}>
-                {" "}
-                {Constants.JYOT_TITLE_TEXT}
-              </div>
-              <div className={`${jyotStyle.currentTimeData}`}>
-                {currentDate}
-              </div>
+        <div className={`${jyotStyle.pageContainer}`}>
+          {" "}
+          <div className={`${jyotStyle.title}`}>
+            <div className={`${jyotStyle.heading}`}>
+              {" "}
+              {Constants.JYOT_TITLE_TEXT}
             </div>
-            {/* Added by - Ashlekh on 04-03-2024
+            <div className={`${jyotStyle.currentTimeData}`}>{currentDate}</div>
+          </div>
+          {/* Added by - Ashlekh on 04-03-2024
             Reason - To add loader in jyot form */}
-            {isLoading ? (
-              <div
-                className={`${jyotStyle.content}`}
-                style={{
-                  display: "flex",
-                  justifyContent: "center",
-                  alignItems: "center",
-                }}
-              >
-                <img src="adyant_loader.gif" />
-              </div>
-            ) : (
+          {isLoading ? (
+            <div
+              className={`${jyotStyle.content}`}
+              style={{
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+              }}
+            >
+              <img src="adyant_loader.gif" />
+            </div>
+          ) : (
             // End of code - Ashlekh on 04-03-2024
             // Reason - To add loader in jyot form
-              <div className={`${jyotStyle.content} ${jyotStyle.section}`}>
-                <JyotFlowContainer contactUsDetails={contactUsDetails} />
-                <VerticalLine />
-                <JyotForm
-                  // Addition by Om Shrivastava on 28-01-24
-                  // Reason : Need to send the parv and jyot type details
-                  // Code changed by - Ashlekh on 23-02-2024
-                  // Reason - Not required to send parv, instead jyot will be sent
-                  // parvData={parvDetails}
-                  jyotDetails={jyotDetails}
-                  jyotData={jyotTypeDetails}
-                  // End of code - Ashlekh on 23-02-2024
-                  // Reason - Not required to send parv, instead jyot will be sent
-                  // End of addition by Om Shrivastava on 28-01-24
-                  // Reason : Need to send the parv and jyot type details
-                />
+            <div className={`${jyotStyle.content} ${jyotStyle.section}`}>
+              {/* // Commented by Om Shrivastava on 02-04-24
+    // Reason : Need to comment this method because no need to use contact details */}
+              {/* <JyotFlowContainer contactUsDetails={contactUsDetails} /> */}
+              <JyotFlowContainer />
+              {/* // End of commented by Om Shrivastava on 02-04-24
+    // Reason : Need to comment this method because no need to use contact details */}
 
-                <VerticalLine />
-                <ScannerContainer bankDetails={paymentDetails} />
-              </div>
-            )}
-          </div>
+              <VerticalLine />
+              <JyotForm
+                // Addition by Om Shrivastava on 28-01-24
+                // Reason : Need to send the parv and jyot type details
+                // Code changed by - Ashlekh on 23-02-2024
+                // Reason - Not required to send parv, instead jyot will be sent
+                // parvData={parvDetails}
+                jyotDetails={jyotDetails}
+                jyotData={jyotTypeDetails}
+                // End of code - Ashlekh on 23-02-2024
+                // Reason - Not required to send parv, instead jyot will be sent
+                // End of addition by Om Shrivastava on 28-01-24
+                // Reason : Need to send the parv and jyot type details
+                // Addition by Om Shrivastava on 18-05-2024
+                // Reason : Send the jyot description data 
+                jyotDescription = {jyotDescriptionData}
+                // End of addition by Om Shrivastava on 18-05-2024
+                // Reason : Send the jyot description data 
+              />
+
+              <VerticalLine />
+              <ScannerContainer bankDetails={paymentDetails} 
+              jyotDescription = {jyotDescriptionData}
+              />
+            </div>
+          )}
         </div>
+      </div>
       {/* ) : null} */}
     </div>
   );

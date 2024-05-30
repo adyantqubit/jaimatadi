@@ -20,7 +20,22 @@ const Gallery = () => {
   const [isLoading, setIsLoading] = useState(true);
   // Added by - Ashlekh on 14-02-2024
   // Reason - To have context
-  var {globalCurrentRoute, setGlobalCurrentRoute} = useContext(GlobalContext);
+  var {
+    globalCurrentRoute,
+    setGlobalCurrentRoute,
+    // Added by - Ashlekh on 05-04-2024
+    // Reason - To have variables from context file
+    globalJyotReceiptList,
+    setGlobalJyotReceiptList,
+    globalJyotReceiptHistoryMobileNumber,
+    setGlobalJyotReceiptHistoryMobileNumber,
+    globalDonationReceiptList,
+    setGlobalDonationReceiptList,
+    globalDonationReceiptHistoryMobileNumber,
+    setGlobalDonationReceiptHistoryMobileNumber,
+    // End of code - Ashlekh on 05-04-2024
+    // Reason - To have variables from context file
+  } = useContext(GlobalContext);
   const location = useLocation();
   // End of code - Ashlekh on 14-02-2024
   // Reason - To have context
@@ -35,6 +50,14 @@ const Gallery = () => {
     setGlobalCurrentRoute(location.pathname);
     // End of code by - Ashlekh on 14-02-2024
     // Reason - For storing currentRoute
+    // Added by - Ashlekh on 05-04-2024
+    // Reason - set variables to empty in mobile number and list
+    setGlobalJyotReceiptHistoryMobileNumber("");
+    setGlobalJyotReceiptList([]);
+    setGlobalDonationReceiptHistoryMobileNumber("");
+    setGlobalDonationReceiptList([]);
+    // End of code - Ashlekh on 05-04-2024
+    // Reason - set variables to empty in mobile number and list
   }, []);
 
   const getGalleryData = async () => {
@@ -132,7 +155,7 @@ const Gallery = () => {
                   {/* {liveVideo != null && (
                     <LiveVideoContainer liveVideo={liveVideo} />
                   )} */}
-                   {/* End of commented by Om Shrivastava on 11-02-24
+                  {/* End of commented by Om Shrivastava on 11-02-24
                   Reason : Need to remove the live video component  */}
                   {videos.length > 0 && <VideosContainer videos={videos} />}
                 </div>

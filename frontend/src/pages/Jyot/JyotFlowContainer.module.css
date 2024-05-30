@@ -12,7 +12,16 @@ Reason - To have styling of jyot flow component
   flex-direction: column;
 }
 .image {
-  width: 23vw;
+  /**
+    Code changed by - Ashlekh on 01-04-2024
+    Reason - need to decrease width so that scroller will remove from Jyot section
+  **/
+  /* width: 23vw; */
+  width: 20vw;
+  /**
+    End of code - Ashlekh on 01-04-2024
+    Reason - need to decrease width so that scroller will remove from jyot section
+  **/
   height: auto;
 }
 

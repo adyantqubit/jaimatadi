@@ -9,6 +9,7 @@ Reason - To have styling of scanner container
   /* border: 1px solid yellow; */
   display: flex;
   flex-direction: column;
+  padding-left: 1%;
 }
 .qrDataConatainer {
   display: flex;
@@ -38,7 +39,11 @@ Reason - To have styling of scanner container
   /* Added by - Ashlekh on 10-02-2024
   Reason - for displaying large name in multiple lines */
   word-wrap: break-word;
-  word-break: break-all;
+   /* Modification and addition by Om Shrivastava on 11-04-24
+    Reason : Need to remove this property */
+    /* word-break: break-all; */
+     /*End of modification and addition by Om Shrivastava on 11-04-24
+    Reason : Need to remove this property */
   /* End of code - Ashlekh on 10-02-2024
   Reason - for displaying large name in multiple lines */
 }

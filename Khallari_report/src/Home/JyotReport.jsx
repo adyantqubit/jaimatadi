@@ -24,9 +24,19 @@ export const ExportToExcel = ({ apiData, fileName }) => {
       delete e["jyot"];
       delete e["id"];
       delete e["jyot_number"];
-      delete e["date"];
+      // Code commented by - Ashlekh on 24-05-2024
+      // Reason - Need to display date (when we export data into excel sheet)
+      // delete e["date"];
+      // End of code - Ashlekh on 24-05-2024
+      // Reason - Need to display date (when we export data into excel sheet)
       delete e["dob"];
       delete e["gender"];
+      // Addition by Om Shrivastava on 04-04-24
+      // Reason : Remove this order id field 
+      delete e["order_id"];
+      // End of addition by Om Shrivastava on 04-04-24
+      // Reason : Remove this order id field 
+
 
       delete Object.assign(e, { "Jyot name": e["jyot_name"] })["jyot_name"];
       delete Object.assign(e, {
@@ -46,6 +56,13 @@ export const ExportToExcel = ({ apiData, fileName }) => {
       delete Object.assign(e, { "Payment status": e["payment_status"] })[
         "payment_status"
       ];
+      // Added by - Ashlekh on 24-05-2024
+      // Reason - To add created date
+      delete Object.assign(e, { "Created Date": e["date"] })[
+        "date"
+      ];
+      // End of code - Ashlekh on 24-05-2024
+      // Reason - To add created date
       return e;
     });
 
@@ -521,8 +538,12 @@ const JyotReport = (props) => {
                       <div className={style.sNoColumn}>S.No</div>
                       <div className={style.jyotCoulmn}>Jyot</div>
                       <div className={style.jyotTypeColumn}>Jyot Type</div>
-                      <div className={style.fromEndDateCoulmn}>From Date</div>
-                      <div className={style.fromEndDateCoulmn}>End date</div>
+                      {/* Commented by - Ashlekh on 24-05-2024
+                      Reason - From date & end date will come after created date */}
+                      {/* <div className={style.fromEndDateCoulmn}>From Date</div>
+                      <div className={style.fromEndDateCoulmn}>End date</div> */}
+                      {/* End of comment - Ashlekh on 24-05-2024
+                      Reason - From date & end date will come after created date */}
                       <div className={style.receiptNumberCoulmn}>
                         Receipt No
                       </div>
@@ -532,6 +553,12 @@ const JyotReport = (props) => {
                       <div className={style.contactNoCoulmn}>Contact No</div>
                       <div className={style.paymentStatusColumn}>Payment Status</div>
                       <div className={style.createdDateColumn}>Created Date</div>
+                      {/* Added by - Ashlekh on 24-05-2024
+                      Reason - From date & end date will come after created date */}
+                      <div className={style.fromEndDateCoulmn}>From Date</div>
+                      <div className={style.fromEndDateCoulmn}>End date</div>
+                      {/* End of code - Ashlekh on 24-05-2024
+                      Reason - From date & end date will come after created date */}
 
                     </div>
                     <div className={style.tableDataContainer}>
@@ -570,8 +597,9 @@ const JyotReport = (props) => {
                             >
                               {data.jyot_kalash_type}
                             </div>
-
-                            <div
+                            {/* Code commented by - Ashlekh on 24-05-2024
+                            Reason - From date & end date will come after created date */}
+                            {/* <div
                               className={`${style.fromEndDateCoulmn} ${style.commonColumnData} `}
                               style={{ wordBreak: "break-word" }}
                             >
@@ -582,7 +610,9 @@ const JyotReport = (props) => {
                               style={{ wordBreak: "break-word" }}
                             >
                               {ExtractDateTime(data.endDate).date}
-                            </div>
+                            </div> */}
+                            {/* End of code - Ashlekh on 24-05-2024
+                            Reason - From date & end date will come after created date */}
                             <div
                               className={`${style.receiptNumberCoulmn} ${style.commonColumnData} `}
                               style={{ wordBreak: "break-word" }}
@@ -621,6 +651,22 @@ const JyotReport = (props) => {
                             >
                             {ExtractDateTime(data.date).date}
                             </div>
+                            {/* Added by - Ashlekh on 24-05-2024
+                            Reason - From date & end date will come after created date */}
+                            <div
+                              className={`${style.fromEndDateCoulmn} ${style.commonColumnData} `}
+                              style={{ wordBreak: "break-word" }}
+                            >
+                              {ExtractDateTime(data.fromDate).date}
+                            </div>
+                            <div
+                              className={`${style.fromEndDateCoulmn} ${style.commonColumnData} `}
+                              style={{ wordBreak: "break-word" }}
+                            >
+                              {ExtractDateTime(data.endDate).date}
+                            </div>
+                            {/* End of code - Ashlekh on 24-05-2024
+                            Reason - From date & end date will come after created date */}
                           </div>
                         ))
                       ) : (

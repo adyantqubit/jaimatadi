@@ -138,6 +138,18 @@ Reason - To decrease width of age input box */
 }
 /* End of code by - Ashlekh on 08-02-2024
 Reason - To decrease width of age input box */
+
+/* Addition by Om Shrivastava on 18-05-2024
+Reason : Add the designing part for description section  */
+.descriptionContainer {
+  width: 100%;
+  font-size: 12px;
+  font-weight: 500;
+  color: red;
+  padding: 1% 1% 2% 1%;
+}
+/* End of addition by Om Shrivastava on 18-05-2024
+Reason : Add the designing part for description section  */
 @media screen and (max-width: 720px) {
   .formContainer {
     width: 100%;

@@ -75,10 +75,19 @@ const GodsPhotoContainer = (props) => {
       > */}
       {/* Addition by Om Shrivastava on 11-02-24
             Reason : Need to add the label for khallari darsan */}
-      <div className={`${godsPhotoContainerStyle.khallariHeading}`}
-        // style={{fontWeight:'bold',paddingBottom:'7%',paddingTop:'2%',paddingRight:'15%'}}
-      > {Constants.KHALLARI_DARSHAN_TEXT} :-
-      </div>
+      {/* Addtion by Om Shrivastava on 12-04-24
+            Reason : Add the condition when the length of goddetails is greater than 0 then text is show, another wise not show */}
+      {props?.godDetails?.length > 0 ? (
+        <div
+          className={`${godsPhotoContainerStyle.khallariHeading}`}
+          // style={{fontWeight:'bold',paddingBottom:'7%',paddingTop:'2%',paddingRight:'15%'}}
+        >
+          {" "}
+          {Constants.KHALLARI_DARSHAN_TEXT} :-
+        </div>
+      ) : null}
+      {/* End of addtion by Om Shrivastava on 12-04-24
+            Reason : Add the condition when the length of goddetails is greater than 0 then text is show, another wise not show */}
       {/* End of addition by Om Shrivastava on 11-02-24
             Reason : Need to add the label for khallari darsan */}
 

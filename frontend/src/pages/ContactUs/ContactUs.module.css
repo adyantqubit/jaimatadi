@@ -57,6 +57,18 @@
   margin-left: var(--page-content-margin-left);
   margin-right: var(--page-content-margin-right);
 }
+/* Addition by Om Shrivastava on 04-04-24 
+Reason : Need to set min height in mobile view  */
+.loaderDiv{
+  font-size: var(--page-content-font-size);
+  color: var(--page-content-font-color);
+  font-weight: var(--page-content-font-weight);
+  text-align: var(--page-content-text-align);
+  margin-left: var(--page-content-margin-left);
+  margin-right: var(--page-content-margin-right);
+}
+/* End of addition by Om Shrivastava on 04-04-24 
+Reason : Need to set min height in mobile view  */
 
 .section {
   display: flex;
@@ -100,4 +112,11 @@ Reason - Resized map
 End of addition by - Ashish Dewangan on 31-01-2024
 Reason - Resized map
 **/
+/* Addition by Om Shrivastava on 04-04-24 
+Reason : Need to set min height in mobile view  */
+.loaderDiv{
+  min-height: 85vh;
+}
+/* End of addition by Om Shrivastava on 04-04-24 
+Reason : Need to set min height in mobile view  */
 }

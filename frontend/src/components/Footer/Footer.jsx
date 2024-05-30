@@ -3,10 +3,14 @@
  * Reason - To have footer section
  */
 
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import config from "../../Api/config";
 import { GiHamburgerMenu } from "react-icons/gi";
-import { getAllDetailsApi, getWhatsAppDetailsApi, postEmailRequestApi } from "../../Api/services";
+import {
+  getAllDetailsApi,
+  getWhatsAppDetailsApi,
+  postEmailRequestApi,
+} from "../../Api/services";
 import { Link } from "react-router-dom";
 import { TfiAngleDoubleRight } from "react-icons/tfi";
 import style from "./footer.module.css";
@@ -15,20 +19,28 @@ import { useFormik } from "formik";
 import * as yup from "yup";
 import notificationObject from "../Widgets/Notification/Notification";
 import { FloatingWhatsApp } from "react-floating-whatsapp";
+import { GlobalContext } from "../../context/Context";
 
 const Footer = () => {
   const [whatsappLogo, setWhatsappLogo] = useState("");
   const [instagramLogo, setInstagramLogo] = useState("");
   const [facebookLogo, setFacebookLogo] = useState("");
   const [email, setEmail] = useState("");
-  const [socialMediaDetails, setSocialMediaDetails] = useState([]);
+
+  // const [socialMediaDetails, setSocialMediaDetails] = useState([]);
+  var { socialMediaDetails } = useContext(GlobalContext);
+
   //Added by - Ashlekh on 02-02-2024
   const [whatsAppDetails, setWhatsAppDetails] = useState([]);
   const [logo, setLogo] = useState([]);
   //End of code addition by - Ashlekh on 02-02-2024
 
   useEffect(() => {
-    getFooterLogo();
+    // Commented by Om Shrivastava on 01-04-24
+    // Reason : Need to remove this method
+    // getFooterLogo();
+    // End of commented by Om Shrivastava on 01-04-24
+    // Reason : Need to remove this method
     //Added by - Ashlekh on 02-02-2024
     getWhatsAppDetails();
     //End of code addition by - Ashlekh on 02-02-2024
@@ -50,71 +62,113 @@ const Footer = () => {
         .required("कृपया ई-मेल दर्ज करें"),
     }),
   });
-/**
+  /**
    * Addition by - Om Shrivastava on 31-01-24
    * Reason - Added method to Submit the email post functionality
    */
 
-  async function submitEmailRequest(values) {
-    const requestData = {
-      email: values.email,
-    };
-    formik.resetForm();
+  // async function submitEmailRequest(values) {
+  //   const requestData = {
+  //     email: values.email,
+  //   };
+  //   formik.resetForm();
 
+  //   const response = await postEmailRequestApi(requestData);
+  //   if (response.message) {
+  //     document.getElementById("form").reset();
+  //     notificationObject.success(response.message);
+  //   } else if (response.error) {
+  //     notificationObject.error(response.error);
+  //   }
+  // }
+  async function submitEmailRequest() {
+    const requestData = {
+      email: document.getElementById("email")?.value,
+    };
     const response = await postEmailRequestApi(requestData);
     if (response.message) {
-      
-      document.getElementById("form").reset();
+      // document.getElementById("form").reset();
       notificationObject.success(response.message);
+      document.getElementById("email").value = "";
     } else if (response.error) {
       notificationObject.error(response.error);
     }
   }
-/**
+  /**
    * End of code addition by - Om Shrivastava on 31-01-24
    * Reason - Added method to Submit the email post functionality
    */
+  // Commented by Om Shrivastava on 01-04-24
+  // Reason : Need to remove this method
+  // const getFooterLogo = async () => {
+  //   const response = await getAllDetailsApi();
+  //   // console.log("response", response);
+  //   if (response?.social_links != null) {
+  //     //Commented by - Ashlekh on 21-12-2024
+  //     //Reason - To change footer section
+  //     // var socialPlatforms = response.social_links;
 
-  const getFooterLogo = async () => {
-    const response = await getAllDetailsApi();
-    // console.log("response", response);
-    if (response?.social_links != null) {
-      //Commented by - Ashlekh on 21-12-2024
-      //Reason - To change footer section
-      // var socialPlatforms = response.social_links;
+  //     // const whatsapp = socialPlatforms.find(
+  //     //   (platform) => platform.name === "Whatsapp"
+  //     // )?.logo;
+  //     // const instagram = socialPlatforms.find(
+  //     //   (platform) => platform.name === "Instagram"
+  //     // )?.logo;
+  //     // const facebook = socialPlatforms.find(
+  //     //   (platform) => platform.name === "Facebook"
+  //     // )?.logo;
 
-      // const whatsapp = socialPlatforms.find(
-      //   (platform) => platform.name === "Whatsapp"
-      // )?.logo;
-      // const instagram = socialPlatforms.find(
-      //   (platform) => platform.name === "Instagram"
-      // )?.logo;
-      // const facebook = socialPlatforms.find(
-      //   (platform) => platform.name === "Facebook"
-      // )?.logo;
+  //     // setWhatsappLogo(whatsapp);
+  //     // setInstagramLogo(instagram);
+  //     // setFacebookLogo(facebook);
+  //     setSocialMediaDetails(response.social_links);
+  //     //End of comment by - Ashlekh on 21-01-2024
+  //     //Reason - To change footer section
 
-      // setWhatsappLogo(whatsapp);
-      // setInstagramLogo(instagram);
-      // setFacebookLogo(facebook);
-      setSocialMediaDetails(response.social_links);
-      //End of comment by - Ashlekh on 21-01-2024
-      //Reason - To change footer section
-
-      // console.log("aaaaaaaaaa", whatsappLogo, instagramLogo, facebookLogo);
-    }
-    // console.log(socialPlatforms,'linkkkkkk')
-  };
+  //     // console.log("aaaaaaaaaa", whatsappLogo, instagramLogo, facebookLogo);
+  //   }
+  //   // console.log(socialPlatforms,'linkkkkkk')
+  // };
+  // Commented by Om Shrivastava on 01-04-24
+  // Reason : Need to remove this method
 
   //Added by - Ashlekh on 01-02-2024
-  const getWhatsAppDetails = async() => {
+  const getWhatsAppDetails = async () => {
     const response = await getWhatsAppDetailsApi();
     // console.log("response@footer", response);
-    if(response != null) {
+    if (response != null) {
       setWhatsAppDetails(response);
       setLogo(response?.header_logo);
     }
-  }
+  };
   //End of code addition by - Ashlekh on 01-02-2024
+
+  function submitForm() {
+    var email2 = document.getElementById("email")?.value;
+
+    console.log("Submitted email:", email2);
+    // Here you can send the email value to your backend or perform any other action.
+  }
+  // Addition by Om Shrivastava on 04-04-24
+  // Reason : Create method for email validation
+  const InvalidMsg = (event) => {
+    const textbox = event.target;
+    const email = textbox.value.toLowerCase(); // Convert email to lowercase for case-insensitive matching
+    if (email === "") {
+      textbox.setCustomValidity("कृपया ई-मेल दर्ज करें | ");
+    // } else if (textbox.validity.typeMismatch) {
+    //   textbox.setCustomValidity("कृपया ई-मेल दर्ज करें");
+    } else if (
+      !email.endsWith("@gmail.com") &&
+      !email.endsWith("@gmail.co.in")
+    ) {
+      textbox.setCustomValidity("कृपया सही फार्मेट में ईमेल दर्ज करें | ");
+    } else {
+      textbox.setCustomValidity("");
+    }
+  };
+  // End of addition by Om Shrivastava on 04-04-24
+  // Reason : Create method for email validation
 
   return (
     <div className={`${style.footerContainer}`}>
@@ -208,79 +262,41 @@ const Footer = () => {
       </div>
 
       <div className={`${style.footerSection4}`}>
+        {/* Modification and addition by Om Shrivastava on 30-03-24
+       Reason : Need to set simple form for submitting the email data */}
         <form
-          // className={contactUsFormStyle.form}
-        id="form"
-        onSubmit={formik.handleSubmit}
-        noValidate={true}
+          // id="form"
+          // onSubmit={formik.handleSubmit}
+          // noValidate={true}
+          onSubmit={(e) => {
+            e.preventDefault();
+            submitEmailRequest();
+          }}
         >
-          {/* <div className={`${style.subscribe}`}> */}
-          {/* Modification and addition by Om Shrivastava on 22-01-24
-          Reason : Need to design the email button and apply the post functionality */}
-          {/* <img src="" alt="" className={`${style.emailLogo}`} />
-          <input
-            className={`${style.emailInput}`}
-            type="email"
-            maxLength="30"
-            placeholder="Enter your email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-          <img src="" alt="" className={`${style.emailLogo}`} /> */}
           <div className={`${style.wrapper}`}>
             <input
-            // Modification and addition by Om Shrivastava on 02-02-24
-            // Reason : Need to fix the height
-              // className={formik.touched.email && formik.errors.email ? `${style.inputBtn2}`:`${style.inputBtn}`}
               className={`${style.inputBtn2}`}
-              // End of modification and addition by Om Shrivastava on 02-02-24
-            // Reason : Need to fix the height
-              type="text"
+              type="email"
+              id="email"
               name="email"
-              {...formik.getFieldProps("email")}
+              // Addition by Om Shrivastava on 04-04-24
+              // Reason : Create oninvalid and oninput for email validation
+              onInvalid={InvalidMsg}
+              onInput={InvalidMsg}
+              // End of addition by Om Shrivastava on 04-04-24
+              // Reason : Create oninvalid and oninput for email validation
+              required
               placeholder="
                 अपना ई-मेल दर्ज करें"
             />
-             {formik.touched.email && formik.errors.email ? (
-              <div style={{ color: "red", fontSize:'10px',paddingLeft:'2%' }}>{formik.errors.email}</div>
-            ) : null}
-            {/* When we apply formik then we need to apply height 40%,
-         but when error not show then button height will be 80px */}
-            {/* <p style={{ color: "red" }}>
-          {formik.errors.query}
-          </p> */}
-            <button  
-             className={formik.touched.email && formik.errors.email ? `${style.submitBtn}`:`${style.submitBtn2}`}
-            // style={{height:"40%"}}
-             type="submit">
-              {/* <svg
-                xmlns="http://www.w3.org/2000/svg"
-                // width="20"
-                // height="25"
-                width={formik.touched.email && formik.errors.email?"25":"25"}
-                height={formik.touched.email && formik.errors.email?"23":"10"}
-                paddingtop
-                color="white"
-                viewBox="0 0 24 24"
-                stroke-width="2"
-                stroke="currentColor"
-                fill="none"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-                <path d="M5 12l14 0"></path>
-                <path d="M13 18l6 -6"></path>
-                <path d="M13 6l6 6"></path>
-              </svg> */}
-               <AiOutlineSend className={`${style.emailBtnn}`} color="black"  
-              //  style={{marginTop:'-50%',border:'2px solid red',fontSize:'20px'}}
-            // onClick={closeDrawer}
-            // className={`${style.button}`}
-          />
+
+            <button className={`${style.submitBtn}`} type="submit">
+              <AiOutlineSend className={`${style.emailBtnn}`} color="black" />
             </button>
           </div>
         </form>
+        {/* End of modification and addition by Om Shrivastava on 30-03-24
+       Reason : Need to set simple form for submitting the email data */}
         {/* End of modification and addition by Om Shrivastava on 22-01-24
           Reason : Need to design the email button and apply the post functionality */}
         {/* </div> */}
@@ -312,18 +328,24 @@ const Footer = () => {
       </div>
       {/* Added by - Ashlekh on 02-02-2024
       Reason - For whatsapp  */}
-      {whatsAppDetails.contact_number1 != null && whatsAppDetails?.contact_number1?.length > 0 ?
+      {whatsAppDetails.contact_number1 != null &&
+      whatsAppDetails?.contact_number1?.length > 0 ? (
         <div className={`${style.whatsAppIcon}`} draggable={true}>
           <FloatingWhatsApp
-            style={{right: -30}}
-            buttonStyle={{width: 40, height: 40, bottom: "8%"}}
+            style={{ right: -30 }}
+            // Code changed by - Ashlekh on 25-05-2024
+            // Reason - To increase whatsapp icon height from bottom
+            // buttonStyle={{ width: 40, height: 40, bottom: "8%" }}
+            buttonStyle={{ width: 40, height: 40, bottom: "12%" }}
+            // End of code - Ashlekh on 25-05-2024
+            // Reason - To increase whatsapp icon height from bottom
             phoneNumber={whatsAppDetails?.contact_number1}
-            avatar={config.baseURL+logo}
+            avatar={config.baseURL + logo}
             accountName="Khallari Mata Mandir"
           />
         </div>
-       :null}
-       {/* End of code addition by - Ashlekh on 02-02-2024
+      ) : null}
+      {/* End of code addition by - Ashlekh on 02-02-2024
        Reason - For whatsapp */}
     </div>
   );

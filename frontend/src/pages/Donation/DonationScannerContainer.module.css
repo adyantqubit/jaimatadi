@@ -4,6 +4,11 @@ Reason - To have styling of scanner container
 */
 .contactUsDetailsContainer {
     width: 35%;
+    /* Addition by Om Shrivastava on 04-04-24 
+    Reason : Need to set the gap between line and content  */
+    padding-left: 1%;
+    /* End of Addition by Om Shrivastava on 04-04-24 
+    Reason : Need to set the gap between line and content   */
     /* width: 20%; */
   
     /* border: 1px solid yellow; */
@@ -38,7 +43,11 @@ Reason - To have styling of scanner container
     /* Added by - Ashlekh on 10-02-2024
     Reason - for displaying large name in multiple lines */
     word-wrap: break-word;
-    word-break: break-all;
+    /* Modification and addition by Om Shrivastava on 11-04-24
+    Reason : Need to remove this property */
+    /* word-break: break-all; */
+     /*End of modification and addition by Om Shrivastava on 11-04-24
+    Reason : Need to remove this property */
     /* End of code - Ashlekh on 10-02-2024
     Reason - for displaying large name in multiple lines */
   }

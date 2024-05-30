@@ -18,10 +18,10 @@ import config from "../../Api/config";
 const JyotReceipt = () => {
   const [jyotReceipt, setJyotReceipt] = useState({});
   // Addition by Om Shrivastava on 30-03-24
-  // Reason : Set logo from context file 
-  var {logo} = useContext(GlobalContext);
+  // Reason : Set logo from context file
+  var { logo } = useContext(GlobalContext);
   // End of addition by Om Shrivastava on 30-03-24
-  // Reason : Set logo from context file 
+  // Reason : Set logo from context file
   const [contactUsDetails, setContactUsDetails] = useState({});
 
   const location = useLocation();
@@ -66,7 +66,11 @@ const JyotReceipt = () => {
     if (jyotId != null && jyotId != "") {
       // Commented by Om Shrivastava on 11-03-24
       // Reason : No need to use this API
-      // getJyotReceipt();
+      // Uncommented by Om Shrivastava on 22-05-2024
+      // Reason : Using this method for get the jyot request details
+      getJyotReceipt();
+      // Uncommented by Om Shrivastava on 22-05-2024
+      // Reason : Using this method for get the jyot request details
       // End of commented by Om Shrivastava on 11-03-24
       // Reason : No need to use this API
     }
@@ -80,12 +84,16 @@ const JyotReceipt = () => {
 
   // Commented by Om Shrivastava on 11-03-24
   // Reason : No need to use this API
-  // const getJyotReceipt = async () => {
-  //   const response = await getJyotReceiptApi(jyotId);
-  //   if (response?.jyot_receipt) {
-  //     setJyotReceipt(response?.jyot_receipt);
-  //   }
-  // };
+  // Uncommented by Om Shrivastava on 22-05-2024
+  // Reason : Using this API fetch the jyot request
+  const getJyotReceipt = async () => {
+    const response = await getJyotReceiptApi(jyotId);
+    if (response?.jyot_receipt) {
+      setJyotReceipt(response?.jyot_receipt);
+    }
+  };
+  // Uncommented by Om Shrivastava on 22-05-2024
+  // Reason : Using this API fetch the jyot request
   // End of Commented by Om Shrivastava on 11-03-24
   // Reason : No need to use this API
 
@@ -130,11 +138,11 @@ const JyotReceipt = () => {
 
   var amountInHindi = toWords?.convert(
     // Modification and addition by Om Shrivastava on 12-03-24
-    // Reason : Need to change the variable 
+    // Reason : Need to change the variable
     // jyotReceipt?.amount != undefined ? jyotReceipt?.amount : 0
     dataReceived?.amount != undefined ? dataReceived?.amount : 0
     // End of modification and addition by Om Shrivastava on 12-03-24
-    // Reason : Need to change the variable 
+    // Reason : Need to change the variable
   );
   // End of Modification and addition by Om Shrivastava on 08-02-24
   // Reason : Need to add the hindi word for the amount section
@@ -368,26 +376,43 @@ const JyotReceipt = () => {
           {" "}
           <div ref={targetRef}>
             <div ref={(el) => (componentRef = el)}>
-              <div className={`${jyotReceiptStyle.title}`}>
-                {Constants.receiptTitleText}
+              <div
+                className={`${jyotReceiptStyle.title}`}
+                // Added by - Ashlekh on 03-04-2024
+                // Reason - When we were printing receipt then heading was not printing properly
+                style={{ paddingTop: "10px" }}
+                // End of code - Ashlekh on 03-04-2024
+                // Reason - When we were printing receipt then heading was not printing properly
+              >
+                {/* {Constants.receiptTitleText} */}
               </div>
 
               <div className={`${jyotReceiptStyle.receiptContainer}`}>
+                {/* Addition by Om Shrivastava on 13-04-24
+                Reason : Add heading inside the receipt  */}
+                <h3
+                  style={{ padding: "0", margin: "0", paddingTop: "1%" }}
+                  className={`${jyotReceiptStyle.title}`}
+                >
+                  {Constants.receiptTitleText}{" "}
+                </h3>
+                {/* End of Addition by Om Shrivastava on 13-04-24
+                Reason : Add heading inside the receipt   */}
                 <div className={`${jyotReceiptStyle.receiptFirstRowContainer}`}>
                   <div className={`${jyotReceiptStyle.receiptImgContainer}`}>
                     <img
                       className={`${jyotReceiptStyle.receiptImg}`}
-                       // Modification and addition by Om Shrivastava on 29-03-24
-              // Reason : Need to set image path 
-              // src="project_logo.png"
-              // Addition by Om Shrivastava on 30-03-24
-              // Reason : Set the image from backend 
-              // src={config.mediaURL + "project_logo.png"}
-              src={config.baseURL +logo}
-              // End of addition by Om Shrivastava on 30-03-24
-              // Reason : Set the image from backend 
-              // End of modification and addition by Om Shrivastava on 29-03-24
-              // Reason : Need to set image path 
+                      // Modification and addition by Om Shrivastava on 29-03-24
+                      // Reason : Need to set image path
+                      // src="project_logo.png"
+                      // Addition by Om Shrivastava on 30-03-24
+                      // Reason : Set the image from backend
+                      // src={config.mediaURL + "project_logo.png"}
+                      src={config.baseURL + logo}
+                      // End of addition by Om Shrivastava on 30-03-24
+                      // Reason : Set the image from backend
+                      // End of modification and addition by Om Shrivastava on 29-03-24
+                      // Reason : Need to set image path
                       alt=""
                     />
                   </div>
@@ -426,7 +451,6 @@ const JyotReceipt = () => {
                     ) : null}
                     {/* End of addition by Om Shrivastava on 15-02-24
                     Reason : Need to add condtion when address is null then no need to so this div */}
-                    {console.log(contactUsDetails)}
                     {/* Addition by Om Shrivastava on 15-02-24
                     Reason : Need to set the contact data when its null  */}
                     {/* {contactUsDetails!=undefined||contactUsDetails!=null|| contactUsDetails.length>0?  */}
@@ -435,7 +459,8 @@ const JyotReceipt = () => {
                     contactUsDetails.contact_number1 != undefined ? (
                       <div className={`${jyotReceiptStyle.receiptContact}`}>
                         <>
-                          {Constants.contactUsTitleText}{" - "}
+                          {Constants.contactUsTitleText}
+                          {" - "}
                           {contactUsDetails.contact_number1}
                         </>
 
@@ -451,7 +476,12 @@ const JyotReceipt = () => {
                       {/* Modification and addition by Om Shrivastava 11-03-24
                       Reason : Need to change the variable */}
                       {/* {jyotReceipt.parv_name} */}
-                      {dataReceived.parv_name}
+                      {/* Modification and addition by Om Shrivastava on 22-05-2024
+                      Reason : Now data is retrieve from the backend so change the variable name  */}
+                      {/* {dataReceived.parv_name} */}
+                      {jyotReceipt.parv_name}
+                      {/* End of modification and addition by Om Shrivastava on 22-05-2024
+                      Reason : Now data is retrieve from the backend so change the variable name   */}
                       {/* End of modification and addition by Om Shrivastava 11-03-24
                       Reason : Need to change the variable */}
                       {Constants.JYOT_PERIOD} (
@@ -459,8 +489,14 @@ const JyotReceipt = () => {
                       Reason : Need to change the variable */}
                       {/* {ExtractDateTime(jyotReceipt.fromDate).date} -{" "}
                       {ExtractDateTime(jyotReceipt.endDate).date}) */}
-                      {ExtractDateTime(dataReceived.fromDate).date} -{" "}
-                      {ExtractDateTime(dataReceived.endDate).date})
+                      {/* Modification and addition by Om Shrivastava on 22-05-2024
+                      Reason : Now data is retrieve from the backend so change the variable name  */}
+                      {/* {ExtractDateTime(dataReceived.fromDate).date} -{" "}
+                      {ExtractDateTime(dataReceived.endDate).date}) */}
+                      {ExtractDateTime(jyotReceipt.fromDate).date} -{" "}
+                      {ExtractDateTime(jyotReceipt.endDate).date})
+                      {/* End of modification and addition by Om Shrivastava on 22-05-2024
+                      Reason : Now data is retrieve from the backend so change the variable name   */}
                       {/* End of modification and addition by Om Shrivastava 11-03-24
                       Reason : Need to change the variable */}
                     </div>
@@ -495,13 +531,21 @@ const JyotReceipt = () => {
                         ) : (
                           <span style={{ paddingLeft: "13%" }}>-</span>
                         )} */}
-                        {dataReceived?.receipt_number != "" ? (
+                        {/* Modification and addition by Om Shrivastava on 22-05-2024
+                      Reason : Now data is retrieve from the backend so change the variable name  */}
+                        {/* {dataReceived?.receipt_number != "" ? (
                           dataReceived.receipt_number
                         ) : (
+                          <span style={{ paddingLeft: "13%" }}>-</span> */}
+                        {jyotReceipt?.receipt_number != "" ? (
+                          jyotReceipt.receipt_number
+                        ) : (
                           <span style={{ paddingLeft: "13%" }}>-</span>
-                          //     End of modification and addition by Om Shrivastava 11-03-24
-                          // Reason : Need to change the variable
                         )}
+                        {/* End of modification and addition by Om Shrivastava on 22-05-2024
+                      Reason : Now data is retrieve from the backend so change the variable name   */}
+                        {/* //     End of modification and addition by Om Shrivastava 11-03-24
+                          // Reason : Need to change the variable */}
                       </div>
                     </div>
                     <div
@@ -527,13 +571,21 @@ const JyotReceipt = () => {
                         ) : (
                           <span style={{ paddingLeft: "13%" }}>-</span>
                         )} */}
-                        {dataReceived.jyot_number != null ? (
+                        {/* Modification and addition by Om Shrivastava on 22-05-2024
+                      Reason : Now data is retrieve from the backend so change the variable name   */}
+                        {/* {dataReceived.jyot_number != null ? (
                           <span> {dataReceived.jyot_number}</span>
                         ) : (
+                          <span style={{ paddingLeft: "13%" }}>-</span> */}
+                        {jyotReceipt.jyot_number != null ? (
+                          <span> {jyotReceipt.jyot_number}</span>
+                        ) : (
                           <span style={{ paddingLeft: "13%" }}>-</span>
-                          //     End of modification and addition by Om Shrivastava 11-03-24
-                          // Reason : Need to change the variable
                         )}
+                        {/* End of modification and addition by Om Shrivastava on 22-05-2024
+                      Reason : Now data is retrieve from the backend so change the variable name   */}
+                        {/* //     End of modification and addition by Om Shrivastava 11-03-24
+                          // Reason : Need to change the variable */}
                       </div>
                     </div>
                   </div>
@@ -567,13 +619,21 @@ const JyotReceipt = () => {
                         ) : (
                           <span style={{ paddingLeft: "5.6%" }}>-</span>
                         )} */}
-                        {dataReceived?.jyot_value != "" ? (
+                        {/* Modification and addition by Om Shrivastava on 22-05-2024
+                      Reason : Now data is retrieve from the backend so change the variable name   */}
+                        {/* {dataReceived?.jyot_value != "" ? (
                           <span> {dataReceived?.jyot_value}</span>
                         ) : (
+                          <span style={{ paddingLeft: "5.6%" }}>-</span> */}
+                        {jyotReceipt?.jyot_value != "" ? (
+                          <span> {jyotReceipt?.jyot_value}</span>
+                        ) : (
                           <span style={{ paddingLeft: "5.6%" }}>-</span>
-                          //     End of modification and addition by Om Shrivastava 11-03-24
-                          // Reason : Need to change the variable
                         )}
+                        {/* End of modification and addition by Om Shrivastava on 22-05-2024
+                      Reason : Now data is retrieve from the backend so change the variable name   */}
+                        {/* //     End of modification and addition by Om Shrivastava 11-03-24
+                          // Reason : Need to change the variable */}
                       </div>
                     </div>
                   </div>
@@ -615,13 +675,21 @@ const JyotReceipt = () => {
                         ) : (
                           <span style={{ paddingLeft: "5.6%" }}>-</span>
                         )} */}
-                        {dataReceived?.jyot_kalash_type != "" ? (
+                        {/* Modification and addition by Om Shrivastava on 22-05-2024
+                      Reason : Now data is retrieve from the backend so change the variable name   */}
+                        {/* {dataReceived?.jyot_kalash_type != "" ? (
                           <span> {dataReceived?.jyot_type_value}</span>
                         ) : (
+                          <span style={{ paddingLeft: "5.6%" }}>-</span> */}
+                        {jyotReceipt?.jyot_kalash_type != "" ? (
+                          <span> {jyotReceipt?.jyot_type_value}</span>
+                        ) : (
                           <span style={{ paddingLeft: "5.6%" }}>-</span>
-                          //     End of modification and addition by Om Shrivastava 11-03-24
-                          // Reason : Need to change the variable
                         )}
+                        {/* End of modification and addition by Om Shrivastava on 22-05-2024
+                      Reason : Now data is retrieve from the backend so change the variable name   */}
+                        {/* //     End of modification and addition by Om Shrivastava 11-03-24
+                          // Reason : Need to change the variable */}
                       </div>
                     </div>
                     {/* Commented by Om Shrivastava on 15-02-24
@@ -676,14 +744,23 @@ const JyotReceipt = () => {
                         ) : (
                           <span style={{ paddingLeft: "13%" }}>-</span>
                         )} */}
-                        {dataReceived?.name != "" ||
+                        {/* Modification and addition by Om Shrivastava on 22-05-2024
+                      Reason : Now data is retrieve from the backend so change the variable name   */}
+                        {/* {dataReceived?.name != "" ||
                         dataReceived?.name != null ? (
                           <span> {dataReceived?.name}</span>
                         ) : (
+                          <span style={{ paddingLeft: "13%" }}>-</span> */}
+                        {jyotReceipt?.name != "" ||
+                        jyotReceipt?.name != null ? (
+                          <span> {jyotReceipt?.name}</span>
+                        ) : (
                           <span style={{ paddingLeft: "13%" }}>-</span>
-                          //     End of modification and addition by Om Shrivastava 11-03-24
-                          // Reason : Need to change the variable
                         )}
+                        {/* End of modification and addition by Om Shrivastava on 22-05-2024
+                      Reason : Now data is retrieve from the backend so change the variable name   */}
+                        {/* //     End of modification and addition by Om Shrivastava 11-03-24
+                          // Reason : Need to change the variable */}
                       </div>
                     </div>
                     <div
@@ -709,13 +786,21 @@ const JyotReceipt = () => {
                         ) : (
                           <span style={{ paddingLeft: "13%" }}>-</span>
                         )} */}
-                        {dataReceived?.contact_number != "" ? (
+                        {/* Modification and addition by Om Shrivastava on 22-05-2024
+                      Reason : Now data is retrieve from the backend so change the variable name   */}
+                        {/* {dataReceived?.contact_number != "" ? (
                           <span> {dataReceived?.contact_number}</span>
                         ) : (
+                          <span style={{ paddingLeft: "13%" }}>-</span> */}
+                        {jyotReceipt?.contact_number != "" ? (
+                          <span> {jyotReceipt?.contact_number}</span>
+                        ) : (
                           <span style={{ paddingLeft: "13%" }}>-</span>
-                          //     End of modification and addition by Om Shrivastava 11-03-24
-                          // Reason : Need to change the variable
                         )}
+                        {/* End of modification and addition by Om Shrivastava on 22-05-2024
+                      Reason : Now data is retrieve from the backend so change the variable name   */}
+                        {/* //     End of modification and addition by Om Shrivastava 11-03-24
+                          // Reason : Need to change the variable */}
                       </div>
                     </div>
                   </div>
@@ -743,13 +828,21 @@ const JyotReceipt = () => {
                         ) : (
                           <span style={{ paddingLeft: "13%" }}>-</span>
                         )} */}
-                        {dataReceived?.dob != "" ? (
+                        {/* Modification and addition by Om Shrivastava on 22-05-2024
+                      Reason : Now data is retrieve from the backend so change the variable name   */}
+                        {/* {dataReceived?.dob != "" ? (
                           <span> {dataReceived?.dob}</span>
                         ) : (
+                          <span style={{ paddingLeft: "13%" }}>-</span> */}
+                        {jyotReceipt?.dob != "" ? (
+                          <span> {jyotReceipt?.dob}</span>
+                        ) : (
                           <span style={{ paddingLeft: "13%" }}>-</span>
-                          //     End of modification and addition by Om Shrivastava 11-03-24
-                          // Reason : Need to change the variable
                         )}
+                        {/* End of modification and addition by Om Shrivastava on 22-05-2024
+                      Reason : Now data is retrieve from the backend so change the variable name   */}
+                        {/* //     End of modification and addition by Om Shrivastava 11-03-24
+                          // Reason : Need to change the variable */}
                       </div>
                     </div>
                     <div
@@ -776,14 +869,24 @@ const JyotReceipt = () => {
                         ) : (
                           <span style={{ paddingLeft: "13%" }}>-</span>
                         )} */}
-                        {dataReceived?.gender != null &&
+                        {/* Modification and addition by Om Shrivastava on 22-05-2024
+                      Reason : Now data is retrieve from the backend so change the variable name   */}
+                        {/* {dataReceived?.gender != null &&
                         dataReceived.gender != "" ? (
                           <span> {dataReceived.gender}</span>
                         ) : (
                           <span style={{ paddingLeft: "13%" }}>-</span>
                           //     End of modification and addition by Om Shrivastava 11-03-24
                           // Reason : Need to change the variable
+                        )} */}
+                        {jyotReceipt?.gender != null &&
+                        jyotReceipt.gender != "" ? (
+                          <span> {jyotReceipt.gender}</span>
+                        ) : (
+                          <span style={{ paddingLeft: "13%" }}>-</span>
                         )}
+                        {/* End of modification and addition by Om Shrivastava on 22-05-2024
+                      Reason : Now data is retrieve from the backend so change the variable name   */}
                       </div>
                     </div>
                   </div>
@@ -815,13 +918,22 @@ const JyotReceipt = () => {
                         ) : (
                           <span style={{ paddingLeft: "5.1%" }}>-</span>
                         )} */}
-                        {dataReceived?.address != "" ? (
+                        {/* Modification and addition by Om Shrivastava on 22-05-2024
+                      Reason : Now data is retrieve from the backend so change the variable name   */}
+                        {/* {dataReceived?.address != "" ? (
                           <span> {dataReceived.address}</span>
                         ) : (
                           <span style={{ paddingLeft: "5.1%" }}>-</span>
                           //     End of modification and addition by Om Shrivastava 11-03-24
                           // Reason : Need to change the variable
+                        )} */}
+                        {jyotReceipt?.address != "" ? (
+                          <span> {jyotReceipt.address}</span>
+                        ) : (
+                          <span style={{ paddingLeft: "5.1%" }}>-</span>
                         )}
+                        {/* End of modification and addition by Om Shrivastava on 22-05-2024
+                      Reason : Now data is retrieve from the backend so change the variable name   */}
                       </div>
                     </div>
                   </div>
@@ -834,7 +946,7 @@ const JyotReceipt = () => {
                       className={`${jyotReceiptStyle.receiptFirstColumnDataContainer}`}
                       // Added by - Ashlekh on 30-03-2024
                       // Reason - To align values in center
-                      style={{alignItems: "center"}}
+                      style={{ alignItems: "center" }}
                       // End of code - Ashlekh on 30-03-2024
                       // Reason - To align values in center
                     >
@@ -871,13 +983,22 @@ const JyotReceipt = () => {
                           ) : (
                             <span style={{ paddingLeft: "12%" }}>-</span>
                           )} */}
-                          {dataReceived?.amount != "" ? (
+                          {/* Modification and addition by Om Shrivastava on 22-05-2024
+                      Reason : Now data is retrieve from the backend so change the variable name   */}
+                          {/* {dataReceived?.amount != "" ? (
                             <span> {dataReceived?.amount} /-</span>
                           ) : (
                             <span style={{ paddingLeft: "12%" }}>-</span>
                             //     End of modification and addition by Om Shrivastava 11-03-24
                             // Reason : Need to change the variable
+                          )} */}
+                          {jyotReceipt?.amount != "" ? (
+                            <span> {jyotReceipt?.amount} /-</span>
+                          ) : (
+                            <span style={{ paddingLeft: "12%" }}>-</span>
                           )}
+                          {/* End of modification and addition by Om Shrivastava on 22-05-2024
+                      Reason : Now data is retrieve from the backend so change the variable name   */}
                         </button>
                       </div>
                     </div>
@@ -885,7 +1006,7 @@ const JyotReceipt = () => {
                       className={`${jyotReceiptStyle.receiptSecondColumnDataContainer}`}
                       // Added by - Ashlekh on 30-03-2024
                       // Reason - To align values in center
-                      style={{alignItems: "center"}}
+                      style={{ alignItems: "center" }}
                       // End of code - Ashlekh on 30-03-2024
                       // Reason - To align values in center
                     >
