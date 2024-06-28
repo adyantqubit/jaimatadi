@@ -238,6 +238,14 @@
     margin-left: 15%;
     
   }
+    /* Addition by Om Shrivastava on 28-06-2024
+  Reason : Set the div and text  */
+ 
+  .textHeading{
+    display: none;
+  }
+   /* End of addition by Om Shrivastava on 28-06-2024
+  Reason : Set the div and text  */
   
   
   @media screen and (max-width: 1200px) {
@@ -290,6 +298,16 @@
     .dateField {
       width: 32%;
     }
+     /* Addition by Om Shrivastava on 28-06-2024
+  Reason : Set the div and text  */
+  .downloadButton{
+    display:none;
+  }
+  .textHeading{
+    display: block;
+  }
+   /* End of addition by Om Shrivastava on 28-06-2024
+  Reason : Set the div and text  */
    
   }
   

@@ -468,7 +468,7 @@ const DonationReceipt = () => {
               ></ReactToPrint>
 
               <button
-                className={donationReceiptStyle.button}
+                className={`${donationReceiptStyle.button} ${donationReceiptStyle.downloadButton}`}
                 type="submit"
                 onClick={() => toPDF()}
               >
@@ -476,6 +476,16 @@ const DonationReceipt = () => {
               </button>
             </div>
           </div>
+             {/* Addition by Om Shrivastava on 28-06-2024
+  Reason : Set the text */}
+          <h4
+            className={`${donationReceiptStyle.textHeading}`}
+            style={{ color: "#ff8a15", fontSize: "12px", textAlign: "center" }}
+          >
+            कृपया इस छवि का स्क्रीनशॉट लें
+          </h4>
+          {/* Addition by Om Shrivastava on 28-06-2024
+          Reason : Set the text   */}
         </div>
       </div>
     </div>

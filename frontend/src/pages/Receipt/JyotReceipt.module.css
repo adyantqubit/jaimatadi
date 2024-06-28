@@ -289,6 +289,9 @@
   margin-left: 15%;
   
 }
+.textHeading{
+  display: none;
+}
 
 /* End of addition by Om Shrivastava on 10-02-24s
     Reason : Need to add the css for the receipt modules */
@@ -348,4 +351,15 @@
   }
   /* End of addition by Om Shrivastava on 04-02-24
   Reason : Need to set the width  */
+  
+  /* Addition by Om Shrivastava on 28-06-2024
+  Reason : Set the div and text  */
+  .downloadButton{
+    display:none;
+  }
+  .textHeading{
+    display: block;
+  }
+   /* End of addition by Om Shrivastava on 28-06-2024
+  Reason : Set the div and text  */
 }

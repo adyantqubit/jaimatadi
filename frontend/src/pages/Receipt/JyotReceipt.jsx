@@ -1067,7 +1067,7 @@ const JyotReceipt = () => {
               ></ReactToPrint>
 
               <button
-                className={jyotReceiptStyle.button}
+                className={`${jyotReceiptStyle.button} ${jyotReceiptStyle.downloadButton}`}
                 type="submit"
                 onClick={() => toPDF()}
               >
@@ -1075,6 +1075,16 @@ const JyotReceipt = () => {
               </button>
             </div>
           </div>
+          {/* Addition by Om Shrivastava on 28-06-2024
+  Reason : Set the text */}
+          <h4
+            className={`${jyotReceiptStyle.textHeading}`}
+            style={{ color: "#ff8a15", fontSize: "12px", textAlign: "center" }}
+          >
+            कृपया इस छवि का स्क्रीनशॉट लें
+          </h4>
+          {/* Addition by Om Shrivastava on 28-06-2024
+          Reason : Set the text   */}
         </div>
       </div>
     </div>
