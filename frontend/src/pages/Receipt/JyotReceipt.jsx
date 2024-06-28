@@ -1081,7 +1081,7 @@ const JyotReceipt = () => {
             className={`${jyotReceiptStyle.textHeading}`}
             style={{ color: "#ff8a15", fontSize: "12px", textAlign: "center" }}
           >
-            कृपया इस छवि का स्क्रीनशॉट लें
+            कृपया इस रसीद का स्क्रीनशॉट लें
           </h4>
           {/* Addition by Om Shrivastava on 28-06-2024
           Reason : Set the text   */}

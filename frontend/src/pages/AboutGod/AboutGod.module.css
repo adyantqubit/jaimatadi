@@ -138,4 +138,11 @@
   .descriptionSection {
     width: 100%;
   }
+  /* Addition by Om Shrivastava on 28-06-2024
+  Reason : Set the gap  */
+  .title {
+  padding-top: 6%;
+  }
+    /* End of addition by Om Shrivastava on 28-06-2024
+  Reason : Set the gap  */
 }

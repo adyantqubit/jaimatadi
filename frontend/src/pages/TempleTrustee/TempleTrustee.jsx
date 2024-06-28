@@ -88,9 +88,11 @@ const TempleTrustee = () => {
                 display: "flex",
                 justifyContent: "center",
                 alignItems: "center",
+                minHeight: "90vh",
+
               }}
             >
-              <img src="adyant_loader.gif" />
+              <img style={{ height: "30vh" }}   src="adyant_loader.gif" />
             </div>
           ) : (
             // End of code - Ashlekh on 17-02-2024
