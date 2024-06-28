@@ -190,16 +190,21 @@
   text-align: center;
   font-size: 13px;
   font-weight: bold;
+  padding-right: 13%;
 }
 .receiptContact {
   text-align: center;
   font-size: 13px;
   font-weight: bold;
+  padding-right: 13%;
+
 }
 .parvData {
   text-align: center;
   font-size: 13px;
   font-weight: bold;
+  padding-right: 13%;
+
 }
 .receiptFirstRowContainer {
   display: flex;
@@ -279,9 +284,11 @@
 .receiptSecondColumnDataContainer {
   display: flex;
   width: 100%;
+  
 }
 .receiptHeadingImg{
   width: 30vw;
+  padding-right: 15%;
 }
 .headingDateConatainer{
   display: flex;

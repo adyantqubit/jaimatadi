@@ -99,7 +99,7 @@ const ContactUs = () => {
     <div className={`${contactUsStyle.pageFrame}`}>
       {/* Addition by Om Shrivastava on 04-04-24
       Reason : Need to add loader in this page  */}
-      {isLoading ? (
+      {/* {isLoading ? (
         <div
           className={`${contactUsStyle.loaderDiv}`}
           style={{
@@ -110,13 +110,12 @@ const ContactUs = () => {
           }}
         >
           <img style={{height:'30vh'}} src="adyant_loader.gif" />
+          {Constants.dataNotFoundText}
+
         </div>
-      ) : (
-        //       End of addition by Om Shrivastava on 04-04-24
-        // Reason : Need to add loader in this page
+      ) : ( */}
         <div className={`${contactUsStyle.coloredBackground}`}>
-          {/* End of code addition by - Ashish Dewangan on 01-02-2024
-      Reason - To have background image */}
+          
           <div className={`${contactUsStyle.pageContainer}`}>
             {" "}
             <div className={`${contactUsStyle.title}`}>
@@ -152,7 +151,7 @@ const ContactUs = () => {
           Reason - To resize map */}
           </div>
         </div>
-      )}
+      {/* )} */}
     </div>
   );
 };

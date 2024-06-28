@@ -236,7 +236,7 @@ const TempleTrustee = () => {
                 ))
               ) : (
                 <div className={`${templeTrusteeStyle.noContentFoundText}`}>
-                  {/* {Constants.dataNotFoundText} */}
+                  {Constants.dataNotFoundText}
                 </div>
               )}
             </div>
