@@ -82,38 +82,67 @@ const ExportToExcel = ({ apiData, fileName }) => {
     "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8";
   const fileExtension = ".xlsx";
 
-  const [data, setData] = useState(apiData); // Store data in local state
+  // const [data, setData] = useState(apiData); // Store data in local state
 
   const exportToCSV = () => {
-    const filteredData = data.map((e) => ({
-      "Jyot name": e["jyot_name"],
-      "Jyot type": e["jyot_kalash_type"],
-      "From date": e["fromDate"],
-      "End date": e["endDate"],
-      "Receipt number": e["receipt_number"],
-      "User name": e["name"],
-      Amount: e["amount"],
-      "Contact number": e["contact_number"],
-      "Payment status": e["payment_status"],
-      "Created Date": e["date"],
-    }));
+    // Modification and addition by Om Shrivastava on 29-06-2024
+    // Reason : need to change this method 
+    // const filteredData = data.map((e) => ({
+    //   "Jyot name": e["jyot_name"],
+    //   "Jyot type": e["jyot_kalash_type"],
+    //   "From date": e["fromDate"],
+    //   "End date": e["endDate"],
+    //   "Receipt number": e["receipt_number"],
+    //   "User name": e["name"],
+    //   Amount: e["amount"],
+    //   "Contact number": e["contact_number"],
+    //   "Payment status": e["payment_status"],
+    //   "Created Date": e["date"],
+    // }));
+    if (!apiData.length) {
+      Message("No Data is Found", "warning");
+      return;
+    }
+    const filteredData = apiData.map((e) => {
+      const {
+        jyot_name,
+        jyot_kalash_type,
+        name,fromDate,endDate,receipt_number,amount,contact_number,payment_status,date
+      } = e;
+      return {
+        "Jyot name": jyot_name,
+        "Jyot type": jyot_kalash_type,
+        "From date": fromDate,
+        "End date": endDate,
+        "Receipt number": receipt_number,
+        "User name": name,
+        Amount: amount,
+        "Contact number": contact_number,
+        "Payment status": payment_status,
+        "Created Date": date,
+      };
+    });
+    // End of modification and addition by Om Shrivastava on 29-06-2024
+    // Reason : need to change this method 
 
-    if (filteredData.length) {
+    // if (filteredData.length) {
       const ws = XLSX.utils.json_to_sheet(filteredData);
       const wb = { Sheets: { data: ws }, SheetNames: ["data"] };
       const excelBuffer = XLSX.write(wb, { bookType: "xlsx", type: "array" });
       const data = new Blob([excelBuffer], { type: fileType });
       FileSaver.saveAs(data, fileName + fileExtension);
-    } else {
-      alert("No Data is Found");
-    }
+    // } else {
+    //   alert("No Data is Found");
+    // }
   };
   // End of modification and addition by Om Shrivastava on 28-06-2024
   // Reason : Set the data in excel sheet
   return (
     <button
       className={style.button}
-      onClick={(e) => exportToCSV(apiData, fileName)}
+      // onClick={(e) => exportToCSV(apiData, fileName)}
+      onClick={exportToCSV}
+
     >
       Export
     </button>
@@ -123,7 +152,7 @@ const ExportToExcel = ({ apiData, fileName }) => {
 
 const JyotReport = (props) => {
   const [jyotName, setJyotName] = useState([]);
-  var [filteredJyotRequestData, setFilteredJyotRequestData] = useState([]);
+  const [filteredJyotRequestData, setFilteredJyotRequestData] = useState([]);
 
   const [jyotSelectedID, setJyotSelectedId] = useState(jyotName[0]?.id);
 
@@ -132,13 +161,13 @@ const JyotReport = (props) => {
 
   const { toPDF, targetRef } = usePDF({ filename: "jyot_report.pdf" });
 
-  var [quickSelect, setQuickSelect] = useState({
+  const [quickSelect, setQuickSelect] = useState({
     today: false,
     week: true,
     month: false,
     year: false,
   });
-  var [paymentStatus, setPaymentStatus] = useState({
+  const [paymentStatus, setPaymentStatus] = useState({
     pending: false,
     completed: true,
     failed: false,
@@ -186,16 +215,20 @@ const JyotReport = (props) => {
     }
   };
 
-  async function postJyotFilteredQuery(jyotId) {
+  // async function postJyotFilteredQuery(jyotId) {
+  const postJyotFilteredQuery = async (jyotId) => {
     const queryData = {
       quickSelect: quickSelect,
       paymentStatus: paymentStatus,
       jyotId: jyotId,
     };
 
-    await JyotFilterQueryAPI(queryData).then((r) => {
-      setFilteredJyotRequestData(r.filteredJyotData);
-    });
+    // await JyotFilterQueryAPI(queryData).then((r) => {
+    //   setFilteredJyotRequestData(r.filteredJyotData);
+    // });
+    const response = await JyotFilterQueryAPI(queryData);
+    setFilteredJyotRequestData(response.filteredJyotData);
+  
   }
 
   var backgroundColor = 1;

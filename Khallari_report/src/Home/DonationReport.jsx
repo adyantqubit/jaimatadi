@@ -76,13 +76,16 @@ export const ExportToExcel = ({ apiData, fileName }) => {
         amount,
         contact_number,
         payment_status,
+        receipt_number,created_at
       } = e;
       return {
         "Donation name": donation_type_name,
         "User name": name,
         Amount: amount,
+        "Receipt number": receipt_number,
         "Contact number": contact_number,
         "Payment status": payment_status,
+        "Created Date": created_at,
       };
     });
 

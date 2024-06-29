@@ -482,7 +482,7 @@ const DonationReceipt = () => {
             className={`${donationReceiptStyle.textHeading}`}
             style={{ color: "#ff8a15", fontSize: "12px", textAlign: "center" }}
           >
-           कृपया इस रसीद का स्क्रीनशॉट लें
+           इस रसीद को डाउनलोड करने के लिए प्रिंट रसीद बटन को दबाएं और Save to Pdf को चुने और Save करें।
           </h4>
           {/* Addition by Om Shrivastava on 28-06-2024
           Reason : Set the text   */}
