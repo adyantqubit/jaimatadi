@@ -15,7 +15,7 @@ const ScannerContainer = (props) => {
     // Commented by - Ashlekh on 19-03-2024
     // Reason - To remove scanner & its details
     // Modification and Commented by Om Shrivastava on 18-05-2024
-    // Reason : Show scanner section and change the postion of jyot description 
+    // Reason : Show scanner section and change the postion of jyot description
     <div className={`${scannerContainerStyle.contactUsDetailsContainer}`}>
       <div className={`${scannerContainerStyle.qrDataConatainer}`}>
         <div>
@@ -27,40 +27,42 @@ const ScannerContainer = (props) => {
         </div>
         {/* Modification and addition by Om Shrivastava on 28-01-24
         Reason : Need to add condition when data is not present */}
-        {props?.bankDetails?.name ? (
-          <div className={`${scannerContainerStyle.dataContainer}`}>
-            <div className={`${scannerContainerStyle.row1}`}>
-              {Constants.NAME_TEXT}
+        <div className={`${scannerContainerStyle.paymentDetailContainer}`}>
+          {props?.bankDetails?.name ? (
+            <div className={`${scannerContainerStyle.dataContainer}`}>
+              <div className={`${scannerContainerStyle.row1}`}>
+                {Constants.NAME_TEXT}
+              </div>
+              <div className={`${scannerContainerStyle.row2}`}> - </div>
+              <div className={`${scannerContainerStyle.row3}`}>
+                {" "}
+                {props?.bankDetails?.name}
+              </div>
             </div>
-            <div className={`${scannerContainerStyle.row2}`}> - </div>
-            <div className={`${scannerContainerStyle.row3}`}>
-              {" "}
-              {props?.bankDetails?.name}
+          ) : null}
+          {props?.bankDetails?.contact_number ? (
+            <div className={`${scannerContainerStyle.dataContainer}`}>
+              <div className={`${scannerContainerStyle.row1}`}>
+                {Constants.contactUsTitleText}
+              </div>
+              <div className={`${scannerContainerStyle.row2}`}> - </div>
+              <div className={`${scannerContainerStyle.row3}`}>
+                {props?.bankDetails?.contact_number}
+              </div>
             </div>
-          </div>
-        ) : null}
-        {props?.bankDetails?.contact_number ? (
-          <div className={`${scannerContainerStyle.dataContainer}`}>
-            <div className={`${scannerContainerStyle.row1}`}>
-              {Constants.contactUsTitleText}
+          ) : null}
+          {props?.bankDetails?.bank_name ? (
+            <div className={`${scannerContainerStyle.dataContainer}`}>
+              <div className={`${scannerContainerStyle.row1}`}>UPI ID</div>
+              <div className={`${scannerContainerStyle.row2}`}> - </div>
+              <div className={`${scannerContainerStyle.row3}`}>
+                {props?.bankDetails?.bank_name}
+              </div>
             </div>
-            <div className={`${scannerContainerStyle.row2}`}> - </div>
-            <div className={`${scannerContainerStyle.row3}`}>
-              {props?.bankDetails?.contact_number}
-            </div>
-          </div>
-        ) : null}
-        {props?.bankDetails?.bank_name ? (
-          <div className={`${scannerContainerStyle.dataContainer}`}>
-            <div className={`${scannerContainerStyle.row1}`}>UPI ID</div>
-            <div className={`${scannerContainerStyle.row2}`}> - </div>
-            <div className={`${scannerContainerStyle.row3}`}>
-              {props?.bankDetails?.bank_name}
-            </div>
-          </div>
-        ) : null}
+          ) : null}
+        </div>
 
-         {/* End of modification and addition by Om Shrivastava on 28-01-24
+        {/* End of modification and addition by Om Shrivastava on 28-01-24
         Reason : Need to add condition when data is not present */}
       </div>
     </div>
@@ -141,9 +143,9 @@ const ScannerContainer = (props) => {
     //   </div>
 
     // </div>
-    
+
     // End of modification and Commented by Om Shrivastava on 18-05-2024
-    // Reason : Show scanner section and change the postion of jyot description 
+    // Reason : Show scanner section and change the postion of jyot description
   );
 };
 

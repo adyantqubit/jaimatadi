@@ -109,6 +109,19 @@ const ExportToExcel = ({ apiData, fileName }) => {
         jyot_kalash_type,
         name,fromDate,endDate,receipt_number,amount,contact_number,payment_status,date
       } = e;
+
+      // Addition by Om Shrivastava on 29-06-2024
+      // Reason : convert the date 
+      const formatDate = (dateStr) => {
+        const date = new Date(dateStr);
+        const day = String(date.getDate()).padStart(2, '0');
+        const month = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-based
+        const year = date.getFullYear();
+        return `${day}/${month}/${year}`;
+      };
+      // End of addition by Om Shrivastava on 29-06-2024
+      // Reason : convert the date 
+
       return {
         "Jyot name": jyot_name,
         "Jyot type": jyot_kalash_type,
@@ -119,7 +132,12 @@ const ExportToExcel = ({ apiData, fileName }) => {
         Amount: amount,
         "Contact number": contact_number,
         "Payment status": payment_status,
-        "Created Date": date,
+        // Modification and addition by Om Shrivastava on 29-06-2024
+        // Reason : Convert the date format 
+        // "Created Date": date,
+        "Created Date": formatDate(date),
+        // End of modification and addition by Om Shrivastava on 29-06-2024
+        // Reason : Convert the date format 
       };
     });
     // End of modification and addition by Om Shrivastava on 29-06-2024

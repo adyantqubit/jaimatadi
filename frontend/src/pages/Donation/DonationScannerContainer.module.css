@@ -26,6 +26,7 @@ Reason - To have styling of scanner container
     /* justify-content: center; */
     justify-content: space-around;
     width: 70%;
+    width: 80%;
     /* align-items: center; */
     padding: 1%;
   }
@@ -79,6 +80,11 @@ Reason - To have styling of scanner container
     font-weight: var(--page-content-font-weight);
     text-align: left;
   }
+  .paymentDetailContainer{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
   
   @media screen and (max-width: 720px) {
     .contactUsDetailsContainer {
@@ -107,6 +113,11 @@ Reason - To have styling of scanner container
       Reason - To decrease scanner image in mobile view */
       /* End of modification and addition by Om Shrivastava on 07-02-24
       Reason : Need to fix the width */
+    }
+    .paymentDetailContainer{
+      display: flex;
+      justify-content: center;
+      align-items: center;
     }
   }
   

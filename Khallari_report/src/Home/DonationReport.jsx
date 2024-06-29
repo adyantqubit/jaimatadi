@@ -78,6 +78,18 @@ export const ExportToExcel = ({ apiData, fileName }) => {
         payment_status,
         receipt_number,created_at
       } = e;
+      // Addition by Om Shrivastava on 29-06-2024
+      // Reason : convert the date 
+      const formatDate = (dateStr) => {
+        const date = new Date(dateStr);
+        const day = String(date.getDate()).padStart(2, '0');
+        const month = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-based
+        const year = date.getFullYear();
+        return `${day}/${month}/${year}`;
+      };
+      // End of addition by Om Shrivastava on 29-06-2024
+      // Reason : convert the date 
+
       return {
         "Donation name": donation_type_name,
         "User name": name,
@@ -85,7 +97,12 @@ export const ExportToExcel = ({ apiData, fileName }) => {
         "Receipt number": receipt_number,
         "Contact number": contact_number,
         "Payment status": payment_status,
-        "Created Date": created_at,
+        // Modification and addition by Om Shrivastava on 29-06-2024
+        // Reason : Convert the date format 
+        // "Created Date": created_at,
+        "Created Date": formatDate(created_at),
+         // End of modification and addition by Om Shrivastava on 29-06-2024
+        // Reason : Convert the date format 
       };
     });
 
