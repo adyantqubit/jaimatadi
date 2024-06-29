@@ -167,7 +167,9 @@ const Constants = {
   donationReceiptSubtitleText: "कृपया रसीद प्राप्त करने के लिए मोबाइल नंबर दर्ज करें।",
   // End of code - Ashlekh on 29-03-2024
   // Reason - To add donation receipt title
-  noteTitleText : "नोट"
+  noteTitleText : "नोट",
+  donationNumber: "दान क्रमांक ",
+
 
 };
 export default Constants;

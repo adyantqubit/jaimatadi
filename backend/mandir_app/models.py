@@ -1,6 +1,6 @@
 from collections.abc import Iterable
 from typing import Any
-from django.db import models
+from django.db import models,transaction
 from ckeditor.fields import RichTextField
 from django.db.models import Q
 from datetime import datetime
@@ -741,7 +741,11 @@ class DonationRequest(models.Model):
     receipt_number = models.CharField(max_length=50, null=True, blank=True)
     # End of Addition by Om Shrivastava on 25-02-24
     # Reason : Need to generate the receipt number 
-    
+    # Addition by Om Shrivastava on 29-06-2024
+    # Reason : Add the donation number 
+    donation_number = models.IntegerField(null=True, blank=True, default=None)
+    # End of addition by Om Shrivastava on 29-06-2024
+    # Reason : Add the donation number 
     # Addition by Om Shrivastava on 07-03-24
     # Reason : Need to add the date field
     created_at = models.DateTimeField(auto_now_add=True,verbose_name='Date & Time',null=True,blank=True)
@@ -755,6 +759,19 @@ class DonationRequest(models.Model):
         return self.name
     
     def save(self, *args, **kwargs):
+        # Addition by Om Shrivastava on 29-06-2024
+        # Reason : Add the donation number 
+        if self.payment_status == "कंप्लीटेड" and self.donation_number is None:
+            with transaction.atomic():
+                # Lock the table to prevent race conditions.
+                last_donation = DonationRequest.objects.filter(donation_number__isnull=False).order_by('-donation_number').first()
+                if last_donation:
+                    self.donation_number = last_donation.donation_number + 1
+                else:
+                    self.donation_number = 1
+        # End of addition by Om Shrivastava on 29-06-2024
+        # Reason : Add the donation number 
+
         if self.receipt_number == None:
             lastDonationRequest = DonationRequest.objects.last()
 
