@@ -304,6 +304,12 @@ HTTP_METHOD = "http://"
 # End of code addition by - Ashish Dewangan on 11-01-2024
 # Reason - Specified http method
 
+# Added by - Om Shrivastava on 29-06-2024
+# Reason - Specified http method
+SITE_URL = "https://khallarimata.in"
+# End of code addition by - Om shrivastava on 29-06-2024
+# Reason - Specified http method
+
 # Addition by Om Shrivastava on 22-02-24
 # Reason : Need to add the Razorpay key id and key secret
 RAZORPAY_KEY_ID = os.environ.get("RAZORPAY_KEY_ID")

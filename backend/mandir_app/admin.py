@@ -58,7 +58,12 @@ class WebsiteContentAdmin(admin.ModelAdmin):
     def action(self, obj):
         return format_html(
             "<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='"
-            + settings.HTTP_METHOD
+            # Modification and addition by Om Shrivastava on 29-06-2024
+            # Reason : Add the site url path 
+            # + settings.HTTP_METHOD
+            + settings.SITE_URL
+            # End of modification and addition by Om Shrivastava on 29-06-2024
+            # Reason : Add the site url path 
             + self.request.get_host()
             + "/admin/mandir_app/websitecontents/"
             + str(obj.id)
@@ -103,7 +108,12 @@ class SocialLinksAdmin(admin.ModelAdmin):
     def action(self, obj):
         return format_html(
             "<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='"
-            + settings.HTTP_METHOD
+             # Modification and addition by Om Shrivastava on 29-06-2024
+            # Reason : Add the site url path 
+            # + settings.HTTP_METHOD
+            + settings.SITE_URL
+            # End of modification and addition by Om Shrivastava on 29-06-2024
+            # Reason : Add the site url path 
             + self.request.get_host()
             + "/admin/mandir_app/sociallinks/"
             + str(obj.id)
@@ -139,7 +149,12 @@ class DetailsOfGodsAdmin(admin.ModelAdmin):
     def action(self, obj):
         return format_html(
             "<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='"
-            + settings.HTTP_METHOD
+             # Modification and addition by Om Shrivastava on 29-06-2024
+            # Reason : Add the site url path 
+            # + settings.HTTP_METHOD
+            + settings.SITE_URL
+            # End of modification and addition by Om Shrivastava on 29-06-2024
+            # Reason : Add the site url path 
             + self.request.get_host()
             + "/admin/mandir_app/detailsofgods/"
             + str(obj.id)
@@ -174,7 +189,12 @@ class GalleryImageAdmin(admin.ModelAdmin):
     def action(self, obj):
         return format_html(
             "<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='"
-            + settings.HTTP_METHOD
+             # Modification and addition by Om Shrivastava on 29-06-2024
+            # Reason : Add the site url path 
+            # + settings.HTTP_METHOD
+            + settings.SITE_URL
+            # End of modification and addition by Om Shrivastava on 29-06-2024
+            # Reason : Add the site url path 
             + self.request.get_host()
             + "/admin/mandir_app/galleryimage/"
             + str(obj.id)
@@ -209,7 +229,12 @@ class GalleryVideoAdmin(admin.ModelAdmin):
     def action(self, obj):
         return format_html(
             "<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='"
-            + settings.HTTP_METHOD
+             # Modification and addition by Om Shrivastava on 29-06-2024
+            # Reason : Add the site url path 
+            # + settings.HTTP_METHOD
+            + settings.SITE_URL
+            # End of modification and addition by Om Shrivastava on 29-06-2024
+            # Reason : Add the site url path 
             + self.request.get_host()
             + "/admin/mandir_app/galleryvideo/"
             + str(obj.id)
@@ -244,7 +269,12 @@ class LiveVideoAdmin(admin.ModelAdmin):
     def action(self, obj):
         return format_html(
             "<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='"
-            + settings.HTTP_METHOD
+             # Modification and addition by Om Shrivastava on 29-06-2024
+            # Reason : Add the site url path 
+            # + settings.HTTP_METHOD
+            + settings.SITE_URL
+            # End of modification and addition by Om Shrivastava on 29-06-2024
+            # Reason : Add the site url path 
             + self.request.get_host()
             + "/admin/mandir_app/livevideo/"
             + str(obj.id)
@@ -279,7 +309,12 @@ class CoverPhotosAdmin(admin.ModelAdmin):
     def action(self, obj):
         return format_html(
             "<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='"
-            + settings.HTTP_METHOD
+            # Modification and addition by Om Shrivastava on 29-06-2024
+            # Reason : Add the site url path 
+            # + settings.HTTP_METHOD
+            + settings.SITE_URL
+            # End of modification and addition by Om Shrivastava on 29-06-2024
+            # Reason : Add the site url path 
             + self.request.get_host()
             + "/admin/mandir_app/coverphotos/"
             + str(obj.id)
@@ -310,7 +345,12 @@ class HomePagePhotosAdmin(admin.ModelAdmin):
     def action(self, obj):
         return format_html(
             "<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='"
-            + settings.HTTP_METHOD
+             # Modification and addition by Om Shrivastava on 29-06-2024
+            # Reason : Add the site url path 
+            # + settings.HTTP_METHOD
+            + settings.SITE_URL
+            # End of modification and addition by Om Shrivastava on 29-06-2024
+            # Reason : Add the site url path 
             + self.request.get_host()
             + "/admin/mandir_app/homepagephotos/"
             + str(obj.id)
@@ -344,7 +384,12 @@ class MandirMembersAdmin(admin.ModelAdmin):
     def action(self, obj):
         return format_html(
             "<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='"
-            + settings.HTTP_METHOD
+             # Modification and addition by Om Shrivastava on 29-06-2024
+            # Reason : Add the site url path 
+            # + settings.HTTP_METHOD
+            + settings.SITE_URL
+            # End of modification and addition by Om Shrivastava on 29-06-2024
+            # Reason : Add the site url path 
             + self.request.get_host()
             + "/admin/mandir_app/mandirmembers/"
             + str(obj.id)
@@ -383,7 +428,12 @@ class ContactUsDetailsAdmin(admin.ModelAdmin):
     def action(self, obj):
         return format_html(
             "<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='"
-            + settings.HTTP_METHOD
+             # Modification and addition by Om Shrivastava on 29-06-2024
+            # Reason : Add the site url path 
+            # + settings.HTTP_METHOD
+            + settings.SITE_URL
+            # End of modification and addition by Om Shrivastava on 29-06-2024
+            # Reason : Add the site url path 
             + self.request.get_host()
             + "/admin/mandir_app/contactusdetails/"
             + str(obj.id)
@@ -426,7 +476,12 @@ class ContactUsRequestAdmin(admin.ModelAdmin):
     def action(self, obj):
         return format_html(
             "<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='"
-            + settings.HTTP_METHOD
+             # Modification and addition by Om Shrivastava on 29-06-2024
+            # Reason : Add the site url path 
+            # + settings.HTTP_METHOD
+            + settings.SITE_URL
+            # End of modification and addition by Om Shrivastava on 29-06-2024
+            # Reason : Add the site url path 
             + self.request.get_host()
             + "/admin/mandir_app/contactusrequest/"
             + str(obj.id)
@@ -523,7 +578,12 @@ class JyotTypeAdmin(admin.ModelAdmin):
     def action(self, obj):
         return format_html(
             "<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='"
-            + settings.HTTP_METHOD
+             # Modification and addition by Om Shrivastava on 29-06-2024
+            # Reason : Add the site url path 
+            # + settings.HTTP_METHOD
+            + settings.SITE_URL
+            # End of modification and addition by Om Shrivastava on 29-06-2024
+            # Reason : Add the site url path 
             + self.request.get_host()
             + "/admin/mandir_app/jyottype/"
             + str(obj.id)
@@ -626,7 +686,12 @@ class JyotRequestAdmin(admin.ModelAdmin):
     def action(self, obj):
         return format_html(
             "<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='"
-            + settings.HTTP_METHOD
+             # Modification and addition by Om Shrivastava on 29-06-2024
+            # Reason : Add the site url path 
+            # + settings.HTTP_METHOD
+            + settings.SITE_URL
+            # End of modification and addition by Om Shrivastava on 29-06-2024
+            # Reason : Add the site url path 
             + self.request.get_host()
             + "/admin/mandir_app/jyotrequest/"
             + str(obj.id)
@@ -701,7 +766,12 @@ class PaymentDetailsAdmin(admin.ModelAdmin):
     def action(self, obj):
         return format_html(
             "<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='"
-            + settings.HTTP_METHOD
+             # Modification and addition by Om Shrivastava on 29-06-2024
+            # Reason : Add the site url path 
+            # + settings.HTTP_METHOD
+            + settings.SITE_URL
+            # End of modification and addition by Om Shrivastava on 29-06-2024
+            # Reason : Add the site url path 
             + self.request.get_host()
             + "/admin/mandir_app/paymentdetails/"
             + str(obj.id)
@@ -774,7 +844,12 @@ class EmailSubscriptionAdmin(admin.ModelAdmin):
     def action(self, obj):
         return format_html(
             "<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='"
-            + settings.HTTP_METHOD
+            # Modification and addition by Om Shrivastava on 29-06-2024
+            # Reason : Add the site url path 
+            # + settings.HTTP_METHOD
+            + settings.SITE_URL
+            # End of modification and addition by Om Shrivastava on 29-06-2024
+            # Reason : Add the site url path 
             + self.request.get_host()
             + "/admin/mandir_app/emailsubscription/"
             + str(obj.id)
@@ -814,7 +889,12 @@ class TempleTrusteeAdmin(admin.ModelAdmin):
     def action(self, obj):
         return format_html(
             "<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='"
-            + settings.HTTP_METHOD
+            # Modification and addition by Om Shrivastava on 29-06-2024
+            # Reason : Add the site url path 
+            # + settings.HTTP_METHOD
+            + settings.SITE_URL
+            # End of modification and addition by Om Shrivastava on 29-06-2024
+            # Reason : Add the site url path 
             + self.request.get_host()
             + "/admin/mandir_app/templetrustee/"
             + str(obj.id)
@@ -846,7 +926,12 @@ class DonationTypeAdmin(admin.ModelAdmin):
     def action(self, obj):
         return format_html(
             "<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='"
-            + settings.HTTP_METHOD
+             # Modification and addition by Om Shrivastava on 29-06-2024
+            # Reason : Add the site url path 
+            # + settings.HTTP_METHOD
+            + settings.SITE_URL
+            # End of modification and addition by Om Shrivastava on 29-06-2024
+            # Reason : Add the site url path 
             + self.request.get_host()
             + "/admin/mandir_app/donation_type/"
             + str(obj.id)
@@ -912,7 +997,12 @@ class DonationRequestAdmin(admin.ModelAdmin):
     def action(self, obj):
         return format_html(
             "<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='"
-            + settings.HTTP_METHOD
+             # Modification and addition by Om Shrivastava on 29-06-2024
+            # Reason : Add the site url path 
+            # + settings.HTTP_METHOD
+            + settings.SITE_URL
+            # End of modification and addition by Om Shrivastava on 29-06-2024
+            # Reason : Add the site url path 
             + self.request.get_host()
             + "/admin/mandir_app/donation_type_request/"
             + str(obj.id)
@@ -969,7 +1059,12 @@ class JyotAdmin(admin.ModelAdmin):
     def action(self, obj):
         return format_html(
             "<a style='background-color: #10b981;color:#fff;padding:3px;border-radius: 4px;' href='"
-            + settings.HTTP_METHOD
+             # Modification and addition by Om Shrivastava on 29-06-2024
+            # Reason : Add the site url path 
+            # + settings.HTTP_METHOD
+            + settings.SITE_URL
+            # End of modification and addition by Om Shrivastava on 29-06-2024
+            # Reason : Add the site url path 
             + self.request.get_host()
             + "/admin/mandir_app/jyot/"
             + str(obj.id)
