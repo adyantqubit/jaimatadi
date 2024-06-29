@@ -863,6 +863,11 @@ class DonationRequestAdmin(admin.ModelAdmin):
         # Added by - Ashlekh on 30-03-2024
         # Reason - To display receipt number of donation
         "receipt_number",
+        # Addition by Om Shrivastava on 29-06-2024
+        # Reason : Set the doantion number in list display 
+        "donation_number",
+        # End of addition by Om Shrivastava on 29-06-2024
+        # Reason : Set the doantion number in list display
         # End of code - Ashlekh on 30-03-2024
         # Reason - To display receipt number of donation
         "donation_type",

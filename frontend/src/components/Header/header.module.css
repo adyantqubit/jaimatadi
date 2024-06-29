@@ -75,9 +75,13 @@
 /* Added by - Ashlekh on 25-05-2024
 Reason - To have background color when we click on any option of header */
 .active{
-  background-color: rgb(218, 99, 15);
-  padding-left: 3px;
-  padding-right: 3px;
+  /* background-color: rgb(218, 99, 15); */
+  background-color: white;
+
+  /* padding-left: 3px;
+  padding-right: 3px; */
+  padding: 0px 5px 0px 5px;
+  border-radius: 8%;
 }
 /* End of code - Ashlekh on 25-05-2024
 Reason - To have background color when we click on any option of hedaer */
@@ -136,9 +140,9 @@ Reason - To have background color when we click on any option of hedaer */
   text-decoration: none;
 }
 
-.navigation:hover {
+/* .navigation:hover {
   color: rgb(248, 234, 220);
-}
+} */
 /* Added by - Ashlekh on 25-01-2024
      Reason - To fix Spacing between modules*/
 .navigationSubContainer1 {

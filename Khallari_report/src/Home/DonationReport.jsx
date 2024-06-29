@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { React, useEffect, useRef, useState } from "react";
 import style from "./donationReport.module.css";
 import {
   donationFilterQueryAPI,
@@ -22,61 +22,108 @@ export const ExportToExcel = ({ apiData, fileName }) => {
     "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8";
   const fileExtension = ".xlsx";
 
-  const exportToCSV = (apiData, fileName) => {
-    var filteredData = apiData.map((e) => {
-      delete e["address"];
-      delete e["donation_type"];
-      delete e["email"];
-      delete e["id"];
-      // Commented by - Ashlekh on 24-05-2024
-      // Reason - To display receipt number (when we export report in excel sheet)
-      // delete e["receipt_number"];
-      // End of comment - Ashlekh on 24-05-2024
-      // Reason - To display receipt number (when we export report in excel sheet)
-      delete e["transaction_id"];
-      delete e["comment"];
-      delete e["gender"];
-      delete e["payment_id"];
-      delete e["order_id"];
-      delete e["created_at"];
-      delete e["payment_mode"];
+  // Modification and addition by Om Shrivastava on 28-06-2024
+  // Reason : Set the excel data
+  // const exportToCSV = (apiData, fileName) => {
+  //   var filteredData = apiData.map((e) => {
+  //     delete e["address"];
+  //     delete e["donation_type"];
+  //     delete e["email"];
+  //     delete e["id"];
+  //     delete e["receipt_number"];
+  //     delete e["transaction_id"];
+  //     delete e["comment"];
+  //     delete e["gender"];
+  //     delete e["payment_id"];
+  //     delete e["order_id"];
+  //     delete e["created_at"];
+  //     delete e["payment_mode"];
 
+  //     delete Object.assign(e, { "Donation name": e["donation_type_name"] })["donation_type_name"];
 
-      delete Object.assign(e, { "Donation name": e["donation_type_name"] })["donation_type_name"];
-     
-      delete Object.assign(e, { "User name": e["name"] })["name"];
-      delete Object.assign(e, { Amount: e["amount"] })["amount"];
-      delete Object.assign(e, { "Contact number": e["contact_number"] })[
-        "contact_number"
-      ];
-      delete Object.assign(e, { "Payment status": e["payment_status"] })[
-        "payment_status"
-      ];
-      // Added by - Ashlekh on 24-05-2024
-      // Reason - To add receipt number
-      delete Object.assign(e, { "Receipt Number": e["receipt_number"] })[
-        "receipt_number"
-      ];
-      // End of code - Ashlekh on 24-05-2024
-      // Reason - To add receipt number
-      return e;
+  //     delete Object.assign(e, { "User name": e["name"] })["name"];
+  //     delete Object.assign(e, { Amount: e["amount"] })["amount"];
+  //     delete Object.assign(e, { "Contact number": e["contact_number"] })[
+  //       "contact_number"
+  //     ];
+  //     delete Object.assign(e, { "Payment status": e["payment_status"] })[
+  //       "payment_status"
+  //     ];
+  //     return e;
+  //   });
+
+  //   if (filteredData.length) {
+  //     const ws = XLSX.utils.json_to_sheet(filteredData);
+  //     const wb = { Sheets: { data: ws }, SheetNames: ["data"] };
+  //     const excelBuffer = XLSX.write(wb, { bookType: "xlsx", type: "array" });
+  //     const data = new Blob([excelBuffer], { type: fileType });
+  //     FileSaver.saveAs(data, fileName + fileExtension);
+  //   } else {
+  //     Message("No Data is Found", "warning");
+  //   }
+  // };
+
+  const exportToCSV = () => {
+    if (!apiData.length) {
+      Message("No Data is Found", "warning");
+      return;
+    }
+
+    const filteredData = apiData.map((e) => {
+      const {
+        donation_type_name,
+        name,
+        amount,
+        contact_number,
+        payment_status,
+        receipt_number,created_at
+      } = e;
+      // Addition by Om Shrivastava on 29-06-2024
+      // Reason : convert the date 
+      const formatDate = (dateStr) => {
+        const date = new Date(dateStr);
+        const day = String(date.getDate()).padStart(2, '0');
+        const month = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-based
+        const year = date.getFullYear();
+        return `${day}/${month}/${year}`;
+      };
+      // End of addition by Om Shrivastava on 29-06-2024
+      // Reason : convert the date 
+
+      return {
+        "Donation name": donation_type_name,
+        "User name": name,
+        Amount: amount,
+        "Receipt number": receipt_number,
+        "Contact number": contact_number,
+        "Payment status": payment_status,
+        // Modification and addition by Om Shrivastava on 29-06-2024
+        // Reason : Convert the date format 
+        // "Created Date": created_at,
+        "Created Date": formatDate(created_at),
+         // End of modification and addition by Om Shrivastava on 29-06-2024
+        // Reason : Convert the date format 
+      };
     });
 
-    if (filteredData.length) {
-      const ws = XLSX.utils.json_to_sheet(filteredData);
-      const wb = { Sheets: { data: ws }, SheetNames: ["data"] };
-      const excelBuffer = XLSX.write(wb, { bookType: "xlsx", type: "array" });
-      const data = new Blob([excelBuffer], { type: fileType });
-      FileSaver.saveAs(data, fileName + fileExtension);
-    } else {
-      Message("No Data is Found", "warning");
-    }
+    const ws = XLSX.utils.json_to_sheet(filteredData);
+    const wb = { Sheets: { data: ws }, SheetNames: ["data"] };
+    const excelBuffer = XLSX.write(wb, { bookType: "xlsx", type: "array" });
+    const data = new Blob([excelBuffer], { type: fileType });
+    FileSaver.saveAs(data, fileName + fileExtension);
   };
+  // End of modification and addition by Om Shrivastava on 28-06-2024
+  // Reason : Set the excel data
   return (
-    <button
-      className={style.button}
-      onClick={(e) => exportToCSV(apiData, fileName)}
-    >
+    // Modification and addition by Om Shrivastava on 28-06-2024
+    // Reason : Set the data in button
+    // <button
+    //   className={style.button}
+    //   onClick={(e) => exportToCSV(apiData, fileName)}
+    // >
+    <button className={style.button} onClick={exportToCSV}>
+      {/* // End of modification and addition by Om Shrivastava on 28-06-2024
+ // Reason : Set the data in button  */}
       Export
     </button>
   );
@@ -85,22 +132,26 @@ export const ExportToExcel = ({ apiData, fileName }) => {
 
 const DonationReport = (props) => {
   const [donationTypeName, setDonationTypeName] = useState([]);
-  var [filteredDonationRequestData, setFilteredDonationRequestData] = useState([]);
+  const [filteredDonationRequestData, setFilteredDonationRequestData] =
+    useState([]);
 
-  const [donationSelectedID, setDonationSelectedID] = useState(donationTypeName[0]?.id);
+  const [donationSelectedID, setDonationSelectedID] = useState(
+    donationTypeName[0]?.id
+  );
 
   const state = useLocation();
   let componentRef = useRef();
 
   const { toPDF, targetRef } = usePDF({ filename: "donation_report.pdf" });
 
-  var [quickSelect, setQuickSelect] = useState({
+  const [quickSelect, setQuickSelect] = useState({
     today: false,
     week: true,
     month: false,
     year: false,
   });
-  var [paymentStatus, setPaymentStatus] = useState({
+
+  const [paymentStatus, setPaymentStatus] = useState({
     pending: false,
     completed: true,
     // Added by - Ashlekh on 01-04-2024
@@ -124,8 +175,6 @@ const DonationReport = (props) => {
     }
   }, [donationTypeName[0]?.id]);
 
-
-
   function donationClick(donationId) {
     setDonationSelectedID(donationId);
     postDonationFilteredQuery(donationId);
@@ -138,17 +187,16 @@ const DonationReport = (props) => {
     }
   };
 
-  async function postDonationFilteredQuery(donationId) {
+  const postDonationFilteredQuery = async (donationId) => {
     const queryData = {
       quickSelect: quickSelect,
       paymentStatus: paymentStatus,
       donationId: donationId,
     };
 
-    await donationFilterQueryAPI(queryData).then((r) => {
-      setFilteredDonationRequestData(r.filteredDonationData);
-    });
-  }
+    const response = await donationFilterQueryAPI(queryData);
+    setFilteredDonationRequestData(response.filteredDonationData);
+  };
 
   var backgroundColor = 1;
 
@@ -313,8 +361,7 @@ const DonationReport = (props) => {
                               onChange={(e) =>
                                 handleQuickSelect(e.target.value)
                               }
-                              style={{cursor:'pointer'}}
-
+                              style={{ cursor: "pointer" }}
                             />
                           </div>
                           <div className={style.label}>Today</div>
@@ -330,61 +377,57 @@ const DonationReport = (props) => {
                               onChange={(e) =>
                                 handleQuickSelect(e.target.value)
                               }
-                              style={{cursor:'pointer'}}
-
+                              style={{ cursor: "pointer" }}
                             />
                           </div>
                           <div className={style.label}>This Week</div>
                         </div>
-                        
                       </div>
                     </div>
 
                     <div className={style.quickOptions1}>
                       <div className={style.parentSelectContainer1}>
-                        <div className={style.filterRadiobtnContainer} 
-                        // style={{border:'1px solid red',display:'flex',marginTop:'-0.5%'}}
-                        >
-                      <div className={style.selectContainer}>
-                          <div>
-                            <input
-                              type="radio"
-                              id="month"
-                              name="quick_select"
-                              value="month"
-                              checked={quickSelect.month}
-                              onChange={(e) =>
-                                handleQuickSelect(e.target.value)
-                              }
-                              style={{cursor:'pointer'}}
-                            />
-                          </div>
-                          <div className={style.label}>This Month</div>
-                        </div>
                         <div
-                        //  className={style.selectContainer} 
-                              className={`${style.selectContainer} ${style.selectContainerThisMnth} `}
-                        
+                          className={style.filterRadiobtnContainer}
+                          // style={{border:'1px solid red',display:'flex',marginTop:'-0.5%'}}
                         >
-                          <div>
-                            {/* <input type="checkbox" id="year" defaultChecked={true} onChange={e => setThisYear(e.target.checked)} /> */}
-                            <input
-                              type="radio"
-                              id="year"
-                              name="quick_select"
-                              value="year"
-                              checked={quickSelect.year}
-                              onChange={(e) => {
-                                handleQuickSelect(e.target.value);
-                              }}
-                              style={{cursor:'pointer'}}
-
-                            />
+                          <div className={style.selectContainer}>
+                            <div>
+                              <input
+                                type="radio"
+                                id="month"
+                                name="quick_select"
+                                value="month"
+                                checked={quickSelect.month}
+                                onChange={(e) =>
+                                  handleQuickSelect(e.target.value)
+                                }
+                                style={{ cursor: "pointer" }}
+                              />
+                            </div>
+                            <div className={style.label}>This Month</div>
                           </div>
-                          <div className={style.label}>This Year</div>
+                          <div
+                            //  className={style.selectContainer}
+                            className={`${style.selectContainer} ${style.selectContainerThisMnth} `}
+                          >
+                            <div>
+                              {/* <input type="checkbox" id="year" defaultChecked={true} onChange={e => setThisYear(e.target.checked)} /> */}
+                              <input
+                                type="radio"
+                                id="year"
+                                name="quick_select"
+                                value="year"
+                                checked={quickSelect.year}
+                                onChange={(e) => {
+                                  handleQuickSelect(e.target.value);
+                                }}
+                                style={{ cursor: "pointer" }}
+                              />
+                            </div>
+                            <div className={style.label}>This Year</div>
+                          </div>
                         </div>
-                        </div>
-                        
                       </div>
                     </div>
                   </div>
@@ -404,8 +447,7 @@ const DonationReport = (props) => {
                             onChange={(e) =>
                               handlePaymentStatus(e.target.value)
                             }
-                            style={{cursor:'pointer'}}
-
+                            style={{ cursor: "pointer" }}
                           />
                         </div>
                         <div className={style.label}>Pending</div>
@@ -420,8 +462,7 @@ const DonationReport = (props) => {
                             onChange={(e) =>
                               handlePaymentStatus(e.target.value)
                             }
-                            style={{cursor:'pointer'}}
-
+                            style={{ cursor: "pointer" }}
                           />
                         </div>
                         <div className={style.label}>Completed</div>
@@ -438,8 +479,7 @@ const DonationReport = (props) => {
                             onChange={(e) =>
                               handlePaymentStatus(e.target.value)
                             }
-                            style={{cursor:'pointer'}}
-
+                            style={{ cursor: "pointer" }}
                           />
                         </div>
                         <div className={style.label}>Failed</div>
@@ -452,8 +492,12 @@ const DonationReport = (props) => {
                 <div className={style.buttonSelectConatiner}>
                   <div className={style.BtnContainer}>
                     <button
-                      className={donationTypeName.length>0? `${style.GenerateBtn}`:`${style.disabledGenerateBtn}`}
-                      disabled={donationTypeName.length>0 ?false:true}
+                      className={
+                        donationTypeName.length > 0
+                          ? `${style.GenerateBtn}`
+                          : `${style.disabledGenerateBtn}`
+                      }
+                      disabled={donationTypeName.length > 0 ? false : true}
                       onClick={(e) => {
                         postDonationFilteredQuery(donationSelectedID);
                       }}
@@ -461,7 +505,6 @@ const DonationReport = (props) => {
                       Generate Report
                     </button>
                   </div>
-                  
                 </div>
               </div>
               <div className={style.itemListSection} ref={targetRef}>
@@ -495,15 +538,18 @@ const DonationReport = (props) => {
                       </div> */}
                       {/* Added by - Ashlekh on 01-04-2024
                       Reason - To display donation receipt number */}
-                      <div className={style.donationReceiptNumberColumn}>Receipt Number</div>
+                      <div className={style.donationReceiptNumberColumn}>
+                        Receipt Number
+                      </div>
                       {/* End of code - Ashlekh on 01-04-2024
                       Reason - To display donation receipt number */}
                       <div className={style.userNameColumn}>User Name</div>
                       <div className={style.amountColumn}>Amount</div>
                       <div className={style.contactNoCoulmn}>Contact No</div>
                       <div className={style.totalColumn}>Payment Status</div>
-                      <div className={style.createdDateColumn}>Created Date</div>
-
+                      <div className={style.createdDateColumn}>
+                        Created Date
+                      </div>
                     </div>
                     <div className={style.tableDataContainer}>
                       {filteredDonationRequestData &&
@@ -599,7 +645,7 @@ const DonationReport = (props) => {
                               className={`${style.createdDateColumn} ${style.commonColumnData} `}
                               style={{ wordBreak: "break-word" }}
                             >
-                            {ExtractDateTime(data.created_at).date}
+                              {ExtractDateTime(data.created_at).date}
                             </div>
                           </div>
                         ))
@@ -613,41 +659,40 @@ const DonationReport = (props) => {
                 </div>
               </div>
               <div className={`${style.title}`}>
-                {filteredDonationRequestData.length>0?
-                <div className={style.buttonContainer}>
-                  <ReactToPrint
-                  documentTitle="Jyot Report"
-                     
-                    trigger={() => (
-                      <button
-                        onClick={() => {
-                          handleClick();
-                        }}
-                        className={style.button}
-                        type="submit"
-                      >
-                        Print
-                      </button>
-                    )}
-                    // onAfterPrint={console.log(filteredDonationRequestData,"fffff")}
-                    content={() => componentRef}
-                  ></ReactToPrint>
+                {filteredDonationRequestData.length > 0 ? (
+                  <div className={style.buttonContainer}>
+                    <ReactToPrint
+                      documentTitle="Jyot Report"
+                      trigger={() => (
+                        <button
+                          onClick={() => {
+                            handleClick();
+                          }}
+                          className={style.button}
+                          type="submit"
+                        >
+                          Print
+                        </button>
+                      )}
+                      // onAfterPrint={console.log(filteredDonationRequestData,"fffff")}
+                      content={() => componentRef}
+                    ></ReactToPrint>
 
-                  <button
-                    className={style.button}
-                    type="submit"
-                    onClick={() => toPDF()}
-                  >
-                    Download
-                  </button>
-                  {/* <div className={style.button}> */}
-                  <ExportToExcel
-                    apiData={filteredDonationRequestData}
-                    fileName="MyFile"
-                  />
-                  {/* </div> */}
-                </div>
-                :null}
+                    <button
+                      className={style.button}
+                      type="submit"
+                      onClick={() => toPDF()}
+                    >
+                      Download
+                    </button>
+                    {/* <div className={style.button}> */}
+                    <ExportToExcel
+                      apiData={filteredDonationRequestData}
+                      fileName="Donation report"
+                    />
+                    {/* </div> */}
+                  </div>
+                ) : null}
               </div>
             </div>
           </div>

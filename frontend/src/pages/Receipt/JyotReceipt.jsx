@@ -1067,7 +1067,7 @@ const JyotReceipt = () => {
               ></ReactToPrint>
 
               <button
-                className={jyotReceiptStyle.button}
+                className={`${jyotReceiptStyle.button} ${jyotReceiptStyle.downloadButton}`}
                 type="submit"
                 onClick={() => toPDF()}
               >
@@ -1075,6 +1075,30 @@ const JyotReceipt = () => {
               </button>
             </div>
           </div>
+          {/* Addition by Om Shrivastava on 28-06-2024
+  Reason : Set the text */}
+          <h4
+            className={`${jyotReceiptStyle.textHeading}`}
+            style={{ color: "#ff8a15", fontSize: "12px", textAlign: "center" }}
+          >
+            इस रसीद को डाउनलोड करने के लिए प्रिंट रसीद बटन को दबाएं और Save to Pdf को चुने और Save करें।
+          </h4>
+          {/* Addition by Om Shrivastava on 28-06-2024
+          Reason : Set the text   */}
+
+           {/* Addition by Om Shrivastava on 28-06-2024
+  Reason : Set the text */}
+  {jyotReceipt.jyot_number == null ?(
+          <h4
+            style={{ color: "#ff8a15", fontSize: "16px", textAlign: "center" }}
+          >
+            {/* एडमिन के द्वारा पैमेंट वेरिफिकेशन के बाद दान संख्या प्रदान किया जायेगा */}
+            Admin के द्वारा Payement verification के बाद ज्योत संख्या प्रदान किया जायेगा
+          
+          </h4>)
+          :null}
+          {/* Addition by Om Shrivastava on 28-06-2024
+          Reason : Set the text   */}
         </div>
       </div>
     </div>

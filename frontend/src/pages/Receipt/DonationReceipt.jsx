@@ -3,7 +3,7 @@
  * Reason - To have donation receipt page
  */
 import { useContext, useEffect, useRef, useState } from "react";
-import { getContactUsDetailsApi } from "../../Api/services";
+import { getContactUsDetailsApi,getDonationReceiptApi } from "../../Api/services";
 import { useLocation } from "react-router-dom";
 import donationReceiptStyle from "./DonationReceipt.module.css";
 import Constants from "../../constants/Constants";
@@ -15,15 +15,19 @@ import { GlobalContext } from "../../context/Context";
 
 const DonationReceipt = () => {
   // Addition by Om Shrivastava on 30-03-24
-  // Reason : Set logo from context file 
-  var {logo} = useContext(GlobalContext);
+  // Reason : Set logo from context file
+  var { logo } = useContext(GlobalContext);
   // End of addition by Om Shrivastava on 30-03-24
-  // Reason : Set logo from context file 
+  // Reason : Set logo from context file
   const [contactUsDetails, setContactUsDetails] = useState({});
+
+  const [donationReceipt, setDonationReceipt] = useState({});
+
 
   const location = useLocation();
   const dataReceived = location.state;
-  
+  const donationId = dataReceived.id;
+
   const { toPDF, targetRef } = usePDF({ filename: "donation_receipt.pdf" });
   // Added by - Ashlekh on 29-03-2024
   // Reason - To have context variables
@@ -40,6 +44,13 @@ const DonationReceipt = () => {
     // End of code - Ashlekh on 29-03-2024
     // Reason - To store current route
   }, []);
+
+  useEffect(() => {
+    if (donationId != null && donationId != "") {
+      getDonationReceipt();
+    }
+    setGlobalCurrentRoute(location.pathname);
+  }, [donationId]);
 
   // Addition by Om Shrivastava on 26-03-24
   // Reason : Need to get admin details
@@ -87,7 +98,15 @@ const DonationReceipt = () => {
   var amountInHindi = toWords?.convert(
     dataReceived?.amount != undefined ? dataReceived?.amount : 0
   );
+  
+  const getDonationReceipt = async () => {
+    const response = await getDonationReceiptApi(donationId);
+    if (response?.donation_receipt) {
+      setDonationReceipt(response?.donation_receipt);
+    }
+  };
 
+  // console.log(donationReceipt,'checkkk')
   return (
     <div className={`${donationReceiptStyle.pageFrame}`}>
       <div className={`${donationReceiptStyle.coloredBackground}`}>
@@ -95,10 +114,11 @@ const DonationReceipt = () => {
           {" "}
           <div ref={targetRef}>
             <div ref={(el) => (componentRef = el)}>
-              <div className={`${donationReceiptStyle.title}`}
+              <div
+                className={`${donationReceiptStyle.title}`}
                 // Added by - Ashlekh on 03-04-2024
                 // Reason - When we were printing receipt then heading was not printing properly
-                style={{paddingTop:'10px'}}
+                style={{ paddingTop: "10px" }}
                 // End of code - Ashlekh on 03-04-2024
                 // Reason - When we were printing receipt then heading was not printing properly
               >
@@ -113,30 +133,34 @@ const DonationReceipt = () => {
               <div className={`${donationReceiptStyle.receiptContainer}`}>
                 {/* Addition by Om Shrivastava on 13-04-24
                 Reason : Add heading inside the receipt  */}
-               <h3 style={{padding:'0',margin:'0',paddingTop:'1%'}} className={`${donationReceiptStyle.title}`} > {Constants.donationReceiptTitleText}</h3> 
+                <h3
+                  style={{ padding: "0", margin: "0", paddingTop: "1%" }}
+                  className={`${donationReceiptStyle.title}`}
+                >
+                  {" "}
+                  {Constants.donationReceiptTitleText}
+                </h3>
                 {/* End of Addition by Om Shrivastava on 13-04-24
                 Reason : Add heading inside the receipt   */}
                 <div
                   className={`${donationReceiptStyle.receiptFirstRowContainer}`}
                 >
-                  
                   <div
                     className={`${donationReceiptStyle.receiptImgContainer}`}
                   >
-                    
                     <img
                       className={`${donationReceiptStyle.receiptImg}`}
                       // Modification and addition by Om Shrivastava on 29-03-24
-              // Reason : Need to set image path 
-              // src="project_logo.png"
-               // Addition by Om Shrivastava on 30-03-24
-              // Reason : Set the image from backend 
-              // src={config.mediaURL + "project_logo.png"}
-              src={config.baseURL +logo}
-              // End of addition by Om Shrivastava on 30-03-24
-              // Reason : Set the image from backend 
-              // End of modification and addition by Om Shrivastava on 29-03-24
-              // Reason : Need to set image path 
+                      // Reason : Need to set image path
+                      // src="project_logo.png"
+                      // Addition by Om Shrivastava on 30-03-24
+                      // Reason : Set the image from backend
+                      // src={config.mediaURL + "project_logo.png"}
+                      src={config.baseURL + logo}
+                      // End of addition by Om Shrivastava on 30-03-24
+                      // Reason : Set the image from backend
+                      // End of modification and addition by Om Shrivastava on 29-03-24
+                      // Reason : Need to set image path
                       alt=""
                     />
                   </div>
@@ -172,7 +196,8 @@ const DonationReceipt = () => {
                     contactUsDetails.contact_number1 != undefined ? (
                       <div className={`${donationReceiptStyle.receiptContact}`}>
                         <>
-                          {Constants.contactUsTitleText}{" - "}
+                          {Constants.contactUsTitleText}
+                          {" - "}
                           {contactUsDetails.contact_number1}
                         </>
 
@@ -181,7 +206,6 @@ const DonationReceipt = () => {
                         ) : null}
                       </div>
                     ) : null}
-
                   </div>
                 </div>
 
@@ -213,8 +237,9 @@ const DonationReceipt = () => {
                       <div
                         className={`${donationReceiptStyle.receiptThirdColumnData}`}
                       >
-                        {dataReceived?.receipt_number != "" || dataReceived?.receipt_number != null ? (
-                          dataReceived.receipt_number
+                        {donationReceipt?.receipt_number != "" ||
+                        donationReceipt?.receipt_number != null ? (
+                          donationReceipt.receipt_number
                         ) : (
                           <span style={{ paddingLeft: "13%" }}>-</span>
                         )}
@@ -226,7 +251,7 @@ const DonationReceipt = () => {
                       <div
                         className={`${donationReceiptStyle.receiptFirstColumnData}`}
                       >
-                        {Constants.receiptMobileNumber}{" "}
+                        {Constants.donationNumber}{" "}
                       </div>
                       <div
                         className={`${donationReceiptStyle.receiptSecondColumnData}`}
@@ -236,16 +261,14 @@ const DonationReceipt = () => {
                       <div
                         className={`${donationReceiptStyle.receiptThirdColumnData}`}
                       >
-                        {dataReceived?.contact_number != null ? (
-                          <span> {dataReceived.contact_number}</span>
+                        {donationReceipt?.donation_number != null ? (
+                          <span> {donationReceipt.donation_number}</span>
                         ) : (
                           <span style={{ paddingLeft: "13%" }}>-</span>
                         )}
                       </div>
                     </div>
                   </div>
-
-                  
 
                   <div
                     className={`${donationReceiptStyle.receiptDataContainer}`}
@@ -267,8 +290,8 @@ const DonationReceipt = () => {
                       <div
                         className={`${donationReceiptStyle.receiptAddressThirdColumnData}`}
                       >
-                        {dataReceived?.donation_type_name != "" ? (
-                          <span> {dataReceived?.donation_type_name}</span>
+                        {donationReceipt?.donation_type_name != "" ? (
+                          <span> {donationReceipt?.donation_type_name}</span>
                         ) : (
                           <span style={{ paddingLeft: "5.6%" }}>-</span>
                         )}
@@ -295,14 +318,15 @@ const DonationReceipt = () => {
                       <div
                         className={`${donationReceiptStyle.receiptThirdColumnData}`}
                       >
-                        {dataReceived?.name != "" ||
-                        dataReceived?.name != null ? (
-                          <span> {dataReceived?.name}</span>
+                        {donationReceipt?.name != "" ||
+                        donationReceipt?.name != null ? (
+                          <span> {donationReceipt?.name}</span>
                         ) : (
                           <span style={{ paddingLeft: "13%" }}>-</span>
                         )}
                       </div>
                     </div>
+
                     <div
                       className={`${donationReceiptStyle.receiptSecondColumnDataContainer}`}
                     >
@@ -319,15 +343,44 @@ const DonationReceipt = () => {
                       <div
                         className={`${donationReceiptStyle.receiptThirdColumnData}`}
                       >
-                        {dataReceived?.gender != "" ? (
-                          <span> {dataReceived?.gender}</span>
+                        {donationReceipt?.gender != "" ? (
+                          <span> {donationReceipt?.gender}</span>
                         ) : (
                           <span style={{ paddingLeft: "13%" }}>-</span>
                         )}
                       </div>
                     </div>
                   </div>
-                  
+
+                  <div
+                    className={`${donationReceiptStyle.receiptDataContainer}`}
+                    style={{ paddingTop: "1%" }}
+                  >
+                    <div
+                      className={`${donationReceiptStyle.receiptFirstColumnDataContainer}`}
+                    >
+                      <div
+                        className={`${donationReceiptStyle.receiptAddressFirstColumnData}`}
+                      >
+                        {Constants.CONTACT_TEXT}{" "}
+                      </div>
+                      <div
+                        className={`${donationReceiptStyle.receiptAddressSecondColumnData}`}
+                      >
+                        :
+                      </div>
+                      <div
+                        className={`${donationReceiptStyle.receiptAddressThirdColumnData}`}
+                      >
+                        {donationReceipt?.contact_number != null ? (
+                          <span> {donationReceipt.contact_number}</span>
+                        ) : (
+                          <span style={{ paddingLeft: "5.1%" }}>-</span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
                   <div
                     className={`${donationReceiptStyle.receiptDataContainer}`}
                     style={{ paddingTop: "1%" }}
@@ -348,8 +401,8 @@ const DonationReceipt = () => {
                       <div
                         className={`${donationReceiptStyle.receiptAddressThirdColumnData}`}
                       >
-                        {dataReceived?.address != "" ? (
-                          <span> {dataReceived.address}</span>
+                        {donationReceipt?.address != "" ? (
+                          <span> {donationReceipt.address}</span>
                         ) : (
                           <span style={{ paddingLeft: "5.1%" }}>-</span>
                         )}
@@ -365,7 +418,7 @@ const DonationReceipt = () => {
                       className={`${donationReceiptStyle.receiptFirstColumnDataContainer}`}
                       // Added by - Ashlekh on 30-03-2024
                       // Reason - To align values in center
-                      style={{alignItems: "center"}}
+                      style={{ alignItems: "center" }}
                       // End of code - Ashlekh on 30-03-2024
                       // Reason - To align values in center
                     >
@@ -395,8 +448,8 @@ const DonationReceipt = () => {
                           }}
                           className={`${donationReceiptStyle.donation_button}`}
                         >
-                          {dataReceived?.amount != "" ? (
-                            <span> {dataReceived?.amount} /-</span>
+                          {donationReceipt?.amount != "" ? (
+                            <span> {donationReceipt?.amount} /-</span>
                           ) : (
                             <span style={{ paddingLeft: "12%" }}>-</span>
                           )}
@@ -407,7 +460,7 @@ const DonationReceipt = () => {
                       className={`${donationReceiptStyle.receiptSecondColumnDataContainer}`}
                       // Added by - Ashlekh on 30-03-2024
                       // Reason - To align values in center
-                      style={{alignItems: "center"}}
+                      style={{ alignItems: "center" }}
                       // End of code - Ashlekh on 30-03-2024
                       // Reason - To align values in center
                     >
@@ -468,7 +521,7 @@ const DonationReceipt = () => {
               ></ReactToPrint>
 
               <button
-                className={donationReceiptStyle.button}
+                className={`${donationReceiptStyle.button} ${donationReceiptStyle.downloadButton}`}
                 type="submit"
                 onClick={() => toPDF()}
               >
@@ -476,6 +529,33 @@ const DonationReceipt = () => {
               </button>
             </div>
           </div>
+          {/* Addition by Om Shrivastava on 28-06-2024
+  Reason : Set the text */}
+          <h4
+            className={`${donationReceiptStyle.textHeading}`}
+            style={{ color: "#ff8a15", fontSize: "12px", textAlign: "center" }}
+          >
+            इस रसीद को डाउनलोड करने के लिए प्रिंट रसीद बटन को दबाएं और Save to
+            Pdf को चुने और Save करें।
+          </h4>
+          {/* Addition by Om Shrivastava on 28-06-2024
+          Reason : Set the text   */}
+
+          {/* Addition by Om Shrivastava on 28-06-2024
+  Reason : Set the text */}
+        {donationReceipt?.donation_number == null ? 
+
+          <h4
+            // className={`${donationReceiptStyle.textHeading}`}
+            style={{ color: "#ff8a15", fontSize: "16px", textAlign: "center" }}
+          >
+            {/* एडमिन के द्वारा पैमेंट वेरिफिकेशन के बाद दान संख्या प्रदान किया जायेगा */}
+            Admin के द्वारा Payement verification के बाद दान क्रमांक प्रदान किया जायेगा
+         
+          </h4>
+           :null}
+          {/* Addition by Om Shrivastava on 28-06-2024
+          Reason : Set the text   */}
         </div>
       </div>
     </div>

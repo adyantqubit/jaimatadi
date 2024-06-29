@@ -136,12 +136,14 @@ const Gallery = () => {
                 display: "flex",
                 justifyContent: "center",
                 alignItems: "center",
+                minHeight: "90vh",
+
               }}
             >
               {/* Modified by - Ashish Dewangan on 31-01-2024
           Reason - Changed loader from diya to adyant cloud */}
               {/* <img src="diya.gif" /> */}
-              <img src="adyant_loader.gif" />
+              <img style={{ height: "30vh" }}   src="adyant_loader.gif" />
               {/* End of modification by - Ashish Dewangan on 31-01-2024
           Reason - Changed loader from diya to adyant cloud */}
             </div>

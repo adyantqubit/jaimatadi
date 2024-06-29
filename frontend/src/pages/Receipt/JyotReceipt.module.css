@@ -190,16 +190,21 @@
   text-align: center;
   font-size: 13px;
   font-weight: bold;
+  padding-right: 13%;
 }
 .receiptContact {
   text-align: center;
   font-size: 13px;
   font-weight: bold;
+  padding-right: 13%;
+
 }
 .parvData {
   text-align: center;
   font-size: 13px;
   font-weight: bold;
+  padding-right: 13%;
+
 }
 .receiptFirstRowContainer {
   display: flex;
@@ -279,15 +284,20 @@
 .receiptSecondColumnDataContainer {
   display: flex;
   width: 100%;
+  
 }
 .receiptHeadingImg{
   width: 30vw;
+  padding-right: 15%;
 }
 .headingDateConatainer{
   display: flex;
   align-items: center;
   margin-left: 15%;
   
+}
+.textHeading{
+  display: none;
 }
 
 /* End of addition by Om Shrivastava on 10-02-24s
@@ -348,4 +358,15 @@
   }
   /* End of addition by Om Shrivastava on 04-02-24
   Reason : Need to set the width  */
+  
+  /* Addition by Om Shrivastava on 28-06-2024
+  Reason : Set the div and text  */
+  .downloadButton{
+    display:none;
+  }
+  .textHeading{
+    display: block;
+  }
+   /* End of addition by Om Shrivastava on 28-06-2024
+  Reason : Set the div and text  */
 }
