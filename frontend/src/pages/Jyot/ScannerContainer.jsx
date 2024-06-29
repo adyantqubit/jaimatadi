@@ -27,7 +27,7 @@ const ScannerContainer = (props) => {
         </div>
         {/* Modification and addition by Om Shrivastava on 28-01-24
         Reason : Need to add condition when data is not present */}
-        <div className={`${scannerContainerStyle.paymentDetailContainer}`}>
+        {/* <div className={`${scannerContainerStyle.paymentDetailContainer}`}> */}
           {props?.bankDetails?.name ? (
             <div className={`${scannerContainerStyle.dataContainer}`}>
               <div className={`${scannerContainerStyle.row1}`}>
@@ -60,7 +60,7 @@ const ScannerContainer = (props) => {
               </div>
             </div>
           ) : null}
-        </div>
+        {/* </div> */}
 
         {/* End of modification and addition by Om Shrivastava on 28-01-24
         Reason : Need to add condition when data is not present */}

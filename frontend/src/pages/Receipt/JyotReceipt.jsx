@@ -1085,6 +1085,20 @@ const JyotReceipt = () => {
           </h4>
           {/* Addition by Om Shrivastava on 28-06-2024
           Reason : Set the text   */}
+
+           {/* Addition by Om Shrivastava on 28-06-2024
+  Reason : Set the text */}
+  {jyotReceipt.jyot_number == null ?(
+          <h4
+            style={{ color: "#ff8a15", fontSize: "16px", textAlign: "center" }}
+          >
+            {/* एडमिन के द्वारा पैमेंट वेरिफिकेशन के बाद दान संख्या प्रदान किया जायेगा */}
+            Admin के द्वारा Payement verification के बाद ज्योत संख्या प्रदान किया जायेगा
+          
+          </h4>)
+          :null}
+          {/* Addition by Om Shrivastava on 28-06-2024
+          Reason : Set the text   */}
         </div>
       </div>
     </div>

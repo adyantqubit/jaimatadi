@@ -26,7 +26,7 @@ const DonationScannerContainer = (props) => {
             alt=""
           />
         </div>
-       <div className={`${donationScannerConatainerStyle.paymentDetailContainer}`}>
+       {/* <div className={`${donationScannerConatainerStyle.paymentDetailContainer}`}> */}
         {/* Modification and addition by Om Shrivastava on 28-01-24
         Reason : Need to add condition when data is not present */}
         {props?.bankDetails?.name ? (
@@ -61,7 +61,7 @@ const DonationScannerContainer = (props) => {
             </div>
           </div>
         ) : null}
-</div>
+{/* </div> */}
          {/* End of modification and addition by Om Shrivastava on 28-01-24
         Reason : Need to add condition when data is not present */}
       </div>
