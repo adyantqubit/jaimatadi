@@ -168,7 +168,12 @@ Reason - To add background image on footer
 .combined {
   display: flex;
   flex-direction: row;
-  width: 30%;
+  /* Code changed by - Ashlekh on 16-09-2024
+  Reason - To increase width */
+  /* width: 30%; */
+  width: 40%;
+  /* End of code - Ashlekh on 16-09-2024
+  Reason - To increase width */
   justify-content: space-between;
   justify-content: space-around;
   /* gap: 40px; */
@@ -291,7 +296,17 @@ Reason - For styling in whatsapp icon */
 }
 /* End of code addition by - Ashlekh on 02-02-2024
 Reason - For styling in whatsapp icon */
-
+/**
+ * Added by - Ashlekh on 17-09-2024
+ * Reason - To hide social links from desktop view
+ */
+.footerSection6{
+  display: none;
+}
+/**
+ * End of code - Ashlekh on 17-09-2024
+ * Reason - To hide social links from desktop view
+ */
 @media screen and (max-width: 720px) {
   .footerContainer {
     flex-direction: column;
@@ -415,6 +430,15 @@ Reason - For styling in whatsapp icon */
     padding-bottom: 2%;
     /* End of code - Ashlekh on 09-02-2024
     Reason - To fix footer social media links */
+    /**
+     * Added by - Ashlekh on 17-09-2024
+     * Reason - To hide social links in mobile view
+     */
+    display: none;
+    /**
+     * End of code - Ashlekh on 17-09-2024
+     * Reason - To hide social links in mobile view
+     */
   }
 .element{
   margin-top: 1%;
@@ -455,5 +479,16 @@ Reason - To decrease size of social media  */
 .element2 {
   margin-top: 12px;
 }
-
+/**
+ * Added by - Ashlekh on 17-09-2024
+ * Reason - To display social links in mobile view
+ */
+.footerSection6{
+  display: flex;
+  gap: 10px
+}
+/**
+ * End of code - Ashlekh on 17-09-2024
+ * Reason - To display social links in mobile view
+ */
 }

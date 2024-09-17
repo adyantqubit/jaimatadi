@@ -169,7 +169,11 @@ const Constants = {
   // Reason - To add donation receipt title
   noteTitleText : "नोट",
   donationNumber: "दान क्रमांक ",
-
-
+  // Added by - Ashlekh on 16-09-2024
+  // Reason - To add text for cancellation and refund title and shipping and delivery
+  cancellationAndRefundTitleText: "कैंसिलेशन और रिफंड",
+  shippingAndDeliveryTitleText: "शिपिंग और डिलीवरी",
+  // End of code - Ashlekh on 16-09-2024
+  // Reason - To add text for cancellation and refund title and shipping and delivery
 };
 export default Constants;

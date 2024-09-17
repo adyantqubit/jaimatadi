@@ -375,3 +375,51 @@ export const getDonationReceiptHistoryApi = async (mobileNumber) => {
  * End of code - Ashlekh on 29-03-2024
  * Reason - To post mobile number for donation receipt history
  */
+
+/**
+ * Added by - Ashlekh on 16-09-2024
+ * Reason - To have API for CancellationAndRefund
+ */
+export const getCancellationAndRefundDetailsApi = async () => {
+  const response = await API.get(`cancellation_and_refund/`).catch((err) => console.log(err));
+  if (response.response) {
+    if (response.response.status == 500) {
+      console.log(response.response.data);
+    } else if (response.response.status == 404) {
+      console.log(response.response.data);
+    }
+    return response ? response.data : {};
+  } else {
+    if (response.status == 200) {
+      return response ? response.data : {};
+    }
+  }
+};
+/**
+ * End of code - Ashlekh on 16-09-2024
+ * Reason - To have API for Cancellation And Refund
+ */
+
+/**
+ * Added by - Ashlekh on 16-09-2024
+ * Reason - To have API for Shipping And Delivery
+ */
+export const getShippingAndDeliveryDetailsApi = async () => {
+  const response = await API.get(`shipping_delivery/`).catch((err) => console.log(err));
+  if (response.response) {
+    if (response.response.status == 500) {
+      console.log(response.response.data);
+    } else if (response.response.status == 404) {
+      console.log(response.response.data);
+    }
+    return response ? response.data : {};
+  } else {
+    if (response.status == 200) {
+      return response ? response.data : {};
+    }
+  }
+};
+/**
+ * End of code - Ashlekh on 16-09-2024
+ * Reason - To have API for Shipping And Delivery
+ */

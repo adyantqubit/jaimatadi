@@ -1,0 +1,67 @@
+/**
+ * Added by - Ashlekh on 16-09-2024
+ * Reason - For styling of Cancellation And Refund
+ */
+
+.pageFrame {
+  background-image: var(--page-background-image);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+.coloredBackground {
+  background-color: var(--page-background-color);
+}
+
+.pageContainer {
+  margin-left: var(--page-margin-left);
+  margin-right: var(--page-margin-right);
+  margin-top: var(--page-margin-top);
+  margin-bottom: var(--page-margin-bottom);
+  padding-top: var(--page-padding-top);
+  padding-bottom: var(--page-padding-bottom);
+  min-height: var(--page-min-height);
+}
+
+.title {
+  font-size: var(--page-title-font-size);
+  color: var(--page-title-font-color);
+  font-weight: var(--page-title-font-weight);
+  text-align: var(--page-title-text-align);
+  margin-bottom: var(--page-title-margin-bottom);
+}
+
+.content {
+  font-size: var(--page-content-font-size);
+  color: var(--page-content-font-color);
+  font-weight: var(--page-content-font-weight);
+  text-align: var(--page-content-text-align);
+
+  margin-left: var(--page-content-margin-left);
+  margin-right: var(--page-content-margin-right);
+}
+
+.loaderDiv {
+  font-size: var(--page-content-font-size);
+  color: var(--page-content-font-color);
+  font-weight: var(--page-content-font-weight);
+  text-align: var(--page-content-text-align);
+  margin-left: var(--page-content-margin-left);
+  margin-right: var(--page-content-margin-right);
+}
+
+.noContentFoundText {
+  margin-top: var(--page-content-not-found-margin-top);
+  margin-bottom: var(--page-content-not-found-margin-bottom);
+  font-size: var(--page-content-not-found-font-size);
+  color: var(--page-content-not-fount-font-color);
+  font-weight: var(--page-content-not-found-font-weight);
+  text-align: var(--page-content-not-found-text-align);
+}
+@media screen and (max-width: 720px) {
+  .loaderDiv {
+    min-height: 85vh;
+  }
+}

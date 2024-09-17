@@ -1106,3 +1106,43 @@ class DonationReceiptHistoryView(APIView):
 
 # End of code - Ashlekh on 29-03-2024
 # Reason - To have API for donation receipt history
+
+# Added by - Ashlekh on 16-09-2024
+# Reason - To have API class for Cancellation and Refund
+class CancellationAndRefundView(APIView):
+    def get(self, request):
+        websiteContent = WebsiteContents.objects.first()
+        try:
+            websiteContentSerializer = WebsiteContentSerializer(websiteContent)
+            return Response(
+                {
+                    "website_content": (
+                        websiteContentSerializer.data
+                    ),
+                },
+                status=200,
+            )
+        except Exception as e:
+            return Response({'error': "Unexpected error occurred"}, status=500)
+# End of code - Ashlekh on 16-09-2024
+# Reason - To have API for Cancellation and Refund
+
+# Added by - Ashlekh on 16-09-2024
+# Reason - To have API for ShippingDelivery
+class ShippingDeliveryView(APIView):
+    def get(self, request):
+        websiteContent = WebsiteContents.objects.first()
+        try:
+            websiteContentSerializer = WebsiteContentSerializer(websiteContent)
+            return Response(
+                {
+                    "website_content": (
+                        websiteContentSerializer.data
+                    ),
+                },
+                status=200,
+            )
+        except Exception as e:
+            return Response({'error': "Unexpected error occurred"}, status=500)
+# End of code - Ashlekh on 16-09-2024
+# Reason - To have API for ShippingDelivery

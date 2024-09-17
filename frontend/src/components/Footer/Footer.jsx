@@ -204,6 +204,18 @@ const Footer = () => {
             {/* Terms & Conditions */}
             नियम और शर्तें
           </Link>
+          {/* Added by - Ashlekh on 17-09-2024
+          Reason - To add cancellation and refund & shipping delivery */}
+          <div>|</div>
+          <Link to="/cancellation_and_refund" className={`${style.footerLink}`}>
+            कैंसिलेशन और रिफंड
+          </Link>
+          <div>|</div>
+          <Link to="/shipping_delivery" className={`${style.footerLink}`}>
+            शिपिंग और डिलीवरी
+          </Link>
+          {/* End of code - Ashlekh on 16-09-2024
+          Reason - To add cancellation and refund & shipping delivery */}
           {/* </div> */}
         </div>
 
@@ -260,7 +272,6 @@ const Footer = () => {
           {/* </div> */}
         </div>
       </div>
-
       <div className={`${style.footerSection4}`}>
         {/* Modification and addition by Om Shrivastava on 30-03-24
        Reason : Need to set simple form for submitting the email data */}
@@ -301,7 +312,21 @@ const Footer = () => {
           Reason : Need to design the email button and apply the post functionality */}
         {/* </div> */}
       </div>
-
+      {/* Added by - Ashlekh on 17-09-2024
+      Reason - To display social links in mobile view */}
+      <div className={`${style.footerSection6}`}>
+      {socialMediaDetails?.map((socialMedia, index) => (
+            <Link key={index} to={socialMedia.link} target="blank">
+              <img
+                src={config.baseURL + socialMedia.logo}
+                alt={socialMedia.name}
+                className={`${style.logo}`}
+              />
+            </Link>
+          ))}
+      </div>
+      {/* End of code - Ashlekh on 17-09-2024
+      Reason - To display social links in mobile view */}
       <div className={`${style.footerSection5} ${style.element}`}>
         <div
           // Addition by om Shrivastav on 22-01-24

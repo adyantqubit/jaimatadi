@@ -19,6 +19,8 @@ import JyotReceiptHistory from "./pages/JyotReceiptHistory/JyotReceiptHistory";
 import TempleTrustee from "./pages/TempleTrustee/TempleTrustee";
 import Donation from './pages/Donation/Donation'
 import DonationReceiptHistory from "./pages/DonationReceiptHistory/DonationReceiptHistory";
+import CancellationAndRefund from "./pages/CancellationAndRefund/CancellationAndRefund";
+import ShippingAndDelivery from "./pages/ShippingAndDelivery/ShippingAndDelivery";
 
 function App() {
   return (
@@ -128,6 +130,13 @@ function App() {
         <Route path="/donation_receipt_history" element={<DonationReceiptHistory />} />
         {/* End of code - Ashlekh on 29-03-2024
         Reason - To have route for donation receipt history page */}
+
+        {/* Added by - Ashlekh on 16-09-2024
+        Reason - To have route for Cancellation and Refund and shipping delivery*/}
+        <Route path="/cancellation_and_refund" element={<CancellationAndRefund />} />
+        <Route path="/shipping_delivery" element={<ShippingAndDelivery />} />
+        {/* End of code - Ashlekh on 16-09-2024
+        Reason - To have route for Cancellation and Refund and shipping delivery*/}
       </Routes>
       <Footer />
     </div>

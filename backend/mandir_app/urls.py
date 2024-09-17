@@ -132,6 +132,16 @@ urlpatterns = [
     path("donation_receipt_history/<mobileNumber>", DonationReceiptHistoryView.as_view()),
     # End of code - Ashlekh on 29-03-2024
     # Reason - url to get details of donation receipt history
+    # Added by - Ashlekh on 16-09-2024
+    # Reason - URL to get details for cancellation and refund
+    path("cancellation_and_refund/", CancellationAndRefundView.as_view()),
+    # End of code - Ashlekh on 16-09-2024
+    # Reason - URL to get details for cancellation and refund
+    # Added by - Ashlekh on 16-09-2024
+    # Reason - URL to get details for shipping delivery
+    path("shipping_delivery/", ShippingDeliveryView.as_view()),
+    # End of code - Ashlekh on 16-09-2024
+    # Reason - URL to get details for shipping delivery
 ]
 # End of code addition by - Ashish Dewangan on 11-01-2024
 # Reason - To specify url for api

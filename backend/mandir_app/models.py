@@ -87,6 +87,13 @@ class WebsiteContents(models.Model):
     # End of code addition by - Ashlekh on 17-01-2024
     # Reason - To add home content and description
 
+    # Added by - Ashlekh on 16-09-2024
+    # Reason - To add Cancellation & Refund and Shipping & Delivery
+    cancellation_and_refund = RichTextField(null=True, blank=True)
+    shipping_delivery = RichTextField(null=True, blank=True)
+    # End of code - Ashlekh on 16-09-2024
+    # Reason - To add Cancellation & Refund and Shipping & Delivery
+
 
 # End of code addition by - Ashlekh on 11-01-2024
 # Reason - To have model for website contents
