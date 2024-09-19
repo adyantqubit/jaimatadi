@@ -20,6 +20,7 @@ import * as yup from "yup";
 import notificationObject from "../Widgets/Notification/Notification";
 import { FloatingWhatsApp } from "react-floating-whatsapp";
 import { GlobalContext } from "../../context/Context";
+import Constants from "../../constants/Constants";
 
 const Footer = () => {
   const [whatsappLogo, setWhatsappLogo] = useState("");
@@ -156,8 +157,8 @@ const Footer = () => {
     const email = textbox.value.toLowerCase(); // Convert email to lowercase for case-insensitive matching
     if (email === "") {
       textbox.setCustomValidity("कृपया ई-मेल दर्ज करें | ");
-    // } else if (textbox.validity.typeMismatch) {
-    //   textbox.setCustomValidity("कृपया ई-मेल दर्ज करें");
+      // } else if (textbox.validity.typeMismatch) {
+      //   textbox.setCustomValidity("कृपया ई-मेल दर्ज करें");
     } else if (
       !email.endsWith("@gmail.com") &&
       !email.endsWith("@gmail.co.in")
@@ -208,11 +209,13 @@ const Footer = () => {
           Reason - To add cancellation and refund & shipping delivery */}
           <div>|</div>
           <Link to="/cancellation_and_refund" className={`${style.footerLink}`}>
-            कैंसिलेशन और रिफंड
+            {/* कैंसिलेशन और रिफंड */}
+            {Constants.cancellationAndRefundTitleText}
           </Link>
           <div>|</div>
           <Link to="/shipping_delivery" className={`${style.footerLink}`}>
-            शिपिंग और डिलीवरी
+            {/* शिपिंग और डिलीवरी */}
+            {Constants.shippingAndDeliveryTitleText}
           </Link>
           {/* End of code - Ashlekh on 16-09-2024
           Reason - To add cancellation and refund & shipping delivery */}
