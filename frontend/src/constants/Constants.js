@@ -171,7 +171,7 @@ const Constants = {
   donationNumber: "दान क्रमांक ",
   // Added by - Ashlekh on 16-09-2024
   // Reason - To add text for cancellation and refund title and shipping and delivery
-  cancellationAndRefundTitleText: "कैंसिलेशन और रिफंड",
+  cancellationAndRefundTitleText: "कैंसलेशन और रिफंड",
   shippingAndDeliveryTitleText: "शिपिंग और डिलीवरी",
   // End of code - Ashlekh on 16-09-2024
   // Reason - To add text for cancellation and refund title and shipping and delivery
