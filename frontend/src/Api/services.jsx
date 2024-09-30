@@ -1,4 +1,7 @@
+import axios from "axios";
 import API from "./api";
+import config from "./config";
+
 
 /**
  * Added by - Ashlekh on 11-01-2024
@@ -422,4 +425,97 @@ export const getShippingAndDeliveryDetailsApi = async () => {
 /**
  * End of code - Ashlekh on 16-09-2024
  * Reason - To have API for Shipping And Delivery
+ */
+
+
+// export const getCashfreeOerderDetails = async (order_id) => {
+  
+//   const response = await axios.get(
+//     `${config.CASHFREE_ORDER_API_URL}${order_id}`,
+//     {
+//       headers: {
+//         "x-api-version": config.CASHFREE_API_VERSION,
+//         "x-client-id": config.CASHFREE_CLIENT_ID,
+//         "x-client-secret": config.CASHFREE_CLIENT_SECRET,
+//         "Access-Control-Allow-Origin": "*",
+//         'Access-Control-Allow-Credentials':true,
+//       },
+//     }
+//   ).catch((err) => console.log(err));
+//   return response ? response.data : {};
+// };
+/**
+ * Added by - Ashlekh on 27-09-2024
+ * Reason - To post user order id in backend for donation
+ */
+export const donationPaymentStatusAPI = async (order_id) => {
+  const response = await API.post(
+    `donation-payment-status/${order_id}`,  
+    {
+      headers: {
+        "Content-Type": "application/json", 
+      },
+    }
+  ).catch((err) => console.log(err));
+  
+  return response ? response.data : {};
+}
+/**
+ * End of code - Ashlekh on 27-09-2024
+ * Reason - To post user order id in backend for donation 
+ */
+
+/**
+ * Added by - Ashlekh on 29-09-2024
+ * Reason - To post user order id in backend for jyot
+ */
+export const jyotPaymentStatusAPI = async (order_id) => {
+  const response = await API.post(
+    `jyot-order-status/${order_id}`,  
+    {
+      headers: {
+        "Content-Type": "application/json", 
+      },
+    }
+  ).catch((err) => console.log(err));
+  
+  return response ? response.data : {};
+}
+/**
+ * End of code - Ashlekh on 29-09-2024
+ * Reason - To post user order id in backend for jyot
+ */
+
+/**
+ * Added by - Ashlekh on 30-09-2024
+ * Reason - To have API (when user drop payment)
+ */
+export const cancelDonationRequestAPI = async (donation_request_id) => {
+  const response = await API.post(
+    `/cancel-donation-request/`,{"donation_request_id":donation_request_id},  
+    {
+      headers: {
+        "Content-Type": "application/json", 
+      },
+    }
+  ).catch((err) => console.log(err));
+  
+  return response ? response.data : {};
+}
+
+export const cancelJyotRequestAPI = async (jyot_request_id) => {
+  const response = await API.post(
+    `/cancel-jyot-request/`,{"jyot_request_id":jyot_request_id},  
+    {
+      headers: {
+        "Content-Type": "application/json", 
+      },
+    }
+  ).catch((err) => console.log(err));
+  
+  return response ? response.data : {};
+}
+/**
+ * End of code - Ashlekh on 30-09-2024
+ * Reason - To have API when user drop payment
  */

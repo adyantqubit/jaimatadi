@@ -1,6 +1,6 @@
 from django.urls import path, include
 from .views import *
-from .api.api_razorpay import TransactionAPIView,RazorpayOrderAPIView, payment_callback
+from .api.api_razorpay import TransactionAPIView,RazorpayOrderAPIView, payment_callback, payment_confirmation
 
 # Added by - Ashish Dewangan on 11-01-2024
 # Reason - To specify url for api
@@ -142,6 +142,25 @@ urlpatterns = [
     path("shipping_delivery/", ShippingDeliveryView.as_view()),
     # End of code - Ashlekh on 16-09-2024
     # Reason - URL to get details for shipping delivery
+    # Added by - Ashlekh on 26-09-2024
+    # Reason - To add webhook url (donation & jyot)
+    path("webhook-response/", webhook_payment_status, name=""),
+    #   path("verify-jyot-payment-status/", jyot_payment_status, name=""),
+    # End of code - Ashlekh on 26-09-2024
+    # Reason - To add webhook url (donation & jyot)
+    path("donation-payment-status/<order_id>", CashfreeDonationOrderView.as_view()),
+    # Added by - Ashlekh on 29-09-2024
+    # Reason - To post user order id
+    path("jyot-webhook/", jyot_payment_status, name=""),
+    path("jyot-order-status/<order_id>", CashfreeJyotOrderView.as_view()),
+    # End of code - Ashlekh on 29-09-2024
+    # Reason - To post user order id
+    # Added by - Ashlekh on 30-09-2024
+    # Reason - To add url (when user drop payment)
+    path("cancel-donation-request/",CancelDonationRequest.as_view()),
+    path("cancel-jyot-request/",CancelJyotRequest.as_view()),
+    # End of code - Ashlekh on 30-09-2024
+    # Reason - To add url (when user drop payment)
 ]
 # End of code addition by - Ashish Dewangan on 11-01-2024
 # Reason - To specify url for api

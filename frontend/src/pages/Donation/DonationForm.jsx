@@ -380,7 +380,9 @@
  */
 import donationFormStyle from "./DonationForm.module.css";
 import {
+  cancelDonationRequestAPI,
   checkTransactionApi,
+  getCashfreeOerderDetails,
   getDonationReceiptApi,
   postDonationRequestApi,
   postRazorPayRequriedApi,
@@ -397,14 +399,29 @@ import useRazorpay from "react-razorpay";
 import axios from "axios";
 import config from "../../Api/config";
 
+import { load } from "@cashfreepayments/cashfree-js";
+import Cashfree from "@cashfreepayments/cashfree-js";
+
 const DonationForm = (props) => {
+  // Added by - Ashlekh on 26-09-2024
+  // Reason - To add cashfree function
+  let cashfree;
+  var initializeSDK = async function () {
+    cashfree = await load({
+      mode: config.CASHFREE_ENVIRONMENT,
+    });
+  };
+  initializeSDK();
+  // End of code - Ashlekh on 26-09-2024
+  // Reason - To add cashfree function
+
   const nav = useNavigate();
 
   const [Razorpay] = useRazorpay();
 
   const [amountInHindi, setAmountInHindi] = useState("");
 
-  const productOptions = props.donationTypeData.map((product, key) => (
+  const productOptions = props.donationTypeData?.map((product, key) => (
     <option value={product.id} key={key.id}>
       {product.donation_type}
     </option>
@@ -443,7 +460,7 @@ const DonationForm = (props) => {
       .required("कृपया मोबाइल नंबर दर्ज करें | ")
       .min(1000000000, "कृपया 10 अंको का मोबाइल नंबर दर्ज करें | ")
       .max(9999999999, "कृपया 10 अंको का मोबाइल नंबर दर्ज करें | "),
-      
+
     name: Yup.string()
       .matches(
         /^[a-zA-Z0-9\u0900-\u097F\s]+$/,
@@ -451,22 +468,24 @@ const DonationForm = (props) => {
       )
       .required("कृपया नाम दर्ज करें | "),
     // Modification and addition by Om Shrivastava on 10-04-24
-    // Reason : Add validation for amount field 
+    // Reason : Add validation for amount field
     // amount: Yup.string().required("कृपया राशि दर्ज करें | "),
     amount: Yup.number()
-    .transform((value, originalValue) =>
-      /\s/.test(originalValue) ? NaN : value
-    )
-    .integer()
-    .typeError("कृपया राशि दर्ज करें | ")
-    .required("कृपया राशि दर्ज करें | ")
-    .max(999999999, "कृपया 9 अंको का राशि दर्ज करें | "),
+      .transform((value, originalValue) =>
+        /\s/.test(originalValue) ? NaN : value
+      )
+      .integer()
+      .typeError("कृपया राशि दर्ज करें | ")
+      .required("कृपया राशि दर्ज करें | ")
+      .max(999999999, "कृपया 9 अंको का राशि दर्ज करें | "),
     // End of modification and addition by Om Shrivastava on 10-04-24
-    // Reason : Add validation for amount field 
+    // Reason : Add validation for amount field
 
     // Addiiton by Om Shrivastava on 17-02-24
     // Reason : Need to add the validation for email
-    email: Yup.string().trim().email("कृपया सही फार्मेट में ई-मेल दर्ज करें | "),
+    email: Yup.string()
+      .trim()
+      .email("कृपया सही फार्मेट में ई-मेल दर्ज करें | "),
     // End of addition by Om Shrivastava on 17-02-24
     // Reason : Need to add the validation for email
     // gender: Yup.string().required("कृपया लिंग चुने"),
@@ -492,14 +511,14 @@ const DonationForm = (props) => {
   //     });
   // };
 
-   /**
+  /**
    * Added by - Om Shrivastava on 26-03-24
    * Reason - To get donation request details from backend and send it to receipt page
    */
-   async function getDonationReceipt(donationReceiptID){
+  async function getDonationReceipt(donationReceiptID) {
     const response = await getDonationReceiptApi(donationReceiptID);
-    if(response){
-      nav("/donation_receipt", { state:response?.donation_receipt });
+    if (response) {
+      // nav("/donation_receipt", { state:response?.donation_receipt });
     }
   }
   /**
@@ -532,10 +551,10 @@ const DonationForm = (props) => {
       // console.log(amount);
 
       const options = {
-       // Modification and addition by Om Shrivastava on 11-03-24
+        // Modification and addition by Om Shrivastava on 11-03-24
         // Reason : Need to add the razorpay key id
         // key: "rzp_test_FU5SNWRBelrZDX", // Enter the Key ID generated from the Dashboard
-        key: config.RAZORPAY_KEY_ID, 
+        key: config.RAZORPAY_KEY_ID,
         // Enf of modification and addition by Om Shrivastava on 11-03-24
         // Reason : Need to add the razorpay key id
         description: "Test Transaction",
@@ -553,7 +572,7 @@ const DonationForm = (props) => {
           );
           // Addition by Om Shrivastava on 26-03-24
           // Reason : Need to create function for sent the id in receipt page
-          getDonationReceipt(objectid)
+          getDonationReceipt(objectid);
           // End of addition by Om Shrivastava on 26-03-24
           // Reason : Need to create function for sent the id in receipt page
         },
@@ -565,7 +584,7 @@ const DonationForm = (props) => {
         },
         notes: {
           address: "Razorpay Corporate Office",
-          request_for:"donation",
+          request_for: "donation",
           // Added by - Om Shrivastava on 26-03-24
           // Reason - To send rowId (so that we can navigate to receipt page)
           rowId: objectid,
@@ -588,10 +607,8 @@ const DonationForm = (props) => {
         // alert(response.error.metadata.order_id);
         // alert(response.error.metadata.payment_id);
       });
-     
 
       rzp1.open();
-      
     }
   }
 
@@ -627,12 +644,51 @@ const DonationForm = (props) => {
     };
 
     const response = await postDonationRequestApi(requestData);
+    // Added by - Ashlekh on 26-09-2024
+    // Reason - To store order_id & payment_session_id
+    var order_id = response?.order_id;
+    var payment_session_id = response?.payment_session_id;
+    var donation_request_id = response?.donation_request_details?.id;
+    // End of code - Ashlekh on 26-09-2024
+    // Reason - To store order_id & payment_session_id
+    // Added by - Ashlekh on 26-09-2024
+    // Reason - To open cashfree payment
+    // cashfree.checkout({paymentSessionId:payment_session_id});
+    cashfree
+      .checkout({
+        paymentSessionId: payment_session_id,
+        redirectTarget: "_modal",
+      })
+      .then(async (result) => {
+        if (result.error) {
+          // This will be true whenever user clicks on close icon inside the modal or any error happens during the payment
+          console.log(
+            "User has closed the popup or there is some payment error, Check for Payment Status"
+          );
+          console.log(result);
+          cancelDonationRequest(donation_request_id);
+        }
+        if (result.redirect) {
+          // This will be true when the payment redirection page couldnt be opened in the same window
+          // This is an exceptional case only when the page is opened inside an inAppBrowser
+          // In this case the customer will be redirected to return url once payment is completed
+          console.log("Payment will be redirected");
+          console.log(result);
+        }
+        if (result.paymentDetails) {
+          // This will be called whenever the payment is completed irrespective of transaction status
+          console.log("Payment has been completed, Check for Payment Status");
+          console.log(result);
+          nav("/donation_receipt", { state: donation_request_id });
+        }
+      });
+    // End of code - Ashlekh on 30-09-2024
+    // Reason - To open cashfee payment
     if (response.message) {
-      notificationObject.success(response.message);
+      // notificationObject.success(response.message);
       // nav("/donation_receipt");
-
-    //  Modification and addition by Om Shrivastava on 20-05-2024
-    //  Reason : Currently No use of payment gateway 
+      //  Modification and addition by Om Shrivastava on 20-05-2024
+      //  Reason : Currently No use of payment gateway
       // var amount = response.donation_request_details.amount;
       // // Added by - Ashlekh on 02-03-2024
       // // Reason - To save orderId
@@ -642,16 +698,24 @@ const DonationForm = (props) => {
       // razorpay_data(amount, orderId);
       // // End of code - Ashlekh on 02-03-2024
       // // Reason - To save orderId
-      var objectid = response?.donation_request_details?.id;
-      getDonationReceipt(objectid)
+      // var objectid = response?.donation_request_details?.id;
+      // getDonationReceipt(objectid)
       //  End of modification and addition by Om Shrivastava on 20-05-2024
-      //  Reason : Currently No use of payment gateway 
-
+      //  Reason : Currently No use of payment gateway
     } else if (response.error) {
       notificationObject.dismissAll();
       notificationObject.error(response.error);
     }
   }
+
+  // const getOrderStatus = async (order_id) => {
+  //   const response = await getCashfreeOerderDetails(order_id);
+  //   return response
+  // };
+
+  const cancelDonationRequest = async (donation_request_id) => {
+    const res = await cancelDonationRequestAPI(donation_request_id);
+  };
 
   const onSubmit = (values) => {
     // console.log(JSON.stringify(values));
@@ -717,11 +781,11 @@ const DonationForm = (props) => {
         enableReinitialize={true}
       >
         <Form
-        // Addition by Om Shrivastava on 10-04-24
-        // Reason : For removing the html error method 
-        noValidate={true}
-        // End of addition by Om Shrivastava on 10-04-24
-        // Reason : For removing the html error method 
+          // Addition by Om Shrivastava on 10-04-24
+          // Reason : For removing the html error method
+          noValidate={true}
+          // End of addition by Om Shrivastava on 10-04-24
+          // Reason : For removing the html error method
         >
           <div className={donationFormStyle.inputHolder}>
             <label className={donationFormStyle.label}>
@@ -794,7 +858,7 @@ const DonationForm = (props) => {
               style={{ width: "60%", display: "flex", flexWrap: "wrap" }}
             >
               {/* Addition by Om Shrivastava on 18-02-24 When need to show radio button  */}
-              {genderDetails.map((dataa) => (
+              {genderDetails?.map((dataa) => (
                 <label
                   key={dataa.id.toString()}
                   style={{

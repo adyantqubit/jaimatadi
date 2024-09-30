@@ -175,5 +175,30 @@ const Constants = {
   shippingAndDeliveryTitleText: "शिपिंग और डिलीवरी",
   // End of code - Ashlekh on 16-09-2024
   // Reason - To add text for cancellation and refund title and shipping and delivery
+  // Added by - Ashlekh on 28-09-2024
+  // Reason - To add text (used in DonationStatusLoader & JyotStatusLoader)
+  donationStatusLoaderMessage: "कृपया लिंक पर क्लिक करें",
+  donationStatusLoaderMessage2: "दान रसीद",
+  jyotStatusLoaderMessage: "कृपया लिंक पर क्लिक करें",
+  jyotStatusLoaderMessage2: "ज्योत रसीद",
+  // End of code - Ashlekh on 28-09-2024
+  // Reason - To add text (used in DonationStatusLoader & JyotStatusLoader) 
+  // Added by - Ashlekh on 28-09-2024
+  // Reason - To display message in donation receipt & jyot receipt for (failed cancelled pending)
+  donationReceiptFailedMessage: "फेल्ड",
+  donationReceiptCancelledMessage: "कैंसल्ड",
+  donationReceiptPendingMessage: "पेंडिंग",
+  jyotReceiptFailedMessage: "फेल्ड",
+  jyotReceiptCancelledMessage: "कैंसल्ड",
+  jyotReceiptPendingMessage: "पेंडिंग",
+  failedMessage: "भुगतान असफल हुआ, कृपया पुनः प्रयास करें",
+  // End of code - Ashlekh on 28-09-2024
+  // Reason - To display message in donation receipt & jyot receipt for (failed cancelled pending)
+  // Added by - Ashlekh on 30-09-2024
+  // Reason - To display message 
+  paymentStatusMessage: "भुगतान स्थिति",
+  paymentFailureReasonMessage: "कारण",
+  // End of code - Ashlekh on 28-09-2024
+  // Reason - To display message
 };
 export default Constants;

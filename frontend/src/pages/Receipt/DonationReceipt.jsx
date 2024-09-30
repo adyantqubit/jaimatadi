@@ -3,7 +3,10 @@
  * Reason - To have donation receipt page
  */
 import { useContext, useEffect, useRef, useState } from "react";
-import { getContactUsDetailsApi,getDonationReceiptApi } from "../../Api/services";
+import {
+  getContactUsDetailsApi,
+  getDonationReceiptApi,
+} from "../../Api/services";
 import { useLocation } from "react-router-dom";
 import donationReceiptStyle from "./DonationReceipt.module.css";
 import Constants from "../../constants/Constants";
@@ -23,10 +26,10 @@ const DonationReceipt = () => {
 
   const [donationReceipt, setDonationReceipt] = useState({});
 
-
   const location = useLocation();
   const dataReceived = location.state;
-  const donationId = dataReceived.id;
+  // const donationId = dataReceived.id
+  const donationId = dataReceived;
 
   const { toPDF, targetRef } = usePDF({ filename: "donation_receipt.pdf" });
   // Added by - Ashlekh on 29-03-2024
@@ -96,9 +99,14 @@ const DonationReceipt = () => {
   });
 
   var amountInHindi = toWords?.convert(
-    dataReceived?.amount != undefined ? dataReceived?.amount : 0
+    // Code changed by - Ashlekh on 28-09-2024
+    // Reason - To use amount from donationReceipt useState
+    // dataReceived?.amount != undefined ? dataReceived?.amount : 0
+    donationReceipt?.amount != undefined ? donationReceipt?.amount : 0
+    // End of code - Ashlekh on 28-09-2024
+    // Reason - To use amount from donationReceipt useState
   );
-  
+
   const getDonationReceipt = async () => {
     const response = await getDonationReceiptApi(donationId);
     if (response?.donation_receipt) {
@@ -506,6 +514,56 @@ const DonationReceipt = () => {
                     className={`${donationReceiptStyle.receiptSignatureThirdColumnData}`}
                   ></div>
                 </div>
+                {/* Added by - Ashlekh on 30-09-2024
+                Reason - To display message if payment is not completed */}
+                {donationReceipt?.payment_status != "कंप्लीटेड" ? (
+                  <div
+                    className={`${donationReceiptStyle.receiptDataContainer}`}
+                    style={{ paddingBottom: "1%" }}
+                  >
+                    <div
+                      className={`${donationReceiptStyle.receiptFirstColumnDataContainer}`}
+                    >
+                      <div
+                        className={`${donationReceiptStyle.receiptPaymentStatus}`}
+                      >
+                        {Constants.paymentStatusMessage}{" "}
+                      </div>
+                      <div
+                        className={`${donationReceiptStyle.receiptColumnData}`}
+                      >
+                        :
+                      </div>
+                      <div
+                        className={`${donationReceiptStyle.receiptPaymentStatusMessage}`}
+                      >
+                        {donationReceipt?.payment_status == "फेल्ड" ? (
+                          <span>{Constants.donationReceiptFailedMessage}</span>
+                        ) : donationReceipt?.payment_status == "पेंडिंग" ? (
+                          <span>{Constants.donationReceiptPendingMessage}</span>
+                        ) : donationReceipt?.payment_status == "कैंसल्ड" ? (
+                          <span>
+                            {Constants.donationReceiptCancelledMessage}
+                          </span>
+                        ) : null}
+                        {" ( "}
+                        {Constants.paymentFailureReasonMessage}
+                        {donationReceipt?.payment_failure_reason != "" ? (
+                          <span>
+                            {" "}
+                            {donationReceipt?.payment_failure_reason}
+                          </span>
+                        ) : (
+                          <span style={{ paddingLeft: "13%" }}>-</span>
+                        )}
+                        {" )"}
+                      </div>
+                    </div>
+                  </div>
+                ) : null}
+
+                {/* End of code - Ashlekh on 30-09-2024
+                Reason - To display message payment is not completed */}
               </div>
             </div>
           </div>
@@ -540,20 +598,22 @@ const DonationReceipt = () => {
           </h4>
           {/* Addition by Om Shrivastava on 28-06-2024
           Reason : Set the text   */}
-
           {/* Addition by Om Shrivastava on 28-06-2024
   Reason : Set the text */}
-        {donationReceipt?.donation_number == null ? 
-
-          <h4
-            // className={`${donationReceiptStyle.textHeading}`}
-            style={{ color: "#ff8a15", fontSize: "16px", textAlign: "center" }}
-          >
-            {/* एडमिन के द्वारा पैमेंट वेरिफिकेशन के बाद दान संख्या प्रदान किया जायेगा */}
-            Admin के द्वारा Payement verification के बाद दान क्रमांक प्रदान किया जायेगा
-         
-          </h4>
-           :null}
+          {donationReceipt?.donation_number == null ? (
+            <h4
+              // className={`${donationReceiptStyle.textHeading}`}
+              style={{
+                color: "#ff8a15",
+                fontSize: "16px",
+                textAlign: "center",
+              }}
+            >
+              {/* एडमिन के द्वारा पैमेंट वेरिफिकेशन के बाद दान संख्या प्रदान किया जायेगा */}
+              Admin के द्वारा Payement verification के बाद दान क्रमांक प्रदान
+              किया जायेगा
+            </h4>
+          ) : null}
           {/* Addition by Om Shrivastava on 28-06-2024
           Reason : Set the text   */}
         </div>

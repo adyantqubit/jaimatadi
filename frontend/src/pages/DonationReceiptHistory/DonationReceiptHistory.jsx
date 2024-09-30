@@ -229,60 +229,62 @@ const DonationReceiptHistory = () => {
                 </thead>
                 <tbody>
                   {Object.values(globalDonationReceiptList)?.map(
-                    (item, index) => (
-                      <tr key={index} style={{ border: "1px solid black" }}>
-                        <td
-                          style={{
-                            border: "1px solid black",
-                            textAlign: "center",
-                            padding: "4px 2px",
-                          }}
-                        >
-                          <Link
-                            to={"/donation_receipt"}
-                            state={item}
-                            className={`${donationReceiptHistory.tableButton}`}
+                    (item, index) => {
+                      return (
+                        <tr key={index} style={{ border: "1px solid black" }}>
+                          <td
+                            style={{
+                              border: "1px solid black",
+                              textAlign: "center",
+                              padding: "4px 2px",
+                            }}
                           >
-                            {Constants.viewTextReceiptHistory}
-                          </Link>
-                        </td>
-                        <td
-                          style={{
-                            border: "1px solid black",
-                            textAlign: "center",
-                            padding: "4px 2px",
-                          }}
-                        >
-                          {item.receipt_number}
-                        </td>
-                        <td
-                          style={{
-                            wordBreak: "break-all",
-                            border: "1px solid black",
-                            textAlign: "center",
-                          }}
-                        >
-                          {item.name}
-                        </td>
-
-                        <td
-                          style={{
-                            border: "1px solid black",
-                            textAlign: "center",
-                          }}
-                        >
-                          {item.payment_status}
-                        </td>
-                        <td
-                          style={{
-                            border: "1px solid black",
-                            textAlign: "center",
-                          }}
-                        >
-                          {item.contact_number}
-                        </td>
-                      </tr>
-                    )
+                            <Link
+                              to={"/donation_receipt"}
+                              state={item.id}
+                              // state={{ state: item.id }}
+                              className={`${donationReceiptHistory.tableButton}`}
+                            >
+                              {Constants.viewTextReceiptHistory}
+                            </Link>
+                          </td>
+                          <td
+                            style={{
+                              border: "1px solid black",
+                              textAlign: "center",
+                              padding: "4px 2px",
+                            }}
+                          >
+                            {item.receipt_number}
+                          </td>
+                          <td
+                            style={{
+                              wordBreak: "break-all",
+                              border: "1px solid black",
+                              textAlign: "center",
+                            }}
+                          >
+                            {item.name}
+                          </td>
+                          <td
+                            style={{
+                              border: "1px solid black",
+                              textAlign: "center",
+                            }}
+                          >
+                            {item.payment_status}
+                          </td>
+                          <td
+                            style={{
+                              border: "1px solid black",
+                              textAlign: "center",
+                            }}
+                          >
+                            {item.contact_number}
+                          </td>
+                        </tr>
+                      );
+                    }
                   )}
                 </tbody>
               </table>

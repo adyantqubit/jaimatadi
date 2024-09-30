@@ -26,7 +26,9 @@ const JyotReceipt = () => {
 
   const location = useLocation();
   const dataReceived = location.state;
-  const jyotId = dataReceived.id;
+  // const jyotId = dataReceived?.id;
+  const jyotId = dataReceived;
+  
   // const jyotId = location.state;
   // Addition by Om Shrivastava on 04-02-24
   // Reaosn : Need to create this const for save the jyot receipt
@@ -139,8 +141,13 @@ const JyotReceipt = () => {
   var amountInHindi = toWords?.convert(
     // Modification and addition by Om Shrivastava on 12-03-24
     // Reason : Need to change the variable
+    // Code changed by - Ashlekh on 29-09-2024
+    // Reason - To use amount from jyotReceipt useState
     // jyotReceipt?.amount != undefined ? jyotReceipt?.amount : 0
-    dataReceived?.amount != undefined ? dataReceived?.amount : 0
+    // dataReceived?.amount != undefined ? dataReceived?.amount : 0
+    jyotReceipt?.amount != undefined ? jyotReceipt?.amount : 0
+    // End of code - Ashlekh on 29-09-2024
+    // Reason - To use amount from jyotReceipt useState
     // End of modification and addition by Om Shrivastava on 12-03-24
     // Reason : Need to change the variable
   );
@@ -1052,6 +1059,55 @@ const JyotReceipt = () => {
                     className={`${jyotReceiptStyle.receiptSignatureThirdColumnData}`}
                   ></div>
                 </div>
+                {/* Added by - Ashlekh on 30-09-2024
+                Reason - To display message if payment is not completed */}
+                {jyotReceipt?.payment_status != "कंप्लीटेड" ? (
+                  <div
+                    className={`${jyotReceiptStyle.receiptDataContainer}`}
+                    style={{ paddingBottom: "1%" }}
+                  >
+                    <div
+                      className={`${jyotReceiptStyle.receiptFirstColumnDataContainer}`}
+                    >
+                      <div
+                        className={`${jyotReceiptStyle.receiptPaymentStatus}`}
+                      >
+                        {Constants.paymentStatusMessage}{" "}
+                      </div>
+                      <div
+                        className={`${jyotReceiptStyle.receiptColumnData}`}
+                      >
+                        :
+                      </div>
+                      <div
+                        className={`${jyotReceiptStyle.receiptPaymentStatusMessage}`}
+                      >
+                        {jyotReceipt?.payment_status == "फेल्ड" ? (
+                          <span>{Constants.jyotReceiptFailedMessage}</span>
+                        ) : jyotReceipt?.payment_status == "पेंडिंग" ? (
+                          <span>{Constants.jyotReceiptPendingMessage}</span>
+                        ) : jyotReceipt?.payment_status == "कैंसल्ड" ? (
+                          <span>
+                            {Constants.jyotReceiptCancelledMessage}
+                          </span>
+                        ) : null}
+                        {" ( "}{Constants.paymentFailureReasonMessage}
+                        {jyotReceipt?.payment_failure_reason != "" ? (
+                          <span>
+                            {" "}
+                            {jyotReceipt?.payment_failure_reason}
+                          </span>
+                        ) : (
+                          <span style={{ paddingLeft: "13%" }}>-</span>
+                        )}
+                        {" )"}
+                      </div>
+                    </div>
+                  </div>
+                ) : null}
+
+                {/* End of code - Ashlekh on 30-09-2024
+                Reason - To display message payment is not completed */}
               </div>
             </div>
           </div>

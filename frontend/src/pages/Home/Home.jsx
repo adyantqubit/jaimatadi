@@ -160,7 +160,7 @@ const Home = (props) => {
           <div className={`${homeStyle.pageContainer}`}>
             {/* Added by - Ashlekh on 14-01-2024
           Reason -  For different contents in home page*/}
-          {marqueeText.length>0?
+          {marqueeText?.length>0?
             <div className={`${homeStyle.marqueeContainer}`}>
               {/* Modification and addition by Om Shrivastava on 22-01-24
             Reason : Need to fix some bugs marquee tag */}

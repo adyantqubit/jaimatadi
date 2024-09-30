@@ -22,7 +22,7 @@ const DonationScannerContainer = (props) => {
         <div>
           <img
             className={`${donationScannerConatainerStyle.qrImage}`}
-            src={config.baseURL + props.bankDetails.scanner_image}
+            src={config.baseURL + props?.bankDetails?.scanner_image}
             alt=""
           />
         </div>

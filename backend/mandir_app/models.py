@@ -473,6 +473,11 @@ PAYMENT_STATUS = (
     # Reason - To add fail choice
     # End of modification and addition by Om Shrivastava on 04-02-24
     # Reason : Need to change the english word to hindi word
+    # Added by - Ashlekh on 29-09-2024
+    # Reason - To add cancelled option
+    ("कैंसल्ड", "कैंसल्ड")
+    # End of code - Ashlekh on 29-09-2024
+    # Reason - To add cancelled option
 )
 
 
@@ -556,6 +561,18 @@ class JyotRequest(models.Model):
     order_id = models.CharField(max_length=255, null=True,blank = True)
     # End of code - Ashlekh on 09-03-2024
     # Reason - To add order_id in jyot request
+    # Added by - Ashlekh on 29-09-2024
+    # Reason - To store cashfree order_id payment_session_id
+    cashfree_order_id = models.TextField( null=True, blank=True)
+    user_order_id = models.CharField(max_length=255, null=True,blank = True)
+    cashfree_payment_session_id = models.TextField(null=True, blank=True)
+    # End of code - Ashlekh on 29-09-2024
+    # Reason - To store cashfree order_id payment_session_id
+    # Added by - Ashlekh on 29-09-2024
+    # Reason - To add payment failure reason field
+    payment_failure_reason = models.TextField(null=True, blank=True)
+    # End of code - Ashlekh on 29-09-2024
+    # Reason - To add payment failure reason field
 
     def save(self, *args, **kwargs):
         # Added by - Ashish Dewangan on 31-01-2024
@@ -699,6 +716,11 @@ PAYMENT_STATUS = (
     ("फेल्ड", "फेल्ड"),
     # End of code - Ashlekh on 06-03-2024
     # Reason - To add failed option
+    # Added by - Ashlekh on 28-09-2024
+    # Reason - To add cancelled option
+    ("कैंसल्ड", "कैंसल्ड")
+    # End of code - Ashlekh on 28-09-2024
+    # Reason - To add cancelled option
 )
 # End of addition by - Om Shrivastava on 21-02-2024
 # Reason - Crete payment mode and payment status for donation request
@@ -758,6 +780,19 @@ class DonationRequest(models.Model):
     created_at = models.DateTimeField(auto_now_add=True,verbose_name='Date & Time',null=True,blank=True)
     # End of Addition by Om Shrivastava on 07-03-24
     # Reason : Need to add the date field
+
+    # Added by - Ashlekh on 27-09-2024
+    # Reason - To store cashfree order_id payment_session_id
+    cashfree_order_id = models.TextField( null=True, blank=True)
+    user_order_id = models.CharField(max_length=255, null=True,blank = True)
+    cashfree_payment_session_id = models.TextField(null=True, blank=True)
+    # End of code - Ashlekh on 27-09-2024
+    # Reason - To store cashfree order_id payment_session_id
+    # Added by - Ashlekh on 29-09-2024
+    # Reason - To store payment failure reason
+    payment_failure_reason = models.TextField(null=True, blank=True)
+    # End of code - Ashlekh on 29-09-2024
+    # Reason - To store payment failure reason
 
     # End of addition by Om Shrivastava on 21-02-24
     # Reason : Add payment id, transaction id details

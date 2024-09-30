@@ -360,7 +360,8 @@ Reason : Need to set the validation message */}
                       >
                         <Link
                           to={"/jyot_receipt"}
-                          state={item}
+                          // state={item}
+                          state={item.id}
                           className={`${jyotReceiptHistory.tableButton}`}
                         >
                           {/* रसीद देखें */}

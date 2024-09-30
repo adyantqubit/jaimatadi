@@ -1,4 +1,6 @@
-from django.conf import Settings
+from django.conf import settings
+
+
 from django.shortcuts import render
 from rest_framework.views import APIView
 from .models import *
@@ -11,6 +13,23 @@ from django.views.generic.base import RedirectView
 from django.utils.timezone import timedelta
 from django.utils.timezone import datetime
 from django.db.models import Sum
+from django.views.decorators.csrf import csrf_exempt
+from rest_framework.decorators import api_view, renderer_classes
+from rest_framework.renderers import JSONRenderer, TemplateHTMLRenderer
+
+import uuid
+import requests
+
+from cashfree_pg.models.create_order_request import CreateOrderRequest
+from cashfree_pg.api_client import Cashfree
+from cashfree_pg.models.customer_details import CustomerDetails
+from cashfree_pg.models.order_meta import OrderMeta
+
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+
 
 # Create your views here.
 
@@ -461,26 +480,263 @@ class JyotView(APIView):
             jyotRequestSerializer = JyotRequestSerializer(data=data)
             try:
                 if jyotRequestSerializer.is_valid(raise_exception=True):
-                    jyotRequestSerializer.save()
+                    jyotRequest = jyotRequestSerializer.save()
+                    # Added by - Ashlekh on 29-09-2024
+                    # Reason - To create order and payment session id of cashfree in jyot
+                    name = jyotRequestSerializer.data["name"]
+                    mobile_number = jyotRequestSerializer.data["contact_number"]
+                    amount = jyotRequestSerializer.data["amount"]
+                    userOrderId = "order_" + str(uuid.uuid4())
+                    cashfree_payment_session_id = None
+                    cashfree_order_id = None
+                    Cashfree.XClientId = os.getenv("CASHFREE_CLIENT_ID")
+                    Cashfree.XClientSecret = os.getenv("CASHFREE_CLIENT_SECRET")
+                    
+                    Cashfree.XEnvironment = settings.CASHFREE_ENVIRONMENT
+                    x_api_version = settings.CASHFREE_X_API_VERSION
+                    customerDetails = CustomerDetails(customer_id=str(mobile_number), customer_phone=mobile_number,customer_name="jyot_customer")
+                    orderMeta = OrderMeta(return_url=f"{settings.CASHFREE_RETURN_URL}/jyot-status-loader?order_id={userOrderId}",)
+                    createOrderRequest = CreateOrderRequest(order_amount=float(amount), order_currency="INR", customer_details=customerDetails,order_meta=orderMeta)
+                    try:
+                        api_response = Cashfree().PGCreateOrder(x_api_version, createOrderRequest, None, None)
+                        cashfree_order_id = api_response.data.order_id
+                        cashfree_payment_session_id = api_response.data.payment_session_id
+                        jyotRequest.cashfree_order_id = cashfree_order_id
+                        jyotRequest.cashfree_payment_session_id = cashfree_payment_session_id
+                        jyotRequest.user_order_id = userOrderId
+                        jyotRequest.save()
+                    except Exception as e:
+                        print("Error in Cashfree Order creation", e)
+                        return Response({"error": "Please try again"}, status=200)
+                    # End of code - Ashlekh on 29-09-2024
+                    # Reason - To create order and payment session id of cashfree in jyot
                     return Response(
                         {
                             "message": constants.get(
                                 "JYOT_REQUEST_SUBMITED_SUCCESSFULLY_TEXT"
                             ),
                             "jyot_request_details": jyotRequestSerializer.data,
+                            # Added by - Ashlek on 29-09-2024
+                            # Reason - To send cash free order id and payment session id
+                            "order_id": cashfree_order_id,
+                            "payment_session_id": cashfree_payment_session_id,
+                            # End of code - Ashlekh on 29-09-2024
+                            # Reason - To send cash free order id and payment session id
                         },
                         status=200,
                     )
             except Exception as e:
+                print("Error in Cashfree order creation in Jyot", e)
                 return Response({"error": constants.get("TRY_AGAIN_TEXT")}, status=200)
         except Exception as ee:
+            print("Error in Jyot Request", ee)
             return Response({"error": constants.get("TRY_AGAIN_TEXT")}, status=200)
 
 
 # End of code addition by - Ashish Dewangan on 25-01-2024
 # Reason - Added API class for jyot
 
+# Added by - Ashlekh on 28-09-2024
+# Reason - To add function for donation and jyot webhook
+@csrf_exempt
+@api_view(('POST',))
+@renderer_classes((JSONRenderer,))
+def webhook_payment_status(request):
 
+    if request.method == "POST":
+        raw_body = request.body
+        # Decode the raw body bytes into a string
+        decoded_body = raw_body.decode('utf-8')
+        data=request.data["data"]
+        #verify_signature
+        # print("===========webhook_response",data)
+        timestamp = request.headers['x-webhook-timestamp']
+        signature = request.headers['x-webhook-signature']
+          
+        cashfree = Cashfree()
+        cashfree.XClientId =  os.getenv("CASHFREE_CLIENT_ID")
+        cashfree.XClientSecret = os.getenv("CASHFREE_CLIENT_SECRET")
+        try:
+            cashfreeWebhookResponse = cashfree.PGVerifyWebhookSignature(signature, decoded_body, timestamp)
+            # print("===========webhook_response",cashfreeWebhookResponse)
+            order_id=data["order"]["order_id"]
+            payment_status=data["payment"]["payment_status"]
+            # print("=======webhook_response===payment_status",payment_status)
+            order_for=data["customer_details"]["customer_name"]
+            # print("=======webhook_response===customername",order_for)
+
+            if order_for=="donation_customer":
+                donationRequest=DonationRequest.objects.get(cashfree_order_id=order_id)
+                if payment_status=="SUCCESS":
+                    donationRequest.payment_status= "कंप्लीटेड"
+                    donationRequest.payment_failure_reason= "पेमेंट सफल रहा"
+                if payment_status=="FAILED":
+                    donationRequest.payment_status= "फेल्ड"
+                    donationRequest.payment_failure_reason= "भुगतान विफल रहा"
+                if payment_status=="PENDING":
+                    donationRequest.payment_status= "पेंडिंग"        
+                    donationRequest.payment_failure_reason= "भुगतान रुका हुआ है"
+                if payment_status=="CANCELLED":
+                    donationRequest.payment_status= "कैंसल्ड"
+                    donationRequest.payment_failure_reason= "भुगतान रद्द कर दिया गया"
+                if payment_status=="USER_DROPPED":
+                    donationRequest.payment_failure_reason = "उपयोगकर्ता ने भुगतान छोड़ दिया है"
+
+                donationRequest.save()
+                return Response({"success":"success"}, status=200)
+            else:
+                jyotRequest=JyotRequest.objects.get(cashfree_order_id=order_id)
+                if payment_status=="SUCCESS":
+                    jyotRequest.payment_status= "कंप्लीटेड"
+                    jyotRequest.payment_failure_reason= "पेमेंट सफल रहा"
+                if payment_status=="FAILED":
+                    jyotRequest.payment_status= "फेल्ड"
+                    jyotRequest.payment_failure_reason= "भुगतान विफल रहा"
+                if payment_status=="PENDING":
+                    jyotRequest.payment_status= "पेंडिंग"  
+                    jyotRequest.payment_failure_reason= "भुगतान रुका हुआ है"      
+                if payment_status=="CANCELLED":
+                    jyotRequest.payment_status= "कैंसल्ड"
+                    jyotRequest.payment_failure_reason= "भुगतान रद्द कर दिया गया"
+                if payment_status=="USER_DROPPED":
+                    jyotRequest.payment_failure_reason= "उपयोगकर्ता ने भुगतान छोड़ दिया है"
+                jyotRequest.save()
+                return Response({"success":"success"}, status=200)
+
+        except Exception as e:
+            print("Exception occured in webhook response",e)
+            return Response({"error":"Something went wrong"},200)
+
+@csrf_exempt
+@api_view(('POST',))
+@renderer_classes((JSONRenderer,))
+def jyot_payment_status(request):
+
+    if request.method == "POST":
+        raw_body = request.body
+        # Decode the raw body bytes into a string
+        decoded_body = raw_body.decode('utf-8')
+        data=request.data["data"]
+        # print("===========jyot_payment_status",data)
+        #verify_signature
+        timestamp = request.headers['x-webhook-timestamp']
+        signature = request.headers['x-webhook-signature']
+          
+        cashfree = Cashfree()
+        cashfree.XClientId =  os.getenv("CASHFREE_CLIENT_ID")
+        cashfree.XClientSecret = os.getenv("CASHFREE_CLIENT_SECRET")
+        try:
+            cashfreeWebhookResponse = cashfree.PGVerifyWebhookSignature(signature, decoded_body, timestamp)
+            # print("===========jyot_payment_status",cashfreeWebhookResponse)
+            order_id=data["order"]["order_id"]
+            payment_status=data["payment"]["payment_status"]
+            # print("=======jyot_payment_status===payment_status",payment_status)
+            jyotRequest=JyotRequest.objects.get(cashfree_order_id=order_id)
+            if payment_status=="SUCCESS":
+                jyotRequest.payment_status= "कंप्लीटेड"
+                jyotRequest.payment_failure_reason= "Payment Completed"
+            if payment_status=="FAILED":
+                jyotRequest.payment_status= "फेल्ड"
+                jyotRequest.payment_failure_reason= "भुगतान विफल रहा"
+            if payment_status=="PENDING":
+                jyotRequest.payment_status= "पेंडिंग"  
+                jyotRequest.payment_failure_reason= "भुगतान रुका हुआ है"      
+            if payment_status=="CANCELLED":
+                jyotRequest.payment_status= "कैंसल्ड"
+                jyotRequest.payment_failure_reason= "भुगतान रद्द कर दिया गया"
+            if payment_status=="USER_DROPPED":
+                jyotRequest.payment_failure_reason= "उपयोगकर्ता ने भुगतान छोड़ दिया है"
+            jyotRequest.save()
+            return Response({"success":"success"}, status=200)
+        except Exception as e:
+            print("Exception occured in jyot payment status", e)
+            return Response({"error":"Something went wrong"},200)     
+# End of code - Ashlekh on 28-09-2024
+# Reason - To add function for donation and jyot webhook
+
+# Added by - Ashlekh on 30-09-2024
+# Reason - To have API (when user drop payment)
+class CancelDonationRequest(APIView):
+    def post(self,request):
+        try:
+            donation_request_id = request.data["donation_request_id"]
+            donation_request = DonationRequest.objects.get(id=donation_request_id)
+            donation_request.payment_status="कैंसल्ड"
+            donation_request.save()
+            return Response({"message":"Request cancelled successfully"}, status=200)   
+        except Exception as e:
+            print(" Error in CancelDonationRequest",e)
+            return Response({"error":"Something went wrong"}, status=200)         
+
+class CancelJyotRequest(APIView):
+    def post(self,request):
+        try:
+            jyot_request_id = request.data["jyot_request_id"]
+            jyot_request = JyotRequest.objects.get(id=jyot_request_id)
+            jyot_request.payment_status="कैंसल्ड"
+            jyot_request.save()
+            return Response({"message":"Request cancelled successfully"}, status=200)   
+        except Exception as e:
+            print("Error in CancelJyotRequest",e)
+            return Response({"error":"Something went wrong"}, status=200) 
+# End of code - Ashlekh on 30-09-2024
+# Reason - To have API (when user drop payment)
+        
+# Added by - Ashlekh on 28-09-2024
+# Reason - To post cashfree order_id for donation
+class CashfreeDonationOrderView(APIView):
+    def post(self, request, order_id):
+        try:
+            # donationRequest = DonationRequest.objects.get(user_order_id=order_id)
+            # url = settings.CASHFREE_ORDER_API_URL+donationRequest.cashfree_order_id
+            # headers = {
+            #     "x-api-version": settings.CASHFREE_X_API_VERSION, 
+            #     "x-client-id": os.getenv("CASHFREE_CLIENT_ID"), 
+            #     "x-client-secret": os.getenv("CASHFREE_CLIENT_SECRET")
+            # }
+            # r = requests.get(url, headers=headers)
+            # # if r.json()["order_status"] == "PAID":
+            # return Response({"donation_request_id":donationRequest.id,
+            #                     "order_status": r.json()["order_status"],
+            #                 },  status=200)
+            # # return Response({"donation_request_id":donationRequest.id}, status=200)
+            donationRequest = DonationRequest.objects.get(user_order_id=order_id)
+            return Response({"donation_request_id":donationRequest.id,
+                                "payment_status": donationRequest.payment_status,
+                                "payment_failure_reason": donationRequest.payment_failure_reason,
+                            },  status=200)
+        except Exception as e:
+            print("Error on Cashfree Order View in Donation", e)  
+            return Response({"error":"Something went wrong"}, status=200)
+# End of code - Ashlekh on 28-09-2024
+# Reason - To add cashfree order_id for donation
+
+# Added by - Ashlekh on 29-09-2024
+# Reason - To add cashfree order_id for jyot
+class CashfreeJyotOrderView(APIView):
+    def post(self, request, order_id):
+        try:
+            # jyotRequest = JyotRequest.objects.get(user_order_id=order_id)
+            # url = settings.CASHFREE_ORDER_API_URL+jyotRequest.cashfree_order_id
+            # headers = {
+            #     "x-api-version": settings.CASHFREE_X_API_VERSION, 
+            #     "x-client-id": os.getenv("CASHFREE_CLIENT_ID"), 
+            #     "x-client-secret": os.getenv("CASHFREE_CLIENT_SECRET")
+            # }
+            # r = requests.get(url, headers=headers)
+            # return Response({"jyot_request_id":jyotRequest.id,
+            #                     "order_status": r.json()["order_status"],
+            #                 },  status=200)
+            jyotRequest = JyotRequest.objects.get(user_order_id=order_id)
+            return Response({"jyot_request_id":jyotRequest.id,
+                                "payment_status": jyotRequest.payment_status,
+                                "payment_failure_reason": jyotRequest.payment_failure_reason,
+                            },  status=200)
+        except Exception as e:
+            print("Error in Cashfree Order View in Jyot", e)
+            return Response({"error":"Something went wrong"}, status=200)
+# End of code - Ashlekh on 29-09-2024
+# Reason - To add cashfree order_id for jyot
 # Added by - Ashish Dewangan on 27-01-2024
 # Reason - Added API class for jyot receipt
 class JyotReceiptView(APIView):
@@ -671,10 +927,44 @@ class DonationTypeView(APIView):
 
 class DonationRequestView(APIView):
     def post(self, request):
-        donationRequestSerailizer = DonationRequestSerailizer(data=request.data)
+        donationRequestSerializer = DonationRequestSerailizer(data=request.data)
         try:
-            if donationRequestSerailizer.is_valid(raise_exception=True):
-                donationRequestSerailizer.save()
+            if donationRequestSerializer.is_valid(raise_exception=True):
+                donationRequest = donationRequestSerializer.save()
+
+                # Added by - Ashlekh on 26-09-2024
+                # Reason - To create order and payment session id in cash free
+                name = donationRequestSerializer.data["name"]
+                mobile_number = donationRequestSerializer.data["contact_number"]
+                amount = donationRequestSerializer.data["amount"]
+                userOrderId = "order_" + str(uuid.uuid4())
+                cashfree_payment_session_id = None
+                cashfree_order_id = None
+                Cashfree.XClientId = os.getenv("CASHFREE_CLIENT_ID")
+                Cashfree.XClientSecret = os.getenv("CASHFREE_CLIENT_SECRET")
+                
+                Cashfree.XEnvironment = settings.CASHFREE_ENVIRONMENT
+                x_api_version = settings.CASHFREE_X_API_VERSION
+                customerDetails = CustomerDetails(customer_id=str(mobile_number), customer_phone=mobile_number,customer_name="donation_customer")
+                orderMeta = OrderMeta(return_url=f"{settings.CASHFREE_RETURN_URL}/donation-status-loader?order_id={userOrderId}",)
+                # orderMeta = OrderMeta(return_url=f"https://www.cashfree.com/devstudio/preview/pg/web/checkout?order_id={userOrderId}",)
+                # createOrderRequest = CreateOrderRequest(order_amount=amount, order_currency="INR", customer_details=customerDetails, order_meta=orderMeta,order_note="donation")
+                createOrderRequest = CreateOrderRequest(order_amount=amount, order_currency="INR", customer_details=customerDetails, order_meta=orderMeta)
+                try:
+                    api_response = Cashfree().PGCreateOrder(x_api_version, createOrderRequest, None, None)
+                    cashfree_order_id = api_response.data.order_id
+                    cashfree_payment_session_id = api_response.data.payment_session_id
+                    donationRequest.cashfree_order_id = cashfree_order_id
+                    donationRequest.cashfree_payment_session_id = cashfree_payment_session_id
+                    donationRequest.user_order_id = userOrderId
+                    donationRequest.save()
+
+                    
+                except Exception as e:
+                    print("Error in Cashfree order creation",e)
+                    return Response({"error": "Please try again"}, status=200)
+                # End of code - Ashlekh on 26-09-2024
+                # Reason - To create order id and payment session id in cash free
                 return Response(
                     {
                         "message": constants.get(
@@ -682,18 +972,28 @@ class DonationRequestView(APIView):
                         ),
                         # Addition by Om Shrivastava on 24-02-24
                         # Reason : Need to get the donation data, after saving data
-                        "donation_request_details": donationRequestSerailizer.data,
+                        "donation_request_details": donationRequestSerializer.data,
                         #  End of Addition by Om Shrivastava on 24-02-24
                         # Reason : Need to get the donation data, after saving data
+                        # Added by - Ashlek on 26-09-2024
+                        # Reason - To send cash free order id and payment session id
+                        "order_id": cashfree_order_id,
+                        "payment_session_id": cashfree_payment_session_id,
+                        # End of code - Ashlekh on 26-09-2024
+                        # Reason - To send cash free order id and payment session id
                     },
                     status=200,
                 )
+            # End of code - Ashlekh on 28-09-2024
+            # Reason - To create order and payment session id in cash free 
         except Exception as e:
+            print("Error in DonationRequest",e)
             return Response({"error": constants.get("TRY_AGAIN_TEXT")}, status=200)
 
 
 # End of code addition by - Om Shrivastava on 12-02-24
 # Reason - API to apply crud operation on Doantion request
+
 
 
 # Added by - Ashlekh on 19-02-2024

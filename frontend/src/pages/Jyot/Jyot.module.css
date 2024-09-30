@@ -75,7 +75,45 @@
   font-weight: var(--page-content-not-found-font-weight);
   text-align: var(--page-content-not-found-text-align);
 }
-
+/**
+ * Added by - Ashlekh on 29-09-2024
+ * Reason - For styling of message
+ */
+ .messageContainer{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 14px;
+}
+.navigationLink{
+  color: black;
+  text-decoration: none;
+  font-weight: bolder;
+}
+/**
+ * End of code - Ashlekh on 29-09-2024
+ * Reason - For styling of message
+ */
+/**
+ * Added by - Ashlekh on 29-09-2024
+ * Reason - For styling of antd modal button
+ */
+ .buttonContainer{
+  text-align: right;
+  margin-top: 20px;
+}
+.button{
+  padding: 5px 10px;
+  cursor: pointer;
+  background-color: brown;
+  border-radius: 20px;
+  font-size: 14px;
+  color: white;
+}
+/**
+ * End of code - Ashlekh on 29-09-2024
+ * Reason - For styling of antd modal button
+ */
 @media screen and (max-width: 720px) {
   .section {
     flex-direction: column;

@@ -253,6 +253,11 @@ class JyotReceiptSerializer(serializers.ModelSerializer):
             "endDate",
             # End of code addition by - Ashish Dewangan on 10-03-2024
             # Reason - to send jyot starting and end date to receipt page
+            # Added by - Ashlekh on 30-09-2024
+            # Reason - To serializer payment failure reason
+            "payment_failure_reason",
+            # End of code - Ashlekh on 30-09-2024
+            # Reason - To serialize payment failure reason
         ]
 
 

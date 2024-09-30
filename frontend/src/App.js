@@ -21,6 +21,8 @@ import Donation from './pages/Donation/Donation'
 import DonationReceiptHistory from "./pages/DonationReceiptHistory/DonationReceiptHistory";
 import CancellationAndRefund from "./pages/CancellationAndRefund/CancellationAndRefund";
 import ShippingAndDelivery from "./pages/ShippingAndDelivery/ShippingAndDelivery";
+import DonationStatusLoader from "./pages/Donation/DonationStatusLoader";
+import JyotStatusLoader from "./pages/Jyot/JyotStatusLoader";
 
 function App() {
   return (
@@ -137,6 +139,16 @@ function App() {
         <Route path="/shipping_delivery" element={<ShippingAndDelivery />} />
         {/* End of code - Ashlekh on 16-09-2024
         Reason - To have route for Cancellation and Refund and shipping delivery*/}
+        {/* Added by - Ashlekh on 28-09-2024
+        Reason - To add Donation Status Loader page */}
+        <Route path="/donation-status-loader" element={<DonationStatusLoader/>}/>
+        {/* End of code - Ashlekh on 28-09-2024
+        Reason - To add Donation Status Loader page */}
+        {/* Added by - Ashlekh on 29-09-2024
+        Reason - To add Jyot Status Loader page */}
+        <Route path="/jyot-status-loader" element={<JyotStatusLoader/>}/>
+        {/* End of code - Ashlekh on 29-09-2024
+        Reason - To add Jyot Status Loader page */}
       </Routes>
       <Footer />
     </div>

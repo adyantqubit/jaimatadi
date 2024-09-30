@@ -11,6 +11,7 @@ import {
   checkTransactionApiForJyot,
   postRazorPayRequriedApiForJyot,
   getJyotReceiptApi,
+  cancelJyotRequestAPI,
 } from "../../Api/services";
 import notificationObject from "../../components/Widgets/Notification/Notification";
 import { useFormik } from "formik";
@@ -23,7 +24,21 @@ import useRazorpay from "react-razorpay";
 import config from "../../Api/config";
 import parse from "html-react-parser";
 
+import { load } from "@cashfreepayments/cashfree-js";
+import Cashfree from "@cashfreepayments/cashfree-js";
+
 const JyotForm = (props) => {
+  // Added by - Ashlekh on 29-09-2024
+  // Reason - To add cashfree function
+  let cashfree;
+  var initializeSDK = async function () {
+    cashfree = await load({
+      mode: config.CASHFREE_ENVIRONMENT,
+    });
+  };
+  initializeSDK();
+  // End of code - Ashlekh on 29-09-2024
+  // Reason - To add cashfree function
   var [jyotRequestId, setJyotRequestId] = useState(0);
   // console.log("props@JyotForm", props);
   const [isDataLoaded, setIsDataLoaded] = useState(false);
@@ -47,7 +62,7 @@ const JyotForm = (props) => {
   const [genderSelect, setGenderSelect] = useState();
 
   const [selectedJyotTypeOption, setSelectedJyotTypeOption] = useState(
-    props.jyotData[0]?.id
+    props?.jyotData[0]?.id
   );
   // Added by - Ashlekh on 23-02-2024
   // Reason - To make useState for radio buttons for jyot and by default 1st will be selected
@@ -84,7 +99,7 @@ const JyotForm = (props) => {
 
   useEffect(() => {
     setSelectedJyotTypeOption(props.jyotData[0]?.id);
-  }, [props.jyotData[0]?.id]);
+  }, [props?.jyotData[0]?.id]);
   // useEffect(() => {
   //   setGenderSelect(genderDetails[0]?.name);
   // }, [genderDetails[0]?.name]);
@@ -216,9 +231,13 @@ const JyotForm = (props) => {
   async function getJyotReceipt(jyotReceiptId) {
     const response = await getJyotReceiptApi(jyotReceiptId);
     if (response) {
-      nav("/jyot_receipt", { state: response?.jyot_receipt });
+      // Commented by - Ashlekh on 29-09-2024
+      // Reason - No need to navigate in jyot receipt
+      // nav("/jyot_receipt", { state: response?.jyot_receipt });
+      // End of code - Ashlekh on 29-09-2024
+      // Reason - No need to navigate in jyot receipt
     }
-  } 
+  }
   /**
    * End of code addition by - Ashish Dewangan on 10-03-2024
    * Reason - To get jyot request details from backend and send it to receipt page
@@ -350,12 +369,53 @@ const JyotForm = (props) => {
     };
 
     const response = await postJyotRequestApi(requestData);
+    // Added by - Ashlekh on 29-09-2024
+    // Reason - To store order_id & payment_session_id
+    var order_id = response?.order_id;
+    var payment_session_id = response?.payment_session_id;
+    var jyot_request_id = response?.jyot_request_details?.id;
+    // cashfree.checkout({paymentSessionId:payment_session_id});
+    // End of code - Ashlekh on 29-09-2024
+    // Reason - To store order_id & payment_session_id
+    // Added by - Ashlekh on 29-09-2024
+    // Reason - To open cashfree payment page
+    cashfree
+      .checkout({
+        paymentSessionId: payment_session_id,
+        redirectTarget: "_modal",
+      })
+      .then(async (result) => {
+        if (result.error) {
+          // This will be true whenever user clicks on close icon inside the modal or any error happens during the payment
+          console.log(
+            "User has closed the popup or there is some payment error, Check for Payment Status"
+          );
+          console.log(result);
+          cancelJyotRequest(jyot_request_id);
+        }
+        if (result.redirect) {
+          // This will be true when the payment redirection page couldnt be opened in the same window
+          // This is an exceptional case only when the page is opened inside an inAppBrowser
+          // In this case the customer will be redirected to return url once payment is completed
+          console.log("Payment will be redirected");
+          console.log(result);
+        }
+        if (result.paymentDetails) {
+          // This will be called whenever the payment is completed irrespective of transaction status
+
+          console.log("Payment has been completed, Check for Payment Status");
+          console.log(result);
+          nav("/jyot_receipt", { state: jyot_request_id });
+        }
+      });
+    // End of code - Ashlekh on 29-09-2024
+    // Reason - To open Cash free payment page
 
     if (response.message) {
       formik.resetForm();
       document.getElementById("form").reset();
       //  Modification and addition by Om Shrivastava on 20-05-2024
-      //  Reason : Currently No use of payment gateway 
+      //  Reason : Currently No use of payment gateway
       // // notificationObject.dismissAll();
       // // notificationObject.success(response.message);
       // var totalAmount = response.jyot_request_details.amount;
@@ -365,10 +425,10 @@ const JyotForm = (props) => {
       // var orderId = response?.jyot_request_details?.id;
       // // razorpay_data(totalAmount);
       // razorpay_data(totalAmount, orderId);
-      var objectid = response?.jyot_request_details?.id;
-      getJyotReceipt(objectid);
+      // var objectid = response?.jyot_request_details?.id;
+      // getJyotReceipt(objectid);
       //  End of modification and addition by Om Shrivastava on 20-05-2024
-      //  Reason : Currently No use of payment gateway 
+      //  Reason : Currently No use of payment gateway
       // End of code - Ashlekh on 04-03-2024
       // nav("/jyot_receipt", { state: response.jyot_request_details });
     } else if (response.error) {
@@ -376,6 +436,13 @@ const JyotForm = (props) => {
       notificationObject.error(response.error);
     }
   }
+  // Added by - Ashlekh on 30-09-2024
+  // Reason - When user drop payment then to save cancel in backend
+  const cancelJyotRequest = async (jyot_request_id) => {
+    const res = await cancelJyotRequestAPI(jyot_request_id);
+  };
+  // End of code - Ashlekh on 30-09-2024
+  // Reason - When user drop payment then to save cancel in backend
 
   function ExtractDateTime(format) {
     var d = new Date(format);
@@ -393,6 +460,7 @@ const JyotForm = (props) => {
   }
   // End of code - Ashlekh on 28-02-2024
   // Reason - To format date
+
   return (
     <div className={`${jyotFormStyle.formContainer}`}>
       {/* Added by - Ashlekh on 26-02-2024

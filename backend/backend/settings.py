@@ -11,6 +11,16 @@ https://docs.djangoproject.com/en/5.0/ref/settings/
 """
 import os
 from pathlib import Path
+from cashfree_pg.api_client import Cashfree
+
+# Added by - Ashlekh on 28-09-2024
+# Reason - To add cashfree details
+CASHFREE_ENVIRONMENT = Cashfree.SANDBOX
+CASHFREE_X_API_VERSION = "2023-08-01"
+CASHFREE_ORDER_API_URL = "https://sandbox.cashfree.com/pg/orders/"
+CASHFREE_RETURN_URL = "https://c8d5-2401-4900-1c33-8d69-9c46-1941-9819-eb9b.ngrok-free.app" # Add frontend ngrok url (3000)
+# End of code - Ashlekh on 28-09-2024
+# Reason - To add cashfree details
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -140,6 +150,12 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 # Added by - Ashlekh on 10-01-2023
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
+    # Added by - Ashlekh on 28-09-2024
+    # Reason - To add ngrok frontend & backend url
+    "https://47aa-2401-4900-1c33-8d69-85f4-e42f-cdcb-6f4e.ngrok-free.app",
+    "https://0d2a-2401-4900-1c33-8d69-85f4-e42f-cdcb-6f4e.ngrok-free.app",
+    # End of code - Ashlekh on 28-09-2024
+    # Reason - To add ngrok frontend & backend url
     # "http://192.168.1.10:3000",
 ]
 
@@ -306,7 +322,8 @@ HTTP_METHOD = "http://"
 
 # Added by - Om Shrivastava on 29-06-2024
 # Reason - Specified http method
-SITE_URL = "https://khallarimata.in"
+# SITE_URL = "https://khallarimata.in"
+SITE_URL = "http://"
 # End of code addition by - Om shrivastava on 29-06-2024
 # Reason - Specified http method
 
@@ -317,6 +334,12 @@ RAZORPAY_KEY_SECRET = os.environ.get("RAZORPAY_KEY_SECRET")
 
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
+    # Added by - Ashlekh on 28-09-2024
+    # Reason - To add ngrok frontend and backend url
+    "https://c8d5-2401-4900-1c33-8d69-9c46-1941-9819-eb9b.ngrok-free.app",
+    "https://38b2-2401-4900-1c33-8d69-9c46-1941-9819-eb9b.ngrok-free.app",
+    # End of code - Ashlekh on 28-09-2024
+    # Reason - To add ngrok frontend and backend url
 ]
 # End of addition by Om Shrivastava on 22-02-24
 # Reason : Need to add the Razorpay key id and key secret

@@ -191,15 +191,42 @@
     font-weight: bold;
     font-size: 13px;
   }
+  /* Added by - Ashlekh on 30-09-2024
+  Reason - To style payment status message */
+  .receiptPaymentStatus {
+    width: 18.5%;
+    font-weight: bold;
+    font-size: 13px;
+    padding-left: 0.9%;
+  }
+  /* End of code - Ashlekh on 30-09-2024
+  Reason - To style payment status message */
   .receiptSecondColumnData {
     width: 8%;
     font-weight: bold;
   }
+  /* Added by - Ashlekh on 30-09-2024
+  Reason - To style payment status message */
+  .receiptColumnData{
+    width: 4%;
+    font-weight: bold;
+  }
+  /* End of code - Ashlekh on 30-09-2024
+  Reason - To style payment status message */
   .receiptThirdColumnData {
     border-bottom: 2px dotted black;
     width: 60%;
     font-size: 13px;
   }
+  /* Added by - Ashlekh on 30-09-2024
+  Reason - To style payment status message */
+  .receiptPaymentStatusMessage{
+    border-bottom: 2px dotted black;
+    font-size: 13px;
+    width: 60%;
+  }
+  /* End of code - Ashlekh on 30-09-2024
+  Reason - To style payment status message */
   .receiptThirdColumnBtn {
     border: none;
   }
@@ -255,6 +282,18 @@
    /* End of addition by Om Shrivastava on 28-06-2024
   Reason : Set the div and text  */
   
+  /**
+   * Added by - Ashlekh on 30-09-2024
+   * Reason - To style message in donation receipt if donation number is not assigned
+   */
+  .receiptFourthRowContainer{
+    font-size: 13px;
+    text-align: center;
+  }
+  /**
+   * End of code - Ashlekh on 30-09-2024
+   * Reason - To style message in donation receipt if donation number is not assigned
+   */
   
   @media screen and (max-width: 1200px) {
     .receiptContainer {

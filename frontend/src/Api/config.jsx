@@ -15,7 +15,11 @@ const config = {
   RAZORPAY_KEY_ID : "rzp_test_FU5SNWRBelrZDX"
   // End of addition by Om Shrivastava on 11-03-24
   // Reason : Need to add the razorpay key id 
-
+  // Added by - Ashlekh on 30-09-2024
+  // Reason - To add cashfree environment
+  CASHFREE_ENVIRONMENT : "sandbox",
+  // End of code - Ashlekh on 30-09-2024
+  // Reason - To add cashfree environment
 };
 
 export default config;
